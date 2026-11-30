@@ -62,6 +62,7 @@ export const guides: Resource[] = [
   g("taxe", "g", "Declarare punct de lucru la ANAF", "/ghid/declarare-punct-de-lucru-anaf/", "sediu secundar 060 061", true),
   g("taxe", "g", "Casă de marcat obligatorie", "/ghid/casa-de-marcat-obligatorie/", "amef targ craciun obligatorie", true),
   g("taxe", "a", "Cum depui declarația A4200", "/ghid/articole/depunere-a4200/"),
+  g("taxe", "a", "DUKIntegrator: descărcare și instalare", "/ghid/articole/dukintegrator-descarcare-instalare/", "java download anaf"),
   g("taxe", "a", "Erori DUKIntegrator la A4200", "/ghid/articole/erori-dukintegrator/"),
   g("deschidere", "g", "Minimarket sau alimentară: deschidere", "/ghid/deschide-minimarket-alimentara/", "magazin alimentar autorizatii"),
   g("deschidere", "g", "Brutărie sau patiserie: deschidere", "/ghid/deschide-brutarie-patiserie/", "autorizatii"),

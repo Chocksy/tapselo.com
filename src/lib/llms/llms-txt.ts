@@ -86,6 +86,10 @@ const ENTRIES: Record<string, Entry> = {
   "/ghid/deschide-magazin-nealimentar/": { title: "Deschiderea unui magazin nealimentar", desc: "Codul CAEN potrivit, acordul primăriei, verificarea ISU și casa de marcat." },
   // Ghiduri: articole
   "/ghid/articole/depunere-a4200/": { title: "Depunerea declarației A4200 cu DUKIntegrator", desc: "Pașii pentru validarea și depunerea declarației A4200." },
+  "/ghid/articole/dukintegrator-descarcare-instalare/": {
+    title: "DUKIntegrator: descărcare, instalare și Java",
+    desc: "Descărcare kit ANAF, Java, instalare Windows, prima validare A4200, legătură la verificatorul Tapselo.",
+  },
   "/ghid/articole/erori-dukintegrator/": { title: "Erori DUKIntegrator la A4200", desc: "Erorile frecvente la validarea A4200 și cum le rezolvați." },
   "/ghid/articole/export-p7b-anaf/": { title: "Exportul fișierului .p7b pentru ANAF", desc: "Cum exportați din casa de marcat fișierele .p7b cerute de ANAF." },
   "/ghid/articole/raport-z-datecs-fp-70/": { title: "Raportul Z pe Datecs FP-70", desc: "Cum emiteți raportul Z pe casa de marcat Datecs FP-70." },
