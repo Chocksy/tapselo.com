@@ -28,9 +28,9 @@ test("pagina verificare firmă inactivă: title, H1, FAQ, fără diacritice gre�
   const html = readFileSync(join(process.cwd(), "dist/unelte/verificare-firma-inactiva/index.html"), "utf8");
   assert.match(
     html,
-    /<title>Verificare firmă inactivă ANAF — registrul inactivilor \| Gratuit<\/title>/,
+    /<title>Verificare firmă inactivă — registrul inactivilor \| Tapselo<\/title>/,
   );
-  assert.match(html, /<h1[^>]*>Verificare firmă inactivă ANAF<\/h1>/);
+  assert.match(html, /<h1[^>]*>Verificare firmă inactivă în registrul ANAF<\/h1>/);
   assert.ok(html.includes("firma-inactiva-form"));
   assert.ok(html.includes("data-display-profile=\"inactive\""));
   const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => {
@@ -41,13 +41,15 @@ test("pagina verificare firmă inactivă: title, H1, FAQ, fără diacritice gre�
   assert.ok(blocks.some((b) => b["@type"] === "WebApplication"));
   assert.doesNotMatch(html, CEDILLA);
   const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
-  assert.match(text, /registrul contribuabililor inactivi/i);
+  assert.match(text, /registrul inactivilor ANAF/i);
+  assert.match(text, /Ce este o firmă inactivă la ANAF/i);
 });
 
 test("pagina TVA la încasare: title, profil, legătură spre inactivi", () => {
   const html = readFileSync(join(process.cwd(), "dist/unelte/verificare-tva-la-incasare/index.html"), "utf8");
-  assert.match(html, /<title>Verificare TVA la încasare — registru ANAF după CUI \| Gratuit<\/title>/);
-  assert.match(html, /<h1[^>]*>Verificare TVA la încasare \(ANAF\)<\/h1>/);
+  assert.match(html, /<title>Verificare TVA la încasare — registrul ANAF \| Tapselo<\/title>/);
+  assert.match(html, /<h1[^>]*>Verificare TVA la încasare după CUI<\/h1>/);
+  assert.match(html, /Cum verificați dacă o firmă aplică TVA la încasare/i);
   assert.ok(html.includes("data-display-profile=\"vat_on_cash\""));
   assert.ok(html.includes("/unelte/verificare-firma-inactiva/"));
   assert.doesNotMatch(html, CEDILLA);

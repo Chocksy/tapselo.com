@@ -2,56 +2,63 @@
 import ToolShell from "../../components/ToolShell.astro";
 import CuiLookupTool from "../../components/unelte/CuiLookupTool.astro";
 import { ANAF_VAT_ON_CASH_REGISTRY_URL } from "../../lib/cui-anaf/constants.ts";
+import { internalPath } from "../../lib/internal-url.ts";
 import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
 
 const path = "/unelte/verificare-tva-la-incasare/";
-const heading = "Verificare TVA la încasare (ANAF)";
+const heading = "Verificare TVA la încasare după CUI";
 
 const faq = [
   {
-    q: "Ce verifică această unealtă?",
-    a: "Interoghează serviciul public ANAF PlatitorTvaRest (v9) și arată dacă firma aplică sistemul TVA la încasare la data curentă, împreună cu datele de început sau sfârșit din registru, când ANAF le furnizează.",
+    q: "Cum verificați dacă o firmă aplică TVA la încasare?",
+    a: "Introduceți CUI-ul în formularul de mai sus. Unealta citește serviciul public ANAF PlatitorTvaRest (v9) și arată dacă persoana impozabilă aplică sistemul TVA la încasare la data interogării, împreună cu perioadele din registru când ANAF le returnează.",
+  },
+  {
+    q: "Este același lucru cu a fi plătitor TVA?",
+    a: "Nu neapărat. O firmă poate fi plătitor de TVA fără să aplice TVA la încasare, sau poate aplica acest sistem când îndeplinește condițiile legale. Rezultatul arată ambele indicații separat, când ANAF le furnizează.",
+  },
+  {
+    q: "Datele vin din registrul ANAF?",
+    a: "Da — aceeași categorie de date folosită pentru Registrul persoanelor impozabile care aplică sistemul TVA la încasare. Pentru consultarea directă a registrului oficial, folosiți linkul ANAF de pe această pagină.",
+  },
+  {
+    q: "Am nevoie de cont?",
+    a: "Nu. Unealta funcționează fără cont Tapselo. CUI-ul nu intră în analytics; răspunsul ANAF poate fi cache-uit tehnic ~24 de ore.",
+  },
+  {
+    q: "Unde verific dacă o firmă este inactivă?",
+    a: "Starea de inactiv/reactivat este în alt registru ANAF. Folosiți unealta pentru registrul contribuabililor inactivi.",
+    aHtml: `Starea de inactiv/reactivat este în alt registru ANAF. Folosiți <a href="${internalPath("/unelte/verificare-firma-inactiva/")}" class="font-semibold text-accent underline-offset-2 hover:underline">verificarea firmă inactivă</a>.`,
   },
   {
     q: "Când pot deduce TVA de pe factura unui furnizor cu TVA la încasare?",
-    a: "Furnizorul datorează TVA la încasarea contravalorii (art. 282 alin. (3) din Codul fiscal). Pentru dumneavoastră, dreptul de deducere a TVA aferente achiziției de la un furnizor care aplică acest sistem este amânat până la data la care ați plătit furnizorului contravaloarea bunurilor sau serviciilor, potrivit art. 297 alin. (2) din Codul fiscal.",
-  },
-  {
-    q: "Unde este registrul oficial TVA la încasare?",
-    a: "ANAF publică Registrul persoanelor impozabile care aplică sistemul TVA la încasare pe site-ul instituției, separat de unealta web de aici.",
-  },
-  {
-    q: "Legătura cu verificarea firmelor inactive",
-    a: "Aceeași interogare ANAF include și starea din registrul inactivi/reactivați. Pentru focus pe inactivitate, folosiți unealta dedicată verificării firmelor inactive.",
-  },
-  {
-    q: "Păstrați CUI-urile căutate?",
-    a: "Nu trimitem codul fiscal în analytics. Răspunsul ANAF poate fi cache-uit tehnic ~24 de ore la proxy-ul Tapselo.",
+    a: "Pentru dumneavoastră, dreptul de deducere a TVA aferente achiziției de la un furnizor care aplică sistemul TVA la încasare este amânat până la data la care ați plătit furnizorului contravaloarea, potrivit art. 297 alin. (2) din Codul fiscal. Verificați cu contabilul înregistrarea în decontul de TVA.",
   },
 ];
 
 const jsonLd = toolJsonLd({
   path,
   heading,
-  appName: "Verificare TVA la încasare ANAF — Tapselo",
-  description: "Verificați după CUI dacă o firmă aplică TVA la încasare în registrul public ANAF, cu datele de perioadă comunicate de ANAF.",
+  appName: "Verificare TVA la încasare — registrul ANAF | Tapselo",
+  description:
+    "Verificați gratuit, după CUI, dacă o firmă aplică sistemul TVA la încasare, conform registrului public ANAF. Fără cont.",
   faq,
 });
 ---
 
 <ToolShell
-  title="Verificare TVA la încasare — registru ANAF după CUI | Gratuit"
-  description="Verificați gratuit dacă o firmă aplică TVA la încasare: date din registrul ANAF, perioade publicate și statut de plătitor TVA."
+  title="Verificare TVA la încasare — registrul ANAF | Tapselo"
+  description="Verificați gratuit, după CUI, dacă o firmă aplică sistemul TVA la încasare, conform registrului public ANAF. Fără cont."
   heading={heading}
   path={path}
-  lead="Aflați dacă furnizorul sau clientul aplică sistemul TVA la încasare, direct din datele publice ANAF pentru data de azi."
+  lead="Consultați registrul persoanelor care aplică TVA la încasare: introduceți CUI-ul și citiți datele publice ANAF pentru ziua de azi."
   campaign="verificare-tva-la-incasare"
   ctaTitle="Facturi și casă de marcat pentru magazin"
   ctaBody="Tapselo este gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA — cote corecte pe bon și stocuri într-un singur program."
   related={[
-    { href: "/unelte/verificare-firma-inactiva", label: "Verificare firmă inactivă ANAF" },
-    { href: "/unelte/verificare-cui", label: "Verificare CUI ANAF (toate câmpurile)" },
-    { href: "/unelte/calculator-tva", label: "Calculator TVA 21% și 11%" },
+    { href: "/unelte/verificare-firma-inactiva/", label: "Verificare firmă inactivă ANAF" },
+    { href: "/unelte/verificare-cui/", label: "Verificare CUI ANAF (toate câmpurile)" },
+    { href: "/unelte/calculator-tva/", label: "Calculator TVA 21% și 11%" },
   ]}
   jsonLd={jsonLd}
   faq={faq}
@@ -61,25 +68,60 @@ const jsonLd = toolJsonLd({
     sectionId="tva-incasare"
     displayProfile="vat_on_cash"
     analyticsEvent="verificare_tva_la_incasare"
-    toolTitle="Verificați aplicarea TVA la încasare"
-    toolLead="ANAF indică în PlatitorTvaRest dacă persoana impozabilă aplică sistemul TVA la încasare, cu perioadele din Registrul RTVAI când sunt disponibile."
+    toolTitle="Verificați TVA la încasare după CUI"
+    toolLead="ANAF indică în PlatitorTvaRest dacă persoana impozabilă aplică sistemul TVA la încasare, cu perioadele din registrul RTVAI când sunt disponibile."
   />
 
-  <section class="site-prose" aria-labelledby="rtvai-explain">
-    <h2 id="rtvai-explain" class="font-display text-2xl italic text-primary">Cum folosiți rezultatul la achiziții</h2>
-    <p>
-      Dacă furnizorul aplică TVA la încasare, TVA de pe factură devine exigibilă la încasarea contravalorii de către furnizor (art. 282
-      alin. (3)). Dreptul dumneavoastră de deducere pentru acea achiziție se amână până plătiți furnizorul (art. 297 alin. (2)). Verificați
-      la contabil data plății și înregistrările din decontul de TVA.
-    </p>
-    <p>
-      Registrul public ANAF:
-      <a
-        href={ANAF_VAT_ON_CASH_REGISTRY_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="font-semibold text-accent underline-offset-2 hover:underline">Registrul persoanelor impozabile care aplică sistemul TVA la încasare</a
-      >.
-    </p>
-  </section>
+  <article class="site-prose prose-tapselo space-y-8 text-text-secondary leading-relaxed">
+    <section aria-labelledby="rtvai-ce-este">
+      <h2 id="rtvai-ce-este" class="font-display text-2xl italic text-primary">
+        Ce este registrul persoanelor care aplică TVA la încasare?
+      </h2>
+      <p>
+        ANAF publică evidența persoanelor impozabile care aplică sistemul TVA la încasare în registrul dedicat:
+        <a
+          href={ANAF_VAT_ON_CASH_REGISTRY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-accent underline-offset-2 hover:underline"
+          >Registrul persoanelor impozabile care aplică sistemul TVA la încasare</a
+        >. Unealta citește aceeași categorie de informații din serviciul web la data interogării.
+      </p>
+    </section>
+
+    <section aria-labelledby="rtvai-semnificatie">
+      <h2 id="rtvai-semnificatie" class="font-display text-2xl italic text-primary">Ce înseamnă că o firmă aplică TVA la încasare?</h2>
+      <p>
+        Pentru furnizor, exigibilitatea TVA se leagă de încasarea contravalorii, potrivit art. 282 alin. (3) din Codul fiscal — nu de simpla
+        emitere a facturii. La achiziții de la astfel de furnizori, dreptul dumneavoastră de deducere a TVA este amânat până plătiți
+        furnizorul, potrivit art. 297 alin. (2). Aceasta este o definiție sumară; aplicația concretă ține de deconturile și plățile firmei
+        dumneavoastră.
+      </p>
+    </section>
+
+    <section aria-labelledby="rtvai-cum">
+      <h2 id="rtvai-cum" class="font-display text-2xl italic text-primary">Cum verificați după CUI?</h2>
+      <p>
+        Introduceți codul fiscal, verificați indicatorul RTVAI și perioadele afișate. Pentru o imagine completă a firmei (adresă, plătitor
+        TVA, inactivitate), folosiți
+        <a href={internalPath("/unelte/verificare-cui/")}" class="font-semibold text-accent underline-offset-2 hover:underline"
+          >verificarea CUI ANAF</a
+        >.
+      </p>
+    </section>
+
+    <section aria-labelledby="rtvai-vs">
+      <h2 id="rtvai-vs" class="font-display text-2xl italic text-primary">TVA la încasare vs plătitor TVA vs firmă inactivă</h2>
+      <p>
+        Cele trei indicații pot apărea în același răspuns ANAF, dar descriu lucruri diferite: statut de plătitor TVA, aplicarea sistemului
+        TVA la încasare și situația în registrul inactivi/reactivați. Pentru calcule pe cote, deschideți
+        <a href={internalPath("/unelte/calculator-tva/")}" class="font-semibold text-accent underline-offset-2 hover:underline"
+          >calculatorul TVA</a
+        >; pentru inactivitate,
+        <a href={internalPath("/unelte/verificare-firma-inactiva/")}" class="font-semibold text-accent underline-offset-2 hover:underline"
+          >verificarea firmă inactivă</a
+        >.
+      </p>
+    </section>
+  </article>
 </ToolShell>
