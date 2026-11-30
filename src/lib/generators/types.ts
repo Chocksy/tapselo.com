@@ -218,6 +218,43 @@ export interface AvizLine {
   unit_price?: number;
 }
 
+export type PvPredarePrimirePreset = "marfa" | "gestiune" | "echipament" | "inventar" | "documente" | "alte";
+
+export interface PvPredarePrimireLine {
+  name: string;
+  unit: string;
+  quantity: number;
+  /** Valoare unitară, lei (opțional). */
+  unit_value?: number;
+  /** Starea bunului la predare. */
+  condition?: string;
+}
+
+export interface PvPredarePrimireParty {
+  name: string;
+  role?: string;
+  tax_id?: string;
+}
+
+/** Proces-verbal de predare-primire (practică de piață, fără cod unic în OMFP pentru toate cazurile). */
+export interface PvPredarePrimirePayload {
+  preset: PvPredarePrimirePreset;
+  doc_number: string;
+  /** YYYY-MM-DD */
+  date: string;
+  place: string;
+  company?: string;
+  company_tax_id?: string;
+  /** Titlu personalizat; implicit după preset. */
+  subject?: string;
+  predator: PvPredarePrimireParty;
+  primitor: PvPredarePrimireParty;
+  lines: PvPredarePrimireLine[];
+  observations?: string;
+  /** Afișează coloanele de preț/valoare când există date. */
+  show_values: boolean;
+}
+
 export type PvAnulareMotiv = "pret_gresit" | "cantitate" | "produs" | "altul";
 
 /** Dosar art. 36 HG 479/2003 — sesizare + decizie (generator Tapselo, practică de piață). */

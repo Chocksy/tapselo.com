@@ -14,8 +14,9 @@ import { chromium } from "playwright-core";
 import { BLANK_AVIZ } from "../src/lib/generators/aviz.ts";
 import { BLANK_CASH_ORDER } from "../src/lib/generators/cash-order.ts";
 import { BLANK_PV_ANULARE } from "../src/lib/generators/pv-anulare-bon.ts";
+import { BLANK_PV_PREDARE } from "../src/lib/generators/pv-predare-primire.ts";
 import { BLANK_PURCHASE_SLIP } from "../src/lib/generators/purchase-slip.ts";
-import { avizHtml, cashOrderHtml, purchaseSlipHtml, pvAnulareBonHtml } from "../src/lib/unelte/document-export.ts";
+import { avizHtml, cashOrderHtml, purchaseSlipHtml, pvAnulareBonHtml, pvPredarePrimireHtml } from "../src/lib/unelte/document-export.ts";
 import { buildMinimalDocx } from "../src/lib/unelte/minimal-docx.ts";
 import { writeFileSync } from "node:fs";
 
@@ -32,6 +33,11 @@ const FORMS = {
   pv_anulare: {
     base: "proces-verbal-anulare-bon-fiscal",
     html: () => pvAnulareBonHtml(BLANK_PV_ANULARE, true),
+    a4Only: true,
+  },
+  pv_predare: {
+    base: "proces-verbal-predare-primire",
+    html: () => pvPredarePrimireHtml(BLANK_PV_PREDARE, true),
     a4Only: true,
   },
 };
@@ -69,6 +75,19 @@ try {
     if (name === "pv_anulare") {
       const docx = join(OUT, `${base}.docx`);
       writeFileSync(docx, buildMinimalDocx(["PROCES VERBAL ANULARE BON FISCAL — model necompletat", "", "Completați sesizarea (art. 36 lit. a)), decizia (lit. b)) și checklist-ul dosarului.", ""]));
+      console.log(`${docx} ${statSync(docx).size} B`);
+    }
+    if (name === "pv_predare") {
+      const docx = join(OUT, `${base}.docx`);
+      writeFileSync(
+        docx,
+        buildMinimalDocx([
+          "PROCES-VERBAL DE PREDARE-PRIMIRE — model necompletat",
+          "",
+          "Completați predătorul, primitorul, lista predată-primită și semnăturile.",
+          "",
+        ]),
+      );
       console.log(`${docx} ${statSync(docx).size} B`);
     }
   }
