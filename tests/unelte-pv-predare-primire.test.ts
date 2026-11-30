@@ -18,7 +18,7 @@ const SAMPLE: PvPredarePrimirePayload = {
   primitor: { name: "Dan Ionescu", role: "Gestionar" },
   lines: [
     { name: "Gestiune magazin", unit: "buc", quantity: 1, condition: "preluată" },
-    { name: "Casă de marcat Datecs FP-700", unit: "buc", quantity: 1, unit_value: 2500, condition: "funcțională" },
+    { name: "Casa de marcat fiscală", unit: "buc", quantity: 1, unit_value: 2500, condition: "funcțională" },
   ],
   observations: "Cheile de la magazin au fost predate.",
   show_values: true,
@@ -68,8 +68,12 @@ test("pv predare-primire: formulare statice PDF, Word, preview", () => {
 
 test("pagina construită: title, H1, canonical, JSON-LD, linkuri, beta pricing", () => {
   const html = readFileSync(join(process.cwd(), "dist", PAGE, "index.html"), "utf8");
-  assert.match(html, /<title>Proces-verbal predare-primire — model PDF și Word \(magazine\) \| Tapselo<\/title>/);
-  assert.match(html, /<h1[^>]*>Proces-verbal de predare-primire \(model pentru magazine\)<\/h1>/);
+  assert.match(html, /<title>Proces verbal predare-primire — PDF gratuit \| Tapselo<\/title>/);
+  assert.match(html, /<h1[^>]*>Proces-verbal de predare-primire pentru magazin și gestiune<\/h1>/);
+  assert.match(
+    html,
+    /<meta name="description" content="Generator gratuit de proces-verbal de predare-primire: completați predătorul, primitorul și bunurile \(marfă, gestiune, echipamente\) și descărcați PDF\/Word\.">/,
+  );
   assert.match(
     html,
     /<link rel="canonical" href="https:\/\/tapselo\.com\/unelte\/proces-verbal-predare-primire\/">/,
@@ -79,8 +83,11 @@ test("pagina construită: title, H1, canonical, JSON-LD, linkuri, beta pricing",
     return (Array.isArray(data) ? data : data["@graph"] ?? [data]).map((d: { "@type": string }) => d["@type"]);
   });
   for (const t of ["WebApplication", "FAQPage", "BreadcrumbList"]) assert.ok(types.includes(t), t);
-  assert.match(html, /href="\/unelte\/generator-aviz-de-insotire\/"/);
+  assert.match(html, /href="\/unelte\/fisa-de-magazie\/"/);
   assert.match(html, /href="\/unelte\/generator-nir\/"/);
+  assert.match(html, /href="\/unelte\/generator-aviz-de-insotire\/"/);
+  const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  assert.doesNotMatch(main, /Datecs/i);
   assert.match(html, /gratuit cât timp e în beta, apoi 79\/129 lei\/lună \+ TVA/);
   const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
   assert.doesNotMatch(text, CEDILLA);

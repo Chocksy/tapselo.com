@@ -22,7 +22,7 @@ const ENTRIES: Record<string, Entry> = {
   },
   "/unelte/proces-verbal-predare-primire/": {
     title: "Proces-verbal predare-primire",
-    desc: "Model proces-verbal de predare-primire pentru magazine: mărfuri, gestiune, echipament, PDF și Word în browser.",
+    desc: "Generator gratuit proces-verbal predare-primire pentru magazin și gestiune: PDF și Word în browser.",
   },
   "/unelte/generator-nir/": {
     title: "Generator NIR (notă de recepție)",

@@ -28,6 +28,7 @@ export const PRESET_LABEL: Record<PvPredarePrimirePreset, string> = {
   echipament: "Echipament / casă de marcat",
   inventar: "Obiecte de inventar",
   documente: "Documente",
+  alte: "Alte bunuri",
 };
 
 export const PRESET_INTRO: Record<PvPredarePrimirePreset, string> = {
@@ -41,6 +42,8 @@ export const PRESET_INTRO: Record<PvPredarePrimirePreset, string> = {
     "prin prezentul proces-verbal se consemnează predarea-primirea obiectelor de inventar, cu cantități și starea acestora.",
   documente:
     "prin prezentul proces-verbal se consemnează predarea-primirea documentelor enumerate (contracte, registre, foi de parcurs etc.).",
+  alte:
+    "prin prezentul proces-verbal se consemnează predarea-primirea bunurilor enumerate mai jos, conform procedurii interne a unității.",
 };
 
 function lineValue(l: PvPredarePrimireLine): number | null {

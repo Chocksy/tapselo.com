@@ -218,7 +218,7 @@ export interface AvizLine {
   unit_price?: number;
 }
 
-export type PvPredarePrimirePreset = "marfa" | "gestiune" | "echipament" | "inventar" | "documente";
+export type PvPredarePrimirePreset = "marfa" | "gestiune" | "echipament" | "inventar" | "documente" | "alte";
 
 export interface PvPredarePrimireLine {
   name: string;

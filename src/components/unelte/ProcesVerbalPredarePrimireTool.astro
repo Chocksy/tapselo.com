@@ -2,7 +2,7 @@
 ---
 
 <section class="ut-card" aria-labelledby="pvpp-title">
-  <h2 id="pvpp-title" class="font-display text-2xl italic text-primary">Generator proces-verbal predare-primire</h2>
+  <h2 id="pvpp-title" class="font-display text-2xl italic text-primary">Completează procesul-verbal</h2>
   <p class="mt-2 text-sm text-text-secondary">
     Alegeți un șablon pentru magazin (mărfuri, gestiune, echipament, inventar sau documente), completați predătorul și primitorul, tabelul și observațiile. Salvați PDF sau Word în browser — documentul nu pleacă pe server.
   </p>
@@ -37,6 +37,7 @@
           <option value="echipament">Echipament / casă de marcat</option>
           <option value="inventar">Obiecte de inventar</option>
           <option value="documente">Documente</option>
+          <option value="alte">Alte bunuri (general)</option>
         </select>
       </div>
       <div>
@@ -184,6 +185,7 @@
     documente: [
       { name: "Registru de casă — caiet curent", unit: "buc", quantity: 1, condition: "complet până la data predării" },
     ],
+    alte: [{ name: "Bunuri diverse", unit: "buc", quantity: 1, condition: "conform listei" }],
   };
 
   let subjectTouched = false;
