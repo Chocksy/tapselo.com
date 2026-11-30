@@ -12,6 +12,8 @@ export const toolLinks: SiteLink[] = [
   { href: internalPath("/unelte/calculator-tva"), label: "Calculator TVA" },
   { href: internalPath("/unelte/verificare-cod-de-bare"), label: "Verificare cod de bare" },
   { href: internalPath("/unelte/verificare-cui"), label: "Verificare CUI ANAF" },
+  { href: internalPath("/unelte/verificare-firma-inactiva"), label: "Verificare firmă inactivă ANAF" },
+  { href: internalPath("/unelte/verificare-tva-la-incasare"), label: "Verificare TVA la încasare" },
   { href: internalPath("/unelte/registru-de-casa"), label: "Registru de casă" },
   { href: internalPath("/unelte/dispozitie-de-plata"), label: "Dispoziție de plată" },
   { href: internalPath("/unelte/proces-verbal-anulare-bon-fiscal"), label: "Proces verbal anulare bon fiscal" },

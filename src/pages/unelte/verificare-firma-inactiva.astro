@@ -1,0 +1,83 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import CuiLookupTool from "../../components/unelte/CuiLookupTool.astro";
+import { ANAF_INACTIVE_REGISTRY_URL } from "../../lib/cui-anaf/constants.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+
+const path = "/unelte/verificare-firma-inactiva/";
+const heading = "Verificare firmă inactivă ANAF";
+
+const faq = [
+  {
+    q: "Ce înseamnă registrul contribuabililor inactivi?",
+    a: "ANAF ține evidența contribuabililor declarați inactivi sau reactivați în Registrul contribuabililor inactivi/reactivați, public pe site-ul ANAF. Unealta citește aceeași categorie de date din serviciul web PlatitorTvaRest (v9), la data interogării.",
+  },
+  {
+    q: "Cum știu dacă furnizorul meu este încă inactiv?",
+    a: "Introduceți CUI-ul și verificați câmpurile ANAF pentru situația în registrul inactivi/reactivați, datele de inactivare sau reactivare și dacă apare ca plătitor de TVA. Pentru tranzacții trecute, contabilul compară data facturii cu datele din registru.",
+  },
+  {
+    q: "Ce se întâmplă cu TVA-ul de pe facturile de la un furnizor inactiv?",
+    a: "Potrivit art. 11 alin. (6) din Codul fiscal, contribuabilii declarați inactivi care desfășoară activități economice în perioada de inactivitate nu beneficiază, în acea perioadă, de dreptul de deducere a cheltuielilor și a TVA aferente achizițiilor. Verificați cu contabilul aplicarea la situația dumneavoastră.",
+  },
+  {
+    q: "Ce înseamnă „reactivat” în registru?",
+    a: "Înseamnă că ANAF înregistrează încetarea situației de inactivitate — reactivarea se face în condițiile Codului de procedură fiscală (art. 92) și ale procedurilor ANAF. Decizia de reactivare produce efecte față de terți din ziua următoare înscrierii în registru.",
+  },
+  {
+    q: "Păstrați CUI-urile căutate?",
+    a: "Nu trimitem codul fiscal în analytics. Proxy-ul Tapselo poate păstra răspunsul ANAF în cache tehnic (~24 de ore) pentru a respecta limita de o cerere pe secundă către ANAF.",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Verificare firmă inactivă ANAF — Tapselo",
+  description:
+    "Verificați gratuit după CUI dacă o firmă apare în registrul contribuabililor inactivi ANAF: inactiv, reactivat, plătitor TVA și TVA la încasare.",
+  faq,
+});
+---
+
+<ToolShell
+  title="Verificare firmă inactivă ANAF — registrul inactivilor | Gratuit"
+  description="Verificați după CUI dacă o firmă este în registrul contribuabililor inactivi: inactiv sau reactivat, cu date ANAF, plus plătitor TVA și TVA la încasare."
+  heading={heading}
+  path={path}
+  lead="Înainte să cumpărați marfă de la un furnizor nou, verificați în câteva secunde dacă apare în registrul inactivi/reactivați al ANAF."
+  campaign="verificare-firma-inactiva"
+  ctaTitle="Evidența achizițiilor și casa de marcat pentru magazin"
+  ctaBody="Tapselo este gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA — program pentru magazine mici din România."
+  related={[
+    { href: "/unelte/verificare-cui", label: "Verificare CUI ANAF (toate datele)" },
+    { href: "/unelte/verificare-tva-la-incasare", label: "Verificare TVA la încasare" },
+    { href: "/unelte/calculator-tva", label: "Calculator TVA 21% și 11%" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <CuiLookupTool
+    anafApi="/api"
+    sectionId="firma-inactiva"
+    displayProfile="inactive"
+    analyticsEvent="verificare_firma_inactiva"
+    toolTitle="Căutați în registrul inactivi/reactivați"
+    toolLead="Serviciul public ANAF PlatitorTvaRest returnează starea din Registrul contribuabililor inactivi/reactivați, alături de plătitor TVA și TVA la încasare. Compară cu registrul oficial ANAF dacă aveți nevoie de confirmare la o anumită dată."
+  />
+
+  <section class="site-prose" aria-labelledby="inactiv-explain">
+    <h2 id="inactiv-explain" class="font-display text-2xl italic text-primary">De ce verificați un furnizor înainte de comandă</h2>
+    <p>
+      Când primiți factură de la o firmă declarată inactivă, regulile fiscale pot limita deducerea TVA și a cheltuielilor pentru perioada
+      respectivă. Unealta nu înlocuiește contabilul — vă arată rapid ce publică ANAF astăzi, ca să știți dacă merită să cereți clarificări
+      înainte de plată.
+    </p>
+    <p>
+      Registrul oficial este public:
+      <a href={ANAF_INACTIVE_REGISTRY_URL} target="_blank" rel="noopener noreferrer" class="font-semibold text-accent underline-offset-2 hover:underline"
+        >Registrul contribuabililor inactivi sau reactivați</a
+      >. Rezultatul de aici provine din același serviciu web sincron documentat de ANAF pentru consultarea registrului inactivi/reactivați.
+    </p>
+  </section>
+</ToolShell>

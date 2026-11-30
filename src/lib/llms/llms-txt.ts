@@ -14,6 +14,14 @@ const ENTRIES: Record<string, Entry> = {
   "/unelte/calculator-tva/": { title: "Calculator TVA", desc: "Calculează TVA-ul inclus sau adăugat, pe cotele în vigoare." },
   "/unelte/verificare-cod-de-bare/": { title: "Verificare cod de bare", desc: "Verifică cifra de control EAN și caută produsul după codul de bare." },
   "/unelte/verificare-cui/": { title: "Verificare CUI ANAF", desc: "Verifică o firmă după CUI în registrul public ANAF: TVA, TVA la încasare, e-Factura." },
+  "/unelte/verificare-firma-inactiva/": {
+    title: "Verificare firmă inactivă ANAF",
+    desc: "Verificați după CUI dacă o firmă apare în registrul contribuabililor inactivi: inactiv, reactivat, TVA.",
+  },
+  "/unelte/verificare-tva-la-incasare/": {
+    title: "Verificare TVA la încasare",
+    desc: "Verificați dacă o firmă aplică sistemul TVA la încasare, cu datele publicate de ANAF.",
+  },
   "/unelte/registru-de-casa/": { title: "Registru de casă", desc: "Completează și printează registrul de casă zilnic, cu soldul după fiecare înregistrare." },
   "/unelte/dispozitie-de-plata/": { title: "Dispoziție de plată", desc: "Generează dispoziția de plată sau încasare către casierie, gata de printat." },
   "/unelte/proces-verbal-anulare-bon-fiscal/": {

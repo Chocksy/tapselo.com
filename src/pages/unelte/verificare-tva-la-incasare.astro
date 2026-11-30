@@ -1,0 +1,85 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import CuiLookupTool from "../../components/unelte/CuiLookupTool.astro";
+import { ANAF_VAT_ON_CASH_REGISTRY_URL } from "../../lib/cui-anaf/constants.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+
+const path = "/unelte/verificare-tva-la-incasare/";
+const heading = "Verificare TVA la încasare (ANAF)";
+
+const faq = [
+  {
+    q: "Ce verifică această unealtă?",
+    a: "Interoghează serviciul public ANAF PlatitorTvaRest (v9) și arată dacă firma aplică sistemul TVA la încasare la data curentă, împreună cu datele de început sau sfârșit din registru, când ANAF le furnizează.",
+  },
+  {
+    q: "Ce înseamnă TVA la încasare pentru magazinul meu?",
+    a: "Pentru firmele care aplică acest sistem, exigibilitatea TVA se leagă de încasarea contravalorii — potrivit art. 282 alin. (3) din Codul fiscal. Dacă achiziționați de la un furnizor în acest regim, dreptul de deducere a TVA din factură poate depinde de momentul în care a încasat contravaloarea; confirmați cu contabilul.",
+  },
+  {
+    q: "Unde este registrul oficial TVA la încasare?",
+    a: "ANAF publică Registrul persoanelor impozabile care aplică sistemul TVA la încasare pe site-ul instituției, separat de unealta web de aici.",
+  },
+  {
+    q: "Legătura cu verificarea firmelor inactive",
+    a: "Aceeași interogare ANAF include și starea din registrul inactivi/reactivați. Pentru focus pe inactivitate, folosiți unealta dedicată verificării firmelor inactive.",
+  },
+  {
+    q: "Păstrați CUI-urile căutate?",
+    a: "Nu trimitem codul fiscal în analytics. Răspunsul ANAF poate fi cache-uit tehnic ~24 de ore la proxy-ul Tapselo.",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Verificare TVA la încasare ANAF — Tapselo",
+  description: "Verificați după CUI dacă o firmă aplică TVA la încasare în registrul public ANAF, cu datele de perioadă comunicate de ANAF.",
+  faq,
+});
+---
+
+<ToolShell
+  title="Verificare TVA la încasare — registru ANAF după CUI | Gratuit"
+  description="Verificați gratuit dacă o firmă aplică TVA la încasare: date din registrul ANAF, perioade publicate și statut de plătitor TVA."
+  heading={heading}
+  path={path}
+  lead="Aflați dacă furnizorul sau clientul aplică sistemul TVA la încasare, direct din datele publice ANAF pentru data de azi."
+  campaign="verificare-tva-la-incasare"
+  ctaTitle="Facturi și casă de marcat pentru magazin"
+  ctaBody="Tapselo este gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA — cote corecte pe bon și stocuri într-un singur program."
+  related={[
+    { href: "/unelte/verificare-firma-inactiva", label: "Verificare firmă inactivă ANAF" },
+    { href: "/unelte/verificare-cui", label: "Verificare CUI ANAF (toate câmpurile)" },
+    { href: "/unelte/calculator-tva", label: "Calculator TVA 21% și 11%" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <CuiLookupTool
+    anafApi="/api"
+    sectionId="tva-incasare"
+    displayProfile="vat_on_cash"
+    analyticsEvent="verificare_tva_la_incasare"
+    toolTitle="Verificați aplicarea TVA la încasare"
+    toolLead="ANAF indică în PlatitorTvaRest dacă persoana impozabilă aplică sistemul TVA la încasare, cu perioadele din Registrul RTVAI când sunt disponibile."
+  />
+
+  <section class="site-prose" aria-labelledby="rtvai-explain">
+    <h2 id="rtvai-explain" class="font-display text-2xl italic text-primary">Cum folosiți rezultatul la achiziții</h2>
+    <p>
+      Dacă furnizorul aplică TVA la încasare, factura poate fi emisă cu TVA, dar exigibilitatea și dreptul dumneavoastră de deducere urmează
+      regulile pentru acest sistem — nu aceleași ca la un plătitor „clasic”. Verificați întotdeauna la contabil înainte de a deduce TVA pe
+      facturi neîncasate de partener.
+    </p>
+    <p>
+      Registrul public ANAF:
+      <a
+        href={ANAF_VAT_ON_CASH_REGISTRY_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-accent underline-offset-2 hover:underline">Registrul persoanelor impozabile care aplică sistemul TVA la încasare</a
+      >.
+    </p>
+  </section>
+</ToolShell>
