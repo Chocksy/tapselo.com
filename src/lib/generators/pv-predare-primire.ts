@@ -271,5 +271,6 @@ export function renderPvPredarePrimire(
     pageSize: "A4",
     sheetClass: opts.blank ? "blank" : undefined,
     local: opts.local,
+    printLabel: "Printați / Salvați PDF",
   });
 }
