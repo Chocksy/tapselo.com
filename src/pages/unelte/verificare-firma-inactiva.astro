@@ -17,8 +17,12 @@ const faq = [
     a: "Introduceți CUI-ul și verificați câmpurile ANAF pentru situația în registrul inactivi/reactivați, datele de inactivare sau reactivare și dacă apare ca plătitor de TVA. Pentru tranzacții trecute, contabilul compară data facturii cu datele din registru.",
   },
   {
-    q: "Ce se întâmplă cu TVA-ul de pe facturile de la un furnizor inactiv?",
-    a: "Potrivit art. 11 alin. (6) din Codul fiscal, contribuabilii declarați inactivi care desfășoară activități economice în perioada de inactivitate nu beneficiază, în acea perioadă, de dreptul de deducere a cheltuielilor și a TVA aferente achizițiilor. Verificați cu contabilul aplicarea la situația dumneavoastră.",
+    q: "Ce înseamnă inactivitatea pentru furnizorul declarat inactiv?",
+    a: "Potrivit art. 11 alin. (6) din Codul fiscal, contribuabilii declarați inactivi conform Codului de procedură fiscală, care desfășoară activități economice în perioada de inactivitate, nu beneficiază, în perioada respectivă, de dreptul de deducere a cheltuielilor și a taxei pe valoarea adăugată aferente achizițiilor efectuate.",
+  },
+  {
+    q: "Pot scădea cheltuielile din factura unui furnizor inactiv (impozit pe profit)?",
+    a: "Pentru determinarea rezultatului fiscal, art. 25 alin. (4) lit. j) din Codul fiscal exclude cheltuielile înregistrate în evidența contabilă care au la bază un document emis de un contribuabil declarat inactiv conform Codului de procedură fiscală, cu excepția achizițiilor de bunuri în executare silită sau a achizițiilor de la persoane impozabile în procedura falimentului potrivit Legii nr. 85/2014. Verificați cu contabilul situația firmei dumneavoastră.",
   },
   {
     q: "Ce înseamnă „reactivat” în registru?",
@@ -69,9 +73,11 @@ const jsonLd = toolJsonLd({
   <section class="site-prose" aria-labelledby="inactiv-explain">
     <h2 id="inactiv-explain" class="font-display text-2xl italic text-primary">De ce verificați un furnizor înainte de comandă</h2>
     <p>
-      Când primiți factură de la o firmă declarată inactivă, regulile fiscale pot limita deducerea TVA și a cheltuielilor pentru perioada
-      respectivă. Unealta nu înlocuiește contabilul — vă arată rapid ce publică ANAF astăzi, ca să știți dacă merită să cereți clarificări
-      înainte de plată.
+      Înainte de plată, verificați dacă furnizorul apare ca inactiv la data interogării. Pentru firmele care datorează impozit pe profit,
+      cheltuielile înregistrate pe baza unui document emis de un contribuabil declarat inactiv nu sunt deductibile la determinarea rezultatului
+      fiscal, potrivit art. 25 alin. (4) lit. j) din Codul fiscal (cu excepțiile legale pentru executare silită sau faliment). În perioada de
+      inactivitate, și furnizorul însuși nu beneficiază de deducerea cheltuielilor și a TVA la propriile achiziții, potrivit art. 11 alin. (6).
+      Unealta nu înlocuiește contabilul — arată ce publică ANAF astăzi.
     </p>
     <p>
       Registrul oficial este public:
