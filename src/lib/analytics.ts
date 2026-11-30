@@ -25,6 +25,7 @@ export type AnalyticsTool =
   | "generator_aviz"
   | "declaratie_conformitate_alimente"
   | "pv_anulare_bon"
+  | "pv_predare_primire"
   | "grafic_temperatura_frigider";
 
 export type ToolAction =

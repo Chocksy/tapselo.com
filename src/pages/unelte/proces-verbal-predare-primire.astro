@@ -1,0 +1,115 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import ProcesVerbalPredarePrimireTool from "../../components/unelte/ProcesVerbalPredarePrimireTool.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+
+const path = "/unelte/proces-verbal-predare-primire/";
+const heading = "Proces-verbal de predare-primire (model pentru magazine)";
+
+const faq = [
+  {
+    q: "Ce este un proces-verbal de predare-primire?",
+    a: "Este documentul prin care două persoane (sau părți) confirmă, în scris, ce s-a predat și ce s-a primit: mărfuri, gestiunea magazinului, echipament, obiecte de inventar sau documente. În practică îl folosesc magazinele la schimbarea gestionarului, la predarea casei de marcat sau la transferul de stoc între colegi.",
+  },
+  {
+    q: "Există un model oficial unic pentru proces-verbal predare-primire?",
+    a: "Pentru activitatea de magazin nu există un singur formular tipizat național pentru toate situațiile de predare-primire, ca la NIR (14-3-1A) sau aviz (14-3-6A). Multe firme folosesc un model intern sau un proces-verbal adaptat cazului. Generatorul Tapselo urmărește cerințele uzuale din practică: număr, dată, loc, părți, listă și semnături.",
+  },
+  {
+    q: "Când folosesc predarea-primirii de gestiune în magazin?",
+    a: "La schimbarea gestionarului, la predarea turei sau când un coleg nou preia responsabilitatea pentru casă, chei și stoc. Lista din proces-verbal trebuie să reflecte ce predă efectiv persoana care pleacă (inclusiv registre, bonuri deschise, casă de marcat).",
+  },
+  {
+    q: "Pot descărca model proces-verbal predare-primire în Word sau PDF?",
+    a: "Da. Completați formularul și salvați PDF din fereastra de printare sau descărcați fișier Word (.docx) generat local. Dacă preferați completarea de mână, descărcați modelul necompletat (PDF sau Word) de pe aceeași pagină.",
+  },
+  {
+    q: "Trebuie să trec prețul sau valoarea pe proces-verbal?",
+    a: "Nu întotdeauna. Pentru mărfuri sau obiecte de inventar puteți afișa coloanele de preț/valoare; pentru documente sau predarea gestiunii de obicei lista descrie responsabilități și starea bunurilor, fără valori. Bifați opțiunea din formular după caz.",
+  },
+  {
+    q: "Cum se leagă de aviz, NIR sau inventar?",
+    a: "Avizul însoțește marfa la transport; NIR-ul confirmă recepția în gestiune; inventarul stabilește stocul la o dată. Proces-verbalul de predare-primire consemnează transferul de responsabilitate între persoane (sau bunuri concrete la un moment dat). Păstrați documentele împreună în dosarul gestiunii.",
+  },
+  {
+    q: "Datele mele sunt trimise pe internet?",
+    a: "Nu. Documentul se generează local în browser. Nu trimitem conținutul câmpurilor către serverul Tapselo; în analytics înregistrăm doar că ați folosit unealta (PDF, Word, print sau model gol).",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Generator proces-verbal predare-primire Tapselo",
+  description:
+    "Model proces-verbal predare-primire pentru magazine: mărfuri, gestiune, echipament, inventar, documente. PDF și Word în browser, șabloane preset.",
+  faq,
+});
+
+const link = "font-semibold text-accent hover:underline";
+---
+
+<ToolShell
+  title="Proces-verbal predare-primire — model PDF și Word (magazine) | Tapselo"
+  description="Generator proces-verbal de predare-primire: model completat online, preset mărfuri, gestiune, casă de marcat, inventar, documente. Descărcare PDF și Word (.docx) în browser."
+  heading={heading}
+  path={path}
+  lead="Schimbați gestionarul, predați casa de marcat sau listați marfa între colegi? Completați proces-verbalul de predare-primire cu șabloane pentru magazin, tabel cu cantități și stare, apoi salvați PDF sau Word — local, fără cont."
+  campaign="proces-verbal-predare-primire"
+  ctaTitle="Mai puține neînțelegeri la schimbarea turei"
+  ctaBody="În Tapselo, stocul și vânzările se urmăresc digital, iar raportul Z se leagă de registru. Tapselo e gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
+  related={[
+    { href: "/unelte/generator-aviz-de-insotire/", label: "Aviz de însoțire a mărfii" },
+    { href: "/unelte/generator-nir/", label: "Generator NIR (notă de recepție)" },
+    { href: "/unelte/fisa-de-magazie/", label: "Fișă de magazie (evidență stoc)" },
+    { href: "/unelte/proces-verbal-anulare-bon-fiscal/", label: "Proces verbal anulare bon fiscal" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <ProcesVerbalPredarePrimireTool />
+
+  <article class="site-prose prose-tapselo space-y-8 text-text-secondary leading-relaxed">
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Când îl folosiți în magazin</h2>
+      <ul class="list-disc space-y-2 pl-5">
+        <li><strong class="text-primary">Predare gestiune</strong> — schimbare gestionar, predare tura, plecare din firmă.</li>
+        <li><strong class="text-primary">Mărfuri / bunuri</strong> — transfer între puncte de lucru sau colegi, cu listă și stare.</li>
+        <li><strong class="text-primary">Echipament</strong> — casă de marcat, sertar, scanner, cu mențiuni despre funcționare.</li>
+        <li><strong class="text-primary">Obiecte de inventar</strong> — cântar, mobilier, unelte de lucru.</li>
+        <li><strong class="text-primary">Documente</strong> — registre, contracte, proceduri interne.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Ce conține modelul</h2>
+      <p>
+        Generatorul include numărul și data procesului-verbal, locul, datele predătorului și primitorului (nume, funcție, CUI dacă e cazul), tabel cu denumire, unitate de măsură, cantitate, opțional preț/valoare și stare, observații și spațiu pentru semnături. Puteți alege un preset și îl adaptați procedurii interne a firmei dumneavoastră.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Documente înrudite</h2>
+      <p>
+        Pentru transportul mărfii folosiți
+        <a href={internalPath("/unelte/generator-aviz-de-insotire/")} class={link}>generatorul de aviz de însoțire</a>.
+        La recepție în gestiune,
+        <a href={internalPath("/unelte/generator-nir/")} class={link}>NIR-ul (14-3-1A)</a>
+        confirmă cantitățile. Pentru evidența zilnică a unui produs,
+        <a href={internalPath("/unelte/fisa-de-magazie/")} class={link}>fișa de magazie</a>
+        înlocuiește caietul pe sortiment.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Confidențialitate</h2>
+      <p class="text-sm">
+        PDF-ul și Word se construiesc în browser; serverul Tapselo nu primește conținutul câmpurilor. Opțional, salvăm în
+        <code class="text-primary">localStorage</code> doar firma și CUI-ul. PostHog (proxy t.tapselo.com) primește evenimentul
+        <code class="text-primary">tool_used</code> cu acțiunea, fără date din formular.
+      </p>
+      <p class="text-sm">Nu este consultanță juridică sau contabilă. Verificați procedura internă cu administratorul sau contabilul.</p>
+    </section>
+  </article>
+</ToolShell>

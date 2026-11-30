@@ -3,6 +3,7 @@ import { renderAviz } from "../generators/aviz.ts";
 import { renderCashOrder } from "../generators/cash-order.ts";
 import { renderNir } from "../generators/nir.ts";
 import { renderPvAnulareBon } from "../generators/pv-anulare-bon.ts";
+import { renderPvPredarePrimire } from "../generators/pv-predare-primire.ts";
 import { renderPurchaseSlip } from "../generators/purchase-slip.ts";
 import { renderWarehouseCard } from "../generators/warehouse-card.ts";
 import { renderFoodConformityDeclaration } from "../generators/food-conformity-declaration.ts";
@@ -16,6 +17,7 @@ import type {
   NirPayload,
   PurchaseSlipPayload,
   PvAnulareBonPayload,
+  PvPredarePrimirePayload,
   WarehouseCardPayload,
   FoodConformityPayload,
 } from "../generators/types.ts";
@@ -134,4 +136,12 @@ export function pvAnulareBonHtml(payload: PvAnulareBonPayload, blank = false): s
 
 export function downloadPvAnulareBonPdfViaPrint(payload: PvAnulareBonPayload): boolean {
   return openPrintHtml(pvAnulareBonHtml(payload));
+}
+
+export function pvPredarePrimireHtml(payload: PvPredarePrimirePayload, blank = false): string {
+  return renderPvPredarePrimire(payload, { ...LOCAL_DRAFT, kind: "pv_predare_primire" }, { local: true, blank });
+}
+
+export function downloadPvPredarePrimirePdfViaPrint(payload: PvPredarePrimirePayload): boolean {
+  return openPrintHtml(pvPredarePrimireHtml(payload));
 }

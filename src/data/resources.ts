@@ -34,6 +34,7 @@ export const tools: Resource[] = [
   ["Generator cod de bare", "/unelte/generator-cod-de-bare/", "ean etichete"],
   ["Declarație de conformitate", "/unelte/declaratie-de-conformitate-produse-alimentare/", "alimente"],
   ["Proces-verbal anulare bon", "/unelte/proces-verbal-anulare-bon-fiscal/", "bon fiscal anulat"],
+  ["Proces-verbal predare-primire", "/unelte/proces-verbal-predare-primire/", "predare primire magazin"],
   ["Verificare A4200", "/ghid/verificare-a4200/", "declaratie a4200 export"],
 ].map(([title, href, keys], i) => ({ title, href, keys, type: "u" as const, hot: i < 6 }));
 
