@@ -36,6 +36,8 @@ test("fixture maps Dante International (statusRO_e_Factura in date_generale)", (
   assert.equal(outcome.company.name, "DANTE INTERNATIONAL SA");
   assert.equal(outcome.company.vat_payer, true);
   assert.equal(outcome.company.efactura_registry, false);
+  assert.equal(outcome.company.inactive_since, null);
+  assert.equal(outcome.company.vat_on_cash_since, null);
   assert.equal(efacturaRegistryValue(false, null), "nu apare în Registrul RO e-Factura");
 });
 

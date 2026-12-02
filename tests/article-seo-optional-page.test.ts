@@ -31,6 +31,19 @@ test("cod-qr-bon-fiscal: seoTitle in title/og, H1 unchanged, summaryBox before b
   assert.match(main, /OUG_43_2026\.pdf/);
 });
 
+test("dukintegrator-descarcare-instalare: seoTitle, H1, meta description", async () => {
+  const html = await load("dist/ghid/articole/dukintegrator-descarcare-instalare/index.html");
+  const title = decode(/<title>([^<]*)<\/title>/.exec(html)![1]);
+  assert.equal(title, "DUKIntegrator: descărcare, instalare și Java | Ghid Tapselo");
+  const desc = decode(/<meta name="description" content="([^"]*)"/.exec(html)![1]);
+  assert.equal(
+    desc,
+    "Cum descărcați DUKIntegrator de pe site-ul ANAF, ce Java trebuie și cum faceți prima validare A4200. Cu legătură la verificatorul A4200 Tapselo.",
+  );
+  const h1 = decode(/<h1[^>]*class="pg-h1"[^>]*>([\s\S]*?)<\/h1>/.exec(html)![1].replace(/<[^>]+>/g, "").trim());
+  assert.equal(h1, "Cum descărcați și instalați DUKIntegrator de la ANAF");
+});
+
 test("depunere-a4200: title from article.title, no summaryBox callout", async () => {
   const html = await load("dist/ghid/articole/depunere-a4200/index.html");
   const title = decode(/<title>([^<]*)<\/title>/.exec(html)![1]);
