@@ -1,0 +1,32 @@
+{
+  "found": [
+    {
+      "date_generale": {
+        "data": "2026-11-28",
+        "cui": 10000008,
+        "denumire": "FURNIZOR TEST INACTIV SRL",
+        "adresa": "STR. EXEMPLU NR. 1, CLUJ-NAPOCA",
+        "nrRegCom": "J12/999/2020",
+        "cod_CAEN": "4711",
+        "stare_inregistrare": "INREGISTRAT",
+        "statusRO_e_Factura": false
+      },
+      "inregistrare_scop_Tva": { "scpTVA": true },
+      "inregistrare_RTVAI": {
+        "dataInceputTvaInc": "",
+        "dataSfarsitTvaInc": "",
+        "dataPublicareTvaInc": "",
+        "statusTvaIncasare": false
+      },
+      "stare_inactiv": {
+        "dataInactivare": "2024-06-15",
+        "dataReactivare": "",
+        "dataPublicare": "2024-06-20",
+        "dataRadiere": "",
+        "statusInactivi": true
+      },
+      "inregistrare_SplitTVA": { "statusSplitTVA": false }
+    }
+  ],
+  "notFound": []
+}

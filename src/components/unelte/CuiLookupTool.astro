@@ -1,29 +1,49 @@
 ---
 import ChromeAddButton from "../ChromeAddButton.astro";
+import type { CuiDisplayProfile } from "../../lib/cui-anaf/display-profiles.ts";
 
 interface Props {
   anafApi: string;
   /** Chrome Web Store listing URL. */
   extensionStoreUrl?: string;
+  displayProfile?: CuiDisplayProfile;
+  toolTitle?: string;
+  toolLead?: string;
+  analyticsEvent?: string;
+  sectionId?: string;
 }
 
-const { anafApi, extensionStoreUrl = "" } = Astro.props;
+const {
+  anafApi,
+  extensionStoreUrl = "",
+  displayProfile = "full",
+  toolTitle = "Verifică firma după CUI",
+  toolLead = "Introdu codul fiscal (CUI/CIF), cu sau fără prefix RO. Datele vin din serviciul public ANAF PlatitorTvaRest, prin proxy-ul Tapselo (cache ~24 h, fără a trimite CUI-ul în analytics).",
+  analyticsEvent = "verificare_cui",
+  sectionId = "cui",
+} = Astro.props;
 const showExtension = extensionStoreUrl.length > 0;
+const titleId = `${sectionId}-title`;
 ---
 
-<section class="ut-card" aria-labelledby="cui-title">
-  <h2 id="cui-title" class="font-display text-2xl italic text-primary">Verifică firma după CUI</h2>
-  <p class="mt-2 text-sm text-text-secondary">
-    Introdu codul fiscal (CUI/CIF), cu sau fără prefix RO. Datele vin din serviciul public ANAF PlatitorTvaRest, prin proxy-ul Tapselo
-    (cache ~24 h, fără a trimite CUI-ul în analytics).
-  </p>
+<section class="ut-card" aria-labelledby={titleId}>
+  <h2 id={titleId} class="font-display text-2xl italic text-primary">{toolTitle}</h2>
+  <p class="mt-2 text-sm text-text-secondary">{toolLead}</p>
 
-  <form id="cui-form" class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end" data-anaf-api={anafApi} novalidate>
+  <form
+    id={`${sectionId}-form`}
+    class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end"
+    data-anaf-api={anafApi}
+    data-display-profile={displayProfile}
+    data-analytics-event={analyticsEvent}
+    data-section-id={sectionId}
+    novalidate
+  >
     <div class="flex-1">
-      <label class="ut-label" for="cui-input">CUI (cod fiscal)</label>
+      <label class="ut-label" for={`${sectionId}-input`}>CUI (cod fiscal)</label>
       <input
         class="ut-input font-mono"
-        id="cui-input"
+        id={`${sectionId}-input`}
         name="cui"
         type="text"
         inputmode="numeric"
@@ -36,20 +56,20 @@ const showExtension = extensionStoreUrl.length > 0;
         autofocus
       />
     </div>
-    <button type="submit" class="ut-btn ut-btn-primary" id="cui-search">Verifică</button>
+    <button type="submit" class="ut-btn ut-btn-primary" id={`${sectionId}-search`}>Verifică</button>
   </form>
 
-  <p class="ut-err hidden" id="cui-err" role="alert"></p>
+  <p class="ut-err hidden" id={`${sectionId}-err`} role="alert"></p>
 
-  <div id="cui-results" class="mt-6 hidden" aria-live="polite">
-    <div class="ut-result" id="cui-result"></div>
-    <button type="button" data-moment="copy" data-copy-from="#cui-result">Copiază datele firmei</button>
+  <div id={`${sectionId}-results`} class="mt-6 hidden" aria-live="polite">
+    <div class="ut-result" id={`${sectionId}-result`}></div>
+    <button type="button" data-moment="copy" data-copy-from={`#${sectionId}-result`}>Copiază rezultatul</button>
   </div>
 
   {showExtension && (
     <div
       class="mt-8 flex flex-col gap-4 rounded-lg border border-border-light bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
-      id="cui-extension-cta"
+      id={`${sectionId}-extension-cta`}
     >
       <p class="text-sm leading-relaxed text-text-secondary">
         Preferi verificarea direct din browser? Extensia „Verificare CUI ANAF” citește CUI-ul selectat sau introdus în popup și afișează aceleași date ANAF.
@@ -67,15 +87,19 @@ const showExtension = extensionStoreUrl.length > 0;
 <script>
   import { trackToolUsed } from "../../lib/analytics-client.ts";
   import { lookupCuiViaApi } from "../../lib/cui-anaf/client.ts";
-  import { companyDisplayRows } from "../../lib/cui-anaf/labels.ts";
+  import type { CuiDisplayProfile } from "../../lib/cui-anaf/display-profiles.ts";
+  import { renderCompanyResultHtml } from "../../lib/cui-anaf/render-lookup-result.ts";
   import { escapeHtml } from "../../lib/generators/page.ts";
 
-  const form = document.getElementById("cui-form") as HTMLFormElement;
-  const input = document.getElementById("cui-input") as HTMLInputElement;
-  const err = document.getElementById("cui-err") as HTMLParagraphElement;
-  const results = document.getElementById("cui-results") as HTMLDivElement;
-  const result = document.getElementById("cui-result") as HTMLDivElement;
+  const form = document.querySelector<HTMLFormElement>("[data-section-id][data-anaf-api]")!;
+  const sectionId = form.dataset.sectionId || "cui";
+  const input = document.getElementById(`${sectionId}-input`) as HTMLInputElement;
+  const err = document.getElementById(`${sectionId}-err`) as HTMLParagraphElement;
+  const results = document.getElementById(`${sectionId}-results`) as HTMLDivElement;
+  const result = document.getElementById(`${sectionId}-result`) as HTMLDivElement;
   const apiBase = form.dataset.anafApi || "/api";
+  const displayProfile = (form.dataset.displayProfile || "full") as CuiDisplayProfile;
+  const analyticsEvent = form.dataset.analyticsEvent || "verificare_cui";
 
   function showError(message: string) {
     err.textContent = message;
@@ -88,18 +112,6 @@ const showExtension = extensionStoreUrl.length > 0;
     err.classList.add("hidden");
   }
 
-  function renderCompany(company: import("../../lib/cui-anaf/types.ts").CompanyInfo) {
-    const rows = companyDisplayRows(company);
-    const dl = rows
-      .map(
-        (r) =>
-          `<dt class="font-semibold text-primary">${escapeHtml(r.label)}</dt><dd class="mt-1 text-text-secondary">${escapeHtml(r.value)}</dd>`,
-      )
-      .join("");
-    result.innerHTML = `<dl class="grid gap-4 sm:grid-cols-2">${dl}</dl>`;
-    results.classList.remove("hidden");
-  }
-
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearError();
@@ -108,7 +120,7 @@ const showExtension = extensionStoreUrl.length > 0;
       showError("Introdu un CUI.");
       return;
     }
-    const btn = document.getElementById("cui-search") as HTMLButtonElement;
+    const btn = document.getElementById(`${sectionId}-search`) as HTMLButtonElement;
     btn.disabled = true;
     const out = await lookupCuiViaApi(raw, apiBase);
     btn.disabled = false;
@@ -116,7 +128,8 @@ const showExtension = extensionStoreUrl.length > 0;
       showError(out.message);
       return;
     }
-    trackToolUsed("verificare_cui", "lookup");
-    renderCompany(out.company);
+    trackToolUsed(analyticsEvent, "lookup");
+    result.innerHTML = renderCompanyResultHtml(out.company, displayProfile, escapeHtml);
+    results.classList.remove("hidden");
   });
 </script>
