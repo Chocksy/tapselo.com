@@ -24,6 +24,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Proces-verbal predare-primire",
     desc: "Generator gratuit proces-verbal predare-primire pentru magazin și gestiune: PDF și Word în browser.",
   },
+  "/unelte/inventar-anual/": {
+    title: "Inventar anual magazin",
+    desc: "Checklist și generatoare pentru inventar anual: listă de inventariere și proces-verbal al rezultatelor, PDF și Word în browser.",
+  },
   "/unelte/generator-nir/": {
     title: "Generator NIR (notă de recepție)",
     desc: "Generați nota de recepție și constatare de diferențe (14-3-1A) din datele facturii, cu TVA și adaos.",

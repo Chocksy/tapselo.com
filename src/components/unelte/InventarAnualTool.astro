@@ -1,0 +1,469 @@
+---
+---
+
+<section class="ut-card" aria-labelledby="inan-title">
+  <h2 id="inan-title" class="font-display text-2xl italic text-primary">Generați documentele de inventar</h2>
+  <p class="mt-2 text-sm text-text-secondary">
+  <strong class="text-primary">Instrumentul este gratuit</strong> și rulează în browser: completați lista de inventariere sau procesul-verbal al rezultatelor, apoi salvați PDF sau Word. Conținutul câmpurilor nu pleacă pe server.
+  </p>
+
+  <div class="mt-4 flex flex-wrap items-start gap-4 rounded-lg border border-border-light bg-surface-elevated p-3">
+    <div class="flex flex-wrap gap-6">
+      <div>
+        <a href="/unelte/formulare/inventar-anual-lista-a4.pdf" download data-inan-blank="lista-pdf" class="shrink-0 block" aria-label="Model listă PDF">
+          <img
+            src="/unelte/formulare/inventar-anual-lista-preview.png"
+            width="600"
+            height="780"
+            alt="Model listă de inventariere necompletată"
+            decoding="async"
+            class="h-auto w-20 rounded border border-border-light bg-white sm:w-24"
+          />
+        </a>
+        <p class="mt-2 text-xs text-text-secondary max-w-[10rem]">
+          <strong class="text-primary">Listă:</strong>
+          <a href="/unelte/formulare/inventar-anual-lista-a4.pdf" download class="font-semibold text-accent hover:underline">PDF</a>
+          ·
+          <a href="/unelte/formulare/inventar-anual-lista.docx" download class="font-semibold text-accent hover:underline">Word</a>
+        </p>
+      </div>
+      <div>
+        <a href="/unelte/formulare/inventar-anual-pv-rezultate-a4.pdf" download data-inan-blank="pv-pdf" class="shrink-0 block" aria-label="Model PV PDF">
+          <img
+            src="/unelte/formulare/inventar-anual-pv-rezultate-preview.png"
+            width="600"
+            height="780"
+            alt="Model proces-verbal inventariere necompletat"
+            decoding="async"
+            class="h-auto w-20 rounded border border-border-light bg-white sm:w-24"
+          />
+        </a>
+        <p class="mt-2 text-xs text-text-secondary max-w-[10rem]">
+          <strong class="text-primary">Proces-verbal:</strong>
+          <a href="/unelte/formulare/inventar-anual-pv-rezultate-a4.pdf" download class="font-semibold text-accent hover:underline">PDF</a>
+          ·
+          <a href="/unelte/formulare/inventar-anual-pv-rezultate.docx" download class="font-semibold text-accent hover:underline">Word</a>
+        </p>
+      </div>
+    </div>
+    <p class="text-sm text-text-secondary min-w-[12rem] flex-1">
+      Puteți descărca modele necompletate pentru completare de mână sau folosi formularul de mai jos pentru PDF/Word generate local.
+    </p>
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Document inventar">
+    <button type="button" class="ut-btn ut-btn-primary inan-tab" data-tab="lista" role="tab" aria-selected="true" id="inan-tab-lista">
+      Listă de inventariere
+    </button>
+    <button type="button" class="ut-btn ut-btn-secondary inan-tab" data-tab="pv" role="tab" aria-selected="false" id="inan-tab-pv">
+      Proces-verbal rezultate
+    </button>
+  </div>
+
+  <section id="inan-panel-lista" class="mt-6 space-y-4" role="tabpanel" aria-labelledby="inan-tab-lista">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="inan-company">Firmă / unitate (opțional)</label>
+        <input class="ut-input" id="inan-company" type="text" maxlength="120" autocomplete="organization" />
+      </div>
+      <div>
+        <label class="ut-label" for="inan-cui">CUI (opțional)</label>
+        <input class="ut-input" id="inan-cui" type="text" maxlength="20" placeholder="RO12345678" />
+      </div>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <label class="ut-label" for="inan-gestiune">Gestiune</label>
+        <input class="ut-input" id="inan-gestiune" type="text" maxlength="120" placeholder="Magazin str. Principală" required />
+      </div>
+      <div>
+        <label class="ut-label" for="inan-date">Data inventarierii</label>
+        <input class="ut-input" id="inan-date" type="date" />
+      </div>
+      <div>
+        <label class="ut-label" for="inan-list-nr">Nr. listă (opțional)</label>
+        <input class="ut-input" id="inan-list-nr" type="text" maxlength="30" />
+      </div>
+    </div>
+
+    <div class="ut-table-wrap">
+      <table class="ut-table ut-stack" id="inan-table">
+        <thead>
+          <tr>
+            <th scope="col">Produs</th>
+            <th scope="col">U/M</th>
+            <th scope="col">Cant. faptică</th>
+            <th scope="col">Preț (opț.)</th>
+            <th scope="col">Observații</th>
+            <th scope="col"><span class="sr-only">Acțiuni</span></th>
+          </tr>
+        </thead>
+        <tbody id="inan-rows"></tbody>
+      </table>
+    </div>
+    <button type="button" class="ut-btn ut-btn-secondary" id="inan-add-row">+ Linie produs</button>
+
+    <fieldset class="rounded-lg border border-border-light bg-surface-muted/40 p-4 space-y-3">
+      <legend class="px-1 text-sm font-semibold text-primary">Comisie de inventariere</legend>
+      <div id="inan-commission" class="space-y-2"></div>
+      <button type="button" class="ut-btn ut-btn-secondary text-sm" id="inan-add-member">+ Membru comisie</button>
+    </fieldset>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <div>
+        <label class="ut-label" for="inan-mgr-name">Gestionar (nume)</label>
+        <input class="ut-input" id="inan-mgr-name" type="text" maxlength="120" />
+      </div>
+      <div>
+        <label class="ut-label" for="inan-mgr-role">Funcție gestionar</label>
+        <input class="ut-input" id="inan-mgr-role" type="text" maxlength="80" placeholder="Gestionar" />
+      </div>
+    </div>
+    <div>
+      <label class="ut-label" for="inan-objections">Obiecții gestionar (opțional)</label>
+      <textarea class="ut-input min-h-[3rem]" id="inan-objections" maxlength="500" rows="2" placeholder="Lăsați gol dacă nu aveți obiecții"></textarea>
+    </div>
+
+    <p class="ut-err hidden" id="inan-lista-err" role="alert"></p>
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="ut-btn ut-btn-primary" id="inan-lista-pdf">Salvați PDF (listă)</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="inan-lista-docx">Word (listă)</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="inan-lista-print">Printați</button>
+    </div>
+  </section>
+
+  <section id="inan-panel-pv" class="mt-6 hidden space-y-4" role="tabpanel" aria-labelledby="inan-tab-pv" hidden>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="inan-pv-company">Firmă (opțional, preluat din listă)</label>
+        <input class="ut-input opacity-90" id="inan-pv-company" type="text" maxlength="120" readonly />
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-gestiune">Gestiune</label>
+        <input class="ut-input" id="inan-pv-gestiune" type="text" maxlength="120" />
+      </div>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <label class="ut-label" for="inan-pv-doc-date">Data întocmirii</label>
+        <input class="ut-input" id="inan-pv-doc-date" type="date" />
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-dec-nr">Nr. decizie comisie</label>
+        <input class="ut-input" id="inan-pv-dec-nr" type="text" maxlength="40" />
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-dec-date">Data decizie</label>
+        <input class="ut-input" id="inan-pv-dec-date" type="date" />
+      </div>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="inan-pv-start">Început inventariere</label>
+        <input class="ut-input" id="inan-pv-start" type="date" />
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-end">Sfârșit inventariere</label>
+        <input class="ut-input" id="inan-pv-end" type="date" />
+      </div>
+    </div>
+    <fieldset class="rounded-lg border border-border-light bg-surface-muted/40 p-4 space-y-3">
+      <legend class="px-1 text-sm font-semibold text-primary">Membri comisie (proces-verbal)</legend>
+      <div id="inan-pv-commission" class="space-y-2"></div>
+    </fieldset>
+    <div class="grid gap-4">
+      <div>
+        <label class="ut-label" for="inan-pv-plus">Rezultate — plusuri</label>
+        <textarea class="ut-input" id="inan-pv-plus" rows="2" maxlength="2000"></textarea>
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-minus">Rezultate — lipsuri</label>
+        <textarea class="ut-input" id="inan-pv-minus" rows="2" maxlength="2000"></textarea>
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-concl">Concluzii</label>
+        <textarea class="ut-input" id="inan-pv-concl" rows="2" maxlength="2000"></textarea>
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-cauze">Cauze, persoane vinovate și măsuri propuse</label>
+        <textarea class="ut-input" id="inan-pv-cauze" rows="2" maxlength="2000"></textarea>
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-dep">Stocuri depreciate / fără mișcare / greu vandabile</label>
+        <textarea class="ut-input" id="inan-pv-dep" rows="2" maxlength="2000"></textarea>
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-decom">Propuneri scoatere din funcțiune</label>
+        <textarea class="ut-input" id="inan-pv-decom" rows="2" maxlength="2000"></textarea>
+      </div>
+      <div>
+        <label class="ut-label" for="inan-pv-storage">Constatări păstrare / depozitare</label>
+        <textarea class="ut-input" id="inan-pv-storage" rows="2" maxlength="2000"></textarea>
+      </div>
+    </div>
+    <p class="ut-err hidden" id="inan-pv-err" role="alert"></p>
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="ut-btn ut-btn-primary" id="inan-pv-pdf">Salvați PDF (proces-verbal)</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="inan-pv-docx">Word (proces-verbal)</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="inan-pv-print">Printați</button>
+    </div>
+  </section>
+</section>
+
+<script>
+  import type { InventarAnualLine, InventarAnualListaPayload, InventarAnualMember, InventarAnualPvPayload } from "../../lib/generators/types.ts";
+  import { inventarListaDocxBlocks, inventarPvDocxBlocks } from "../../lib/generators/inventar-anual.ts";
+  import { localIsoDate } from "../../lib/unelte/dates.ts";
+  import { parseRoNumber } from "../../lib/unelte/parse.ts";
+  import { trackToolUsed } from "../../lib/analytics-client.ts";
+  import { downloadMinimalDocx } from "../../lib/unelte/minimal-docx.ts";
+  import {
+    downloadInventarAnualListaPdfViaPrint,
+    downloadInventarAnualPvPdfViaPrint,
+    inventarAnualListaHtml,
+    inventarAnualPvHtml,
+    openPrintHtml,
+  } from "../../lib/unelte/document-export.ts";
+
+  const STORAGE_KEY = "tapselo_inventar_unit";
+  const listaTbody = document.getElementById("inan-rows") as HTMLTableSectionElement;
+  const commWrap = document.getElementById("inan-commission") as HTMLElement;
+  const pvCommWrap = document.getElementById("inan-pv-commission") as HTMLElement;
+  const dateEl = document.getElementById("inan-date") as HTMLInputElement;
+  if (!dateEl.value) dateEl.value = localIsoDate();
+
+  function input(id: string) {
+    return document.getElementById(id) as HTMLInputElement;
+  }
+  function text(id: string) {
+    return input(id).value.trim();
+  }
+  function ta(id: string) {
+    return (document.getElementById(id) as HTMLTextAreaElement).value.trim();
+  }
+
+  function addRow(line?: Partial<InventarAnualLine>) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+<td data-label="Produs"><input class="ut-input w-full" type="text" maxlength="120" data-k="name" value="${line?.name ?? ""}" /></td>
+<td data-label="U/M"><input class="ut-input w-full" type="text" maxlength="12" data-k="unit" value="${line?.unit ?? "buc"}" /></td>
+<td data-label="Cant. faptică"><input class="ut-input w-full" type="text" inputmode="decimal" data-k="qty" value="${line?.quantity ?? 1}" /></td>
+<td data-label="Preț"><input class="ut-input w-full" type="text" inputmode="decimal" data-k="price" value="${line?.unit_price ?? ""}" /></td>
+<td data-label="Observații"><input class="ut-input w-full" type="text" maxlength="200" data-k="obs" value="${line?.observations ?? ""}" /></td>
+<td><button type="button" class="ut-btn ut-btn-secondary text-xs" data-rm>Șterge</button></td>`;
+    tr.querySelector("[data-rm]")?.addEventListener("click", () => tr.remove());
+    listaTbody.appendChild(tr);
+  }
+
+  function memberRow(m?: InventarAnualMember): HTMLDivElement {
+    const row = document.createElement("div");
+    row.className = "grid gap-2 sm:grid-cols-[1fr_1fr_auto] items-end";
+    row.innerHTML = `
+<input class="ut-input" type="text" placeholder="Nume" maxlength="120" data-m="name" value="${m?.name ?? ""}" />
+<input class="ut-input" type="text" placeholder="Funcție" maxlength="80" data-m="role" value="${m?.role ?? ""}" />
+<button type="button" class="ut-btn ut-btn-secondary text-xs" data-rm-mem>Șterge</button>`;
+    row.querySelector("[data-rm-mem]")?.addEventListener("click", () => row.remove());
+    return row;
+  }
+
+  function readMembers(root: HTMLElement): InventarAnualMember[] {
+    return [...root.querySelectorAll(":scope > div")].map((row) => ({
+      name: (row.querySelector('[data-m="name"]') as HTMLInputElement).value.trim(),
+      role: (row.querySelector('[data-m="role"]') as HTMLInputElement).value.trim() || undefined,
+    }));
+  }
+
+  function readListaPayload(): InventarAnualListaPayload | null {
+    const gestiune = text("inan-gestiune");
+    const manager_name = text("inan-mgr-name");
+    if (!gestiune) {
+      showErr("inan-lista-err", "Completați gestiunea.");
+      return null;
+    }
+    if (!manager_name) {
+      showErr("inan-lista-err", "Completați numele gestionarului.");
+      return null;
+    }
+    const lines: InventarAnualLine[] = [];
+    for (const tr of [...listaTbody.querySelectorAll("tr")]) {
+      const name = (tr.querySelector('[data-k="name"]') as HTMLInputElement).value.trim();
+      if (!name) continue;
+      const qtyRaw = (tr.querySelector('[data-k="qty"]') as HTMLInputElement).value;
+      const q = parseRoNumber(qtyRaw);
+      if (q == null || q < 0) {
+        showErr("inan-lista-err", `Cantitate invalidă pentru «${name}».`);
+        return null;
+      }
+      const priceRaw = (tr.querySelector('[data-k="price"]') as HTMLInputElement).value.trim();
+      const price = priceRaw ? parseRoNumber(priceRaw) : undefined;
+      lines.push({
+        name,
+        unit: (tr.querySelector('[data-k="unit"]') as HTMLInputElement).value.trim() || "buc",
+        quantity: q,
+        unit_price: price ?? undefined,
+        observations: (tr.querySelector('[data-k="obs"]') as HTMLInputElement).value.trim() || undefined,
+      });
+    }
+    if (!lines.length) {
+      showErr("inan-lista-err", "Adăugați cel puțin un produs.");
+      return null;
+    }
+    hideErr("inan-lista-err");
+    return {
+      company: text("inan-company") || undefined,
+      company_tax_id: text("inan-cui") || undefined,
+      gestiune,
+      date: text("inan-date") || localIsoDate(),
+      list_number: text("inan-list-nr") || undefined,
+      lines,
+      commission: readMembers(commWrap).filter((m) => m.name) || [{ name: "—" }],
+      manager_name,
+      manager_role: text("inan-mgr-role") || undefined,
+      manager_objections: ta("inan-objections") || undefined,
+    };
+  }
+
+  function readPvPayload(): InventarAnualPvPayload | null {
+    const gestiune = text("inan-pv-gestiune");
+    const decision_number = text("inan-pv-dec-nr");
+    if (!gestiune) {
+      showErr("inan-pv-err", "Completați gestiunea.");
+      return null;
+    }
+    if (!decision_number) {
+      showErr("inan-pv-err", "Completați numărul deciziei de numire a comisiei.");
+      return null;
+    }
+    hideErr("inan-pv-err");
+    return {
+      company: text("inan-company") || undefined,
+      company_tax_id: text("inan-cui") || undefined,
+      doc_date: text("inan-pv-doc-date") || localIsoDate(),
+      commission_members: readMembers(pvCommWrap).filter((m) => m.name) || [{ name: "—" }],
+      decision_number,
+      decision_date: text("inan-pv-dec-date") || localIsoDate(),
+      gestiune,
+      start_date: text("inan-pv-start") || text("inan-date") || localIsoDate(),
+      end_date: text("inan-pv-end") || text("inan-date") || localIsoDate(),
+      plus_results: ta("inan-pv-plus"),
+      minus_results: ta("inan-pv-minus"),
+      conclusions: ta("inan-pv-concl"),
+      causes_and_measures: ta("inan-pv-cauze"),
+      depreciated_stock: ta("inan-pv-dep"),
+      decommission_proposals: ta("inan-pv-decom"),
+      storage_findings: ta("inan-pv-storage"),
+    };
+  }
+
+  function showErr(id: string, msg: string) {
+    const el = document.getElementById(id) as HTMLElement;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+  }
+  function hideErr(id: string) {
+    document.getElementById(id)?.classList.add("hidden");
+  }
+
+  function slugFrom(p: InventarAnualListaPayload) {
+    return p.gestiune.replace(/\s+/g, "-").slice(0, 40) || "inventar";
+  }
+
+  function syncPvFromLista() {
+    (document.getElementById("inan-pv-company") as HTMLInputElement).value = text("inan-company");
+    if (!text("inan-pv-gestiune")) input("inan-pv-gestiune").value = text("inan-gestiune");
+    if (!text("inan-pv-doc-date")) input("inan-pv-doc-date").value = text("inan-date");
+    if (!text("inan-pv-start")) input("inan-pv-start").value = text("inan-date");
+    if (!text("inan-pv-end")) input("inan-pv-end").value = text("inan-date");
+    if (!pvCommWrap.children.length) {
+      for (const m of readMembers(commWrap)) pvCommWrap.appendChild(memberRow(m));
+    }
+  }
+
+  // Tabs
+  for (const btn of document.querySelectorAll<HTMLButtonElement>(".inan-tab")) {
+    btn.addEventListener("click", () => {
+      const tab = btn.dataset.tab;
+      for (const b of document.querySelectorAll<HTMLButtonElement>(".inan-tab")) {
+        const on = b.dataset.tab === tab;
+        b.classList.toggle("ut-btn-primary", on);
+        b.classList.toggle("ut-btn-secondary", !on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      }
+      const lista = document.getElementById("inan-panel-lista")!;
+      const pv = document.getElementById("inan-panel-pv")!;
+      const showLista = tab === "lista";
+      lista.classList.toggle("hidden", !showLista);
+      lista.hidden = !showLista;
+      pv.classList.toggle("hidden", showLista);
+      pv.hidden = showLista;
+      if (!showLista) syncPvFromLista();
+    });
+  }
+
+  document.getElementById("inan-add-row")?.addEventListener("click", () => addRow());
+  document.getElementById("inan-add-member")?.addEventListener("click", () => commWrap.appendChild(memberRow()));
+
+  document.getElementById("inan-lista-pdf")?.addEventListener("click", () => {
+    const p = readListaPayload();
+    if (!p) return;
+    if (!downloadInventarAnualListaPdfViaPrint(p)) showErr("inan-lista-err", "Permiteți ferestrele popup pentru PDF.");
+    else trackToolUsed("inventar-anual", "pdf-lista");
+    persistUnit();
+  });
+  document.getElementById("inan-lista-docx")?.addEventListener("click", () => {
+    const p = readListaPayload();
+    if (!p) return;
+    downloadMinimalDocx(inventarListaDocxBlocks(p), `inventar-lista-${slugFrom(p)}.docx`);
+    trackToolUsed("inventar-anual", "docx-lista");
+    persistUnit();
+  });
+  document.getElementById("inan-lista-print")?.addEventListener("click", () => {
+    const p = readListaPayload();
+    if (!p) return;
+    if (!openPrintHtml(inventarAnualListaHtml(p))) showErr("inan-lista-err", "Permiteți ferestrele popup.");
+    else trackToolUsed("inventar-anual", "print-lista");
+  });
+
+  document.getElementById("inan-pv-pdf")?.addEventListener("click", () => {
+    const p = readPvPayload();
+    if (!p) return;
+    if (!downloadInventarAnualPvPdfViaPrint(p)) showErr("inan-pv-err", "Permiteți ferestrele popup pentru PDF.");
+    else trackToolUsed("inventar-anual", "pdf-pv");
+  });
+  document.getElementById("inan-pv-docx")?.addEventListener("click", () => {
+    const p = readPvPayload();
+    if (!p) return;
+    downloadMinimalDocx(inventarPvDocxBlocks(p), `inventar-pv-${p.gestiune.replace(/\s+/g, "-").slice(0, 40) || "rezultate"}.docx`);
+    trackToolUsed("inventar-anual", "pdf-pv");
+  });
+  document.getElementById("inan-pv-print")?.addEventListener("click", () => {
+    const p = readPvPayload();
+    if (!p) return;
+    if (!openPrintHtml(inventarAnualPvHtml(p))) showErr("inan-pv-err", "Permiteți ferestrele popup.");
+  });
+
+  document.querySelectorAll("[data-inan-blank]").forEach((a) => {
+    a.addEventListener("click", () => trackToolUsed("inventar-anual", (a as HTMLElement).dataset.inanBlank ?? "blank"));
+  });
+
+  function persistUnit() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ company: text("inan-company"), cui: text("inan-cui") }));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null") as { company?: string; cui?: string } | null;
+    if (saved?.company) input("inan-company").value = saved.company;
+    if (saved?.cui) input("inan-cui").value = saved.cui;
+  } catch {
+    /* ignore */
+  }
+
+  addRow({ name: "Marfă diverse — raft 1", unit: "buc", quantity: 1 });
+  commWrap.appendChild(memberRow({ name: "", role: "Președinte comisie" }));
+  commWrap.appendChild(memberRow({ name: "", role: "Membru" }));
+  pvCommWrap.appendChild(memberRow());
+</script>

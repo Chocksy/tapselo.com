@@ -16,6 +16,7 @@ export const toolLinks: SiteLink[] = [
   { href: internalPath("/unelte/dispozitie-de-plata"), label: "Dispoziție de plată" },
   { href: internalPath("/unelte/proces-verbal-anulare-bon-fiscal"), label: "Proces verbal anulare bon fiscal" },
   { href: internalPath("/unelte/proces-verbal-predare-primire"), label: "Proces-verbal predare-primire" },
+  { href: internalPath("/unelte/inventar-anual"), label: "Inventar anual magazin" },
   { href: internalPath("/unelte/generator-nir"), label: "Generator NIR (notă de recepție)" },
   { href: internalPath("/unelte/generator-aviz-de-insotire"), label: "Aviz de însoțire a mărfii" },
   { href: internalPath("/unelte/declaratie-de-conformitate-produse-alimentare"), label: "Declarație conformitate alimente" },
