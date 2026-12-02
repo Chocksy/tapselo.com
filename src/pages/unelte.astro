@@ -7,6 +7,7 @@ import {
   Building2,
   Calculator,
   ClipboardList,
+  ClipboardCheck,
   FileCheck,
   FilePenLine,
   FileText,
@@ -104,6 +105,14 @@ const tools = [
     action: "Deschide generatorul",
     description:
       "Model pentru magazine: mărfuri, gestiune, casă de marcat, inventar sau documente. PDF, Word și preset-uri — în browser.",
+  },
+  {
+    href: internalPath("/unelte/inventar-anual"),
+    title: "Inventar anual magazin",
+    icon: ClipboardCheck,
+    action: "Deschide checklistul",
+    description:
+      "Checklist pre-inventar, listă de inventariere și proces-verbal al rezultatelor — PDF, Word și modele goale, în browser.",
   },
   {
     href: internalPath("/unelte/generator-nir"),

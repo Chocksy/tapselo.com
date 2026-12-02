@@ -3,6 +3,7 @@ import { renderAviz } from "../generators/aviz.ts";
 import { renderCashOrder } from "../generators/cash-order.ts";
 import { renderNir } from "../generators/nir.ts";
 import { renderPvAnulareBon } from "../generators/pv-anulare-bon.ts";
+import { renderInventarAnualLista, renderInventarAnualPv } from "../generators/inventar-anual.ts";
 import { renderPvPredarePrimire } from "../generators/pv-predare-primire.ts";
 import { renderPurchaseSlip } from "../generators/purchase-slip.ts";
 import { renderWarehouseCard } from "../generators/warehouse-card.ts";
@@ -17,6 +18,8 @@ import type {
   NirPayload,
   PurchaseSlipPayload,
   PvAnulareBonPayload,
+  InventarAnualListaPayload,
+  InventarAnualPvPayload,
   PvPredarePrimirePayload,
   WarehouseCardPayload,
   FoodConformityPayload,
@@ -144,4 +147,20 @@ export function pvPredarePrimireHtml(payload: PvPredarePrimirePayload, blank = f
 
 export function downloadPvPredarePrimirePdfViaPrint(payload: PvPredarePrimirePayload): boolean {
   return openPrintHtml(pvPredarePrimireHtml(payload));
+}
+
+export function inventarAnualListaHtml(payload: InventarAnualListaPayload, blank = false): string {
+  return renderInventarAnualLista(payload, { ...LOCAL_DRAFT, kind: "inventar_anual_lista" }, { local: true, blank });
+}
+
+export function downloadInventarAnualListaPdfViaPrint(payload: InventarAnualListaPayload): boolean {
+  return openPrintHtml(inventarAnualListaHtml(payload));
+}
+
+export function inventarAnualPvHtml(payload: InventarAnualPvPayload, blank = false): string {
+  return renderInventarAnualPv(payload, { ...LOCAL_DRAFT, kind: "inventar_anual_pv" }, { local: true, blank });
+}
+
+export function downloadInventarAnualPvPdfViaPrint(payload: InventarAnualPvPayload): boolean {
+  return openPrintHtml(inventarAnualPvHtml(payload));
 }

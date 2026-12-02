@@ -255,6 +255,59 @@ export interface PvPredarePrimirePayload {
   show_values: boolean;
 }
 
+export interface InventarAnualLine {
+  name: string;
+  unit: string;
+  quantity: number;
+  unit_price?: number;
+  observations?: string;
+}
+
+export interface InventarAnualMember {
+  name: string;
+  role?: string;
+}
+
+/** Listă de inventariere (model practic OMFP 2.861/2009). */
+export interface InventarAnualListaPayload {
+  company?: string;
+  company_tax_id?: string;
+  gestiune: string;
+  /** YYYY-MM-DD */
+  date: string;
+  list_number?: string;
+  lines: InventarAnualLine[];
+  commission: InventarAnualMember[];
+  manager_name: string;
+  manager_role?: string;
+  manager_declaration?: string;
+  manager_objections?: string;
+}
+
+/** Proces-verbal privind rezultatele inventarierii (câmpuri pct. 4 Norme OMFP 2.861/2009). */
+export interface InventarAnualPvPayload {
+  company?: string;
+  company_tax_id?: string;
+  /** YYYY-MM-DD — data întocmirii */
+  doc_date: string;
+  commission_members: InventarAnualMember[];
+  decision_number: string;
+  /** YYYY-MM-DD */
+  decision_date: string;
+  gestiune: string;
+  /** YYYY-MM-DD */
+  start_date: string;
+  /** YYYY-MM-DD */
+  end_date: string;
+  plus_results: string;
+  minus_results: string;
+  conclusions: string;
+  causes_and_measures: string;
+  depreciated_stock: string;
+  decommission_proposals: string;
+  storage_findings: string;
+}
+
 export type PvAnulareMotiv = "pret_gresit" | "cantitate" | "produs" | "altul";
 
 /** Dosar art. 36 HG 479/2003 — sesizare + decizie (generator Tapselo, practică de piață). */

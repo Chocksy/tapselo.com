@@ -23,6 +23,7 @@ articleLastmod.set('/unelte/generator-nir', '2026-11-11');
 articleLastmod.set('/unelte/proces-verbal-predare-primire', '2026-11-30');
 articleLastmod.set('/unelte/verificare-firma-inactiva', '2026-11-30');
 articleLastmod.set('/unelte/verificare-tva-la-incasare', '2026-11-30');
+articleLastmod.set('/unelte/inventar-anual', '2026-12-02');
 articleLastmod.set('/program-casa-de-marcat-magazin-alimentar', '2026-11-16');
 
 // https://astro.build/config
