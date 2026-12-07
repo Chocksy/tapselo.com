@@ -19,6 +19,7 @@ export type AnalyticsTool =
   | "calculator_reducere"
   | "verificare_cod_de_bare"
   | "verificare_cui"
+  | "verificare_vies"
   | "afise_obligatorii"
   | "fisa_de_magazie"
   | "dispozitie_de_plata"

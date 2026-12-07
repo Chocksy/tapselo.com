@@ -24,6 +24,11 @@ const faq = [
     a: "Nu trimitem codul fiscal în analytics. Proxy-ul Tapselo poate păstra răspunsul ANAF în cache tehnic (~24 ore) pentru a respecta limita de 1 cerere pe secundă către ANAF.",
   },
   {
+    q: "Partenerul este din UE și am nevoie de codul de TVA intracomunitar?",
+    a: "Pentru validarea codului de TVA al unui partener din alt stat membru UE folosiți serviciul oficial VIES — nu registrul ANAF. În Tapselo aveți o unealtă dedicată verificării VIES.",
+    aHtml: `Pentru parteneri din UE, verificați codul de TVA intracomunitar în <a href="${internalPath("/unelte/verificare-vies/")}" class="font-semibold text-accent underline-offset-2 hover:underline">Verificare VIES</a> (serviciul Comisiei Europene). Registrul ANAF de pe această pagină se referă la firme din România.`,
+  },
+  {
     q: "Există extensie Chrome?",
     a: `Da — extensia gratuită Tapselo „Verificare CUI ANAF” verifică codul fiscal din meniul contextual (click dreapta pe text selectat) sau din fereastra extensiei. O găsești în Chrome Web Store: ${chromeStoreUrl}`,
     aHtml: `Da — extensia gratuită Tapselo „Verificare CUI ANAF” verifică codul fiscal din meniul contextual (click dreapta pe text selectat) sau din fereastra extensiei. O găsești în <a href="${chromeStoreUrl}" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent underline-offset-2 hover:underline">Chrome Web Store</a>.`,
@@ -50,6 +55,7 @@ const jsonLd = toolJsonLd({
   ctaTitle="Facturi și casă de marcat pentru magazinul tău"
   ctaBody="Tapselo ține evidența vânzărilor, stocurilor și raportului Z — program pentru magazine mici din România."
   related={[
+    { href: "/unelte/verificare-vies/", label: "Verificare VIES (TVA intracomunitar UE)" },
     { href: "/unelte/calculator-tva", label: "Calculator TVA 21% și 11%" },
     { href: "/unelte/verificare-cod-de-bare", label: "Verificare cod de bare EAN" },
     { href: "/ghid/cote-tva-casa-de-marcat", label: "Cote TVA și grupe în casa de marcat" },
