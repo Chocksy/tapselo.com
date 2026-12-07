@@ -32,6 +32,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Proces-verbal predare-primire",
     desc: "Generator gratuit proces-verbal predare-primire pentru magazin și gestiune: PDF și Word în browser.",
   },
+  "/unelte/ordin-de-deplasare/": {
+    title: "Ordin de deplasare (delegație)",
+    desc: "Completați online ordinul de deplasare pentru salariat și descărcați PDF sau Word, gratuit.",
+  },
   "/unelte/inventar-anual/": {
     title: "Inventar anual magazin",
     desc: "Checklist și generatoare pentru inventar anual: listă de inventariere și proces-verbal al rezultatelor, PDF și Word în browser.",

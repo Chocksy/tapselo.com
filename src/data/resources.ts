@@ -38,6 +38,7 @@ export const tools: Resource[] = [
   ["Proces-verbal anulare bon", "/unelte/proces-verbal-anulare-bon-fiscal/", "bon fiscal anulat"],
   ["Proces-verbal predare-primire", "/unelte/proces-verbal-predare-primire/", "predare primire magazin"],
   ["Inventar anual magazin", "/unelte/inventar-anual/", "inventar stoc decembrie lista"],
+  ["Ordin de deplasare (delegație)", "/unelte/ordin-de-deplasare/", "delegatie model pdf word"],
   ["Verificare A4200", "/ghid/verificare-a4200/", "declaratie a4200 export"],
 ].map(([title, href, keys], i) => ({ title, href, keys, type: "u" as const, hot: i < 6 }));
 
