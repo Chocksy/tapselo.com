@@ -1,0 +1,153 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import ModelImputernicireTool from "../../components/unelte/ModelImputernicireTool.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+
+const path = "/unelte/model-imputernicire/";
+const heading = "Model împuternicire pentru persoane fizice și firme";
+const verifiedOnRo = "7 decembrie 2026";
+
+const faq = [
+  {
+    q: "Ce este o împuternicire?",
+    a: "Este un înscris prin care o persoană (împuternicitorul) îi acordă alteia (împuternicitul) dreptul de a face anumite acte în numele său — de exemplu ridicarea unui colet, a unor documente sau reprezentarea la o instituție.",
+  },
+  {
+    q: "Cum scriu o împuternicire simplă?",
+    a: "De obicei include datele împuternicitorului, ale împuternicitului, obiectul clar (ce poate face), locul și data, perioada de valabilitate dacă doriți, plus semnături. Completați formularul de pe această pagină și descărcați PDF sau Word.",
+  },
+  {
+    q: "Pot descărca un model Word sau PDF necompletat?",
+    a: "Da. Descărcați modelul gol în PDF sau Word (.docx) sau completați formularul online și salvați documentul local în browser. Nu aveți nevoie de cont Tapselo.",
+  },
+  {
+    q: "Ce date trebuie să apară pentru persoana împuternicită?",
+    a: "De obicei numele și, la nevoie, datele actului de identitate, astfel încât terțul să poată verifica cine acționează în numele dumneavoastră. Adaptați la cerința instituției unde prezentați împuternicirea.",
+  },
+  {
+    q: "Cum fac o împuternicire pentru ridicare marfă?",
+    a: "Alegeți presetul „Ridicare marfă / colet”, completați împuternicitorul și persoana care merge la furnizor sau curier, plus detalii (furnizor, awb). După recepție, înregistrați marfa cu NIR-ul și evidența din magazin.",
+  },
+  {
+    q: "Împuternicirea pentru persoană juridică are nevoie de ștampilă?",
+    a: "Depinde de instituția la care o depuneți; nu este o regulă a acestei unelte. Unele registraturi cer ștampila firmei pe lângă semnătura reprezentantului — verificați înainte de deplasare.",
+  },
+  {
+    q: "Este valabilă fără notar?",
+    a: "Depinde de instituție și de scop. Pentru acte sau proceduri care cer formă notarială (procură notarială), mergeți la notar. Modelul de aici este o împuternicire simplă, în formă obișnuită.",
+  },
+  {
+    q: "Datele mele sunt trimise pe internet?",
+    a: "Nu. Documentul se generează local în browser. Nu trimitem conținutul câmpurilor către serverul Tapselo; în analytics înregistrăm doar că ați folosit unealta.",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Model împuternicire Tapselo",
+  description:
+    "Model de împuternicire pentru persoane fizice și firme: completați online și descărcați PDF sau Word, gratuit, în browser.",
+  faq,
+});
+
+const link = "font-semibold text-accent hover:underline";
+---
+
+<ToolShell
+  title="Model împuternicire PF și PJ: PDF și Word | Tapselo"
+  description="Model de împuternicire pentru persoane fizice și firme: completați online (ridicare marfă, documente, reprezentare) și descărcați PDF sau Word, gratuit."
+  heading={heading}
+  path={path}
+  lead="Completați online un model de împuternicire pentru persoană fizică sau firmă: ridicare marfă de la furnizor sau curier, documente sau reprezentare. Descărcați PDF A4 sau Word în browser, fără cont."
+  campaign="model-imputernicire"
+  ctaTitle="Recepție corectă după ridicarea mărfii"
+  ctaBody="Marfa ridicată de altcineva trebuie înregistrată corect la recepție. Tapselo: casă de marcat și gestiune pentru magazin, gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
+  ctaHref={internalPath("/demo/")}
+  related={[
+    { href: "/unelte/generator-aviz-de-insotire/", label: "Aviz de însoțire a mărfii" },
+    { href: "/unelte/generator-nir/", label: "Generator NIR (notă de recepție)" },
+    { href: "/unelte/proces-verbal-predare-primire/", label: "Proces-verbal predare-primire" },
+    { href: "/ghid/nir-nota-receptie/", label: "Ghid NIR: nota de recepție" },
+    { href: "/unelte/ordin-de-deplasare/", label: "Ordin de deplasare (delegație)" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <ModelImputernicireTool />
+
+  <article class="site-prose prose-tapselo space-y-8 text-text-secondary leading-relaxed">
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Ce este o împuternicire?</h2>
+      <p>
+        O <strong class="text-primary">împuternicire</strong> este actul prin care îi spuneți unei persoane că o autorizați să facă
+        în locul dumneavoastră anumite lucruri precise: de exemplu să ridice un colet, să semneze pentru marfă sau să depună acte la o instituție.
+        Spre deosebire de <a href={internalPath("/unelte/ordin-de-deplasare/")} class={link}>ordinul de deplasare</a> (delegația salariatului care pleacă în interes de serviciu),
+        împuternicirea se folosește adesea când o <strong class="text-primary">a treia persoană</strong> acționează în numele dumneavoastră.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Împuternicire PF vs PJ</h2>
+      <p>
+        Pentru <strong class="text-primary">persoană fizică</strong>, în formular apar numele și, opțional, datele actului de identitate.
+        Pentru <strong class="text-primary">persoană juridică</strong>, completați denumirea, CUI-ul și reprezentantul legal cu funcția;
+        la semnare, unele instituții cer și <strong class="text-primary">ștampila</strong> firmei — verificați la registratura respectivă.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Împuternicire pentru ridicare marfă sau documente</h2>
+      <p>
+        În magazin, împuternicirea simplă apare frecvent când altcineva ridică marfa de la furnizor sau curier, sau când un coleg merge cu documentele dumneavoastră la o instituție.
+        După ce marfa ajunge, o înregistrați cu
+        <a href={internalPath("/unelte/generator-nir/")} class={link}>NIR-ul</a> și, dacă transportul o cere,
+        cu <a href={internalPath("/unelte/generator-aviz-de-insotire/")} class={link}>avizul de însoțire</a>.
+        La predarea/primirea internă între colegi puteți folosi și
+        <a href={internalPath("/unelte/proces-verbal-predare-primire/")} class={link}>proces-verbalul de predare-primire</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Ce trebuie să conțină o împuternicire?</h2>
+      <p>
+        În practică, de obicei conține cine împuternicește, cine este împuternicit, ce poate face împuternicitul (obiect clar),
+        locul și data, eventual perioada de valabilitate și semnăturile. Generatorul vă ghidează prin aceste rubrici; adaptați textul la cerința instituției destinatare.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Împuternicire simplă vs procură notarială</h2>
+      <p>
+        Unele instituții sau proceduri cer <strong class="text-primary">formă notarială</strong> (procură autentificată la notar).
+        Acest model este o împuternicire simplă, în formă obișnuită: <strong class="text-primary">nu o înlocuiește</strong> pe cea notarială.
+        Verificați cerința la instituția unde depuneți documentul. Cuvântul „procură” apare uneori în limbajul curent pentru împuterniciri simple; legal, procura notarială are alt regim.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Model Word și PDF, completat sau necompletat</h2>
+      <p>
+        Puteți descărca un <strong class="text-primary">model împuternicire</strong> necompletat (PDF sau Word) sau completați formularul și salvați documentul gata de semnat.
+        PDF-ul se obține prin printare din browser (A4); Word-ul este generat local.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Confidențialitate</h2>
+      <p class="text-sm">
+        Datele introduse rămân în browser; serverul Tapselo nu primește conținutul câmpurilor. Analytics înregistrează doar că ați folosit unealta (PDF, Word, print sau model gol).
+      </p>
+      <p class="text-sm">Nu este consultanță fiscală sau juridică.</p>
+    </section>
+
+    <section id="surse">
+      <h2 class="font-display text-2xl italic text-primary">Surse</h2>
+      <p class="text-sm">
+        Cerințele de formă și conținut pentru împuterniciri variază după instituția destinatară. Verificați direct cu registratura sau ghidul publicat de instituția respectivă înainte de depunere.
+        Acces la această pagină: {verifiedOnRo}.
+      </p>
+    </section>
+  </article>
+</ToolShell>

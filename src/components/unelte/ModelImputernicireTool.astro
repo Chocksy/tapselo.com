@@ -1,0 +1,296 @@
+---
+---
+
+<section class="ut-card" aria-labelledby="imput-title">
+  <h2 id="imput-title" class="font-display text-2xl italic text-primary">Completați împuternicirea</h2>
+  <p class="mt-2 text-sm text-text-secondary">
+    Alegeți dacă împuternicitorul este persoană fizică sau juridică, completați împuternicitul și obiectul (preset pentru magazin sau alt scop).
+    Descărcați PDF sau Word în browser — datele nu pleacă pe server.
+  </p>
+
+  <div id="imput-blank" class="mt-4 flex flex-wrap items-center gap-4 rounded-lg border border-border-light bg-surface-elevated p-3">
+    <a href="/unelte/formulare/model-imputernicire-a4.pdf" data-imput-blank="pdf" class="shrink-0" aria-label="Model necompletat PDF">
+      <img
+        src="/unelte/formulare/model-imputernicire-preview.png"
+        width="600"
+        height="780"
+        alt="Model împuternicire necompletat"
+        decoding="async"
+        class="h-auto w-24 rounded border border-border-light bg-white sm:w-28"
+      />
+    </a>
+    <p class="text-sm text-text-secondary">
+      <strong class="text-primary">Descărcați model necompletat:</strong>
+      <a href="/unelte/formulare/model-imputernicire-a4.pdf" download data-imput-blank="pdf" class="font-semibold text-accent hover:underline">PDF</a>
+      ·
+      <a href="/unelte/formulare/model-imputernicire.docx" download data-imput-blank="docx" class="font-semibold text-accent hover:underline">Word (.docx)</a>
+      <span class="block mt-1">Formular gol pentru completare de mână. Cerințele instituției destinatare le verificați direct acolo.</span>
+    </p>
+  </div>
+
+  <div id="imput-tool" class="mt-6 space-y-4">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="imput-grantor-kind">Împuternicitor</label>
+        <select class="ut-select" id="imput-grantor-kind">
+          <option value="pf">Persoană fizică</option>
+          <option value="pj">Persoană juridică (firmă)</option>
+        </select>
+      </div>
+      <div>
+        <label class="ut-label" for="imput-purpose">Obiectul împuternicirii (preset)</label>
+        <select class="ut-select" id="imput-purpose">
+          <option value="ridicare_marfa">Ridicare marfă / colet (furnizor, curier)</option>
+          <option value="ridicare_documente">Ridicare documente</option>
+          <option value="depunere_documente">Depunere documente</option>
+          <option value="reprezentare">Reprezentare la o instituție</option>
+          <option value="alt_scop">Alt scop</option>
+        </select>
+      </div>
+    </div>
+
+    <fieldset id="imput-pf" class="rounded-lg border border-border-light bg-surface-muted/40 p-4 space-y-3">
+      <legend class="px-1 text-sm font-semibold text-primary">Date împuternicitor — persoană fizică</legend>
+      <div>
+        <label class="ut-label" for="imput-grantor-name">Nume și prenume</label>
+        <input class="ut-input" id="imput-grantor-name" type="text" maxlength="120" autocomplete="name" />
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <div>
+          <label class="ut-label" for="imput-grantor-series">Serie CI (opțional)</label>
+          <input class="ut-input" id="imput-grantor-series" type="text" maxlength="6" autocomplete="off" />
+        </div>
+        <div>
+          <label class="ut-label" for="imput-grantor-number">Nr. CI (opțional)</label>
+          <input class="ut-input" id="imput-grantor-number" type="text" maxlength="12" autocomplete="off" />
+        </div>
+        <div>
+          <label class="ut-label" for="imput-grantor-issuer">Eliberat de (opțional)</label>
+          <input class="ut-input" id="imput-grantor-issuer" type="text" maxlength="80" autocomplete="off" />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset id="imput-pj" class="hidden rounded-lg border border-border-light bg-surface-muted/40 p-4 space-y-3">
+      <legend class="px-1 text-sm font-semibold text-primary">Date împuternicitor — persoană juridică</legend>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label class="ut-label" for="imput-company">Denumire firmă</label>
+          <input class="ut-input" id="imput-company" type="text" maxlength="120" autocomplete="organization" />
+        </div>
+        <div>
+          <label class="ut-label" for="imput-cui">CUI</label>
+          <input class="ut-input" id="imput-cui" type="text" maxlength="20" placeholder="RO12345678" autocomplete="off" />
+        </div>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label class="ut-label" for="imput-rep-name">Reprezentant legal</label>
+          <input class="ut-input" id="imput-rep-name" type="text" maxlength="120" />
+        </div>
+        <div>
+          <label class="ut-label" for="imput-rep-role">Funcție</label>
+          <input class="ut-input" id="imput-rep-role" type="text" maxlength="80" placeholder="Administrator" />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="rounded-lg border border-border-light bg-surface-muted/40 p-4 space-y-3">
+      <legend class="px-1 text-sm font-semibold text-primary">Persoană împuternicită</legend>
+      <div>
+        <label class="ut-label" for="imput-agent-name">Nume și prenume</label>
+        <input class="ut-input" id="imput-agent-name" type="text" maxlength="120" />
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <div>
+          <label class="ut-label" for="imput-agent-series">Serie CI (opțional)</label>
+          <input class="ut-input" id="imput-agent-series" type="text" maxlength="6" />
+        </div>
+        <div>
+          <label class="ut-label" for="imput-agent-number">Nr. CI (opțional)</label>
+          <input class="ut-input" id="imput-agent-number" type="text" maxlength="12" />
+        </div>
+        <div>
+          <label class="ut-label" for="imput-agent-issuer">Eliberat de (opțional)</label>
+          <input class="ut-input" id="imput-agent-issuer" type="text" maxlength="80" />
+        </div>
+      </div>
+    </fieldset>
+
+    <div>
+      <label class="ut-label" for="imput-purpose-detail">Detalii obiect (furnizor, instituție, documente etc.)</label>
+      <textarea class="ut-input min-h-[4rem]" id="imput-purpose-detail" maxlength="600" rows="3" placeholder="Ex.: ridicare colet de la curier X, awb …; sau instituția la care se depun actele"></textarea>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <label class="ut-label" for="imput-validity">Perioada de valabilitate (opțional)</label>
+        <input class="ut-input" id="imput-validity" type="text" maxlength="120" placeholder="până la data … / 30 zile" />
+      </div>
+      <div>
+        <label class="ut-label" for="imput-place">Locul (localitate)</label>
+        <input class="ut-input" id="imput-place" type="text" maxlength="120" />
+      </div>
+      <div>
+        <label class="ut-label" for="imput-date">Data</label>
+        <input class="ut-input" id="imput-date" type="date" />
+      </div>
+    </div>
+
+    <div>
+      <label class="ut-label" for="imput-obs">Observații (opțional)</label>
+      <textarea class="ut-input min-h-[3rem]" id="imput-obs" maxlength="400" rows="2"></textarea>
+    </div>
+
+    <p class="text-sm text-text-secondary">
+      Confidențialitate: conținutul formularului rămâne în browser. Nu trimitem câmpurile către serverul Tapselo; analytics înregistrează doar acțiunea (PDF, Word sau model gol).
+    </p>
+
+    <p class="ut-err hidden" id="imput-err" role="alert"></p>
+
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="ut-btn ut-btn-primary" id="imput-pdf">Salvați PDF</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="imput-docx">Descărcați Word</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="imput-print">Printați</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import type { ModelImputernicirePayload } from "../../lib/generators/types.ts";
+  import { modelImputernicireDocxBlocks } from "../../lib/generators/model-imputernicire.ts";
+  import { localIsoDate } from "../../lib/unelte/dates.ts";
+  import { trackToolUsed } from "../../lib/analytics-client.ts";
+  import { downloadMinimalDocx } from "../../lib/unelte/minimal-docx.ts";
+  import {
+    downloadModelImputernicirePdfViaPrint,
+    modelImputernicireHtml,
+    openPrintHtml,
+  } from "../../lib/unelte/document-export.ts";
+
+  const errEl = document.getElementById("imput-err") as HTMLElement;
+  const kindEl = document.getElementById("imput-grantor-kind") as HTMLSelectElement;
+  const pfBlock = document.getElementById("imput-pf") as HTMLFieldSetElement;
+  const pjBlock = document.getElementById("imput-pj") as HTMLFieldSetElement;
+  const purposeEl = document.getElementById("imput-purpose") as HTMLSelectElement;
+  const detailEl = document.getElementById("imput-purpose-detail") as HTMLTextAreaElement;
+  const dateEl = document.getElementById("imput-date") as HTMLInputElement;
+  if (!dateEl.value) dateEl.value = localIsoDate();
+
+  function input(id: string) {
+    return document.getElementById(id) as HTMLInputElement;
+  }
+  function text(id: string) {
+    return input(id).value.trim();
+  }
+
+  const PURPOSE_HINT: Record<string, string> = {
+    ridicare_marfa: "Ex.: ridicare marfă de la furnizorul X / colet curier, awb …",
+    ridicare_documente: "Ex.: ridicare contract / factură de la …",
+    depunere_documente: "Ex.: depunere la registratura …",
+    reprezentare: "Ex.: reprezentare la …",
+    alt_scop: "Descrieți clar ce poate face împuternicitul",
+  };
+
+  function syncGrantorBlocks() {
+    const pj = kindEl.value === "pj";
+    pfBlock.classList.toggle("hidden", pj);
+    pjBlock.classList.toggle("hidden", !pj);
+  }
+
+  function syncPurposeHint() {
+    if (!detailEl.value.trim() && purposeEl.value !== "ridicare_marfa") {
+      detailEl.placeholder = PURPOSE_HINT[purposeEl.value] ?? "";
+    }
+  }
+
+  kindEl.addEventListener("change", syncGrantorBlocks);
+  purposeEl.addEventListener("change", syncPurposeHint);
+  syncGrantorBlocks();
+  syncPurposeHint();
+
+  function fail(msg: string) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+    return null;
+  }
+
+  function clearErr() {
+    errEl.classList.add("hidden");
+    errEl.textContent = "";
+  }
+
+  function collect(): ModelImputernicirePayload | null {
+    clearErr();
+    const grantor_kind = kindEl.value === "pj" ? "pj" : "pf";
+    const agent_name = text("imput-agent-name");
+    const place = text("imput-place");
+    const date = dateEl.value;
+    const purpose = purposeEl.value as ModelImputernicirePayload["purpose"];
+
+    if (grantor_kind === "pf" && !text("imput-grantor-name")) return fail("Completați numele împuternicitorului (persoană fizică).");
+    if (grantor_kind === "pj" && !text("imput-company")) return fail("Completați denumirea firmei împuternicitoare.");
+    if (!agent_name) return fail("Completați numele persoanei împuternicite.");
+    if (!place) return fail("Completați locul (localitatea).");
+    if (!date) return fail("Completați data.");
+    if (purpose === "alt_scop" && !detailEl.value.trim()) return fail("La „Alt scop”, descrieți obiectul împuternicirii în detaliu.");
+
+    return {
+      grantor_kind,
+      grantor_name: text("imput-grantor-name"),
+      grantor_id_series: text("imput-grantor-series") || undefined,
+      grantor_id_number: text("imput-grantor-number") || undefined,
+      grantor_id_issuer: text("imput-grantor-issuer") || undefined,
+      grantor_company: text("imput-company") || undefined,
+      grantor_cui: text("imput-cui") || undefined,
+      grantor_rep_name: text("imput-rep-name") || undefined,
+      grantor_rep_role: text("imput-rep-role") || undefined,
+      agent_name,
+      agent_id_series: text("imput-agent-series") || undefined,
+      agent_id_number: text("imput-agent-number") || undefined,
+      agent_id_issuer: text("imput-agent-issuer") || undefined,
+      purpose,
+      purpose_detail: detailEl.value.trim() || undefined,
+      validity: text("imput-validity") || undefined,
+      place,
+      date,
+      observations: text("imput-obs") || undefined,
+    };
+  }
+
+  function slugFromDate(iso: string) {
+    return iso.replaceAll("-", "") || "document";
+  }
+
+  document.getElementById("imput-pdf")!.addEventListener("click", () => {
+    const p = collect();
+    if (!p) return;
+    if (!downloadModelImputernicirePdfViaPrint(p)) {
+      fail("Nu am putut deschide fereastra de printare. Permiteți popup-urile pentru tapselo.com.");
+      return;
+    }
+    trackToolUsed("model_imputernicire", "generate_pdf");
+  });
+
+  document.getElementById("imput-print")!.addEventListener("click", () => {
+    const p = collect();
+    if (!p) return;
+    if (!openPrintHtml(modelImputernicireHtml(p))) {
+      fail("Nu am putut deschide fereastra de printare.");
+      return;
+    }
+    trackToolUsed("model_imputernicire", "print");
+  });
+
+  document.getElementById("imput-docx")!.addEventListener("click", () => {
+    const p = collect();
+    if (!p) return;
+    const slug = slugFromDate(p.date);
+    downloadMinimalDocx(modelImputernicireDocxBlocks(p), `model-imputernicire-${slug}.docx`);
+    trackToolUsed("model_imputernicire", "download_docx");
+  });
+
+  document.querySelectorAll("[data-imput-blank]").forEach((a) => {
+    a.addEventListener("click", () => trackToolUsed("model_imputernicire", "download_blank"));
+  });
+</script>

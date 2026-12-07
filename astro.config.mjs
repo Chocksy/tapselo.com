@@ -24,6 +24,7 @@ articleLastmod.set('/unelte/proces-verbal-predare-primire', '2026-11-30');
 articleLastmod.set('/unelte/verificare-firma-inactiva', '2026-11-30');
 articleLastmod.set('/unelte/verificare-tva-la-incasare', '2026-11-30');
 articleLastmod.set('/unelte/inventar-anual', '2026-12-02');
+articleLastmod.set('/unelte/model-imputernicire', '2026-12-07');
 articleLastmod.set('/program-casa-de-marcat-magazin-alimentar', '2026-11-16');
 
 // https://astro.build/config
