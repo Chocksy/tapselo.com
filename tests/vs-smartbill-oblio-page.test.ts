@@ -8,7 +8,7 @@ import { join } from "node:path";
 const file = join(process.cwd(), "dist/comparatie/smartbill-vs-oblio-casa-de-marcat/index.html");
 
 const META =
-  "SmartBill POS sau Oblio pentru un magazin cu casă de marcat? Comparăm ce spune fiecare producător despre platforme, preț și facturare, plus unde se potrivește Tapselo. Surse la fiecare rând.";
+  "SmartBill POS sau Oblio pentru casa de marcat? Comparăm platformele, prețul și facturarea, plus unde se potrivește Tapselo. Surse la fiecare rând.";
 
 const decode = (s: string) =>
   s
@@ -33,9 +33,9 @@ async function page() {
 
 const PRINTER_BRANDS = /Datecs|Daisy|Tremol|FP-700|FP700|Activa|Adpos|Eltrade|Partner/i;
 
-test("meta description length documented (>155 per SEO brief)", () => {
-  assert.ok(META.length > 155, "report length in PR without shortening copy");
-  assert.equal(META.length, 190);
+test("meta description length (team limit 155)", () => {
+  assert.equal(META.length, 146);
+  assert.ok(META.length <= 155);
 });
 
 test("JSON-LD: Article (Organization), FAQPage, BreadcrumbList; no ratings", async () => {
