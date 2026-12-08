@@ -1,0 +1,25 @@
+---
+import { internalPath } from "../../lib/internal-url.ts";
+
+interface Props {
+  title: string;
+  body: string;
+  campaign: string;
+  demoHref?: string;
+}
+
+const {
+  title,
+  body,
+  campaign,
+  demoHref = "https://app.tapselo.com/?demo=1",
+} = Astro.props;
+---
+<aside class="bestof-cta" aria-label="Demo Tapselo">
+  <p class="bestof-cta__title">{title}</p>
+  <p>{body}</p>
+  <p class="bestof-cta__actions">
+    <a href={demoHref} data-tapselo-cta={`${campaign}-demo`} class="bestof-btn bestof-btn--primary">Încercați demo-ul</a>
+    <a href={internalPath("/demo/")} data-tapselo-cta={`${campaign}-demo`} class="bestof-btn bestof-btn--secondary">Programați o prezentare</a>
+  </p>
+</aside>

@@ -40,6 +40,7 @@ export const guideHubLinks: SiteLink[] = [
   { href: internalPath("/comparatie"), label: "Comparație POS" },
   { href: internalPath("/comparatie/cel-mai-bun-program-casa-de-marcat"), label: "Cel mai bun program de casă de marcat" },
   { href: internalPath("/comparatie/tapselo-vs-smartbill-pos"), label: "Tapselo vs SmartBill POS" },
+  { href: internalPath("/comparatie/smartbill-vs-oblio-casa-de-marcat"), label: "SmartBill POS vs Oblio" },
 ];
 
 export const ruleGuideLinks: SiteLink[] = [

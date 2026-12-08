@@ -1,0 +1,50 @@
+---
+import type { ComparatieTripleRow } from "../../data/comparatie-vs-shared.ts";
+
+interface Props {
+  rows: ComparatieTripleRow[];
+  accessedAt: string;
+  caption: string;
+  /** Internal tapselo.com links omit target=_blank. */
+  tapseloOrigin?: string;
+}
+
+const { rows, accessedAt, caption, tapseloOrigin = "https://tapselo.com" } = Astro.props;
+const ext = { rel: "noopener", target: "_blank" };
+---
+<div class="table-scroll">
+  <table class="kb-table bestof-table">
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Criteriu</th>
+        <th scope="col">SmartBill POS</th>
+        <th scope="col">Oblio</th>
+        <th scope="col">Tapselo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class:list={{ "is-highlight": row.highlight }}>
+          <th scope="row">{row.criterion}</th>
+          {(["smartbill", "oblio", "tapselo"] as const).map((key) => {
+            const cell = row[key];
+            const external = !cell.href.startsWith(tapseloOrigin);
+            return (
+              <td>
+                {cell.answer}
+                <span class="bestof-note">
+                  (
+                  <a href={cell.href} {...(external ? ext : {})}>
+                    {cell.label ?? "sursă"}
+                  </a>
+                  , accesat la {accessedAt})
+                </span>
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

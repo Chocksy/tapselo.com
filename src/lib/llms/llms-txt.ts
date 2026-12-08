@@ -121,6 +121,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Tapselo vs SmartBill POS",
     desc: "Comparație onestă pentru magazin alimentar mic: aceleași criterii, surse oficiale, prețuri publice.",
   },
+  "/comparatie/smartbill-vs-oblio-casa-de-marcat/": {
+    title: "SmartBill POS vs Oblio",
+    desc: "Comparație neutră între SmartBill POS și Oblio pentru casă de marcat: prețuri, stocuri, e-Factura, surse oficiale.",
+  },
   // Despre Tapselo
   "/": { title: "Tapselo", desc: "Prezentarea programului de casă de marcat Tapselo." },
   "/demo/": { title: "Demo", desc: "Încercați Tapselo în browser, fără cont." },

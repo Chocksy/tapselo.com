@@ -1,0 +1,17 @@
+---
+import type { FaqItem } from "../../lib/unelte/jsonld.ts";
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+<div class="bestof-faq">
+  {items.map((item) => (
+    <details open>
+      <summary>{item.q}</summary>
+      <p>{item.a}</p>
+    </details>
+  ))}
+</div>
