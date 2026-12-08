@@ -32,6 +32,7 @@ const LEAD = `Tapselo este produsul nostru. Fapte verificate la ${formatDateRo(P
 
 const SRC = {
   tapselo: "https://tapselo.com/",
+  tapseloPricing: "https://tapselo.com/#pricing",
   smartbillPos: "https://www.smartbill.ro/produse/pos",
   smartbillPrice: "https://www.smartbill.ro/preturi/vanzare-cu-casa-marcat",
   oblioHome: "https://www.oblio.eu/",
@@ -57,6 +58,22 @@ const decisionRows: ComparatieTripleRow[] = [
     },
   },
   {
+    criterion: "Bon fiscal la tejghea",
+    smartbill: {
+      answer: "Aplicație POS pentru emiterea de bonuri fiscale (descriere produs)",
+      href: SRC.smartbillPos,
+    },
+    oblio: {
+      answer: "„Adaugi o casa de marcat si emiti un bon fiscal in cateva secunde” (fără detalii de model pe pagina principală)",
+      href: SRC.oblioHome,
+      label: "oblio.eu",
+    },
+    tapselo: {
+      answer: "Vânzare cu bon fiscal prin programul de casă de marcat (prezentare tapselo.com)",
+      href: SRC.tapselo,
+    },
+  },
+  {
     criterion: "Platforme",
     smartbill: {
       answer: "„Compatibil cu orice dispozitiv Android sau Windows” (text original SmartBill)",
@@ -69,16 +86,15 @@ const decisionRows: ComparatieTripleRow[] = [
       label: "Preț onest",
     },
     tapselo: {
-      answer: "„Calculator Windows, macOS, Linux sau stickul Tapselo.”",
+      answer: "„Calculator Windows, macOS, Linux sau stickul Tapselo.”; vânzare și pe iPhone (tapselo.com)",
       href: SRC.tapselo,
     },
   },
   {
     criterion: "Vânzare fără internet",
     smartbill: {
-      answer: "„SmartBill POS functioneaza atat offline, cat si online.”; pe pagina de prețuri: „Functionare offline”",
-      href: SRC.smartbillPrice,
-      label: "prețuri POS",
+      answer: "„SmartBill POS functioneaza atat offline, cat si online.”",
+      href: SRC.smartbillPos,
     },
     oblio: { answer: "neverificat", href: SRC.oblioPret, label: "Preț onest (fără mențiune offline la casă)" },
     tapselo: { answer: "„Merge și fără internet.”", href: SRC.tapselo },
@@ -86,12 +102,15 @@ const decisionRows: ComparatieTripleRow[] = [
   {
     criterion: "e-Factura",
     smartbill: {
-      answer: "neverificat",
+      answer:
+        "Da, prin SmartBill Gestiune (e-Factura); pagina POS: „Conecteaza SmartBill POS la SmartBill Gestiune si rezolvi tot ce tine de e-Factura”",
       href: SRC.smartbillPos,
-      label: "pagina POS (fără mențiune e-Factura pe URL-ul citit)",
     },
     oblio: { answer: "„Integrat cu e-Factura: Gratuit”", href: SRC.oblioPret },
-    tapselo: { answer: "neverificat", href: SRC.tapselo, label: "tapselo.com (fără mențiune e-Factura pe pagina principală)" },
+    tapselo: {
+      answer: "Nu (încă) în Tapselo; contabilul poate folosi alt program",
+      href: SRC.tapselo,
+    },
   },
   {
     criterion: "Stocuri și NIR în același pachet ca vânzarea",
@@ -104,9 +123,8 @@ const decisionRows: ComparatieTripleRow[] = [
       href: SRC.oblioPret,
     },
     tapselo: {
-      answer: "neverificat",
+      answer: "„Pozezi factura, NIR-ul și stocul se fac singure.”",
       href: SRC.tapselo,
-      label: "tapselo.com (pagina principală nu detaliază NIR în același paragraf cu prețul)",
     },
   },
   {
@@ -119,13 +137,26 @@ const decisionRows: ComparatieTripleRow[] = [
       answer: "„Numar nelimitat de utilizatori”, „Numar nelimitat de firme”, „Numar nelimitat de puncte de lucru”",
       href: SRC.oblioPret,
     },
-    tapselo: { answer: "neverificat", href: SRC.tapselo, label: "tapselo.com (planuri pe site, fără tabel comparat aici)" },
+    tapselo: {
+      answer: "Planuri Start și Magazin publicate pe tapselo.com (#pricing)",
+      href: SRC.tapseloPricing,
+      label: "prețuri",
+    },
   },
   {
     criterion: "Perioadă de probă",
     smartbill: { answer: "„30 de zile, fara limitari, fara obligatii”", href: SRC.smartbillPos },
-    oblio: { answer: "neverificat", href: SRC.oblioPret, label: "Preț onest (fără mențiune probă pe URL-ul citit)" },
-    tapselo: { answer: "neverificat", href: SRC.tapselo, label: "beta gratuită descrisă la preț, fără zile de probă numerotate" },
+    oblio: {
+      answer:
+        "„GRATUIT 1 AN !” pe Preț onest — poți încerca 1 an gratuit; pe oblio.eu, până la 3 documente/lună contul poate rămâne gratuit pe viață",
+      href: SRC.oblioPret,
+      label: "preț onest; oblio.eu",
+    },
+    tapselo: {
+      answer: `${TAPS_PRICE_CANON} (tarife publicate pe tapselo.com)`,
+      href: SRC.tapseloPricing,
+      label: "prețuri",
+    },
   },
   {
     criterion: "Preț public (plan pentru casă / vânzare)",
@@ -148,15 +179,15 @@ const decisionRows: ComparatieTripleRow[] = [
 const faq: FaqItem[] = [
   {
     q: "SmartBill sau Oblio pentru casa de marcat?",
-    a: "SmartBill POS este prezentat ca „soft de vanzare cu casa de marcat”, cu aplicație pe Android și Windows și funcționare offline documentată. Oblio este „Programul de facturare si gestiune stocuri”, cu bon fiscal în pachetul de stocuri și abonament anual publicat. Alegerea depinde dacă prioritizați aplicația dedicată de la tejghea sau pachetul cloud de facturare la același preț anual.",
+    a: "SmartBill POS este prezentat ca „soft de vanzare cu casa de marcat”, cu aplicație pe Android și Windows și funcționare offline documentată. Oblio este „Programul de facturare si gestiune stocuri”, cu bon fiscal în pachetul de stocuri și abonament anual publicat. Alegerea depinde de ce prioritizați: aplicația dedicată de la tejghea sau pachetul cloud de facturare la același preț anual.",
   },
   {
     q: "Cât costă SmartBill POS și Oblio?",
-    a: "SmartBill publică 10,9 €/lună + TVA pentru POS și 27,22 €/lună + TVA pentru POS + Gestiune (accesat la 8 decembrie 2026). Oblio publică 29 €/an (și „doar 2.49 € / luna”) pentru un abonament cu facturare, stocuri, producție și e-Factura incluse; pagina nu precizează dacă suma include TVA.",
+    a: "SmartBill publică prețurile pentru vânzarea cu casă de marcat: 10,9 €/lună + TVA pentru POS și 27,22 €/lună + TVA pentru POS + Gestiune (accesat la 8 decembrie 2026). Oblio publică 29 €/an (și „doar 2.49 € / luna”) pentru un abonament cu facturare, stocuri, producție și e-Factura incluse; pagina nu precizează dacă suma include TVA.",
   },
   {
     q: "Unde se potrivește Tapselo față de SmartBill și Oblio?",
-    a: `Tapselo țintește tejghea pe „Calculator Windows, macOS, Linux sau stickul Tapselo.”, cu „Merge și fără internet.” și preț ${TAPS_PRICE_CANON}. Nu înlocuiește automat ecosistemul SmartBill sau abonamentul anual Oblio — comparați coloana Tapselo din tabel și pagina Tapselo vs SmartBill POS dacă evaluați și produsul nostru.`,
+    a: `La tejghea, Tapselo rulează pe „Calculator Windows, macOS, Linux sau stickul Tapselo.”, cu „Merge și fără internet.”, iar prețul este ${TAPS_PRICE_CANON}. Nu înlocuiește automat ecosistemul SmartBill sau abonamentul anual Oblio — comparați coloana Tapselo din tabel și pagina Tapselo vs SmartBill POS dacă evaluați și produsul nostru.`,
   },
 ];
 
@@ -221,7 +252,7 @@ const ext = { rel: "noopener", target: "_blank" };
       </ul>
       <h3 class="kb-h3">Alegeți Tapselo dacă</h3>
       <ul>
-        <li>la tejghea aveți un calculator cu Windows, macOS sau Linux (sau stickul Tapselo);</li>
+        <li>la tejghea aveți un calculator cu Windows, macOS sau Linux (sau stickul Tapselo), sau vindeți și pe iPhone;</li>
         <li>vânzarea trebuie să meargă și fără internet, conform descrierii de pe tapselo.com;</li>
         <li>vă avantajează că Tapselo este {TAPS_PRICE_CANON}.</li>
       </ul>

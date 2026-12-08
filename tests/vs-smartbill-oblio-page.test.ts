@@ -107,6 +107,22 @@ test("decision table has four columns", async () => {
   const { article } = await page();
   assert.ok(article.includes("<th scope=\"col\">Tapselo</th>"));
   assert.ok(article.includes("accesat la 8 decembrie 2026"));
+  const tbody = article.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
+  assert.equal((tbody.match(/neverificat/g) ?? []).length, 1, "only Oblio offline remains neverificat in table");
+});
+
+test("SmartBill e-Factura and offline cite produse/pos", async () => {
+  const { article } = await page();
+  assert.ok(article.includes("Conecteaza SmartBill POS la SmartBill Gestiune si rezolvi tot ce tine de e-Factura"));
+  assert.ok(article.includes("SmartBill POS functioneaza atat offline, cat si online"));
+  assert.ok(article.includes('href="https://www.smartbill.ro/produse/pos"'));
+});
+
+test("FAQ 3 uses tejghea wording and price canon", async () => {
+  const { blocks } = await page();
+  const faq3 = blocks.find((b) => b["@type"] === "FAQPage").mainEntity[2].acceptedAnswer.text;
+  assert.match(faq3, /La tejghea, Tapselo rulează pe/);
+  assert.ok(faq3.includes("gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA"));
 });
 
 test("required internal links", async () => {
