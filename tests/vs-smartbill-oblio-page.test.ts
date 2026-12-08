@@ -103,6 +103,25 @@ test("Tapselo price canon exact; no bare gratuit for Tapselo", async () => {
   assert.doesNotMatch(html, /SoftwareApplication|"Offer"/);
 });
 
+test("decision table source notes: no stray whitespace around punctuation", async () => {
+  const { article } = await page();
+  const notes = [...article.matchAll(/<span class="bestof-note">([\s\S]*?)<\/span>/g)].map((m) =>
+    decode(m[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim(),
+  );
+  assert.ok(notes.length > 0);
+  for (const note of notes) {
+    assert.ok(!note.includes("( "), `stray space after "(": ${note}`);
+    assert.ok(!note.includes(" ,"), `stray space before comma: ${note}`);
+    assert.ok(!note.includes(" ;"), `stray space before semicolon: ${note}`);
+  }
+  const smartbillProducer = notes.find((n) => n.startsWith("(SmartBill POS, accesat la"));
+  const oblioTrial = notes.find((n) => n.startsWith("(oblio.eu; preț onest, accesat la"));
+  assert.ok(smartbillProducer, `expected SmartBill POS note, got: ${notes.slice(0, 3).join(" | ")}`);
+  assert.ok(oblioTrial, `expected oblio.eu dual-source note, got: ${notes.join(" | ")}`);
+  assert.match(smartbillProducer!, /^\(SmartBill POS, accesat la 8 decembrie 2026\)$/);
+  assert.match(oblioTrial!, /^\(oblio\.eu; preț onest, accesat la 8 decembrie 2026\)$/);
+});
+
 test("decision table has four columns", async () => {
   const { article } = await page();
   assert.ok(article.includes("<th scope=\"col\">Tapselo</th>"));

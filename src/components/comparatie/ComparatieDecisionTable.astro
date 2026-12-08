@@ -1,5 +1,5 @@
 ---
-import type { ComparatieTripleRow } from "../../data/comparatie-vs-shared.ts";
+import type { ComparatieCell, ComparatieTripleRow } from "../../data/comparatie-vs-shared.ts";
 
 interface Props {
   rows: ComparatieTripleRow[];
@@ -10,7 +10,22 @@ interface Props {
 }
 
 const { rows, accessedAt, caption, tapseloOrigin = "https://tapselo.com" } = Astro.props;
-const ext = { rel: "noopener", target: "_blank" };
+
+const escAttr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const escHtml = (s: string) => escAttr(s).replace(/</g, "&lt;");
+
+/** One-line note HTML — avoids Astro template whitespace in "( label , …)". */
+function sourceNoteHtml(cell: ComparatieCell, accessedAt: string, origin: string): string {
+  const primaryExternal = !cell.href.startsWith(origin);
+  const primaryAttrs = primaryExternal ? ' rel="noopener" target="_blank"' : "";
+  let inner = `<a href="${escAttr(cell.href)}"${primaryAttrs}>${escHtml(cell.label ?? "sursă")}</a>`;
+  if (cell.secondary) {
+    const secExternal = !cell.secondary.href.startsWith(origin);
+    const secAttrs = secExternal ? ' rel="noopener" target="_blank"' : "";
+    inner += `; <a href="${escAttr(cell.secondary.href)}"${secAttrs}>${escHtml(cell.secondary.label ?? "sursă")}</a>`;
+  }
+  return `(${inner}, accesat la ${escHtml(accessedAt)})`;
+}
 ---
 <div class="table-scroll">
   <table class="kb-table bestof-table">
@@ -29,26 +44,10 @@ const ext = { rel: "noopener", target: "_blank" };
           <th scope="row">{row.criterion}</th>
           {(["smartbill", "oblio", "tapselo"] as const).map((key) => {
             const cell = row[key];
-            const external = !cell.href.startsWith(tapseloOrigin);
             return (
               <td>
                 {cell.answer}
-                <span class="bestof-note">
-                  (
-                  <a href={cell.href} {...(external ? ext : {})}>{cell.label ?? "sursă"}</a>
-                  {cell.secondary ? (
-                    <>
-                      ;{" "}
-                      <a
-                        href={cell.secondary.href}
-                        {...(!cell.secondary.href.startsWith(tapseloOrigin) ? ext : {})}
-                      >
-                        {cell.secondary.label ?? "sursă"}
-                      </a>
-                    </>
-                  ) : null}
-                  , accesat la {accessedAt})
-                </span>
+                <span class="bestof-note" set:html={sourceNoteHtml(cell, accessedAt, tapseloOrigin)} />
               </td>
             );
           })}
