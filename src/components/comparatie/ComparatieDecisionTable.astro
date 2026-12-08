@@ -33,7 +33,22 @@ const ext = { rel: "noopener", target: "_blank" };
             return (
               <td>
                 {cell.answer}
-                <span class="bestof-note">(<a href={cell.href} {...(external ? ext : {})}>{cell.label ?? "sursă"}</a>, accesat la {accessedAt})</span>
+                <span class="bestof-note">
+                  (
+                  <a href={cell.href} {...(external ? ext : {})}>{cell.label ?? "sursă"}</a>
+                  {cell.secondary ? (
+                    <>
+                      ;{" "}
+                      <a
+                        href={cell.secondary.href}
+                        {...(!cell.secondary.href.startsWith(tapseloOrigin) ? ext : {})}
+                      >
+                        {cell.secondary.label ?? "sursă"}
+                      </a>
+                    </>
+                  ) : null}
+                  , accesat la {accessedAt})
+                </span>
               </td>
             );
           })}

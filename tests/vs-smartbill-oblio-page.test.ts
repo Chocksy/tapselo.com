@@ -122,7 +122,26 @@ test("FAQ 3 uses tejghea wording and price canon", async () => {
   const { blocks } = await page();
   const faq3 = blocks.find((b) => b["@type"] === "FAQPage").mainEntity[2].acceptedAnswer.text;
   assert.match(faq3, /La tejghea, Tapselo rulează pe/);
-  assert.ok(faq3.includes("gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA"));
+  assert.match(faq3, /iar Tapselo este gratuit cât timp e în beta, apoi 79\/129 lei\/lună \+ TVA/);
+});
+
+test("Oblio trial cites oblio.eu and preț onest; bon fiscal quote without hedging", async () => {
+  const { article } = await page();
+  assert.ok(!article.includes("fără detalii de model"));
+  assert.ok(article.includes('href="https://www.oblio.eu/"'));
+  assert.ok(article.includes("puteți încerca 1 an gratuit"));
+  assert.ok(article.includes("3 documente/lună"));
+  const trialRow = /Perioadă de probă[\s\S]*?<\/tr>/.exec(article)?.[0] ?? "";
+  assert.ok(trialRow.includes('href="https://www.oblio.eu/"'));
+  assert.ok(trialRow.includes('href="https://www.oblio.eu/pret-onest"'));
+});
+
+test("Tapselo e-Factura row cites comparatie vs SmartBill POS", async () => {
+  const { article } = await page();
+  const tbody = article.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
+  const efacturaRow = /<th scope="row">e-Factura<\/th>[\s\S]*?<\/tr>/.exec(tbody)?.[0] ?? "";
+  assert.ok(efacturaRow.includes("Nu (încă) în Tapselo"));
+  assert.ok(efacturaRow.includes("/comparatie/tapselo-vs-smartbill-pos/"));
 });
 
 test("required internal links", async () => {
