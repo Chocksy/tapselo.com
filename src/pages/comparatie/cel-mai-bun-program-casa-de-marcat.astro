@@ -249,11 +249,15 @@ const ext = { rel: "noopener", target: "_blank" };
                     </span>
                   ) : row.id === "smartbill-pos" ? (
                     <>
-                      POS 10,9 €/<wbr />lună <span class="cost-price-chunk">+ TVA</span>
+                      POS{" "}
+                      <span class="cost-price-wrap">10,9 €/<wbr class="cost-price-wbr" />lună</span>{" "}
+                      <span class="cost-price-chunk">+ TVA</span>
                     </>
                   ) : row.id === "tapselo" ? (
                     <>
-                      gratuit cât timp e în beta, apoi 79/129<wbr /> lei/lună <span class="cost-price-chunk">+ TVA</span>
+                      <span class="cost-tapselo-lead">gratuit cât timp e în beta, apoi</span>{" "}
+                      <span class="cost-price-wrap">79/129<wbr class="cost-price-wbr" /> lei/lună</span>{" "}
+                      <span class="cost-price-chunk">+ TVA</span>
                     </>
                   ) : (
                     row.price
@@ -670,9 +674,25 @@ const ext = { rel: "noopener", target: "_blank" };
     overflow-wrap: break-word;
     word-break: normal;
   }
-  .cost-total-section .cost-total-intro {
-    overflow: visible;
-    max-width: 100%;
+  @media (min-width: 361px) {
+    .bestof-table--cost .cost-price-wrap {
+      white-space: nowrap;
+    }
+    .bestof-table--cost .cost-price-wbr {
+      display: none;
+    }
+  }
+  @media (min-width: 361px) and (max-width: 400px) {
+    .bestof-table--cost {
+      table-layout: auto;
+    }
+    .bestof-table--cost .cost-tapselo-lead {
+      display: block;
+    }
+    .bestof-table--cost .cost-td-price .cost-price-chunk {
+      display: block;
+      margin-top: 0.15rem;
+    }
   }
   .bestof-table--cost th[scope="col"]:nth-child(1),
   .bestof-table--cost th[scope="row"] { width: 34%; }
@@ -691,9 +711,8 @@ const ext = { rel: "noopener", target: "_blank" };
   .bestof-table--cost .cost-price-chunk { white-space: nowrap; }
   /* Stacked cards (same data-label pattern as ToolShell .ut-stack). */
   @media (max-width: 360px) {
-    .cost-total-section > .cost-total-intro,
-    .cost-total-section > .table-hint {
-      padding-inline: 0.75rem;
+    .bestof-table--cost .cost-price-wrap {
+      white-space: normal;
     }
     .bestof-table--cost.cost-table-stack {
       table-layout: auto;
