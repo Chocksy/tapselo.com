@@ -236,6 +236,43 @@ export interface PvPredarePrimireParty {
   tax_id?: string;
 }
 
+export type ModelImputernicireGrantorKind = "pf" | "pj";
+
+export type ModelImputernicirePurpose =
+  | "ridicare_marfa"
+  | "ridicare_documente"
+  | "depunere_documente"
+  | "reprezentare"
+  | "alt_scop";
+
+/** Model de împuternicire simplă (PF sau PJ) — practică uzuală, fără formă notarială. */
+export interface ModelImputernicirePayload {
+  grantor_kind: ModelImputernicireGrantorKind;
+  /** PF: nume complet */
+  grantor_name: string;
+  grantor_id_series?: string;
+  grantor_id_number?: string;
+  grantor_id_issuer?: string;
+  /** PJ */
+  grantor_company?: string;
+  grantor_cui?: string;
+  grantor_rep_name?: string;
+  grantor_rep_role?: string;
+  /** Împuternicit */
+  agent_name: string;
+  agent_id_series?: string;
+  agent_id_number?: string;
+  agent_id_issuer?: string;
+  purpose: ModelImputernicirePurpose;
+  /** Text liber când purpose = alt_scop sau detalii suplimentare */
+  purpose_detail?: string;
+  validity?: string;
+  place: string;
+  /** YYYY-MM-DD */
+  date: string;
+  observations?: string;
+}
+
 /** Proces-verbal de predare-primire (practică de piață, fără cod unic în OMFP pentru toate cazurile). */
 export interface PvPredarePrimirePayload {
   preset: PvPredarePrimirePreset;

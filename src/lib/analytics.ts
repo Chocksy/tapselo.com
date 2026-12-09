@@ -28,6 +28,7 @@ export type AnalyticsTool =
   | "pv_predare_primire"
   | "inventar_anual"
   | "ordin_de_deplasare"
+  | "model_imputernicire"
   | "grafic_temperatura_frigider";
 
 export type ToolAction =

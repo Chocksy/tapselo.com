@@ -15,6 +15,7 @@ import { BLANK_AVIZ } from "../src/lib/generators/aviz.ts";
 import { BLANK_CASH_ORDER } from "../src/lib/generators/cash-order.ts";
 import { BLANK_PV_ANULARE } from "../src/lib/generators/pv-anulare-bon.ts";
 import { BLANK_INVENTAR_LISTA, BLANK_INVENTAR_PV } from "../src/lib/generators/inventar-anual.ts";
+import { BLANK_MODEL_IMPUTERNICIRE } from "../src/lib/generators/model-imputernicire.ts";
 import { BLANK_PV_PREDARE } from "../src/lib/generators/pv-predare-primire.ts";
 import { BLANK_ORDIN_DEPLASARE } from "../src/lib/generators/ordin-de-deplasare.ts";
 import { BLANK_PURCHASE_SLIP } from "../src/lib/generators/purchase-slip.ts";
@@ -27,6 +28,7 @@ import {
   pvAnulareBonHtml,
   pvPredarePrimireHtml,
   ordinDeDeplasareHtml,
+  modelImputernicireHtml,
 } from "../src/lib/unelte/document-export.ts";
 import { buildMinimalDocx } from "../src/lib/unelte/minimal-docx.ts";
 import { writeFileSync } from "node:fs";
@@ -64,6 +66,11 @@ const FORMS = {
   ordin_deplasare: {
     base: "ordin-de-deplasare",
     html: () => ordinDeDeplasareHtml(BLANK_ORDIN_DEPLASARE, true),
+    a4Only: true,
+  },
+  model_imputernicire: {
+    base: "model-imputernicire",
+    html: () => modelImputernicireHtml(BLANK_MODEL_IMPUTERNICIRE, true),
     a4Only: true,
   },
 };
@@ -150,6 +157,19 @@ try {
           "ORDIN DE DEPLASARE (DELEGAȚIE) — model necompletat",
           "",
           "Completați unitatea, salariatul delegat, destinația, scopul, perioada și semnăturile.",
+          "",
+        ]),
+      );
+      console.log(`${docx} ${statSync(docx).size} B`);
+    }
+    if (name === "model_imputernicire") {
+      const docx = join(OUT, `${base}.docx`);
+      writeFileSync(
+        docx,
+        buildMinimalDocx([
+          "ÎMPUTERNICIRE — model necompletat",
+          "",
+          "Completați împuternicitorul, împuternicitul, obiectul, valabilitatea, locul, data și semnăturile.",
           "",
         ]),
       );

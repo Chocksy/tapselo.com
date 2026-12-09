@@ -73,6 +73,7 @@ const link = "font-semibold text-accent hover:underline";
   ctaBody="În Tapselo recepționezi marfa din fotografia facturii sau a avizului: NIR-ul și stocul se completează automat. Tapselo e gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
   related={[
     { href: "/unelte/generator-nir/", label: "Generator NIR (notă de recepție)" },
+    { href: "/unelte/model-imputernicire/", label: "Model împuternicire (persoană care ridică marfa)" },
     { href: "/unelte/fisa-de-magazie/", label: "Fișă de magazie" },
     { href: "/unelte/proces-verbal-predare-primire/", label: "Proces-verbal predare-primire" },
     { href: "/ghid/nir-nota-receptie", label: "Ghid NIR: nota de recepție și constatare de diferențe" },
@@ -179,6 +180,17 @@ const link = "font-semibold text-accent hover:underline";
         Ordinul nu stabilește un număr fix: „Circuitul documentelor financiar-contabile și numărul de exemplare al acestora se stabilesc prin
         proceduri proprii privind organizarea și conducerea contabilității, aprobate de administratorul entității” (art. 4 alin. (3) din
         <a href={SRC.ordin} class={link}>OMFP nr. 2.634/2015</a>). Printează atâtea exemplare câte prevede procedura firmei tale.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Delegat pe aviz vs împuternicire</h2>
+      <p>
+        Pe aviz treceți persoana care însoțește transportul sau ridică marfa în numele firmei. Dacă se deplasează o altă persoană (nu salariatul
+        în delegație de serviciu), unele furnizori sau curieri cer și o
+        <a href={internalPath("/unelte/model-imputernicire/")} class={link}>împuternicire simplă</a> separată — verificați la punctul de ridicare.
+        Pentru deplasarea salariatului în interes de serviciu, vedeți
+        <a href={internalPath("/unelte/ordin-de-deplasare/")} class={link}>ordinul de deplasare</a>.
       </p>
     </section>
 

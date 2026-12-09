@@ -25,7 +25,9 @@ articleLastmod.set('/unelte/verificare-firma-inactiva', '2026-11-30');
 articleLastmod.set('/unelte/verificare-tva-la-incasare', '2026-11-30');
 articleLastmod.set('/unelte/inventar-anual', '2026-12-02');
 articleLastmod.set('/unelte/ordin-de-deplasare', '2026-12-07');
+articleLastmod.set('/unelte/model-imputernicire', '2026-12-07');
 articleLastmod.set('/program-casa-de-marcat-magazin-alimentar', '2026-11-16');
+articleLastmod.set('/comparatie/smartbill-vs-oblio-casa-de-marcat', '2026-12-08');
 
 // https://astro.build/config
 export default defineConfig({

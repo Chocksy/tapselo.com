@@ -22,9 +22,12 @@ const text = (html: string) =>
 const pages = [
   { path: "dist/index.html", label: "homepage" },
   { path: "dist/comparatie/tapselo-vs-smartbill-pos/index.html", label: "vs-smartbill" },
+  { path: "dist/comparatie/smartbill-vs-oblio-casa-de-marcat/index.html", label: "vs-smartbill-oblio" },
   { path: "dist/comparatie/cel-mai-bun-program-casa-de-marcat/index.html", label: "best-of" },
   { path: "dist/comparatie/index.html", label: "comparatie-index" },
 ];
+
+const PRINTER_BRANDS = /Datecs|Daisy|Tremol|FP-700|FP700/i;
 
 test("no Daisy/Tremol „în curând” on comparison and homepage equipment copy", async () => {
   for (const { path, label } of pages) {
@@ -42,6 +45,12 @@ test("vs-SmartBill does not steer Daisy/Tremol owners to SmartBill as only FP-70
   assert.ok(!/aveți o casă de marcat Daisy/i.test(t), "old Daisy SmartBill steer bullet");
   assert.match(t, /driver în produs/i);
   assert.match(t, /validați modelul/i);
+});
+
+test("SmartBill vs Oblio page has no fiscal printer brand names", async () => {
+  const html = await readFile(join(process.cwd(), "dist/comparatie/smartbill-vs-oblio-casa-de-marcat/index.html"), "utf8");
+  const article = /<article[^>]*data-vs-comparatie[^>]*>([\s\S]*?)<\/article>/.exec(html)?.[1] ?? "";
+  assert.ok(!PRINTER_BRANDS.test(text(article)), "printer brand on smartbill-oblio page");
 });
 
 test("Tapselo comparatie matrix mentions Daisy/Tremol support", async () => {
