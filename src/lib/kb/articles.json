@@ -562,8 +562,8 @@
     {
       "slug": "export-saga",
       "title": "Cum exportați din Tapselo fișiere CSV pentru Saga",
-      "documentTitle": "Export pentru Saga: CSV articole și ieșiri | Tapselo",
-      "description": "Din Raport contabil descărcați CSV pentru Saga: nomenclator articole și ieșiri pe interval. Fișiere pentru import manual, fără legătură automată la Saga.",
+      "seoTitle": "Export pentru Saga: CSV articole și ieșiri | Tapselo",
+      "description": "Din Raport contabil descărcați CSV pentru Saga: articole vândabile și ieșiri pe interval. Fișiere pentru import manual, fără legătură în timp real la Saga.",
       "summaryBox": "Din admin, la Raport contabil, descărcați două fișiere CSV: nomenclatorul de articole și liniile de vânzare (ieșiri). Sunt fișiere pe care le importați în Saga și în care mapați coloanele; Tapselo nu se conectează direct la Saga.",
       "type": "howto",
       "published": "2026-12-09",
@@ -576,21 +576,19 @@
         "CSV"
       ],
       "cta": "default",
+      "showCta": false,
       "related": [
+        "export-p7b-anaf",
         "depunere-a4200",
         "casa-de-marcat-fara-internet"
       ],
       "sources": [
         {
-          "title": "Tapselo — panoul de administrare (Raport contabil)",
-          "url": "https://tapselo.com/admin/"
-        },
-        {
-          "title": "Saga C. — Articole (import TXT, CSV, XLS, XML sau DBF; câmp „Nepreluat”)",
+          "title": "Saga C. — Articole (import; mapare din câmpul „Nepreluat”)",
           "url": "https://manual.sagasoft.ro/sagac/topic-21-articole.html"
         },
         {
-          "title": "Saga C. — Ieșiri în lei (import XLS, CSV, TXT, DBF sau XLSX; câmp „Nepreluat”)",
+          "title": "Saga C. — Ieșiri în lei (import; mapare din câmpul „Nepreluat”)",
           "url": "https://manual.sagasoft.ro/sagac/topic-32-iesiri---lei.html"
         }
       ],
@@ -598,19 +596,23 @@
       "steps": [
         {
           "name": "Deschideți Raport contabil în admin",
-          "text": "Din panoul de administrare Tapselo, accesați **Raport contabil** (export pentru contabilitate)."
+          "text": "Din [panoul de administrare Tapselo](/admin/), accesați **Raport contabil**."
+        },
+        {
+          "name": "Alegeți perioada",
+          "text": "Folosiți selectorul de perioadă de pe ecran (interval de dată); prestabilit este de regulă **Luna trecută**, pe care îl puteți ajusta înainte de exportul de ieșiri."
         },
         {
           "name": "Alegeți formatul SAGA",
           "text": "La export, selectați formatul **SAGA** (există și variantă Conta, dacă contabilul o folosește)."
         },
         {
-          "name": "Descărcați Articole, apoi Ieșiri",
-          "text": "Descărcați mai întâi **Articole (nomenclator)**, apoi **Ieșiri (linii vânzări)** pentru același interval, **în aceeași sesiune**, ca codurile de produs din ieșiri să corespundă nomenclatorului."
+          "name": "Descărcați Articole și Iesiri / linii vanzari",
+          "text": "Descărcați **Articole (nomenclator)**, apoi **Iesiri / linii vanzari** pentru perioada aleasă. Codurile din ieșiri provin din **SKU**, **cod cântar** sau **cod de bare** al produsului."
         },
         {
           "name": "Importați în Saga și mapați coloanele",
-          "text": "În Saga C., importați fișierele CSV sau XLSX și asociați fiecare coloană din fișier cu câmpul Saga potrivit, din lista derulantă a câmpului **Nepreluat** (conform manualului Saga)."
+          "text": "În Saga C., **importați fișierele CSV** descărcate și asociați fiecare coloană cu câmpul Saga potrivit, din lista derulantă a câmpului **Nepreluat** (conform manualului Saga)."
         },
         {
           "name": "Testați pe o copie de firmă",
@@ -620,7 +622,7 @@
       "faq": [
         {
           "q": "Pot exporta din Tapselo pentru Saga?",
-          "a": "Da. Din admin, la Raport contabil, descărcați două fișiere CSV în format SAGA: **Articole (nomenclator)** și **Ieșiri (linii vânzări)** pe intervalul ales."
+          "a": "Da. Din admin, la Raport contabil, descărcați două fișiere **CSV** în format SAGA: **Articole (nomenclator)** și **Iesiri / linii vanzari** pe intervalul ales."
         },
         {
           "q": "Tapselo se conectează automat la Saga?",
@@ -631,7 +633,7 @@
           "a": "Da. După ce selectați fișierul în Saga, alegeți ce coloană din CSV corespunde fiecărui câmp Saga, din lista derulantă a câmpului **Nepreluat**, așa cum descrie manualul Saga C."
         }
       ],
-      "body": "Tapselo oferă **export pe fișier** pentru Saga: din admin, la **Raport contabil**, descărcați CSV-uri în format **SAGA** (și, separat, format Conta). Nu există transmitere automată sau legătură online între Tapselo și Saga; fluxul este descărcare → import manual → mapare coloane în Saga.\n\n## Ce conține fiecare fișier\n\n| Fișier | Ce este | Interval |\n| --- | --- | --- |\n| **Articole** | Nomenclatorul curent de produse din magazin (cod, denumire, prețuri, TVA, unitate de măsură etc.) | Snapshot la momentul exportului (fără interval de vânzări) |\n| **Ieșiri** | Câte o linie pentru fiecare linie de vânzare din bonuri **închise**, în perioada selectată | De la data de început până la data de sfârșit pe care o alegeți la export |\n\nDescărcați **ambele** fișiere când pregătiți o lună sau o perioadă: ieșirile fac referire la codurile de articol din nomenclator.\n\n## Formatul fișierelor\n\nFișierele exportate în format SAGA respectă, în Tapselo:\n\n- **Separator** de coloane: punct și virgulă (`;`)\n- **Zecimale**: virgulă (exemplu: `12,34`)\n- **Codificare**: UTF-8 cu BOM\n- **Linii**: CRLF (Windows)\n- Coloana **Pret unitar cu TVA** conține prețul de la raft **cu TVA inclus**, așa cum apare pentru client\n\nSaga C. acceptă import din fișiere **CSV**, **TXT** sau **XLSX**, cu mapare manuală a coloanelor din câmpul **Nepreluat** (consultați manualul Saga la surse).\n\n## Ce nu este inclus\n\n- **Garanție SGR** și alte suprataxe de ambalaj nu apar ca linii separate în exportul de ieșiri.\n- **Ieșirile** includ vânzările recente păstrate online în Tapselo (în practică, aproximativ ultimele **13 luni**); vânzările arhivate mai vechi nu intră în fișier.\n- **Nicio legătură automată** cu Saga: doar fișiere descărcate din browser.\n- **Nicio verificare** în această pagină a unui import complet în Saga la un client real; recomandăm testarea pe o firmă copie înainte de datele de producție.\n\n## Raport contabil în Tapselo\n\nÎn același ecran **Raport contabil** găsiți și alte exporturi utile contabilului (de exemplu reduceri pe zi și pe cotă TVA). Pentru Saga aveți nevoie de cele două CSV-uri SAGA: articole și ieșiri."
+      "body": "Tapselo oferă **export pe fișier** pentru Saga: din [panoul de administrare Tapselo](/admin/), la **Raport contabil**, descărcați **doar fișiere CSV** în format **SAGA** (există și format Conta, separat). Nu există transmitere în timp real între Tapselo și Saga; fluxul este descărcare → import manual → mapare coloane în Saga.\n\n## Ce conține fiecare fișier\n\n| Fișier | Ce este | Interval |\n| --- | --- | --- |\n| **Articole (nomenclator)** | Produsele marcate ca vândabile din magazin (cod din SKU, cod cântar sau cod de bare, denumire, prețuri, TVA, unitate de măsură etc.) | La momentul exportului (fără interval de vânzări) |\n| **Iesiri / linii vanzari** | Câte o linie pentru fiecare linie de vânzare din bonuri **închise**, în perioada aleasă | De la data de început până la data de sfârșit din selectorul de perioadă |\n\nDescărcați ambele butoane când trimiteți o lună sau o perioadă către contabil: liniile de ieșire folosesc codurile de produs din fișierul de articole.\n\n## Formatul fișierelor\n\nFișierele exportate în format SAGA respectă, în Tapselo:\n\n- **Separator** de coloane: punct și virgulă (`; `)\n- **Zecimale**: virgulă (exemplu: `12,34`)\n- **Codificare**: UTF-8 cu BOM\n- **Linii**: CRLF (Windows)\n- Coloana `Pret unitar cu TVA` este **prețul unitar efectiv încasat, cu TVA, după reducerea de pe linie** (cantitate × preț minus reducere pe linie, împărțit la cantitate)\n\nÎn Saga C., importul se face manual din ecranul **Articole**, respectiv **Ieșiri în lei**, folosind **CSV-ul** descărcat din Tapselo; manualul Saga descrie maparea din câmpul **Nepreluat** (în sursele de mai jos).\n\n## Ce nu este inclus\n\n- Liniile de **garanție SGR** nu sunt incluse deloc în exportul de ieșiri (nu se comasează în alte linii). Totalurile din **Iesiri / linii vanzari** pot fi **mai mici** decât sumele din raportul Z al casei de marcat.\n- **Ieșirile** acoperă vânzările recente păstrate online în Tapselo (în practică, aproximativ ultimele **13 luni**); vânzările arhivate mai vechi nu intră în fișier.\n- **Nicio legătură în timp real** cu Saga: doar fișiere descărcate din browser.\n- **Nicio verificare** în această pagină a unui import complet în Saga la un client real; recomandăm testarea pe o firmă copie înainte de datele de producție.\n\n## Raport contabil în Tapselo\n\nÎn același ecran **Raport contabil** găsiți și alte exporturi utile contabilului (de exemplu reduceri pe zi și pe cotă TVA). Pentru Saga aveți nevoie de cele două CSV-uri SAGA: **Articole (nomenclator)** și **Iesiri / linii vanzari**."
     }
   ]
 }

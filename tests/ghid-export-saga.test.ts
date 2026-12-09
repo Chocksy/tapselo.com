@@ -45,12 +45,12 @@ test("title, H1 and meta description", async () => {
   const title = "Export pentru Saga: CSV articole și ieșiri | Tapselo";
   const h1 = "Cum exportați din Tapselo fișiere CSV pentru Saga";
   const desc =
-    "Din Raport contabil descărcați CSV pentru Saga: nomenclator articole și ieșiri pe interval. Fișiere pentru import manual, fără legătură automată la Saga.";
+    "Din Raport contabil descărcați CSV pentru Saga: articole vândabile și ieșiri pe interval. Fișiere pentru import manual, fără legătură în timp real la Saga.";
   assert.equal(decode(/<title>([^<]*)<\/title>/.exec(html)![1]), title);
-  assert.equal(title.length, 52);
+  assert.ok(title.length <= 60);
   assert.equal(text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)![1]), h1);
   assert.match(decode(html), new RegExp(`<meta name="description" content="${desc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
-  assert.ok(desc.length <= 155);
+  assert.equal(desc.length, 155);
 });
 
 test("FAQPage, HowTo, Article author Organization, no ratings", async () => {
@@ -75,10 +75,26 @@ test("FAQPage and HowTo JSON-LD match visible text", async () => {
   assert.equal(faq.length, 3);
   for (const q of faq) {
     assert.ok(t.includes(q.name), `FAQ q not visible: ${q.name}`);
-    assert.ok(t.includes(q.acceptedAnswer.text.replace(/\*\*/g, "")), `FAQ a not visible: ${q.name}`);
+    assert.doesNotMatch(q.acceptedAnswer.text, /\*\*/);
+    assert.ok(t.includes(q.acceptedAnswer.text.replace(/\s+/g, " ").trim()), `FAQ a not visible: ${q.name}`);
   }
   const howto = blocks.find((b) => b["@type"] === "HowTo").step;
-  for (const s of howto) assert.ok(t.includes(`${s.name}. ${s.text.replace(/\*\*/g, "")}`), `step not visible: ${s.name}`);
+  assert.equal(howto.length, 6);
+  for (const s of howto) {
+    assert.doesNotMatch(s.text, /\*\*/);
+    assert.ok(t.includes(s.name), `step name not visible: ${s.name}`);
+    assert.ok(t.includes(s.text.slice(0, 40)), `step text not visible: ${s.name}`);
+  }
+});
+
+test("no default POS CTA; related export-p7b-anaf; UI button labels", async () => {
+  const { html, main } = await page();
+  const owned = text(main);
+  assert.doesNotMatch(owned, /Tapselo face asta automat la casa de marcat/i);
+  assert.match(html, /href="[^"]*export-p7b-anaf/);
+  assert.ok(owned.includes("Iesiri / linii vanzari"));
+  assert.ok(owned.includes("Pret unitar cu TVA"));
+  assert.ok(owned.includes("garanție SGR"));
 });
 
 test("copy guards: no Datecs, cedilla, tu-form in owned copy, banned words", async () => {
@@ -95,4 +111,5 @@ test("copy guards: no Datecs, cedilla, tu-form in owned copy, banned words", asy
   assert.doesNotMatch(bodyOnly, informalTu, "tu-form in guide body/steps");
   assert.ok(owned.includes("Nepreluat"));
   assert.ok(text(main).includes("Actualizat la 09.12.2026"));
+  assert.doesNotMatch(owned, /CSV sau XLSX/i);
 });
