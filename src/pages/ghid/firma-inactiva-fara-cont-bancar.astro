@@ -14,25 +14,62 @@ const path = "/ghid/firma-inactiva-fara-cont-bancar";
 const heading = "Poate fi declarată inactivă o firmă fără cont bancar?";
 const description =
   "Da — persoana juridică fără cont de plăți în România poate fi declarată inactivă (art. 92 CPF). Cele două situații și reactivarea, pe scurt.";
+const publishedOn = "2026-12-09";
 const updatedOn = "2026-12-09";
 
-const answerFirst =
+function alinPlain(text: string): string {
+  return text
+    .replaceAll("(1^2)", "(1²)")
+    .replaceAll("(7^1)", "(7¹)")
+    .replaceAll("(4^1)", "(4¹)")
+    .replaceAll("(5^1)", "(5¹)");
+}
+
+function alinSup(text: string): string {
+  return text
+    .replaceAll("(1^2)", "(1<sup>2</sup>)")
+    .replaceAll("(7^1)", "(7<sup>1</sup>)")
+    .replaceAll("(4^1)", "(4<sup>1</sup>)")
+    .replaceAll("(5^1)", "(5<sup>1</sup>)");
+}
+
+const text412 =
   "Da. Potrivit art. 92 alin. (1^2) din Codul de procedură fiscală, contribuabilul/plătitorul persoană juridică este declarat inactiv dacă nu are cont de plăți în România sau un cont deschis la o unitate a Trezoreriei Statului, ori dacă nu a depus situațiile financiare anuale în termen de 5 luni de la împlinirea termenului legal pentru depunerea acestora.";
 
-const faq: FaqItem[] = [
-  {
-    q: "Poate fi declarată inactivă o firmă fără cont bancar?",
-    a: answerFirst,
-  },
-  {
-    q: "Ce se întâmplă dacă nu depun situațiile financiare la timp?",
-    a: "Potrivit art. 92 alin. (1^2) lit. b) din Codul de procedură fiscală, contribuabilul/plătitorul persoană juridică este declarat inactiv dacă nu a depus situațiile financiare anuale în termen de 5 luni de la împlinirea termenului legal pentru depunerea acestora.",
-  },
-  {
-    q: "Cum redevine activă o firmă?",
-    a: "Potrivit art. 92 alin. (7^1) din Codul de procedură fiscală, contribuabilul/plătitorul declarat inactiv conform alin. (1^2) se reactivează dacă sunt îndeplinite condițiile prevăzute la alin. (5) și nu se mai află în situația pentru care a fost declarat inactiv, respectiv are cont de plăți în România sau un cont deschis la o unitate a Trezoreriei Statului ori și-a îndeplinit obligația de depunere a situațiilor financiare anuale și nu se află în nicio altă situație dintre cele prevăzute la alin. (1) lit. d)-g).",
-  },
+const text412LitA =
+  "Da. Potrivit art. 92 alin. (1^2) lit. a) din Codul de procedură fiscală, contribuabilul/plătitorul persoană juridică este declarat inactiv dacă nu are cont de plăți în România sau un cont deschis la o unitate a Trezoreriei Statului.";
+
+const text412LitB =
+  "Potrivit art. 92 alin. (1^2) lit. b) din Codul de procedură fiscală, contribuabilul/plătitorul persoană juridică este declarat inactiv dacă nu a depus situațiile financiare anuale în termen de 5 luni de la împlinirea termenului legal pentru depunerea acestora.";
+
+const textAlin5 =
+  "Contribuabilul/Plătitorul declarat inactiv conform alin. (1) lit. a), d) - g) se reactivează dacă sunt îndeplinite, cumulativ, următoarele condiții: a) își îndeplinește toate obligațiile declarative prevăzute de lege; b) nu înregistrează obligații fiscale restante.";
+
+const text71 =
+  "Contribuabilul/Plătitorul declarat inactiv conform alin. (1^2) se reactivează dacă sunt îndeplinite condițiile prevăzute la alin. (5) și nu se mai află în situația pentru care a fost declarat inactiv, respectiv are cont de plăți în România sau un cont deschis la o unitate a Trezoreriei Statului ori și-a îndeplinit obligația de depunere a situațiilor financiare anuale și nu se află în nicio altă situație dintre cele prevăzute la alin. (1) lit. d)-g).";
+
+const textAlin8 =
+  "Prin excepție de la prevederile alin. (5), (5^1), (6) și (7^1), contribuabilul/plătitorul pentru care s-a deschis procedura insolvenței în formă simplificată, contribuabilul/plătitorul care a intrat în faliment sau contribuabilul/plătitorul pentru care s-a pronunțat ori a fost adoptată o hotărâre de dizolvare se reactivează de organul fiscal central, la cererea acestora, după îndeplinirea obligațiilor declarative.";
+
+const textReactivationBody = `Potrivit art. 92 alin. (7^1) din Codul de procedură fiscală, ${text71} Potrivit art. 92 alin. (5) din Codul de procedură fiscală, ${textAlin5} Potrivit art. 92 alin. (8) din Codul de procedură fiscală, ${textAlin8}`;
+
+const textReactivationFaq = textReactivationBody;
+
+const text41 =
+  "Dacă un contribuabil/plătitor declarat inactiv nu se reactivează în termen de un an de la data la care a fost declarat în inactivitate, acesta se dizolvă potrivit actului normativ de înființare, cu excepția societăților reglementate de Legea societăților nr. 31/1990, republicată, cu modificările și completările ulterioare, care se dizolvă potrivit art. VIII din Legea nr. 239/2025 privind stabilirea unor măsuri de redresare și eficientizare a resurselor publice și pentru modificarea și completarea unor acte normative.";
+
+const text41Body = `Potrivit art. 92 alin. (4^1) din Codul de procedură fiscală, ${text41}`;
+
+const faqSource = [
+  { q: "Poate fi declarată inactivă o firmă fără cont bancar?", a: text412LitA },
+  { q: "Ce se întâmplă dacă nu depun situațiile financiare la timp?", a: text412LitB },
+  { q: "Cum redevine activă o firmă?", a: textReactivationFaq },
 ];
+
+const faq: FaqItem[] = faqSource.map((item) => ({
+  q: item.q,
+  a: alinPlain(item.a),
+}));
 
 const crumbs = [
   { name: "Acasă", path: "/" },
@@ -46,6 +83,7 @@ const jsonLd = [
     "@type": "Article",
     headline: heading,
     description,
+    datePublished: publishedOn,
     dateModified: updatedOn,
     inLanguage: "ro-RO",
     url: canonicalUrl(path),
@@ -73,6 +111,11 @@ const sources = [
       "Legea nr. 207/2015, text actualizat de ANAF, ultima actualizare: OUG 38/2026; textul nu reprezintă o republicare",
     url: "https://static.anaf.ro/static/10/Anaf/legislatie/Cod_Procedura_Fiscala_2023.htm",
   },
+  {
+    title:
+      "Legea nr. 239/2025 (MO nr. 1160 din 15.12.2025) — introduce art. 92 alin. (12) și (71) în CPF; declararea pentru alin. (12) de la 1 ianuarie 2026 (art. VII alin. (1))",
+    url: "https://static.anaf.ro/static/10/Anaf/legislatie/L_239_2025.pdf",
+  },
 ];
 ---
 
@@ -80,6 +123,7 @@ const sources = [
   title="Firmă inactivă fără cont bancar: ce spune legea | Tapselo"
   description={description}
   heading={heading}
+  publishedOn={publishedOn}
   updatedOn={updatedOn}
   sources={sources}
   sourcesVerifiedNote="accesat la 09.12.2026"
@@ -91,14 +135,18 @@ const sources = [
   contentWidth="reading"
 >
   <div class="rounded-xl border border-ticket bg-ticket-light p-5 text-sm leading-relaxed text-primary">
-    <p><strong>Răspuns:</strong> {answerFirst}</p>
+    <p>
+      <strong>Răspuns:</strong> <span set:html={alinSup(text412)} />
+    </p>
   </div>
 
   <section>
-    <h2 class="font-display text-3xl italic text-primary">Cele două situații din art. 92 alin. (1^2)</h2>
+    <h2 class="font-display text-3xl italic text-primary">
+      Cele două situații din art. 92 alin. (1<sup>2</sup>)
+    </h2>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      Potrivit art. 92 alin. (1^2) din Codul de procedură fiscală, persoana juridică este declarată inactivă dacă se află
-      în una dintre situațiile de mai jos (cu efectele din Codul fiscal privind inactivitatea):
+      Potrivit art. 92 alin. (1<sup>2</sup>) din Codul de procedură fiscală, persoana juridică este declarată inactivă dacă se
+      află în una dintre situațiile de mai jos (cu efectele din Codul fiscal privind inactivitatea):
     </p>
     <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
       <li>
@@ -110,17 +158,16 @@ const sources = [
         împlinirea termenului legal pentru depunerea acestora.
       </li>
     </ul>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      În textul legii, situația de la lit. a) folosește termenul <strong class="text-primary">cont de plăți</strong>; contul
+      trebuie să fie în România sau deschis la o unitate a Trezoreriei Statului (art. 92 alin. (1<sup>2</sup>) lit. a)).
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary" set:html={alinSup(text41Body)} />
   </section>
 
   <section>
     <h2 class="font-display text-3xl italic text-primary">Cum se reactivează o firmă inactivă</h2>
-    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      Potrivit art. 92 alin. (7^1) din Codul de procedură fiscală, contribuabilul/plătitorul declarat inactiv conform alin.
-      (1^2) se reactivează dacă sunt îndeplinite condițiile prevăzute la alin. (5) și nu se mai află în situația pentru care a
-      fost declarat inactiv — respectiv are cont de plăți în România sau un cont deschis la o unitate a Trezoreriei Statului,
-      ori și-a îndeplinit obligația de depunere a situațiilor financiare anuale — și nu se află în nicio altă situație dintre
-      cele prevăzute la alin. (1) lit. d)-g).
-    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary" set:html={alinSup(textReactivationBody)} />
   </section>
 
   <section>
@@ -128,7 +175,7 @@ const sources = [
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Pentru o verificare după cod fiscal, folosiți
       <a href={internalPath("/unelte/verificare-firma-inactiva/")} class="text-accent hover:text-accent-hover"
-        >verificarea firmă inactivă</a
+        >verificarea firmelor inactive în registrul ANAF</a
       >
       și, pentru registrul separat al TVA la încasare,
       <a href={internalPath("/unelte/verificare-tva-la-incasare/")} class="text-accent hover:text-accent-hover"
@@ -141,10 +188,10 @@ const sources = [
     <h2 class="font-display text-3xl italic text-primary">Întrebări frecvente</h2>
     <div class="mt-6 space-y-6">
       {
-        faq.map((item) => (
+        faqSource.map((item) => (
           <div class="rounded-xl border border-border-light p-5">
             <h3 class="text-lg font-semibold text-primary">{item.q}</h3>
-            <p class="mt-2 leading-relaxed text-text-secondary">{item.a}</p>
+            <p class="mt-2 leading-relaxed text-text-secondary" set:html={alinSup(item.a)} />
           </div>
         ))
       }

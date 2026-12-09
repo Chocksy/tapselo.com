@@ -15,11 +15,30 @@ const decode = (s: string) =>
     .replace(/&quot;/g, '"')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
-const text = (html: string) =>
-  decode(html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, ""))
+const text = (html: string) => {
+  let h = html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "");
+  h = h.replace(/<sup>2<\/sup>/gi, "²").replace(/<sup>1<\/sup>/gi, "¹");
+  return decode(h)
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .replace(/ ([.,:;?!])/g, "$1")
+    .trim();
+};
+
+/** Normalize legal alin. refs: HTML <sup> and JSON-LD Unicode superscripts → caret form. */
+const normLegal = (s: string) =>
+  s
+    .replace(/<sup>2<\/sup>/gi, "²")
+    .replace(/<sup>1<\/sup>/gi, "¹")
+    .replace(/\(1²\)/g, "(1²)")
+    .replace(/\(7¹\)/g, "(7¹)")
+    .replace(/\(4¹\)/g, "(4¹)")
+    .replace(/\(5¹\)/g, "(5¹)")
+    .replace(/\(1\^2\)/g, "(1²)")
+    .replace(/\(7\^1\)/g, "(7¹)")
+    .replace(/\(4\^1\)/g, "(4¹)")
+    .replace(/\(5\^1\)/g, "(5¹)")
+    .replace(/\s+/g, " ")
     .trim();
 
 function page() {
@@ -76,11 +95,13 @@ test("Article, FAQPage, BreadcrumbList JSON-LD", () => {
   assert.ok(types.includes("FAQPage"));
   assert.ok(types.includes("BreadcrumbList"));
   assert.ok(!types.some((t) => t === "Product" || blocks.find((b) => b.aggregateRating)));
+  const article = blocks.find((b) => b["@type"] === "Article");
+  assert.equal(article?.datePublished, "2026-12-09");
 });
 
 test("FAQPage JSON-LD matches visible FAQ", () => {
   const { blocks, main } = page();
-  const t = text(main);
+  const t = normLegal(text(main));
   const faq = blocks.find((b) => b["@type"] === "FAQPage")!.mainEntity as {
     name: string;
     acceptedAnswer: { text: string };
@@ -88,8 +109,17 @@ test("FAQPage JSON-LD matches visible FAQ", () => {
   assert.equal(faq.length, 3);
   for (const q of faq) {
     assert.ok(t.includes(q.name), `FAQ q not visible: ${q.name}`);
-    assert.ok(t.includes(q.acceptedAnswer.text), `FAQ a not visible: ${q.acceptedAnswer.text.slice(0, 50)}`);
+    assert.ok(
+      t.includes(normLegal(q.acceptedAnswer.text)),
+      `FAQ a not visible: ${q.acceptedAnswer.text.slice(0, 50)}`,
+    );
   }
+});
+
+test("visible legal alin. refs use superscript markup", () => {
+  const { html } = page();
+  assert.match(html, /alin\. \(1<sup>2<\/sup>\)/);
+  assert.match(html, /alin\. \(4<sup>1<\/sup>\)/);
 });
 
 test("sitemap și înregistrare în hub (taxe)", () => {
