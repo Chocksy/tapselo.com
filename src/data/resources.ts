@@ -67,6 +67,7 @@ export const guides: Resource[] = [
   g("taxe", "g", "SAF-T (D406) pentru firmele mici", "/ghid/saf-t-d406-firme-mici/", "saft"),
   g("taxe", "g", "Certificat de atestare fiscală", "/ghid/certificat-de-atestare-fiscala/", "anaf"),
   g("taxe", "g", "Declarare punct de lucru la ANAF", "/ghid/declarare-punct-de-lucru-anaf/", "sediu secundar 060 061", true),
+  g("taxe", "g", "Firmă inactivă fără cont bancar", "/ghid/firma-inactiva-fara-cont-bancar/", "inactiv art 92 cont plati"),
   g("taxe", "g", "Casă de marcat obligatorie", "/ghid/casa-de-marcat-obligatorie/", "amef targ craciun obligatorie", true),
   g("taxe", "a", "Cum depui declarația A4200", "/ghid/articole/depunere-a4200/"),
   g("taxe", "a", "DUKIntegrator: descărcare și instalare", "/ghid/articole/dukintegrator-descarcare-instalare/", "java download anaf"),
