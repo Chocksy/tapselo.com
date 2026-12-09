@@ -123,7 +123,18 @@ test("total cost section: heading, canon price, sourced table, tu-form, no devic
     assert.ok(!ct.includes(formal), `dumneavoastră form in cost section: ${formal}`);
   }
   assert.ok(/\b(plătești|cumperi)\b/i.test(ct), "cost section uses tu-form");
-  for (const banned of ["Custom", "BIG PLUS", "BIG+", "Tremol", "Datecs", "Daisy"]) {
+  const LEGACY_SMARTBILL_CAMPAIGN =
+    "SmartBill are și o campanie în care casa de marcat Daisy Compact S e oferită gratuit la abonarea la SmartBill POS, prin partenerul Zeus Services.";
+  const smartbillBlock = /<div id="smartbill-pos" class="bestof-vendor"[^>]*>([\s\S]*?)<\/div>\s*<div id=/.exec(article)?.[1] ?? "";
+  const smartbillVisible = text(smartbillBlock);
+  assert.ok(smartbillVisible.includes(LEGACY_SMARTBILL_CAMPAIGN), "legacy SmartBill campaign sentence from main");
+  assert.ok(
+    smartbillBlock.includes("campania casă de marcat gratis") && smartbillBlock.includes("accesat la 09.12.2026"),
+    "SmartBill campaign link with GM accesat date",
+  );
+  const zeusOccurrences = text(article).split("Zeus Services").length - 1;
+  assert.equal(zeusOccurrences, 1, "Zeus Services only in legacy SmartBill campaign sentence");
+  for (const banned of ["Custom", "BIG PLUS", "BIG+", "Tremol", "Datecs", "Daisy", "Zeus"]) {
     assert.ok(!ct.includes(banned), `device brand in cost section: ${banned}`);
   }
   const faq = blocks.find((b) => b["@type"] === "FAQPage").mainEntity;
