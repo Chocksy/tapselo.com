@@ -22,6 +22,33 @@ const card = "block rounded-xl border border-border-light p-5 transition-colors 
   campaign="ghid"
   breadcrumb={false}
 >
+  <section aria-labelledby="verificari-furnizori">
+    <h2 id="verificari-furnizori" class="font-display text-3xl italic text-primary">Verificări furnizori</h2>
+    <p class="mt-2 text-sm text-text-secondary">Unelte gratuite pentru CUI românesc și cod TVA intracomunitar (VIES).</p>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+      <li>
+        <a href={internalPath("/unelte/verificare-cui/")} class={card}>
+          <span class="font-semibold text-primary">Verificare CUI ANAF</span>
+        </a>
+      </li>
+      <li>
+        <a href={internalPath("/unelte/verificare-vies/")} class={card}>
+          <span class="font-semibold text-primary">Verificare VIES (UE)</span>
+        </a>
+      </li>
+      <li>
+        <a href={internalPath("/unelte/verificare-firma-inactiva/")} class={card}>
+          <span class="font-semibold text-primary">Firmă inactivă ANAF</span>
+        </a>
+      </li>
+      <li>
+        <a href={internalPath("/unelte/verificare-tva-la-incasare/")} class={card}>
+          <span class="font-semibold text-primary">TVA la încasare</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
   <section aria-labelledby="pe-teme">
     <h2 id="pe-teme" class="font-display text-3xl italic text-primary">Pe teme</h2>
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

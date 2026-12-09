@@ -25,6 +25,7 @@ export const tools: Resource[] = [
   ["Calculator TVA", "/unelte/calculator-tva/", "tva 21 11 cota"],
   ["Generator NIR (notă de recepție)", "/unelte/generator-nir/", "nota receptie"],
   ["Verificare CUI ANAF", "/unelte/verificare-cui/", "firma cif"],
+  ["Verificare VIES", "/unelte/verificare-vies/", "tva intracomunitar ue"],
   ["Verificare firmă inactivă", "/unelte/verificare-firma-inactiva/", "registru inactivi anaf"],
   ["Verificare TVA la încasare", "/unelte/verificare-tva-la-incasare/", "rtvai registru"],
   ["Registru de casă", "/unelte/registru-de-casa/", "numerar"],
