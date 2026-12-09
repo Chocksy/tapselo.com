@@ -124,7 +124,7 @@ test("total cost section: heading, canon price, sourced table, tu-form, no devic
   }
   assert.ok(/\b(plătești|cumperi)\b/i.test(ct), "cost section uses tu-form");
   const LEGACY_SMARTBILL_CAMPAIGN =
-    "SmartBill are și o campanie în care casa de marcat Daisy Compact S e oferită gratuit la abonarea la SmartBill POS, prin partenerul Zeus Services (campania casă de marcat gratis, accesat la 09.12.2026).";
+    "SmartBill are și o campanie în care casa de marcat Daisy Compact S e oferită gratuit la abonarea la SmartBill POS, prin partenerul Zeus Services (campania casă de marcat gratis, accesată la 09.12.2026).";
   const smartbillBlock = /<div id="smartbill-pos" class="bestof-vendor"[^>]*>([\s\S]*?)<\/div>\s*<div id=/.exec(article)?.[1] ?? "";
   const smartbillVisible = text(smartbillBlock)
     .replace(/ ,/g, ",")
@@ -132,8 +132,8 @@ test("total cost section: heading, canon price, sourced table, tu-form, no devic
     .replace(/\( /g, "(");
   assert.ok(smartbillVisible.includes(LEGACY_SMARTBILL_CAMPAIGN), "legacy SmartBill campaign sentence + GM link parenthetical");
   assert.ok(
-    smartbillBlock.includes("campania casă de marcat gratis") && smartbillBlock.includes("accesat la 09.12.2026"),
-    "SmartBill campaign link with GM accesat date",
+    smartbillBlock.includes("campania casă de marcat gratis") && smartbillBlock.includes("accesată la 09.12.2026"),
+    "SmartBill campaign link with accesată la PRICES_ACCESSED",
   );
   const zeusOccurrences = text(article).split("Zeus Services").length - 1;
   assert.equal(zeusOccurrences, 1, "Zeus Services only in legacy SmartBill campaign sentence");

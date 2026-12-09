@@ -111,7 +111,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Cât costă în total o casă de marcat cu program?",
-    a: `La Tapselo și Oblio plătești programul; casa de marcat (AMEF) o cumperi separat. Tapselo e ${TAPS_PRICE_CANON}, fără casă de marcat inclusă. Facturis vinde un pachet cu casă de marcat și 12 luni de program la 550 lei + TVA, pentru clienți noi (oferta Facturis, accesată la ${PRICES_ACCESSED}). SmartBill POS afișează 10,9 €/lună + TVA pentru program (prețurile de pe site-urile SmartBill, accesate la ${PRICES_ACCESSED}), iar Oblio 29 €/an (TVA nespecificat; pagina Cât costă Oblio, accesată la ${PRICES_ACCESSED}). La Oblio casa de marcat o cumperi separat. SmartBill are o campanie cu casă de marcat gratuită la abonarea la SmartBill POS.`,
+    a: `La Tapselo și Oblio plătești programul; casa de marcat (AMEF) o cumperi separat. Tapselo e ${TAPS_PRICE_CANON}, fără casă de marcat inclusă. Facturis vinde un pachet cu casă de marcat și 12 luni de program la 550 lei + TVA, pentru clienți noi (oferta Facturis, accesată la ${PRICES_ACCESSED}). SmartBill POS afișează 10,9 €/lună + TVA pentru program (prețurile de pe site-urile SmartBill, accesate la ${PRICES_ACCESSED}), iar Oblio 29 €/an (TVA nespecificat; pagina Cât costă Oblio, accesată la ${PRICES_ACCESSED}). SmartBill are o campanie cu casă de marcat gratuită la abonarea la SmartBill POS.`,
   },
   {
     q: "Ce diferență e între programul de casă de marcat și casa de marcat?",
@@ -242,18 +242,18 @@ const ext = { rel: "noopener", target: "_blank" };
                 </th>
                 <td class="cost-td-price">
                   {row.id === "oblio" ? (
-                    <>
-                      29&nbsp;€/an{" "}
+                    <span class="cost-oblio-price">
+                      <span class="cost-oblio-price-rate">29&nbsp;€/an</span>{" "}
                       <span class="cost-price-chunk">(TVA</span>{" "}
                       <span class="cost-price-chunk">nespecificat)</span>
-                    </>
+                    </span>
                   ) : row.id === "smartbill-pos" ? (
                     <>
-                      POS <span class="cost-price-chunk">10,9 €/lună</span> + TVA
+                      POS 10,9 €/<wbr />lună <span class="cost-price-chunk">+ TVA</span>
                     </>
                   ) : row.id === "tapselo" ? (
                     <>
-                      gratuit cât timp e în beta, apoi <span class="cost-price-chunk">79/129 lei/lună</span> + TVA
+                      gratuit cât timp e în beta, apoi 79/129<wbr /> lei/lună <span class="cost-price-chunk">+ TVA</span>
                     </>
                   ) : (
                     row.price
@@ -349,7 +349,7 @@ const ext = { rel: "noopener", target: "_blank" };
         <p>SmartBill POS e aplicația de vânzare a SmartBill, care scrie pe site că are „Peste 170.000 de clienti” (pentru toate produsele sale). Conform SmartBill, aplicația „Functioneaza pe PC cu Windows si pe dispozitive mobile cu Android” și poate fi folosită la casa fixă sau mobil, la masă ori la stand.</p>
         <p><strong>Fără internet:</strong> SmartBill scrie că POS-ul „functioneaza atat offline, cat si online”. Dacă e conectat la SmartBill Gestiune și rămâi fără net, poți emite în continuare bonuri, iar acestea se trimit automat în cloud când revine conexiunea.</p>
         <p><strong>Echipamente:</strong> pe pagina de prețuri scrie „Se leaga la casa de marcat si la cantar”, cu posibilitatea de a folosi sertarul de bani și „Integrare POS Bancar”. Configurarea caselor de marcat și a cântarului e descrisă în centrul de ajutor SmartBill POS.</p>
-        <p><strong>Preț (<a href={PRICE_PAGES.smartbill} {...ext}>pagina de prețuri SmartBill</a>, accesat la {PRICES_ACCESSED}):</strong> POS 10,9 €/lună + TVA. POS + Gestiune 27,22 €/lună + TVA, care adaugă NIR, gestiuni, inventar și integrare cu magazinul online. Un utilizator suplimentar costă 3,5 €/lună + TVA. Poți încerca 30 de zile. Firmele aflate în primul an de la înființare au 12 luni de SmartBill POS gratuit, dacă îl folosesc conectat la SmartBill Facturare sau Gestiune. SmartBill are și o campanie în care casa de marcat Daisy Compact S e oferită gratuit la abonarea la SmartBill POS, prin partenerul Zeus Services (<a href={PRICE_PAGES.smartbillCasaGratis} {...ext}>campania casă de marcat gratis</a>, accesat la 09.12.2026).</p>
+        <p><strong>Preț (<a href={PRICE_PAGES.smartbill} {...ext}>pagina de prețuri SmartBill</a>, accesat la {PRICES_ACCESSED}):</strong> POS 10,9 €/lună + TVA. POS + Gestiune 27,22 €/lună + TVA, care adaugă NIR, gestiuni, inventar și integrare cu magazinul online. Un utilizator suplimentar costă 3,5 €/lună + TVA. Poți încerca 30 de zile. Firmele aflate în primul an de la înființare au 12 luni de SmartBill POS gratuit, dacă îl folosesc conectat la SmartBill Facturare sau Gestiune. SmartBill are și o campanie în care casa de marcat Daisy Compact S e oferită gratuit la abonarea la SmartBill POS, prin partenerul Zeus Services (<a href={PRICE_PAGES.smartbillCasaGratis} {...ext}>campania casă de marcat gratis</a>, accesată la {PRICES_ACCESSED}).</p>
         <p><strong>Ecosistem:</strong> POS-ul se poate lega de SmartBill Gestiune (e-Factura, stocuri, oricâte stații), de magazine online și de SmartBill Conta.</p>
         <p class="bestof-fit"><strong>Potrivit pentru:</strong> magazine care vor să vândă de pe telefon sau tabletă Android, au POS bancar legat de program ori folosesc deja SmartBill Facturare sau Gestiune. Merită comparat cu atenție dacă ai nevoie de stocuri, pentru că acestea sunt în planul POS + Gestiune.</p>
       </div>
@@ -667,6 +667,7 @@ const ext = { rel: "noopener", target: "_blank" };
   .bestof-table--cost td.cost-td-price,
   .bestof-table--cost th[scope="row"] {
     overflow-wrap: break-word;
+    overflow-x: hidden;
   }
   .bestof-table--cost td:not(.cost-td-price) {
     overflow-wrap: anywhere;
@@ -686,6 +687,8 @@ const ext = { rel: "noopener", target: "_blank" };
     box-shadow: none;
   }
   .bestof-table--cost .cost-price-chunk { white-space: nowrap; }
+  .bestof-table--cost .cost-oblio-price-rate { display: block; }
+  .bestof-table--cost .cost-oblio-price .cost-price-chunk { display: block; }
   .bestof-faq { display: grid; gap: 0.75rem; }
   .bestof-faq details { border: 1px solid var(--color-border-light); border-radius: 0.75rem; padding: 1rem 1.125rem; background: var(--color-surface-white); }
   .bestof-faq summary { cursor: pointer; font-weight: 600; color: var(--color-primary); }
