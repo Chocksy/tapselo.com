@@ -27,6 +27,7 @@ export const KIND_TITLES: Record<string, string> = {
   food_conformity: "Declarație de conformitate produse alimentare",
   pv_anulare_bon: "Proces verbal anulare bon fiscal",
   pv_predare_primire: "Proces-verbal predare-primire",
+  ordin_de_deplasare: "Ordin de deplasare (delegație)",
   model_imputernicire: "Model împuternicire",
   inventar_anual_lista: "Listă de inventariere",
   inventar_anual_pv: "Proces-verbal inventariere",

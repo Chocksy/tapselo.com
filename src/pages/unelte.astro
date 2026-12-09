@@ -20,6 +20,7 @@ import {
   ScrollText,
   Thermometer,
   Truck,
+  MapPinned,
 } from "@lucide/astro";
 import GuideShell from "../components/GuideShell.astro";
 import { A4200_CHECKER_PATH } from "../lib/articles/schema.ts";
@@ -98,6 +99,14 @@ const tools = [
     action: "Deschide generatorul",
     description:
       "Model 14-4-4: plată sau încasare către casierie, sumă în litere automat, verso beneficiar la plăți. PDF A4/A5 în browser.",
+  },
+  {
+    href: internalPath("/unelte/ordin-de-deplasare"),
+    title: "Ordin de deplasare (delegație)",
+    icon: MapPinned,
+    action: "Deschide generatorul",
+    description:
+      "Model completabil pentru salariat: destinație, scop, perioadă, transport. PDF, Word și formulare goale — în browser.",
   },
   {
     href: internalPath("/unelte/proces-verbal-anulare-bon-fiscal"),

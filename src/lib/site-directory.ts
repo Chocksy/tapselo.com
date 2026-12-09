@@ -20,6 +20,7 @@ export const toolLinks: SiteLink[] = [
   { href: internalPath("/unelte/proces-verbal-anulare-bon-fiscal"), label: "Proces verbal anulare bon fiscal" },
   { href: internalPath("/unelte/proces-verbal-predare-primire"), label: "Proces-verbal predare-primire" },
   { href: internalPath("/unelte/inventar-anual"), label: "Inventar anual magazin" },
+  { href: internalPath("/unelte/ordin-de-deplasare"), label: "Ordin de deplasare (delegație)" },
   { href: internalPath("/unelte/model-imputernicire"), label: "Model împuternicire PF și PJ" },
   { href: internalPath("/unelte/generator-nir"), label: "Generator NIR (notă de recepție)" },
   { href: internalPath("/unelte/generator-aviz-de-insotire"), label: "Aviz de însoțire a mărfii" },

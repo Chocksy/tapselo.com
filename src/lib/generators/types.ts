@@ -292,6 +292,39 @@ export interface PvPredarePrimirePayload {
   show_values: boolean;
 }
 
+export type OrdinDeplasareScopPreset =
+  | "ridicare_marfa"
+  | "depunere_numerar"
+  | "curs"
+  | "intalnire_furnizor"
+  | "altul";
+
+/** Ordin de deplasare (delegație) — model practic, fără cod unic impus pentru toate cazurile. */
+export interface OrdinDeDeplasarePayload {
+  doc_number: string;
+  /** YYYY-MM-DD — data ordinului */
+  date: string;
+  company: string;
+  company_tax_id?: string;
+  employee_name: string;
+  employee_role: string;
+  destination_country?: string;
+  destination_city: string;
+  destination_detail?: string;
+  scop_preset: OrdinDeplasareScopPreset;
+  scop_detail?: string;
+  /** YYYY-MM-DD */
+  departure_date: string;
+  /** YYYY-MM-DD */
+  return_date: string;
+  transport: string;
+  /** Câmp liber opțional — fără calcul automat de sume. */
+  per_diem_note?: string;
+  observations?: string;
+  approver_name?: string;
+  approver_role?: string;
+}
+
 export interface InventarAnualLine {
   name: string;
   unit: string;
