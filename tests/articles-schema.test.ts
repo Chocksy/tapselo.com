@@ -12,9 +12,9 @@ import {
 
 const articlesJson = JSON.parse(readFileSync(join(process.cwd(), "src/lib/kb/articles.json"), "utf8"));
 
-test("articles.json validates and includes seven live articles", () => {
+test("articles.json validates and includes eight live articles", () => {
   const articles = parseArticlesFile(articlesJson);
-  assert.equal(articles.length, 7);
+  assert.equal(articles.length, 8);
   const slugs = articles.map((a) => a.slug).sort();
   assert.deepEqual(slugs, [
     "casa-de-marcat-fara-internet",
@@ -23,6 +23,7 @@ test("articles.json validates and includes seven live articles", () => {
     "dukintegrator-descarcare-instalare",
     "erori-dukintegrator",
     "export-p7b-anaf",
+    "export-saga",
     "raport-z-datecs-fp-70",
   ]);
 });

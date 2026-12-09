@@ -26,7 +26,7 @@ const card = "block rounded-xl border border-border-light p-4 transition-colors 
 ---
 
 <GuideShell
-  title={`${article.seoTitle ?? article.title} | Ghid Tapselo`}
+  title={article.documentTitle ?? `${article.seoTitle ?? article.title} | Ghid Tapselo`}
   description={article.description}
   heading={article.title}
   lead={article.description}

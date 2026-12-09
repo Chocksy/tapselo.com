@@ -27,6 +27,8 @@ export type SupportArticle = {
   title: string;
   /** Optional document &lt;title&gt; / og:title; H1 stays `title`. */
   seoTitle?: string;
+  /** When set, used as the full Layout title (no „| Ghid Tapselo” suffix). */
+  documentTitle?: string;
   description: string;
   /** “Pe scurt” callout (markdown), rendered above the article body. */
   summaryBox?: string;
@@ -148,6 +150,7 @@ function validateArticle(raw: unknown, index: number): SupportArticle {
   }
 
   const seoTitle = o.seoTitle === undefined ? undefined : isNonEmptyString(o.seoTitle, `${field}.seoTitle`);
+  const documentTitle = o.documentTitle === undefined ? undefined : isNonEmptyString(o.documentTitle, `${field}.documentTitle`);
   const summaryBox = o.summaryBox === undefined ? undefined : isNonEmptyString(o.summaryBox, `${field}.summaryBox`);
 
   let sourcesVerifiedNote: string | undefined;
@@ -159,6 +162,7 @@ function validateArticle(raw: unknown, index: number): SupportArticle {
     slug,
     title: isNonEmptyString(o.title, `${field}.title`),
     ...(seoTitle !== undefined ? { seoTitle } : {}),
+    ...(documentTitle !== undefined ? { documentTitle } : {}),
     description: isNonEmptyString(o.description, `${field}.description`),
     ...(summaryBox !== undefined ? { summaryBox } : {}),
     type: type as ArticleType,

@@ -11,7 +11,10 @@ import AdminModules from "../components/admin/AdminModules.astro";
 import AdminCard from "../components/admin/AdminCard.astro";
 import AdminProof from "../components/admin/AdminProof.astro";
 import AdminCta from "../components/admin/AdminCta.astro";
+import { internalPath } from "../lib/internal-url.ts";
 import { breadcrumbJsonLd, faqPageJsonLd, webApplicationJsonLd, type FaqItem } from "../lib/unelte/jsonld.ts";
+
+const SAGA_EXPORT_GUIDE = internalPath("/ghid/articole/export-saga");
 import "../components/admin/product-page.css";
 
 const PATH = "/admin/";
@@ -21,7 +24,11 @@ const DESC =
 
 const faq: FaqItem[] = [
   { q: "Trebuie să instalez ceva pentru admin?", a: "Nu. Adminul se deschide în browser, pe orice calculator. Pe telefon îl folosești în aplicația Tapselo, cu același cont și aceleași date." },
-  { q: "Cum ajung datele la contabil?", a: "Din Raport contabil exporți CSV pentru SAGA sau Conta: nomenclatorul de articole și liniile de vânzare pe interval. Ai și raportul de reduceri pe zi și pe cota TVA." },
+  {
+    q: "Cum ajung datele la contabil?",
+    a: "Din Raport contabil exporți CSV pentru export SAGA sau Conta ( Cum exportați pentru Saga ): nomenclatorul de articole și liniile de vânzare pe interval. Ai și raportul de reduceri pe zi și pe cota TVA.",
+    aHtml: `Din Raport contabil exporți CSV pentru export SAGA sau Conta (<a href="${SAGA_EXPORT_GUIDE}">Cum exportați pentru Saga</a>): nomenclatorul de articole și liniile de vânzare pe interval. Ai și raportul de reduceri pe zi și pe cota TVA.`,
+  },
   { q: "Pot importa produsele pe care le am deja?", a: "Da. Încarci un export CSV sau Excel din SmartBill, Saga, Oblio, Facturis, MicroERP sau șablonul Tapselo." },
   { q: "Ce văd angajații?", a: "Îi inviți din Membri. Casierii lucrează doar la casă. Cine face recepția vede Produse și Recepție, nu rapoartele." },
   { q: "Ce se întâmplă cu adminul când casa nu are internet?", a: "Casa vinde mai departe și tipărește bonul. Vânzările ajung în admin când revine netul, iar în Dispozitive vezi fiecare casă și starea ei." },
