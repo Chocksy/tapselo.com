@@ -47,7 +47,7 @@ test("visible FAQ text equals FAQPage JSON-LD", async () => {
   const { blocks, article } = await page();
   const faq = blocks.find((b) => b["@type"] === "FAQPage").mainEntity;
   const visible = [...article.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => [text(m[1]), text(m[2])]);
-  assert.equal(visible.length, 7);
+  assert.equal(visible.length, 8);
   assert.deepEqual(
     visible,
     faq.map((q: { name: string; acceptedAnswer: { text: string } }) => [q.name, q.acceptedAnswer.text]),
@@ -83,7 +83,7 @@ test("no placeholders, author and dates filled, competitor prices sourced", asyn
   assert.doesNotMatch(html, /data-todo|TODO|\{DATA_|\[TODO/);
   const a = blocks.find((b) => b["@type"] === "Article");
   assert.equal(a.datePublished, "2026-10-20");
-  assert.equal(a.dateModified, "2026-10-26");
+  assert.equal(a.dateModified, "2026-12-09");
   assert.equal(a.author.name, "Razvan Ciocanel");
   assert.equal(a.author.jobTitle, "Fondator Tapselo");
   assert.deepEqual(a.author.sameAs, ["https://www.linkedin.com/in/chocksy/"]);
@@ -94,7 +94,35 @@ test("no placeholders, author and dates filled, competitor prices sourced", asyn
   for (const u of ["https://www.smartbill.ro/preturi/vanzare-cu-casa-marcat", "https://www.oblio.eu/cat-costa", "https://noxta.ro/pricing"]) {
     assert.ok(article.includes(`href="${u}"`), `missing price source ${u}`);
   }
-  assert.ok(t.includes("accesat la 20.10.2026"));
+  assert.ok(t.includes("accesat la 09.12.2026"));
+});
+
+test("total cost section: H2, canon price, sourced table, no device brands in new block", async () => {
+  const { html, blocks, article } = await page();
+  const costBlock =
+    /<section id="cost-total-casa-marcat-program"[^>]*>([\s\S]*?)<\/section>/.exec(article)?.[1] ?? "";
+  assert.ok(costBlock.length > 0, "missing cost-total section");
+  assert.ok(costBlock.includes("Cât costă în total: casă de marcat + program?"));
+  const ct = text(costBlock);
+  const canon = "gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA";
+  assert.ok(ct.includes(canon), "canon Tapselo price in cost section");
+  assert.ok(!/(?<![\d/])gratuit(?!\s+cât\s+timp)/i.test(ct), "bare gratuit for Tapselo in cost section");
+  assert.ok(!/[şţŞŢ]/.test(ct), "cedilla in cost section");
+  assert.ok(!/\b(ai|poți|poți|tău|ta|tale|vrei)\b/i.test(ct), "tu-form in cost section");
+  for (const banned of ["Custom", "BIG PLUS", "BIG+", "Tremol", "Datecs", "Daisy"]) {
+    assert.ok(!ct.includes(banned), `device brand in cost section: ${banned}`);
+  }
+  const accessedCells = [...costBlock.matchAll(/<td[^>]*>09\.12\.2026<\/td>/g)];
+  assert.equal(accessedCells.length, 4, "each cost table row must have Accesat date");
+  const faq = blocks.find((b) => b["@type"] === "FAQPage").mainEntity;
+  const totalFaq = faq.find((q: { name: string }) => q.name === "Cât costă în total o casă de marcat cu program?");
+  assert.ok(totalFaq, "FAQ JSON-LD entry for total cost");
+  const visibleTotal = [...article.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].find(
+    (m) => text(m[1]) === "Cât costă în total o casă de marcat cu program?",
+  );
+  assert.ok(visibleTotal, "visible FAQ for total cost");
+  assert.equal(text(visibleTotal[2]), totalFaq.acceptedAnswer.text);
+  assert.match(html, /Actualizat:.*09\.12\.2026/);
 });
 
 test("links to program casă de marcat pe calculator guide", async () => {
@@ -133,6 +161,6 @@ test("article DOM: every section and CTA is a direct child (no stray <small> wra
   assert.ok(kids.every((t) => ["section", "aside", "div", "p"].includes(t)), kids.join(","));
   assert.equal(kids.filter((t) => t === "aside").length, 2);
   const h2s = article.querySelectorAll("h2.kb-h2");
-  assert.ok(h2s.length >= 8);
+  assert.ok(h2s.length >= 9);
   for (const h of h2s) assert.equal(h.parentNode.parentNode, article, `${h.text} is not inside a direct child section`);
 });

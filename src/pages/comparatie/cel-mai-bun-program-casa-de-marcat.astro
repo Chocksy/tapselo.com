@@ -17,6 +17,7 @@ import {
 import {
   TAPS_FISCAL_INSTALL_SUPPORT,
   TAPS_FISCAL_PRINTERS_TABLE,
+  TAPS_PRICE_CANON,
 } from "../../data/tapselo-product-copy.ts";
 
 const PATH = "/comparatie/cel-mai-bun-program-casa-de-marcat/";
@@ -28,7 +29,7 @@ const DESCRIPTION =
 
 /** UPDATED only changes with the content. */
 const PUBLISHED = "2026-10-20";
-const UPDATED = "2026-10-26";
+const UPDATED = "2026-12-09";
 const VERIFIED = "2026-10-18";
 
 const AUTHOR = AUTHORS["razvan-ciocanel"];
@@ -37,12 +38,48 @@ const SITE_ORIGIN = new URL(PAGE_URL).origin;
 const OG_IMAGE = `${SITE_ORIGIN}/og/cel-mai-bun-program-casa-de-marcat.png`;
 
 /** Competitor prices: only from the official pricing pages, re-read on PRICES_ACCESSED. */
-const PRICES_ACCESSED = "20.10.2026";
+const PRICES_ACCESSED = "09.12.2026";
 const PRICE_PAGES = {
   smartbill: "https://www.smartbill.ro/preturi/vanzare-cu-casa-marcat",
   oblio: "https://www.oblio.eu/cat-costa",
+  oblioPretOnest: "https://www.oblio.eu/pret-onest",
   noxta: "https://noxta.ro/pricing",
+  facturisPachet:
+    "https://facturis-online.ro/casa-de-marcat/oferta-casa-de-marcat-custom-big-plus-facturis-online-12-luni-la-doar-550-lei-tva.html",
+  tapselo: "https://tapselo.com/",
 };
+
+/** Total-cost snapshot: official pricing pages, re-read on PRICES_ACCESSED. */
+const COST_TOTAL_ROWS = [
+  {
+    id: "tapselo",
+    label: "Tapselo",
+    receive: "Program de casă de marcat (fără casă de marcat în preț)",
+    price: TAPS_PRICE_CANON,
+    source: { href: PRICE_PAGES.tapselo, label: "tapselo.com" },
+  },
+  {
+    id: "facturis",
+    label: "Facturis pachet",
+    receive: "Casă de marcat + 12 luni program (clienți noi Facturis)",
+    price: "550 lei + TVA pachetul complet · 665,50 lei cu TVA",
+    source: { href: PRICE_PAGES.facturisPachet, label: "Facturis" },
+  },
+  {
+    id: "smartbill-pos",
+    label: "SmartBill POS",
+    receive: "Program POS (fără casă de marcat în preț)",
+    price: "POS 10,9 €/lună + TVA",
+    source: { href: PRICE_PAGES.smartbill, label: "SmartBill" },
+  },
+  {
+    id: "oblio",
+    label: "Oblio",
+    receive: "Program cu stocuri și bon fiscal (fără casă de marcat în preț)",
+    price: "Nelimitat € 29 / an",
+    source: { href: PRICE_PAGES.oblioPretOnest, label: "Preț onest Oblio" },
+  },
+] as const;
 
 const DEMO = "https://app.tapselo.com/?demo=1";
 const APP = "https://app.tapselo.com";
@@ -69,6 +106,10 @@ const faq: FaqItem[] = [
   {
     q: "Cât costă un program de casă de marcat?",
     a: "Prețurile publice pornesc de la 0 RON la Noxta (plan Free, 30 de plăți pe zi) și 29 €/an la Oblio, iar SmartBill POS costă 10,9 €/lună + TVA. Tapselo e gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA. FreyaPOS, Conexa și Selectsoft au preț la cerere.",
+  },
+  {
+    q: "Cât costă în total o casă de marcat cu program?",
+    a: `Casa de marcat o cumpărați separat, de la un distribuitor autorizat, iar programul se plătește în plus. Tapselo este ${TAPS_PRICE_CANON}, fără casă de marcat inclusă. Facturis vinde un pachet cu casă de marcat și 12 luni de program la 550 lei + TVA, pentru clienți noi (verificat la ${PRICES_ACCESSED}). SmartBill POS afișează 10,9 €/lună + TVA doar pentru program, iar Oblio „Nelimitat € 29 / an” pe pagina de preț (accesat la ${PRICES_ACCESSED}); în ambele cazuri casa de marcat rămâne separată.`,
   },
   {
     q: "Ce diferență e între programul de casă de marcat și casa de marcat?",
@@ -172,6 +213,45 @@ const ext = { rel: "noopener", target: "_blank" };
         <li><strong>Pornește de la casa de marcat pe care o ai deja.</strong> Tapselo are test E2E pe Datecs FP-700 și driver pentru Daisy și Tremol (validare la instalare). SmartBill POS, Oblio, Noxta și Conexa menționează mai multe mărci, așa că verifică modelul tău pe lista fiecăruia.</li>
         <li><strong>Programul nu te scapă de obligațiile casei de marcat.</strong> Conectarea casei de marcat la ANAF e obligația ta, oricare ar fi programul (OUG 28/1999, art. 3¹ alin. (4)). Programul doar trimite vânzarea către casă.</li>
       </ul>
+    </section>
+
+    <section id="cost-total-casa-marcat-program">
+      <h2 class="kb-h2">Cât costă în total: casă de marcat + program?</h2>
+      <p>
+        Casa de marcat o cumpărați separat, de la un distribuitor autorizat, iar programul se plătește în plus. Tapselo este {TAPS_PRICE_CANON}. Facturis vinde un pachet cu casă de marcat și 12 luni de program la 550 lei + TVA, pentru clienți noi (verificat la {PRICES_ACCESSED}).
+      </p>
+      <p>
+        La Tapselo, SmartBill POS și Oblio plătiți în primul rând programul; casa de marcat o achiziționați separat. Pachetul Facturis include și casa de marcat, alături de cele 12 luni de program.
+      </p>
+      <p class="table-hint" aria-hidden="true">Prețurile concurenților sunt cele afișate pe site-urile lor la data accesării.</p>
+      <div class="table-scroll">
+        <table class="kb-table bestof-table bestof-table--fit">
+          <caption>Cost total orientativ: program cu sau fără casă de marcat, surse oficiale verificate la {PRICES_ACCESSED}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ce primiți</th>
+              <th scope="col">Preț</th>
+              <th scope="col">Sursă</th>
+              <th scope="col">Accesat</th>
+            </tr>
+          </thead>
+          <tbody>
+            {COST_TOTAL_ROWS.map((row) => (
+              <tr class:list={{ "is-tapselo": row.id === "tapselo" }}>
+                <th scope="row">
+                  {row.label}
+                  <span class="bestof-note">{row.receive}</span>
+                </th>
+                <td>{row.price}</td>
+                <td>
+                  <a href={row.source.href} {...ext}>{row.source.label}</a>
+                </td>
+                <td>{PRICES_ACCESSED}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <p>
