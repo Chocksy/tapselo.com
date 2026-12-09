@@ -97,31 +97,48 @@ test("no placeholders, author and dates filled, competitor prices sourced", asyn
   assert.ok(t.includes("accesat la 09.12.2026"));
 });
 
-test("total cost section: H2, canon price, sourced table, no device brands in new block", async () => {
+// Intentionally tu-form (matches verbatim legacy copy on this page); other comparatie pages use dumneavoastră.
+test("total cost section: heading, canon price, sourced table, tu-form, no device brands", async () => {
   const { html, blocks, article } = await page();
   const costBlock =
     /<section id="cost-total-casa-marcat-program"[^>]*>([\s\S]*?)<\/section>/.exec(article)?.[1] ?? "";
   assert.ok(costBlock.length > 0, "missing cost-total section");
-  assert.ok(costBlock.includes("Cât costă în total: casă de marcat + program?"));
+  assert.ok(costBlock.includes("Ce plătești pentru program și casa de marcat"));
+  assert.ok(!costBlock.includes("Accesat"), "Accesat column removed from cost table");
+  assert.ok(costBlock.includes("accesate la 09.12.2026"), "caption carries access date");
+  assert.ok(
+    costBlock.includes('href="https://tapselo.com/"') && !costBlock.includes('href="https://tapselo.com/" rel="noopener"'),
+    "Tapselo source link must not open in new tab",
+  );
+  assert.ok(costBlock.includes("case-marcat-gratis"), "SmartBill campaign source link");
   const ct = text(costBlock);
   const canon = "gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA";
   assert.ok(ct.includes(canon), "canon Tapselo price in cost section");
-  assert.ok(!/(?<![\d/])gratuit(?!\s+cât\s+timp)/i.test(ct), "bare gratuit for Tapselo in cost section");
+  assert.ok(
+    !/(?<![\d/])gratuit(?!ă)(?!\s+cât\s+timp)/i.test(ct),
+    "bare gratuit for Tapselo in cost section (gratuită in SmartBill campaign is ok)",
+  );
   assert.ok(!/[şţŞŢ]/.test(ct), "cedilla in cost section");
-  assert.ok(!/\b(ai|poți|poți|tău|ta|tale|vrei)\b/i.test(ct), "tu-form in cost section");
+  for (const formal of ["plătiți", "cumpărați", "achiziționați", "primiți"]) {
+    assert.ok(!ct.includes(formal), `dumneavoastră form in cost section: ${formal}`);
+  }
+  assert.ok(/\b(plătești|cumperi)\b/i.test(ct), "cost section uses tu-form");
   for (const banned of ["Custom", "BIG PLUS", "BIG+", "Tremol", "Datecs", "Daisy"]) {
     assert.ok(!ct.includes(banned), `device brand in cost section: ${banned}`);
   }
-  const accessedCells = [...costBlock.matchAll(/<td[^>]*>09\.12\.2026<\/td>/g)];
-  assert.equal(accessedCells.length, 4, "each cost table row must have Accesat date");
   const faq = blocks.find((b) => b["@type"] === "FAQPage").mainEntity;
   const totalFaq = faq.find((q: { name: string }) => q.name === "Cât costă în total o casă de marcat cu program?");
   assert.ok(totalFaq, "FAQ JSON-LD entry for total cost");
+  const faqText = totalFaq.acceptedAnswer.text;
+  for (const formal of ["plătiți", "cumpărați", "achiziționați"]) {
+    assert.ok(!faqText.includes(formal), `dumneavoastră in total-cost FAQ: ${formal}`);
+  }
+  assert.ok(!/Daisy|Datecs|Tremol|Custom/i.test(faqText), "device brand in total-cost FAQ");
   const visibleTotal = [...article.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].find(
     (m) => text(m[1]) === "Cât costă în total o casă de marcat cu program?",
   );
   assert.ok(visibleTotal, "visible FAQ for total cost");
-  assert.equal(text(visibleTotal[2]), totalFaq.acceptedAnswer.text);
+  assert.equal(text(visibleTotal[2]), faqText);
   assert.match(html, /Actualizat:.*09\.12\.2026/);
 });
 
