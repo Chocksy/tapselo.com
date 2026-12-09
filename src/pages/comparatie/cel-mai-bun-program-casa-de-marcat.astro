@@ -217,14 +217,14 @@ const ext = { rel: "noopener", target: "_blank" };
       </ul>
     </section>
 
-    <section id="cost-total-casa-marcat-program">
+    <section id="cost-total-casa-marcat-program" class="cost-total-section">
       <h2 class="kb-h2">Ce plătești pentru program și casa de marcat</h2>
-      <p>
+      <p class="cost-total-intro">
         La Tapselo și Oblio plătești programul; casa de marcat (AMEF) o cumperi separat. Tapselo e {TAPS_PRICE_CANON}. Facturis vinde un pachet cu casă de marcat și 12 luni de program la 550 lei + TVA, pentru clienți noi (oferta Facturis, accesată la {PRICES_ACCESSED}). SmartBill are o campanie în care plătește casa de marcat la abonarea la SmartBill POS.
       </p>
       <p class="table-hint">Prețurile concurenților sunt cele afișate pe site-urile lor la data accesării.</p>
       <div class="table-scroll table-scroll--cost">
-        <table class="kb-table bestof-table bestof-table--cost">
+        <table class="kb-table bestof-table bestof-table--cost cost-table-stack">
           <caption>Ce plătești pentru program și casa de marcat: prețuri de pe site-urile producătorilor, accesate la {PRICES_ACCESSED}</caption>
           <thead>
             <tr>
@@ -240,7 +240,7 @@ const ext = { rel: "noopener", target: "_blank" };
                   {row.label}
                   <span class="bestof-note">{row.receive}</span>
                 </th>
-                <td class="cost-td-price">
+                <td class="cost-td-price" data-label="Preț">
                   {row.id === "oblio" ? (
                     <span class="cost-oblio-price">
                       <span class="cost-oblio-price-rate">29&nbsp;€/an</span>{" "}
@@ -259,7 +259,7 @@ const ext = { rel: "noopener", target: "_blank" };
                     row.price
                   )}
                 </td>
-                <td>
+                <td data-label="Sursă">
                   {row.id === "tapselo" ? (
                     <a href={row.source.href}>{row.source.label}</a>
                   ) : row.id === "smartbill-pos" && "campaign" in row && row.campaign ? (
@@ -665,12 +665,14 @@ const ext = { rel: "noopener", target: "_blank" };
     vertical-align: top;
   }
   .bestof-table--cost td.cost-td-price,
-  .bestof-table--cost th[scope="row"] {
+  .bestof-table--cost th[scope="row"],
+  .bestof-table--cost td[data-label="Sursă"] {
     overflow-wrap: break-word;
-    overflow-x: hidden;
+    word-break: normal;
   }
-  .bestof-table--cost td:not(.cost-td-price) {
-    overflow-wrap: anywhere;
+  .cost-total-section .cost-total-intro {
+    overflow: visible;
+    max-width: 100%;
   }
   .bestof-table--cost th[scope="col"]:nth-child(1),
   .bestof-table--cost th[scope="row"] { width: 34%; }
@@ -687,8 +689,56 @@ const ext = { rel: "noopener", target: "_blank" };
     box-shadow: none;
   }
   .bestof-table--cost .cost-price-chunk { white-space: nowrap; }
-  .bestof-table--cost .cost-oblio-price-rate { display: block; }
-  .bestof-table--cost .cost-oblio-price .cost-price-chunk { display: block; }
+  /* Stacked cards (same data-label pattern as ToolShell .ut-stack). */
+  @media (max-width: 360px) {
+    .bestof-table--cost.cost-table-stack thead {
+      display: none;
+    }
+    .bestof-table--cost.cost-table-stack,
+    .bestof-table--cost.cost-table-stack tbody,
+    .bestof-table--cost.cost-table-stack tr,
+    .bestof-table--cost.cost-table-stack th,
+    .bestof-table--cost.cost-table-stack td {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .bestof-table--cost.cost-table-stack caption {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    .bestof-table--cost.cost-table-stack tr {
+      padding: 0.875rem 0.75rem;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .bestof-table--cost.cost-table-stack tr:last-child {
+      border-bottom: 0;
+    }
+    .bestof-table--cost.cost-table-stack th[scope="row"] {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      padding: 0;
+    }
+    .bestof-table--cost.cost-table-stack td {
+      padding: 0.65rem 0 0;
+      min-width: 0;
+    }
+    .bestof-table--cost.cost-table-stack td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 0.2rem;
+    }
+    .bestof-table--cost.cost-table-stack .cost-oblio-price-rate,
+    .bestof-table--cost.cost-table-stack .cost-oblio-price .cost-price-chunk {
+      display: inline;
+    }
+    .table-scroll--cost {
+      overflow-x: visible;
+    }
+  }
   .bestof-faq { display: grid; gap: 0.75rem; }
   .bestof-faq details { border: 1px solid var(--color-border-light); border-radius: 0.75rem; padding: 1rem 1.125rem; background: var(--color-surface-white); }
   .bestof-faq summary { cursor: pointer; font-weight: 600; color: var(--color-primary); }
