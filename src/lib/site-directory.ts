@@ -20,6 +20,7 @@ export const toolLinks: SiteLink[] = [
   { href: internalPath("/unelte/proces-verbal-anulare-bon-fiscal"), label: "Proces verbal anulare bon fiscal" },
   { href: internalPath("/unelte/proces-verbal-predare-primire"), label: "Proces-verbal predare-primire" },
   { href: internalPath("/unelte/inventar-anual"), label: "Inventar anual magazin" },
+  { href: internalPath("/unelte/model-imputernicire"), label: "Model împuternicire PF și PJ" },
   { href: internalPath("/unelte/generator-nir"), label: "Generator NIR (notă de recepție)" },
   { href: internalPath("/unelte/generator-aviz-de-insotire"), label: "Aviz de însoțire a mărfii" },
   { href: internalPath("/unelte/declaratie-de-conformitate-produse-alimentare"), label: "Declarație conformitate alimente" },
@@ -41,6 +42,7 @@ export const guideHubLinks: SiteLink[] = [
   { href: internalPath("/comparatie"), label: "Comparație POS" },
   { href: internalPath("/comparatie/cel-mai-bun-program-casa-de-marcat"), label: "Cel mai bun program de casă de marcat" },
   { href: internalPath("/comparatie/tapselo-vs-smartbill-pos"), label: "Tapselo vs SmartBill POS" },
+  { href: internalPath("/comparatie/smartbill-vs-oblio-casa-de-marcat"), label: "SmartBill POS vs Oblio" },
 ];
 
 export const ruleGuideLinks: SiteLink[] = [

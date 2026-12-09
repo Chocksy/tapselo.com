@@ -4,6 +4,7 @@ import { renderCashOrder } from "../generators/cash-order.ts";
 import { renderNir } from "../generators/nir.ts";
 import { renderPvAnulareBon } from "../generators/pv-anulare-bon.ts";
 import { renderInventarAnualLista, renderInventarAnualPv } from "../generators/inventar-anual.ts";
+import { renderModelImputernicire } from "../generators/model-imputernicire.ts";
 import { renderPvPredarePrimire } from "../generators/pv-predare-primire.ts";
 import { renderPurchaseSlip } from "../generators/purchase-slip.ts";
 import { renderWarehouseCard } from "../generators/warehouse-card.ts";
@@ -21,6 +22,7 @@ import type {
   InventarAnualListaPayload,
   InventarAnualPvPayload,
   PvPredarePrimirePayload,
+  ModelImputernicirePayload,
   WarehouseCardPayload,
   FoodConformityPayload,
 } from "../generators/types.ts";
@@ -163,4 +165,12 @@ export function inventarAnualPvHtml(payload: InventarAnualPvPayload, blank = fal
 
 export function downloadInventarAnualPvPdfViaPrint(payload: InventarAnualPvPayload): boolean {
   return openPrintHtml(inventarAnualPvHtml(payload));
+}
+
+export function modelImputernicireHtml(payload: ModelImputernicirePayload, blank = false): string {
+  return renderModelImputernicire(payload, { ...LOCAL_DRAFT, kind: "model_imputernicire" }, { local: true, blank });
+}
+
+export function downloadModelImputernicirePdfViaPrint(payload: ModelImputernicirePayload): boolean {
+  return openPrintHtml(modelImputernicireHtml(payload));
 }

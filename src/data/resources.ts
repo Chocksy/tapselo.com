@@ -39,6 +39,7 @@ export const tools: Resource[] = [
   ["Proces-verbal anulare bon", "/unelte/proces-verbal-anulare-bon-fiscal/", "bon fiscal anulat"],
   ["Proces-verbal predare-primire", "/unelte/proces-verbal-predare-primire/", "predare primire magazin"],
   ["Inventar anual magazin", "/unelte/inventar-anual/", "inventar stoc decembrie lista"],
+  ["Model împuternicire PF și PJ", "/unelte/model-imputernicire/", "imputernicire ridicare marfa documente"],
   ["Verificare A4200", "/ghid/verificare-a4200/", "declaratie a4200 export"],
 ].map(([title, href, keys], i) => ({ title, href, keys, type: "u" as const, hot: i < 6 }));
 
@@ -90,6 +91,7 @@ export const pages: Resource[] = [
   { title: "Comparație programe POS", href: "/comparatie/", type: "c", keys: "smartbill" },
   { title: "Cel mai bun program de casă de marcat", href: "/comparatie/cel-mai-bun-program-casa-de-marcat/", type: "c" },
   { title: "Tapselo vs SmartBill POS", href: "/comparatie/tapselo-vs-smartbill-pos/", type: "c" },
+  { title: "SmartBill POS vs Oblio", href: "/comparatie/smartbill-vs-oblio-casa-de-marcat/", type: "c", keys: "oblio smartbill" },
   { title: "Asistent AI: Tapselo în Claude și ChatGPT", href: "/ai/", type: "p", keys: "chatgpt claude" },
   { title: "Program gestiune magazin", href: "/program-gestiune-magazin/", type: "p", keys: "stoc" },
   { title: "Program casă de marcat magazin alimentar", href: "/program-casa-de-marcat-magazin-alimentar/", type: "p", keys: "alimentar pos" },

@@ -10,6 +10,7 @@ import {
   ClipboardCheck,
   FileCheck,
   FilePenLine,
+  FileSignature,
   FileText,
   HandCoins,
   NotebookPen,
@@ -121,6 +122,14 @@ const tools = [
     action: "Deschide checklistul",
     description:
       "Checklist pre-inventar, listă de inventariere și proces-verbal al rezultatelor — PDF, Word și modele goale, în browser.",
+  },
+  {
+    href: internalPath("/unelte/model-imputernicire"),
+    title: "Model împuternicire PF și PJ",
+    icon: FileSignature,
+    action: "Deschide generatorul",
+    description:
+      "Împuternicire simplă pentru ridicare marfă, documente sau reprezentare. PDF A4, Word și model gol — local în browser.",
   },
   {
     href: internalPath("/unelte/generator-nir"),
