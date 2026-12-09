@@ -691,21 +691,29 @@ const ext = { rel: "noopener", target: "_blank" };
   .bestof-table--cost .cost-price-chunk { white-space: nowrap; }
   /* Stacked cards (same data-label pattern as ToolShell .ut-stack). */
   @media (max-width: 360px) {
+    .cost-total-section > .cost-total-intro,
+    .cost-total-section > .table-hint {
+      padding-inline: 0.75rem;
+    }
+    .bestof-table--cost.cost-table-stack {
+      table-layout: auto;
+    }
     .bestof-table--cost.cost-table-stack thead {
       display: none;
     }
     .bestof-table--cost.cost-table-stack,
+    .bestof-table--cost.cost-table-stack caption,
     .bestof-table--cost.cost-table-stack tbody,
     .bestof-table--cost.cost-table-stack tr,
     .bestof-table--cost.cost-table-stack th,
     .bestof-table--cost.cost-table-stack td {
       display: block;
       width: 100%;
+      max-width: 100%;
       box-sizing: border-box;
     }
     .bestof-table--cost.cost-table-stack caption {
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
+      padding: 0.875rem 0.75rem 0.35rem;
     }
     .bestof-table--cost.cost-table-stack tr {
       padding: 0.875rem 0.75rem;
