@@ -108,8 +108,9 @@ function validateArticle(raw: unknown, index: number): SupportArticle {
   const type = isNonEmptyString(o.type, `${field}.type`);
   if (type !== "howto" && type !== "article") throw new ArticleSchemaError(`${field}.type`, "howto | article");
 
-  const cta = isNonEmptyString(o.cta, `${field}.cta`);
-  if (cta !== "a4200" && cta !== "default") throw new ArticleSchemaError(`${field}.cta`, "a4200 | default");
+  const ctaRaw = o.cta === undefined ? "default" : isNonEmptyString(o.cta, `${field}.cta`);
+  if (ctaRaw !== "a4200" && ctaRaw !== "default") throw new ArticleSchemaError(`${field}.cta`, "a4200 | default");
+  const cta = ctaRaw as ArticleCta;
 
   if (!Array.isArray(o.sources) || o.sources.length === 0) {
     throw new ArticleSchemaError(`${field}.sources`, "at least one source required");

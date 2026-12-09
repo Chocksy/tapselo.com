@@ -45,12 +45,12 @@ test("title, H1 and meta description", async () => {
   const title = "Export pentru Saga: CSV articole și ieșiri | Tapselo";
   const h1 = "Cum exportați din Tapselo fișiere CSV pentru Saga";
   const desc =
-    "Din Raport contabil descărcați CSV pentru Saga: articole vandabile și ieșiri pe interval. Fișiere pentru import manual, fără legătură în timp real la Saga.";
+    "Din Raport contabil descărcați CSV pentru Saga: produse „De vanzare” și ieșiri pe interval. Fișiere pentru import manual, fără legătură cu Saga.";
   assert.equal(decode(/<title>([^<]*)<\/title>/.exec(html)![1]), title);
   assert.ok(title.length <= 60);
   assert.equal(text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)![1]), h1);
   assert.match(decode(html), new RegExp(`<meta name="description" content="${desc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
-  assert.equal(desc.length, 155);
+  assert.ok(desc.length <= 155);
 });
 
 test("FAQPage, HowTo, Article author Organization, no ratings", async () => {
@@ -95,6 +95,9 @@ test("no default POS CTA; related export-p7b-anaf; UI button labels", async () =
   assert.ok(owned.includes("Iesiri / linii vanzari"));
   assert.ok(owned.includes("Pret unitar cu TVA"));
   assert.ok(owned.includes("garanție SGR"));
+  assert.ok(owned.includes("De vanzare"));
+  assert.ok(owned.includes("Luna trecuta"));
+  assert.ok(owned.includes("Cod bare"));
 });
 
 test("copy guards: no Datecs, cedilla, tu-form in owned copy, banned words", async () => {

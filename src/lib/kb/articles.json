@@ -563,7 +563,7 @@
       "slug": "export-saga",
       "title": "Cum exportați din Tapselo fișiere CSV pentru Saga",
       "seoTitle": "Export pentru Saga: CSV articole și ieșiri | Tapselo",
-      "description": "Din Raport contabil descărcați CSV pentru Saga: articole vandabile și ieșiri pe interval. Fișiere pentru import manual, fără legătură în timp real la Saga.",
+      "description": "Din Raport contabil descărcați CSV pentru Saga: produse „De vanzare” și ieșiri pe interval. Fișiere pentru import manual, fără legătură cu Saga.",
       "summaryBox": "Din admin, la Raport contabil, descărcați două fișiere CSV: nomenclatorul de articole și liniile de vânzare (ieșiri). Sunt fișiere pe care le importați în Saga și în care mapați coloanele; Tapselo nu se conectează direct la Saga.",
       "type": "howto",
       "published": "2026-12-09",
@@ -575,7 +575,6 @@
         "contabilitate",
         "CSV"
       ],
-      "cta": "default",
       "showCta": false,
       "related": [
         "export-p7b-anaf",
@@ -600,7 +599,7 @@
         },
         {
           "name": "Alegeți perioada",
-          "text": "Folosiți selectorul de perioadă de pe ecran (interval de dată); prestabilit este de regulă **Luna trecută**, pe care îl puteți ajusta înainte de exportul de ieșiri."
+          "text": "Folosiți selectorul de perioadă de pe ecran (interval de dată). Perioada prestabilită corespunde butonului „Luna trecuta”; o puteți ajusta înainte de exportul de ieșiri."
         },
         {
           "name": "Alegeți formatul SAGA",
@@ -608,7 +607,7 @@
         },
         {
           "name": "Descărcați Articole și Iesiri / linii vanzari",
-          "text": "Descărcați **Articole (nomenclator)**, apoi **Iesiri / linii vanzari** pentru perioada aleasă. Codurile din ieșiri provin din **SKU**, **cod cântar** sau **cod de bare** al produsului."
+          "text": "Descărcați **Articole (nomenclator)**, apoi **Iesiri / linii vanzari** pentru perioada aleasă. În coloana **Cod**: SKU-ul rămâne neschimbat; codul de cântar devine `S` + cod; codul de bare devine `B` + cifre; altfel se folosește `P` + fragment din id al produsului. EAN-ul complet este în coloana `Cod bare`."
         },
         {
           "name": "Importați în Saga și mapați coloanele",
@@ -633,7 +632,7 @@
           "a": "Da. După ce selectați fișierul în Saga, alegeți ce coloană din CSV corespunde fiecărui câmp Saga, din lista derulantă a câmpului **Nepreluat**, așa cum descrie manualul Saga C."
         }
       ],
-      "body": "Tapselo oferă **export pe fișier** pentru Saga: din [panoul de administrare Tapselo](/admin/), la **Raport contabil**, descărcați **doar fișiere CSV** în format **SAGA** (există și format Conta, separat). Nu există transmitere în timp real între Tapselo și Saga; fluxul este descărcare → import manual → mapare coloane în Saga.\n\n## Ce conține fiecare fișier\n\n| Fișier | Ce este | Interval |\n| --- | --- | --- |\n| **Articole (nomenclator)** | Produsele marcate ca vandabile din magazin (cod din SKU, cod cântar sau cod de bare, denumire, prețuri, TVA, unitate de măsură etc.) | La momentul exportului (fără interval de vânzări) |\n| **Iesiri / linii vanzari** | Câte o linie pentru fiecare linie de vânzare din bonuri **închise**, în perioada aleasă | De la data de început până la data de sfârșit din selectorul de perioadă |\n\nDescărcați ambele butoane când trimiteți o lună sau o perioadă către contabil: liniile de ieșire folosesc codurile de produs din fișierul de articole.\n\n## Formatul fișierelor\n\nFișierele exportate în format SAGA respectă, în Tapselo:\n\n- **Separator** de coloane: punct și virgulă (`; `)\n- **Zecimale**: virgulă (exemplu: `12,34`)\n- **Codificare**: UTF-8 cu BOM\n- **Linii**: CRLF (Windows)\n- Coloana `Pret unitar cu TVA` este **prețul unitar efectiv încasat, cu TVA, după reducerea de pe linie** (cantitate × preț minus reducere pe linie, împărțit la cantitate)\n\nÎn Saga C., importul se face manual din ecranul **Articole**, respectiv **Ieșiri în lei**, folosind **CSV-ul** descărcat din Tapselo; manualul Saga descrie maparea din câmpul **Nepreluat** (în sursele de mai jos).\n\n## Ce nu este inclus\n\n- Liniile de **garanție SGR** nu sunt incluse deloc în exportul de ieșiri (nu se comasează în alte linii). Totalurile din **Iesiri / linii vanzari** pot fi **mai mici** decât sumele din raportul Z al casei de marcat.\n- **Ieșirile** acoperă vânzările recente păstrate online în Tapselo (în practică, aproximativ ultimele **13 luni**); vânzările arhivate mai vechi nu intră în fișier.\n- **Nicio legătură în timp real** cu Saga: doar fișiere descărcate din browser.\n- **Nicio verificare** în această pagină a unui import complet în Saga la un client real; recomandăm testarea pe o firmă copie înainte de datele de producție.\n\n## Raport contabil în Tapselo\n\nÎn același ecran **Raport contabil** găsiți și alte exporturi utile contabilului (de exemplu reduceri pe zi și pe cotă TVA). Pentru Saga aveți nevoie de cele două CSV-uri SAGA: **Articole (nomenclator)** și **Iesiri / linii vanzari**."
+      "body": "Tapselo oferă **export pe fișier** pentru Saga: din [panoul de administrare Tapselo](/admin/), la **Raport contabil**, descărcați **doar fișiere CSV** în format **SAGA** (există și format Conta, separat). Nu există transmitere în timp real între Tapselo și Saga; fluxul este descărcare → import manual → mapare coloane în Saga.\n\n## Ce conține fiecare fișier\n\n| Fișier | Ce este | Interval |\n| --- | --- | --- |\n| **Articole (nomenclator)** | Produsele marcate „De vanzare” (nu ingredientele): denumire, prețuri, TVA, unitate de măsură; coloana `Cod` folosește SKU-ul ca atare, `S` + cod cântar, `B` + cifre din cod de bare sau `P` + fragment din id; EAN-ul complet este în `Cod bare` | La momentul exportului (fără interval de vânzări) |\n| **Iesiri / linii vanzari** | Câte o linie pentru fiecare linie de vânzare din bonuri **închise**, în perioada aleasă; coloana `Cod` folosește aceleași reguli ca la articole | De la data de început până la data de sfârșit din selectorul de perioadă |\n\nFolosiți ambele butoane când trimiteți o lună sau o perioadă către contabil: liniile de ieșire trebuie să folosească aceleași coduri ca în fișierul de articole.\n\n## Formatul fișierelor\n\nFișierele exportate în format SAGA respectă, în Tapselo:\n\n- **Separator** de coloane: punct și virgulă (`;`), fără spațiu după el între câmpuri\n- **Zecimale**: virgulă (exemplu: `12,34`)\n- **Codificare**: UTF-8 cu BOM\n- **Linii**: CRLF (Windows)\n- Coloana `Pret unitar cu TVA` este **prețul unitar efectiv încasat, cu TVA, după reducerea de pe linie** (cantitate × preț minus reducere pe linie, împărțit la cantitate)\n\nÎn Saga C., importul se face manual din ecranul **Articole**, respectiv **Ieșiri în lei**, folosind **CSV-ul** descărcat din Tapselo; manualul Saga descrie maparea din câmpul **Nepreluat** (în sursele de mai jos).\n\n## Ce nu este inclus\n\n- Liniile de **garanție SGR** nu sunt incluse deloc în exportul de ieșiri (nu se comasează în alte linii). Totalurile din **Iesiri / linii vanzari** pot fi **mai mici** decât sumele din raportul Z al casei de marcat.\n- **Ieșirile** acoperă vânzările recente păstrate online în Tapselo (în practică, aproximativ ultimele **13 luni**); vânzările arhivate mai vechi nu intră în fișier.\n- **Nicio legătură în timp real** cu Saga: doar fișiere descărcate din browser.\n- **Nicio verificare** în această pagină a unui import complet în Saga la un client real; recomandăm testarea pe o firmă copie înainte de datele de producție.\n\n## Raport contabil în Tapselo\n\nÎn același ecran **Raport contabil** găsiți și alte exporturi utile contabilului (de exemplu reduceri pe zi și pe cotă TVA). Pentru Saga aveți nevoie de cele două CSV-uri SAGA: **Articole (nomenclator)** și **Iesiri / linii vanzari**."
     }
   ]
 }
