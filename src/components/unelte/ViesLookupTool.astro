@@ -1,0 +1,183 @@
+---
+import { VIES_COUNTRY_CODES, VIES_COUNTRY_LABELS } from "../../lib/vies/constants.ts";
+
+const sectionId = "vies";
+const titleId = `${sectionId}-title`;
+---
+
+<section class="ut-card" aria-labelledby={titleId}>
+  <h2 id={titleId} class="font-display text-2xl italic text-primary">Verificați codul de TVA în VIES</h2>
+  <p class="mt-2 text-sm text-text-secondary">
+    Introduceți țara și numărul de TVA fără prefix, sau lipiți un cod complet (ex. DE123456789). Verificarea se face la
+    <strong class="text-primary">serviciul oficial VIES</strong> al Comisiei Europene — Tapselo nu este proprietarul datelor.
+  </p>
+
+  <form id={`${sectionId}-form`} class="mt-6 space-y-4" novalidate>
+    <div class="grid gap-4 sm:grid-cols-[10rem_1fr]">
+      <div>
+        <label class="ut-label" for={`${sectionId}-country`}>Țară</label>
+        <select class="ut-input" id={`${sectionId}-country`} name="country" required>
+          {VIES_COUNTRY_CODES.map((code) => (
+            <option value={code} selected={code === "RO"}>
+              {code} — {VIES_COUNTRY_LABELS[code]}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label class="ut-label" for={`${sectionId}-vat`}>Număr TVA (fără prefix)</label>
+        <input
+          class="ut-input font-mono uppercase"
+          id={`${sectionId}-vat`}
+          name="vat"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          enterkeyhint="search"
+          placeholder="ex. 14399840 sau DE123456789"
+          autofocus
+        />
+      </div>
+    </div>
+
+    <details class="rounded-lg border border-border-light bg-surface p-4 text-sm text-text-secondary">
+      <summary class="cursor-pointer font-semibold text-primary">Codul dumneavoastră de TVA (solicitant, opțional)</summary>
+      <p class="mt-2 leading-relaxed">
+        Unele state membre returnează un <strong class="text-primary">număr de consultare</strong> când indicați și codul
+        solicitantului. Completați doar dacă aveți nevoie de acest identificator.
+      </p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-[10rem_1fr]">
+        <div>
+          <label class="ut-label" for={`${sectionId}-req-country`}>Țară solicitant</label>
+          <select class="ut-input" id={`${sectionId}-req-country`} name="requesterCountry">
+            <option value="">—</option>
+            {VIES_COUNTRY_CODES.map((code) => (
+              <option value={code}>{code}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label class="ut-label" for={`${sectionId}-req-vat`}>Număr solicitant</label>
+          <input class="ut-input font-mono" id={`${sectionId}-req-vat`} type="text" autocomplete="off" placeholder="fără prefix" />
+        </div>
+      </div>
+    </details>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <button type="submit" class="ut-btn ut-btn-primary" id={`${sectionId}-search`}>Verificați în VIES</button>
+      <p class="text-xs text-text-secondary">O verificare pe apăsare; fără listă în masă.</p>
+    </div>
+  </form>
+
+  <p class="ut-err hidden" id={`${sectionId}-err`} role="alert"></p>
+
+  <div id={`${sectionId}-results`} class="mt-6 hidden" aria-live="polite">
+    <div class="ut-result" id={`${sectionId}-result`}></div>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button type="button" class="ut-btn ut-btn-secondary" id={`${sectionId}-print`}>Print / PDF dovadă</button>
+      <button type="button" data-moment="copy" data-copy-from={`#${sectionId}-result`}>Copiați rezultatul</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { trackToolUsed } from "../../lib/analytics-client.ts";
+  import { lookupViesViaApi } from "../../lib/vies/client.ts";
+  import { parseVatInput } from "../../lib/vies/normalize.ts";
+  import type { ViesCheckResult } from "../../lib/vies/types.ts";
+  import { viesProofDocumentHtml } from "../../lib/vies/print-proof.ts";
+  import { renderViesResultHtml } from "../../lib/vies/render-result.ts";
+  import { escapeHtml } from "../../lib/generators/page.ts";
+
+  const sectionId = "vies";
+  const form = document.getElementById(`${sectionId}-form`) as HTMLFormElement;
+  const country = document.getElementById(`${sectionId}-country`) as HTMLSelectElement;
+  const vat = document.getElementById(`${sectionId}-vat`) as HTMLInputElement;
+  const reqCountry = document.getElementById(`${sectionId}-req-country`) as HTMLSelectElement;
+  const reqVat = document.getElementById(`${sectionId}-req-vat`) as HTMLInputElement;
+  const err = document.getElementById(`${sectionId}-err`) as HTMLParagraphElement;
+  const results = document.getElementById(`${sectionId}-results`) as HTMLDivElement;
+  const result = document.getElementById(`${sectionId}-result`) as HTMLDivElement;
+  const btnPrint = document.getElementById(`${sectionId}-print`) as HTMLButtonElement;
+
+  let lastResult: ViesCheckResult | null = null;
+
+  function showError(message: string) {
+    err.textContent = message;
+    err.classList.remove("hidden");
+    results.classList.add("hidden");
+    lastResult = null;
+  }
+
+  function clearError() {
+    err.textContent = "";
+    err.classList.add("hidden");
+  }
+
+  vat.addEventListener("input", () => {
+    const parsed = parseVatInput(country.value, vat.value);
+    if (parsed && /^[A-Za-z]{2}/.test(vat.value.trim())) {
+      country.value = parsed.countryCode;
+      vat.value = parsed.vatNumber;
+    }
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearError();
+    const parsed = parseVatInput(country.value, vat.value);
+    if (!parsed) {
+      showError("Selectați țara și introduceți numărul de TVA.");
+      return;
+    }
+    country.value = parsed.countryCode;
+    vat.value = parsed.vatNumber;
+
+    const payload: Parameters<typeof lookupViesViaApi>[0] = {
+      countryCode: parsed.countryCode,
+      vatNumber: parsed.vatNumber,
+    };
+    const rc = reqCountry.value.trim();
+    const rv = reqVat.value.trim();
+    if (rc || rv) {
+      payload.requesterMemberStateCode = rc;
+      payload.requesterNumber = rv;
+    }
+
+    const btn = document.getElementById(`${sectionId}-search`) as HTMLButtonElement;
+    btn.disabled = true;
+    const out = await lookupViesViaApi(payload);
+    btn.disabled = false;
+
+    if (!out.ok) {
+      showError(out.message);
+      return;
+    }
+
+    lastResult = out.result;
+    trackToolUsed("verificare_vies", "check", {
+      outcome: out.result.status,
+      has_consultation_id: Boolean(out.result.requestIdentifier),
+    });
+    result.innerHTML = renderViesResultHtml(out.result, escapeHtml);
+    results.classList.remove("hidden");
+  });
+
+  btnPrint.addEventListener("click", () => {
+    if (!lastResult) return;
+    const html = viesProofDocumentHtml(lastResult);
+    const w = window.open("", "_blank", "noopener,noreferrer,width=720,height=900");
+    if (!w) {
+      showError("Permiteți ferestrele pop-up pentru print sau salvare PDF.");
+      return;
+    }
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+    w.focus();
+    w.print();
+    trackToolUsed("verificare_vies", "generate_pdf");
+  });
+</script>

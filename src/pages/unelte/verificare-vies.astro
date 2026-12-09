@@ -1,0 +1,211 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import ViesLookupTool from "../../components/unelte/ViesLookupTool.astro";
+import { ANAF_VAT_REGISTRY_URL, VIES_PUBLIC_PAGE_URL } from "../../lib/vies/constants.ts";
+import { internalPath } from "../../lib/internal-url.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+import { TAPS_PRICE_CANON } from "../../data/tapselo-product-copy.ts";
+
+const path = "/unelte/verificare-vies/";
+const heading = "Verificare VIES: cod TVA intracomunitar";
+const sourcesVerifiedOn = "7 decembrie 2026";
+const link = "font-semibold text-accent underline-offset-2 hover:underline";
+
+const faq = [
+  {
+    q: "Ce este VIES?",
+    a: "VIES (VAT Information Exchange System) este serviciul Comisiei Europene prin care verificați dacă un cod de TVA intracomunitar este înregistrat ca valid pentru tranzacții în UE la momentul interogării. Nu este o bază de date administrată de Tapselo.",
+  },
+  {
+    q: "Cum verific un cod de TVA intracomunitar?",
+    a: "Alegeți țara (prefixul codului), introduceți numărul fără prefix sau lipiți un cod complet (ex. DE123456789), apoi apăsați Verificați în VIES. Opțional, completați codul dumneavoastră de TVA ca solicitant pentru a primi numărul de consultare returnat de serviciu.",
+  },
+  {
+    q: "Verificarea se face la serviciul oficial al Comisiei Europene?",
+    a: "Da. Cererea este transmisă către serviciul oficial VIES al Comisiei Europene. Tapselo afișează răspunsul; nu înlocuiește registrul și nu garantează efecte juridice.",
+  },
+  {
+    q: "Am nevoie de cont Tapselo?",
+    a: "Nu. Unealta este gratuită și rulează în browser, fără autentificare.",
+  },
+  {
+    q: "De ce îmi apare „serviciul nu este disponibil”?",
+    a: "Statul membru sau serviciul central poate fi temporar indisponibil, poate exista limită de cereri simultane sau timeout. Nu înseamnă că numărul este invalid; reîncercați peste câteva minute, fără a repeta aceeași verificare în buclă.",
+  },
+  {
+    q: "Ce este numărul de consultare?",
+    a: "Este identificatorul pe care serviciul VIES îl returnează pentru cererea dumneavoastră, util ca referință internă. Îl puteți salva împreună cu data cererii; unealta nu afirmă valoare de dovadă legală.",
+  },
+  {
+    q: "Ce diferență este între VIES și verificarea CUI la ANAF?",
+    a: "VIES validează coduri de TVA ale partenerilor din statele membre UE prin serviciul Comisiei Europene. Registrul public ANAF se referă la contribuabilii din România (CUI, plătitor TVA, TVA la încasare, inactivi etc.). Pentru furnizori români folosiți verificarea CUI; pentru parteneri UE, VIES.",
+    aHtml: `VIES validează coduri de TVA ale partenerilor din statele membre UE prin <a href="${VIES_PUBLIC_PAGE_URL}" target="_blank" rel="noopener noreferrer" class="${link}">serviciul Comisiei Europene</a>. Registrul public ANAF se referă la contribuabilii din România. Pentru furnizori români folosiți <a href="${internalPath("/unelte/verificare-cui/")}" class="${link}">verificarea CUI ANAF</a>; pentru parteneri UE, această unealtă VIES.`,
+  },
+  {
+    q: "Pot verifica și coduri din Grecia (EL) sau Irlanda de Nord (XI)?",
+    a: "Da. În listă, Grecia apare cu prefixul EL (nu GR). Pentru mărfuri către sau din Irlanda de Nord puteți folosi prefixul XI, conform opțiunilor acceptate de serviciul VIES.",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Verificare VIES Tapselo",
+  description:
+    "Verificare gratuită a codului de TVA intracomunitar în serviciul oficial VIES al Comisiei Europene: valid sau invalid, nume și adresă când sunt publicate.",
+  faq,
+});
+---
+
+<ToolShell
+  title="Verificare VIES: cod TVA intracomunitar gratuit | Tapselo"
+  description="Verificați gratuit un cod TVA intracomunitar în VIES, serviciul oficial al Comisiei Europene. Valid/invalid, nume și adresă dacă sunt publicate."
+  heading={heading}
+  path={path}
+  lead="Verificați un cod de TVA intracomunitar la serviciul oficial VIES al Comisiei Europene — gratuit, fără cont. Tapselo trimite numărul către VIES și afișează răspunsul; nu este o bază de date proprie."
+  campaign="verificare-vies"
+  ctaTitle="Cumpărați marfă de la furnizori din UE?"
+  ctaBody={`Păstrați facturile, NIR-ul și gestiunea într-un singur loc. Tapselo: casă de marcat și gestiune pentru magazin, ${TAPS_PRICE_CANON}.`}
+  ctaHref={internalPath("/demo/")}
+  related={[
+    { href: "/unelte/verificare-cui/", label: "Verificare CUI ANAF" },
+    { href: "/unelte/calculator-tva/", label: "Calculator TVA 21% și 11%" },
+    { href: "/unelte/generator-nir/", label: "Generator NIR (recepție marfă UE)" },
+    { href: "/ghid/e-factura-b2b-b2c/", label: "Ghid e-Factura B2B și B2C" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <ViesLookupTool />
+
+  <article class="site-prose prose-tapselo space-y-8 text-text-secondary leading-relaxed">
+    <section aria-labelledby="vies-ce-este">
+      <h2 id="vies-ce-este" class="font-display text-2xl italic text-primary">Ce este VIES?</h2>
+      <p>
+        <strong class="text-primary">VIES</strong> (VAT Information Exchange System) este sistemul prin care Comisia Europeană
+        permite verificarea online a codurilor de TVA ale firmelor din statele membre UE. Răspunsul spune dacă numărul apare ca
+        <strong class="text-primary">valid la data cererii</strong> și, când statul membru le publică, denumirea și adresa. VIES nu
+        este o bază de date a Tapselo și nu înlocuiește registrul fiscal național al fiecărei țări.
+      </p>
+    </section>
+
+    <section aria-labelledby="vies-pasi">
+      <h2 id="vies-pasi" class="font-display text-2xl italic text-primary">Cum verificați un cod TVA intracomunitar, pas cu pas</h2>
+      <ol class="mt-3 list-decimal space-y-2 pl-5">
+        <li>Selectați țara partenerului (prefixul codului: RO, DE, FR, IT, EL pentru Grecia, XI pentru Irlanda de Nord la mărfuri).</li>
+        <li>Introduceți numărul fără prefix sau lipiți codul complet (ex. DE123456789) — îl separăm automat.</li>
+        <li>Opțional, completați codul dumneavoastră de TVA ca solicitant dacă aveți nevoie de numărul de consultare.</li>
+        <li>Apăsați Verificați în VIES și citiți rezultatul: valid, invalid sau serviciul nu răspunde.</li>
+        <li>Puteți tipări o dovadă cu data cererii și numărul de consultare, pentru evidența internă.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="vies-rezultat">
+      <h2 id="vies-rezultat" class="font-display text-2xl italic text-primary">Ce înseamnă rezultatul (valid, invalid, serviciul nu răspunde)</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>
+          <strong class="text-primary">Valid</strong> — numărul apare ca valid în VIES la data cererii. Denumirea și adresa apar doar dacă
+          statul membru le furnizează.
+        </li>
+        <li>
+          <strong class="text-primary">Invalid</strong> — codul nu apare ca valid în VIES la această dată. Nu înseamnă automat că firma nu
+          există; verificați cu partenerul și cu datele de pe factură.
+        </li>
+        <li>
+          <strong class="text-primary">Serviciul nu răspunde / limită temporară</strong> — statul membru sau serviciul central nu a returnat un
+          răspuns complet (indisponibilitate, timeout sau cereri simultane). Nu înseamnă că numărul este invalid; reîncercați peste câteva
+          minute.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="vies-consultare">
+      <h2 id="vies-consultare" class="font-display text-2xl italic text-primary">Numărul de consultare: ce este și de ce se salvează</h2>
+      <p>
+        După o cerere reușită, VIES poate returna un <strong class="text-primary">număr de consultare</strong> (request identifier). Îl
+        puteți nota împreună cu data și ora cererii ca referință internă (de exemplu în dosarul furnizorului sau în NIR). Unealta îl afișează
+        când serviciul îl furnizează; nu descriem efecte juridice ale păstrării acestui număr.
+      </p>
+    </section>
+
+    <section aria-labelledby="vies-anaf">
+      <h2 id="vies-anaf" class="font-display text-2xl italic text-primary">VIES și verificarea ANAF: ce verifică fiecare</h2>
+      <p>
+        <strong class="text-primary">VIES</strong> răspunde la întrebarea „codul de TVA al partenerului din UE apare valid la data cererii?”.
+        <strong class="text-primary">ANAF</strong> publică, pentru contribuabilii români, date din registrul fiscal național: CUI, plătitor de TVA,
+        TVA la încasare, inactiv/reactivat etc. Pentru aceleași întrebări despre firme din România folosiți uneltele dedicate:
+      </p>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>
+          <a href={internalPath("/unelte/verificare-cui/")} class={link}>Verificare CUI ANAF</a>
+        </li>
+        <li>
+          <a href={internalPath("/unelte/verificare-firma-inactiva/")} class={link}>Verificare firmă inactivă</a>
+        </li>
+        <li>
+          <a href={internalPath("/unelte/verificare-tva-la-incasare/")} class={link}>Verificare TVA la încasare</a>
+        </li>
+      </ul>
+      <p class="mt-3">
+        Registrul TVA al ANAF pentru căutare publică:
+        <a href={ANAF_VAT_REGISTRY_URL} target="_blank" rel="noopener noreferrer" class={link}>RegistruTVA — căutare</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="vies-prefixe">
+      <h2 id="vies-prefixe" class="font-display text-2xl italic text-primary">Format coduri TVA pe țări</h2>
+      <p class="mt-2">Prefixele uzuale acceptate în VIES (fără a descrie lungimea cifrelor — aceasta variază pe țară):</p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[20rem] border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-border-light text-left text-primary">
+              <th class="py-2 pr-4">Prefix</th>
+              <th class="py-2">Țară / regiune</th>
+            </tr>
+          </thead>
+          <tbody class="text-text-secondary">
+            <tr class="border-b border-border-light"><td class="py-2 pr-4 font-mono">RO</td><td>România</td></tr>
+            <tr class="border-b border-border-light"><td class="py-2 pr-4 font-mono">DE</td><td>Germania</td></tr>
+            <tr class="border-b border-border-light"><td class="py-2 pr-4 font-mono">FR</td><td>Franța</td></tr>
+            <tr class="border-b border-border-light"><td class="py-2 pr-4 font-mono">IT</td><td>Italia</td></tr>
+            <tr class="border-b border-border-light"><td class="py-2 pr-4 font-mono">EL</td><td>Grecia (nu GR)</td></tr>
+            <tr><td class="py-2 pr-4 font-mono">XI</td><td>Irlanda de Nord — mărfuri</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="vies-invalid">
+      <h2 id="vies-invalid" class="font-display text-2xl italic text-primary">De ce ar putea apărea „invalid”</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>O cifră greșită sau prefix greșit (ex. GR în loc de EL pentru Grecia).</li>
+        <li>Numărul nu este activ pentru tranzacții intracomunitare în statul respectiv la data cererii.</li>
+        <li>Partenerul v-a comunicat un cod vechi sau o variantă formatată diferit — verificați pe factură și direct cu furnizorul.</li>
+        <li>Serviciul statului membru a răspuns temporar cu indisponibilitate — în acest caz mesajul din unealtă nu este „invalid”.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="vies-surse">
+      <h2 id="vies-surse" class="font-display text-2xl italic text-primary">Surse</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li>
+          <a href={VIES_PUBLIC_PAGE_URL} target="_blank" rel="noopener noreferrer" class={link}>VIES — European Commission</a>
+          (verificat la {sourcesVerifiedOn})
+        </li>
+        <li>
+          <a href={ANAF_VAT_REGISTRY_URL} target="_blank" rel="noopener noreferrer" class={link}>ANAF — Registru TVA</a>
+          (verificat la {sourcesVerifiedOn})
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="vies-conf">
+      <h2 id="vies-conf" class="font-display text-2xl italic text-primary">Confidențialitate</h2>
+      <p>
+        Numărul de TVA verificat este trimis către serviciul oficial VIES al Comisiei Europene pentru a obține răspunsul. Tapselo nu
+        păstrează o listă a numerelor verificate și nu trimite codul de TVA în analytics — înregistrăm doar că unealta a fost folosită și
+        tipul rezultatului (valid / invalid / indisponibil). Pagina are scop informativ; nu este consultanță fiscală sau juridică.
+      </p>
+    </section>
+  </article>
+</ToolShell>
