@@ -55,6 +55,7 @@ test("copy guards: Datecs, cedilla, tu-form, banned legal refs", () => {
   assert.doesNotMatch(t, /\b(faci|fă|poți|tău|ta)\b/i);
   assert.doesNotMatch(t, /1636/);
   assert.doesNotMatch(t, /27 noiembrie/i);
+  assert.doesNotMatch(t, /15 zile/i);
   assert.doesNotMatch(t, /aggregateRating|reviewCount/i);
 });
 
