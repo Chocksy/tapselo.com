@@ -45,7 +45,7 @@ test("title, H1 and meta description", async () => {
   const title = "Export pentru Saga: CSV articole și ieșiri | Tapselo";
   const h1 = "Cum exportați din Tapselo fișiere CSV pentru Saga";
   const desc =
-    "Din Raport contabil descărcați CSV pentru Saga: produse „De vanzare” și ieșiri pe interval. Fișiere pentru import manual, fără legătură cu Saga.";
+    "Din Raport contabil descărcați CSV pentru Saga: produse „De vanzare” și ieșiri pe interval. Fișiere pentru import manual, fără legătură automată cu Saga.";
   assert.equal(decode(/<title>([^<]*)<\/title>/.exec(html)![1]), title);
   assert.ok(title.length <= 60);
   assert.equal(text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)![1]), h1);

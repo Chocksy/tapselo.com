@@ -563,7 +563,7 @@
       "slug": "export-saga",
       "title": "Cum exportați din Tapselo fișiere CSV pentru Saga",
       "seoTitle": "Export pentru Saga: CSV articole și ieșiri | Tapselo",
-      "description": "Din Raport contabil descărcați CSV pentru Saga: produse „De vanzare” și ieșiri pe interval. Fișiere pentru import manual, fără legătură cu Saga.",
+      "description": "Din Raport contabil descărcați CSV pentru Saga: produse „De vanzare” și ieșiri pe interval. Fișiere pentru import manual, fără legătură automată cu Saga.",
       "summaryBox": "Din admin, la Raport contabil, descărcați două fișiere CSV: nomenclatorul de articole și liniile de vânzare (ieșiri). Sunt fișiere pe care le importați în Saga și în care mapați coloanele; Tapselo nu se conectează direct la Saga.",
       "type": "howto",
       "published": "2026-12-09",
