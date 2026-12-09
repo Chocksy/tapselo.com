@@ -122,6 +122,15 @@ test("visible legal alin. refs use superscript markup", () => {
   assert.match(html, /alin\. \(4<sup>1<\/sup>\)/);
 });
 
+test("no mistaken consolidated alin. numbers (12), (71), (41), (51)", () => {
+  const { html } = page();
+  const all = text(html);
+  assert.doesNotMatch(all, /alin\. \(12\)/);
+  assert.doesNotMatch(all, /\(71\)/);
+  assert.doesNotMatch(all, /alin\. \(41\)/);
+  assert.doesNotMatch(all, /alin\. \(51\)/);
+});
+
 test("sitemap și înregistrare în hub (taxe)", () => {
   const hub = readFileSync(join(process.cwd(), "dist/ghid/index.html"), "utf8");
   assert.match(hub, /href="\/ghid\/firma-inactiva-fara-cont-bancar\/"/);
