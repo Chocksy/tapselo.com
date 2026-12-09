@@ -1,0 +1,72 @@
+---
+// Shared styles for /comparatie/* long-form comparison articles (bestof / vs layouts).
+---
+<style is:global>
+  .bestof-note {
+    font-size: 0.875em;
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--color-text-muted);
+  }
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    border: 1px solid var(--color-border-light);
+    border-radius: 0.75rem;
+    background: var(--color-surface-white);
+  }
+  .bestof-table {
+    min-width: 52rem;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .bestof-table caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+  .bestof-table td {
+    min-width: 10rem;
+    vertical-align: top;
+  }
+  .bestof-table th[scope="row"] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-surface-white);
+    min-width: 9rem;
+    max-width: 12rem;
+    box-shadow: 1px 0 0 var(--color-border-light);
+  }
+  .bestof-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-shadow: 1px 0 0 var(--color-border-light);
+  }
+  .bestof-table tr.is-highlight th,
+  .bestof-table tr.is-highlight td {
+    background: var(--color-accent-light);
+  }
+  .bestof-faq {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .bestof-faq details {
+    border: 1px solid var(--color-border-light);
+    border-radius: 0.75rem;
+    padding: 1rem 1.125rem;
+    background: var(--color-surface-white);
+  }
+  .bestof-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+  .bestof-faq details > p {
+    margin-top: 0.5rem;
+  }
+</style>

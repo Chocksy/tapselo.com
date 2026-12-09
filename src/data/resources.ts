@@ -89,6 +89,7 @@ export const pages: Resource[] = [
   { title: "Comparație programe POS", href: "/comparatie/", type: "c", keys: "smartbill" },
   { title: "Cel mai bun program de casă de marcat", href: "/comparatie/cel-mai-bun-program-casa-de-marcat/", type: "c" },
   { title: "Tapselo vs SmartBill POS", href: "/comparatie/tapselo-vs-smartbill-pos/", type: "c" },
+  { title: "SmartBill POS vs Oblio", href: "/comparatie/smartbill-vs-oblio-casa-de-marcat/", type: "c", keys: "oblio smartbill" },
   { title: "Asistent AI: Tapselo în Claude și ChatGPT", href: "/ai/", type: "p", keys: "chatgpt claude" },
   { title: "Program gestiune magazin", href: "/program-gestiune-magazin/", type: "p", keys: "stoc" },
   { title: "Program casă de marcat magazin alimentar", href: "/program-casa-de-marcat-magazin-alimentar/", type: "p", keys: "alimentar pos" },
