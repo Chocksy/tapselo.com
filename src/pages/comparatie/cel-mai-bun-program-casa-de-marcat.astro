@@ -240,10 +240,20 @@ const ext = { rel: "noopener", target: "_blank" };
                   {row.label}
                   <span class="bestof-note">{row.receive}</span>
                 </th>
-                <td>
+                <td class="cost-td-price">
                   {row.id === "oblio" ? (
                     <>
-                      29 €/an (<span class="cost-price-paren">TVA nespecificat)</span>
+                      29&nbsp;€/an{" "}
+                      <span class="cost-price-chunk">(TVA</span>{" "}
+                      <span class="cost-price-chunk">nespecificat)</span>
+                    </>
+                  ) : row.id === "smartbill-pos" ? (
+                    <>
+                      POS <span class="cost-price-chunk">10,9 €/lună</span> + TVA
+                    </>
+                  ) : row.id === "tapselo" ? (
+                    <>
+                      gratuit cât timp e în beta, apoi <span class="cost-price-chunk">79/129 lei/lună</span> + TVA
                     </>
                   ) : (
                     row.price
@@ -652,8 +662,14 @@ const ext = { rel: "noopener", target: "_blank" };
   .bestof-table--cost th[scope="col"],
   .bestof-table--cost td {
     min-width: 0;
-    overflow-wrap: anywhere;
     vertical-align: top;
+  }
+  .bestof-table--cost td.cost-td-price,
+  .bestof-table--cost th[scope="row"] {
+    overflow-wrap: break-word;
+  }
+  .bestof-table--cost td:not(.cost-td-price) {
+    overflow-wrap: anywhere;
   }
   .bestof-table--cost th[scope="col"]:nth-child(1),
   .bestof-table--cost th[scope="row"] { width: 34%; }
@@ -669,7 +685,7 @@ const ext = { rel: "noopener", target: "_blank" };
     position: static;
     box-shadow: none;
   }
-  .bestof-table--cost .cost-price-paren { white-space: nowrap; }
+  .bestof-table--cost .cost-price-chunk { white-space: nowrap; }
   .bestof-faq { display: grid; gap: 0.75rem; }
   .bestof-faq details { border: 1px solid var(--color-border-light); border-radius: 0.75rem; padding: 1rem 1.125rem; background: var(--color-surface-white); }
   .bestof-faq summary { cursor: pointer; font-weight: 600; color: var(--color-primary); }
