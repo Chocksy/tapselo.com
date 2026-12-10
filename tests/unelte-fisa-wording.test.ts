@@ -88,6 +88,6 @@ test("fișă de magazie: sitemap lastmod pinned", () => {
   const sitemap = readFileSync(join(process.cwd(), "dist/sitemap-0.xml"), "utf8");
   assert.match(
     sitemap,
-    /<loc>https:\/\/tapselo\.com\/unelte\/fisa-de-magazie\/<\/loc>\s*<lastmod>2026-11-13/,
+    /<loc>https:\/\/tapselo\.com\/unelte\/fisa-de-magazie\/<\/loc>\s*<lastmod>2026-12-10/,
   );
 });

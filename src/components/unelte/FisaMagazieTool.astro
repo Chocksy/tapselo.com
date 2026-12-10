@@ -229,7 +229,7 @@
     const product = (document.getElementById("fm-product") as HTMLInputElement).value.trim();
     const unit = (document.getElementById("fm-unit") as HTMLInputElement).value.trim();
     if (!company || !warehouse || !product || !unit) {
-      showError("Completează unitatea, magazia, produsul și U/M.");
+      showError("Completați unitatea, magazia, produsul și U/M.");
       return null;
     }
     const price = parseRoNumber((document.getElementById("fm-price") as HTMLInputElement).value);

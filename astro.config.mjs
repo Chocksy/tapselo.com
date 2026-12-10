@@ -20,7 +20,7 @@ articleLastmod.set('/ghid/erori-datecs/bon-deschis', '2026-11-25');
 articleLastmod.set('/unelte/grafic-temperatura-frigider', '2026-11-25');
 articleLastmod.set('/ghid/casa-de-marcat-obligatorie', '2026-11-13');
 articleLastmod.set('/unelte/generator-nir', '2026-11-11');
-articleLastmod.set('/unelte/fisa-de-magazie', '2026-11-13');
+articleLastmod.set('/unelte/fisa-de-magazie', '2026-12-10');
 articleLastmod.set('/unelte/proces-verbal-predare-primire', '2026-11-30');
 articleLastmod.set('/unelte/verificare-firma-inactiva', '2026-11-30');
 articleLastmod.set('/unelte/verificare-tva-la-incasare', '2026-11-30');
