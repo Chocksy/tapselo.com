@@ -14,8 +14,22 @@ import { chromium } from "playwright-core";
 import { BLANK_AVIZ } from "../src/lib/generators/aviz.ts";
 import { BLANK_CASH_ORDER } from "../src/lib/generators/cash-order.ts";
 import { BLANK_PV_ANULARE } from "../src/lib/generators/pv-anulare-bon.ts";
+import { BLANK_INVENTAR_LISTA, BLANK_INVENTAR_PV } from "../src/lib/generators/inventar-anual.ts";
+import { BLANK_MODEL_IMPUTERNICIRE } from "../src/lib/generators/model-imputernicire.ts";
+import { BLANK_PV_PREDARE } from "../src/lib/generators/pv-predare-primire.ts";
+import { BLANK_ORDIN_DEPLASARE } from "../src/lib/generators/ordin-de-deplasare.ts";
 import { BLANK_PURCHASE_SLIP } from "../src/lib/generators/purchase-slip.ts";
-import { avizHtml, cashOrderHtml, purchaseSlipHtml, pvAnulareBonHtml } from "../src/lib/unelte/document-export.ts";
+import {
+  avizHtml,
+  cashOrderHtml,
+  inventarAnualListaHtml,
+  inventarAnualPvHtml,
+  purchaseSlipHtml,
+  pvAnulareBonHtml,
+  pvPredarePrimireHtml,
+  ordinDeDeplasareHtml,
+  modelImputernicireHtml,
+} from "../src/lib/unelte/document-export.ts";
 import { buildMinimalDocx } from "../src/lib/unelte/minimal-docx.ts";
 import { writeFileSync } from "node:fs";
 
@@ -32,6 +46,31 @@ const FORMS = {
   pv_anulare: {
     base: "proces-verbal-anulare-bon-fiscal",
     html: () => pvAnulareBonHtml(BLANK_PV_ANULARE, true),
+    a4Only: true,
+  },
+  pv_predare: {
+    base: "proces-verbal-predare-primire",
+    html: () => pvPredarePrimireHtml(BLANK_PV_PREDARE, true),
+    a4Only: true,
+  },
+  inventar_lista: {
+    base: "inventar-anual-lista",
+    html: () => inventarAnualListaHtml(BLANK_INVENTAR_LISTA, true),
+    a4Only: true,
+  },
+  inventar_pv: {
+    base: "inventar-anual-pv-rezultate",
+    html: () => inventarAnualPvHtml(BLANK_INVENTAR_PV, true),
+    a4Only: true,
+  },
+  ordin_deplasare: {
+    base: "ordin-de-deplasare",
+    html: () => ordinDeDeplasareHtml(BLANK_ORDIN_DEPLASARE, true),
+    a4Only: true,
+  },
+  model_imputernicire: {
+    base: "model-imputernicire",
+    html: () => modelImputernicireHtml(BLANK_MODEL_IMPUTERNICIRE, true),
     a4Only: true,
   },
 };
@@ -69,6 +108,71 @@ try {
     if (name === "pv_anulare") {
       const docx = join(OUT, `${base}.docx`);
       writeFileSync(docx, buildMinimalDocx(["PROCES VERBAL ANULARE BON FISCAL — model necompletat", "", "Completați sesizarea (art. 36 lit. a)), decizia (lit. b)) și checklist-ul dosarului.", ""]));
+      console.log(`${docx} ${statSync(docx).size} B`);
+    }
+    if (name === "pv_predare") {
+      const docx = join(OUT, `${base}.docx`);
+      writeFileSync(
+        docx,
+        buildMinimalDocx([
+          "PROCES-VERBAL DE PREDARE-PRIMIRE — model necompletat",
+          "",
+          "Completați predătorul, primitorul, lista predată-primită și semnăturile.",
+          "",
+        ]),
+      );
+      console.log(`${docx} ${statSync(docx).size} B`);
+    }
+    if (name === "inventar_lista") {
+      const docx = join(OUT, `${base}.docx`);
+      writeFileSync(
+        docx,
+        buildMinimalDocx([
+          "LISTĂ DE INVENTARIERE — model necompletat",
+          "",
+          "Completați gestiunea, produsele, semnăturile comisiei și declarația gestionarului.",
+          "",
+        ]),
+      );
+      console.log(`${docx} ${statSync(docx).size} B`);
+    }
+    if (name === "inventar_pv") {
+      const docx = join(OUT, `${base}.docx`);
+      writeFileSync(
+        docx,
+        buildMinimalDocx([
+          "PROCES-VERBAL — REZULTATE INVENTARIERE — model necompletat",
+          "",
+          "Completați datele comisiei, perioada, plusurile/lipsurile și concluziile.",
+          "",
+        ]),
+      );
+      console.log(`${docx} ${statSync(docx).size} B`);
+    }
+    if (name === "ordin_deplasare") {
+      const docx = join(OUT, `${base}.docx`);
+      writeFileSync(
+        docx,
+        buildMinimalDocx([
+          "ORDIN DE DEPLASARE (DELEGAȚIE) — model necompletat",
+          "",
+          "Completați unitatea, salariatul delegat, destinația, scopul, perioada și semnăturile.",
+          "",
+        ]),
+      );
+      console.log(`${docx} ${statSync(docx).size} B`);
+    }
+    if (name === "model_imputernicire") {
+      const docx = join(OUT, `${base}.docx`);
+      writeFileSync(
+        docx,
+        buildMinimalDocx([
+          "ÎMPUTERNICIRE — model necompletat",
+          "",
+          "Completați împuternicitorul, împuternicitul, obiectul, valabilitatea, locul, data și semnăturile.",
+          "",
+        ]),
+      );
       console.log(`${docx} ${statSync(docx).size} B`);
     }
   }

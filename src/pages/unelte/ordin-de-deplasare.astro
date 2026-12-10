@@ -1,0 +1,186 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import OrdinDeDeplasareTool from "../../components/unelte/OrdinDeDeplasareTool.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+
+const path = "/unelte/ordin-de-deplasare/";
+const heading = "Ordin de deplasare (delegație): model completabil, PDF și Word";
+const updatedOnRo = "7 decembrie 2026";
+
+const faq = [
+  {
+    q: "Ce este un ordin de deplasare?",
+    a: "Este documentul prin care unitatea încredințează un salariat să se deplaseze la o anumită destinație, într-o perioadă stabilită și pentru un scop concret legat de serviciu. În practică, același tip de document este numit și delegație.",
+  },
+  {
+    q: "Ordin de deplasare și delegație sunt același document?",
+    a: "Da, în limbajul curent din firme cele două denumiri se folosesc pentru același tip de ordin: salariatul pleacă în interesul unității, cu destinația, perioada și scopul menționate pe formular.",
+  },
+  {
+    q: "Pot descărca un model Word sau PDF necompletat?",
+    a: "Da. Descărcați modelul gol în PDF sau Word (.docx) de pe această pagină, sau completați formularul și salvați PDF din fereastra de printare ori Word generat local în browser. Nu aveți nevoie de cont Tapselo.",
+  },
+  {
+    q: "Cum completez un ordin de deplasare pentru ridicare de marfă?",
+    a: "Alegeți presetul „Ridicare marfă de la furnizor”, completați salariatul delegat, destinația (oraș și, dacă e cazul, adresa furnizorului) și perioada călătoriei. La detalii puteți nota furnizorul sau numărul comenzii, după procedura internă.",
+  },
+  {
+    q: "Ce scriu la scopul deplasării?",
+    a: "Selectați un preset potrivit (ridicare marfă, depunere numerar, curs, întâlnire cu furnizor) sau „Alt scop” și formulați clar motivul deplasării. Câmpul este destinat descrierii practice; adaptați textul la realitatea operațiunii.",
+  },
+  {
+    q: "Este nevoie de ștampilă sau viză la destinație?",
+    a: "În practică, unele unități cer confirmare la destinație (viză, ștampilă sau semnătură) pe ordin sau pe anexă. Generatorul lasă un spațiu gol pentru viza la destinație — folosiți-l dacă procedura dumneavoastră internă prevede acest lucru.",
+  },
+  {
+    q: "Pot folosi ordinul pentru o deplasare în străinătate?",
+    a: "Da. Completați câmpul țară și destinația (oraș), perioada plecării și sosirii și scopul deplasării. Instrumentul nu calculează diurne sau indemnizații; rubrica de diurnă este opțională și liberă, fără sume impuse de unealtă.",
+  },
+  {
+    q: "Am nevoie de cont Tapselo?",
+    a: "Nu. Generarea PDF și Word rulează gratuit în browser, fără înregistrare.",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Ordin de deplasare (delegație) Tapselo",
+  description:
+    "Completați online un ordin de deplasare (delegație) pentru salariat: destinație, scop, perioadă și transport. Descărcați model PDF sau Word, gratuit.",
+  faq,
+});
+
+const link = "font-semibold text-accent hover:underline";
+---
+
+<ToolShell
+  title="Ordin de deplasare (delegație): model PDF și Word | Tapselo"
+  description="Completați online un ordin de deplasare (delegație): salariat, destinație, scop, date. Descărcați modelul în PDF sau Word, gratuit, fără cont."
+  heading={heading}
+  path={path}
+  lead="Completați online un ordin de deplasare (delegație) pentru salariatul care pleacă la furnizor, la bancă sau în alt scop de serviciu. Alegeți un preset, completați destinația și perioada, apoi descărcați PDF sau Word — local, fără cont."
+  campaign="ordin-de-deplasare"
+  ctaTitle="Deplasările pentru marfă și numerar se leagă de casa de marcat și de registrul de casă."
+  ctaBody="Tapselo: casă de marcat și gestiune pentru magazin, gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
+  ctaHref={internalPath("/demo/")}
+  related={[
+    { href: "/unelte/dispozitie-de-plata/", label: "Dispoziție de plată / încasare" },
+    { href: "/unelte/registru-de-casa/", label: "Registru de casă" },
+    { href: "/unelte/generator-aviz-de-insotire/", label: "Aviz de însoțire a mărfii" },
+    { href: "/unelte/generator-borderou-de-achizitie/", label: "Borderou de achiziție" },
+    { href: "/unelte/model-imputernicire/", label: "Model împuternicire" },
+    { href: "/ghid/registrul-de-casa", label: "Ghid registrul de casă" },
+    { href: "/unelte/", label: "Toate uneltele gratuite" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <OrdinDeDeplasareTool />
+
+  <article class="site-prose prose-tapselo space-y-8 text-text-secondary leading-relaxed">
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Ce este un ordin de deplasare (delegație)?</h2>
+      <p>
+        <strong class="text-primary">Ordinul de deplasare</strong> (numit și <strong class="text-primary">delegație</strong>) este actul prin care
+        firma încredințează un salariat să călătorească la o destinație precisă, într-o perioadă anume și în scop de serviciu. Documentul
+        consemnează cine pleacă, unde, de ce și cu ce mijloc de transport, astfel încât deplasarea să poată fi urmărită în dosarul intern al
+        magazinului sau al firmei.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Când se folosește într-un magazin?</h2>
+      <ul class="list-disc space-y-2 pl-5">
+        <li><strong class="text-primary">Ridicare marfă</strong> de la furnizor sau depozit, când pleacă un angajat al unității (nu un curier extern).</li>
+        <li><strong class="text-primary">Depunere numerar</strong> la bancă sau operațiuni de casierie în afara punctului de lucru.</li>
+        <li><strong class="text-primary">Deplasare la furnizor</strong> pentru negociere, recepție documente sau rezolvarea unei probleme la marfă.</li>
+        <li><strong class="text-primary">Cursuri / instruiri</strong> sau alte activități pentru care conducerea aprobă o călătorie de serviciu.</li>
+      </ul>
+      <p>
+        Pentru transportul mărfii cu aviz și delegat pe documentul de expediție folosiți
+        <a href={internalPath("/unelte/generator-aviz-de-insotire/")} class={link}>generatorul de aviz de însoțire</a>. Dacă marfa este ridicată de o altă
+        persoană, în numele firmei, vedeți diferența față de
+        <a href={internalPath("/unelte/model-imputernicire/")} class={link}>modelul de împuternicire</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Ce trebuie să conțină modelul?</h2>
+      <p>În practică, un model de ordin de deplasare conține, de obicei:</p>
+      <ul class="list-disc space-y-2 pl-5">
+        <li>datele <strong class="text-primary">unității</strong> (denumire, opțional CUI);</li>
+        <li><strong class="text-primary">numărul și data</strong> ordinului;</li>
+        <li><strong class="text-primary">salariatul delegat</strong> (nume, funcție);</li>
+        <li><strong class="text-primary">destinația</strong> (țară, oraș, detalii utile);</li>
+        <li><strong class="text-primary">scopul deplasării</strong>;</li>
+        <li><strong class="text-primary">perioada</strong> (plecare și sosire);</li>
+        <li><strong class="text-primary">mijlocul de transport</strong>;</li>
+        <li>opțional, mențiuni privind <strong class="text-primary">diurna</strong> sau alte note (fără calcul automat în această unealtă);</li>
+        <li>semnături și, la nevoie, spațiu pentru <strong class="text-primary">viza la destinație</strong>.</li>
+      </ul>
+      <p>Adaptați formularul la procedurile interne ale firmei dumneavoastră.</p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Ordin de deplasare în țară vs în străinătate</h2>
+      <p>
+        Pentru deplasări în România este suficient de obicei să indicați orașul sau localitatea și detaliile utile (de exemplu adresa furnizorului).
+        Pentru deplasări în străinătate completați și <strong class="text-primary">țara</strong> destinației. Generatorul nu stabilește reguli de diurnă sau
+        limite de cheltuieli — rubrica opțională „diurnă / mențiuni” rămâne liberă, fără sume calculate automat.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Model Word și PDF, completat sau necompletat</h2>
+      <p>
+        Puteți descărca un <strong class="text-primary">model ordin de deplasare</strong> necompletat (PDF sau Word) sau completați formularul de mai
+        sus și salvați documentul gata de semnat. PDF-ul se obține din fereastra de printare a browserului; Word-ul este un fișier .docx generat local.
+        Totul rulează pe dispozitivul dumneavoastră — nu trimitem conținutul către server.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Delegație vs împuternicire</h2>
+      <p>
+        <strong class="text-primary">Ordinul de deplasare</strong> se referă la salariatul care pleacă în interesul unității (delegație de serviciu).
+        <strong class="text-primary">Împuternicirea</strong> îl desemnează, de regulă, pe o altă persoană să semneze sau să ridice ceva în numele
+        titularului sau al firmei. Pentru ridicarea mărfii de către un terț, consultați
+        <a href={internalPath("/unelte/model-imputernicire/")} class={link}>modelul de împuternicire</a> (în curs de publicare).
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Legături cu numerarul și decontarea</h2>
+      <p>
+        Avansurile sau decontările legate de deplasare pot fi însoțite de documente de casă, cum ar fi
+        <a href={internalPath("/unelte/dispozitie-de-plata/")} class={link}>dispoziția de plată</a> sau înregistrări în
+        <a href={internalPath("/unelte/registru-de-casa/")} class={link}>registrul de casă</a>. Procedura concretă depinde de politica internă a
+        firmei dumneavoastră.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Confidențialitate</h2>
+      <p class="text-sm">
+        Numele salariaților, destinațiile și celelalte câmpuri rămân în browserul dumneavoastră. Opțional, salvăm local doar denumirea unității și
+        CUI-ul. Analytics-ul Tapselo înregistrează doar că ați folosit unealta (PDF, Word, print sau model gol), fără conținut din formular.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Surse</h2>
+      <p class="text-sm">
+        Pagina are scop informativ; nu este consultanță fiscală sau juridică. Nu cităm articole de lege sau coduri de formular pe această unealtă.
+        Pentru cerințele concrete ale firmei dumneavoastră, verificați procedurile interne și discutați cu contabilul.
+      </p>
+      <p class="text-sm">
+        Surse generale de informare (acces {updatedOnRo}):{" "}
+        <a href="https://legislatie.just.ro/" class={link}>Portal Legislativ — legislatie.just.ro</a>;{" "}
+        <a href="https://www.anaf.ro/" class={link}>ANAF — anaf.ro</a>.
+      </p>
+      <p class="text-sm text-text-secondary">Pagina actualizată la {updatedOnRo}.</p>
+    </section>
+  </article>
+</ToolShell>

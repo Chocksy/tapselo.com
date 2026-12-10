@@ -1,0 +1,152 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import InventarAnualTool from "../../components/unelte/InventarAnualTool.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+import {
+  INVENTAR_FAQ_CLAIMS,
+  LEGAL_DISCLAIMER,
+  LEGAL_SOURCES,
+  SOURCES_VERIFIED,
+} from "../../lib/kb/inventar-anual-quotes.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+
+const path = "/unelte/inventar-anual/";
+const heading = "Cum faceți inventarul anual în magazin";
+const verifiedOnRo = "2 decembrie 2026";
+
+const faq = [
+  {
+    q: "Cât de des trebuie făcut inventarul în magazin?",
+    a: `${INVENTAR_FAQ_CLAIMS.obligatieExercitiu} ${INVENTAR_FAQ_CLAIMS.anualaInchidere} Nu există în sursele verificate o obligație de a fixa inventarierea exact pe 31 decembrie; de regulă se organizează la închiderea exercițiului, după procedura aprobată de conducere.`,
+  },
+  {
+    q: "Cine organizează inventarierea și cine o face efectiv?",
+    a: `${INVENTAR_FAQ_CLAIMS.proceduriComisie} În magazin, procedura scrisă și decizia de numire a comisiei rămân la dispoziția administratorului firmei.`,
+  },
+  {
+    q: "Cum se inventariază numerarul din casierie la sfârșitul exercițiului?",
+    a: INVENTAR_FAQ_CLAIMS.numerarCasierie,
+  },
+  {
+    q: "Ce legătură are raportul Z de casă cu inventarul de sfârșit de an?",
+    a: `${INVENTAR_FAQ_CLAIMS.raportZDefinitie} ${INVENTAR_FAQ_CLAIMS.raportZArhivare} ${INVENTAR_FAQ_CLAIMS.numerarCasierie} În practică, puteți emite raportul Z al zilei înainte de numărarea monetarului din casă și compara totalurile cu registrul de casă — ca reper, nu ca regulă suplimentară față de textul de lege.`,
+  },
+  {
+    q: "Pot descărca listă și proces-verbal fără cont?",
+    a: "Da. Instrumentul este gratuit: completați formularul în browser și salvați PDF sau Word, sau descărcați modelele necompletate. Nu trimitem conținutul câmpurilor către server.",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Inventar anual magazin Tapselo",
+  description:
+    "Checklist și generatoare pentru inventar anual în magazin: listă de inventariere și proces-verbal al rezultatelor, PDF și Word în browser.",
+  faq,
+});
+
+const link = "font-semibold text-accent hover:underline";
+const S = LEGAL_SOURCES;
+---
+
+<ToolShell
+  title="Inventar anual magazin: checklist și proces-verbal | Tapselo"
+  description="Cum faceți inventarul în magazin: checklist înainte de numărare, listă de inventariere și proces-verbal al rezultatelor — modele PDF și Word gratuite în browser."
+  heading={heading}
+  path={path}
+  lead="Cum faceți inventarul în magazin? Numărați stocul fizic, îl confruntați cu evidența contabilă și consemnați rezultatele în scris. Legea contabilității cere inventarierea generală cel puțin o dată pe exercițiul financiar; de regulă se organizează la închiderea exercițiului, cu proceduri aprobate și comisie numită prin decizie. Mai jos găsiți checklistul de pregătire și generatoare pentru listă și proces-verbal."
+  campaign="inventar-anual"
+  ctaTitle="Stocuri și recepție fără rescrieri"
+  ctaBody="În Tapselo, NIR-ul și vânzările mențin evidența apropiată de realitate — gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
+  ctaHref={internalPath("/program-gestiune-magazin/")}
+  related={[
+    { href: "/unelte/fisa-de-magazie/", label: "Fișă de magazie (evidență stoc)" },
+    { href: "/unelte/generator-nir/", label: "Generator NIR" },
+    { href: "/unelte/proces-verbal-predare-primire/", label: "Proces-verbal predare-primire" },
+    { href: "/unelte/registru-de-casa/", label: "Registru de casă" },
+    { href: "/ghid/nir-nota-receptie/", label: "NIR: nota de recepție" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <InventarAnualTool />
+
+  <article class="site-prose prose-tapselo space-y-8 text-text-secondary leading-relaxed">
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Checklist înainte de inventar</h2>
+      <p>
+        Pregătirea reduce erorile la numărare. În practica magazinelor mici, înainte de începerea inventarierii verificați:
+      </p>
+      <ul class="list-disc space-y-2 pl-5">
+        <li><strong class="text-primary">Decizia de numire a comisiei</strong> — scrisă, cu membrii și atribuțiile aferente.</li>
+        <li><strong class="text-primary">Proceduri scrise</strong> — aprobate de conducere, conform responsabilităților din Normele la Legea contabilității.</li>
+        <li><strong class="text-primary">Documente neînregistrate</strong> — primite/predate înainte de inventar, ca să nu rămână mișcări „în aer”.</li>
+        <li><strong class="text-primary">Fișe de magazie</strong> — barate sau închise pentru perioada inventarierii, după procedura internă.</li>
+        <li><strong class="text-primary">Numerarul din casă</strong> — planificat conform regulilor pentru casierie la ultima zi lucrătoare a exercițiului (vezi secțiunea despre raportul Z).</li>
+        <li><strong class="text-primary">Rafturi și etichete</strong> — sortate, produsele la locul lor, pentru numărare sistematică.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Lista de inventariere</h2>
+      <p>
+        Lista consemnează, pentru fiecare produs sau material, unitatea de măsură, cantitatea <strong class="text-primary">faptică</strong>,
+        prețul și observațiile. La final apar semnăturile comisiei și ale gestionarului, plus declarația gestionarului că tot a fost inventariat în prezența sa
+        și eventualele obiecții. Generatorul produce un PDF sau Word aliniat acestei structuri.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Proces-verbal al rezultatelor</h2>
+      <p>
+        După numărare și confruntare cu evidența, întocmiți proces-verbal cu: data întocmirii, membrii comisiei, numărul și data deciziei de numire,
+        gestiunea, datele de început și sfârșit, plusurile și lipsurile, concluziile, cauzele și măsurile propuse, stocurile depreciate sau greu vandabile,
+        propunerile de scoatere din funcțiune și constatările privind păstrarea sau depozitarea — câmpuri prevăzute în Normele OMFP nr. 2.861/2009.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Raportul Z și inventarul la 31 decembrie</h2>
+      <p>
+        {INVENTAR_FAQ_CLAIMS.raportZDefinitie} {INVENTAR_FAQ_CLAIMS.raportZArhivare}
+      </p>
+      <p>
+        Pentru <strong class="text-primary">numerarul din casierie</strong> (nu pentru tot stocul de marfă), Normele prevăd inventarierea în ultima zi lucrătoare
+        a exercițiului financiar, după înregistrarea tuturor încasărilor și plăților, cu confrontarea registrului de casă, monetarului și contabilității.
+        Ca sfat practic: emiteți raportul Z obișnuit al zilei înainte de numărarea banilor din sertar și comparați totalurile cu registrul de casă — fără a pretinde
+        o cerință legală dincolo de textele citate.
+      </p>
+      <p>
+        Disponibilitățile din conturi bancare se inventariază prin confrontarea soldurilor din extrasele din 31 decembrie sau ultima zi bancară cu contabilitatea
+        (Norme, pct. 29 alin. (2)).
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Baza legală (sinteză)</h2>
+      <p>
+        {INVENTAR_FAQ_CLAIMS.obligatieExercitiu} {INVENTAR_FAQ_CLAIMS.anualaInchidere}
+      </p>
+      <p class="text-sm">
+        {LEGAL_DISCLAIMER} Verificat la {verifiedOnRo}. Surse:{" "}
+        <a href={S.legea82.href} class={link}>{S.legea82.label}</a>;
+        <a href={S.omfpNorme.href} class={link}>{S.omfpNorme.label}</a>;
+        <a href={S.omfpOrdin.href} class={link}>{S.omfpOrdin.label}</a>;
+        <a href={S.oug28.href} class={link}>{S.oug28.label}</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Legături utile în dosarul magazinului</h2>
+      <p>
+        Pentru mișcările de stoc folosiți{" "}
+        <a href={internalPath("/unelte/fisa-de-magazie/")} class={link}>fișa de magazie</a> și{" "}
+        <a href={internalPath("/unelte/generator-nir/")} class={link}>NIR-ul la recepție</a>. La schimbarea gestionarului în timpul anului,{" "}
+        <a href={internalPath("/unelte/proces-verbal-predare-primire/")} class={link}>proces-verbalul de predare-primire</a> este complementar inventarierii, nu îi
+        ține locul. Pentru digitalizarea evidenței pe termen lung, vedeți{" "}
+        <a href={internalPath("/program-gestiune-magazin/")} class={link}>programul de gestiune pentru magazin</a>.
+      </p>
+    </section>
+  </article>
+</ToolShell>

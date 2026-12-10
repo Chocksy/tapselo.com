@@ -1,0 +1,412 @@
+---
+---
+
+<section class="ut-card" aria-labelledby="pvpp-title">
+  <h2 id="pvpp-title" class="font-display text-2xl italic text-primary">Completați procesul-verbal</h2>
+  <p class="mt-2 text-sm text-text-secondary">
+    Alegeți un șablon pentru magazin (mărfuri, gestiune, echipament, inventar sau documente), completați predătorul și primitorul, tabelul și observațiile. Salvați PDF sau Word în browser — documentul nu pleacă pe server.
+  </p>
+
+  <div id="pvpp-blank" class="mt-4 flex flex-wrap items-center gap-4 rounded-lg border border-border-light bg-surface-elevated p-3">
+    <a href="/unelte/formulare/proces-verbal-predare-primire-a4.pdf" data-pvpp-blank="pdf" class="shrink-0" aria-label="Model necompletat PDF">
+      <img
+        src="/unelte/formulare/proces-verbal-predare-primire-preview.png"
+        width="600"
+        height="780"
+        alt="Model proces-verbal predare-primire necompletat"
+        decoding="async"
+        class="h-auto w-24 rounded border border-border-light bg-white sm:w-28"
+      />
+    </a>
+    <p class="text-sm text-text-secondary">
+      <strong class="text-primary">Descărcați model necompletat:</strong>
+      <a href="/unelte/formulare/proces-verbal-predare-primire-a4.pdf" download data-pvpp-blank="pdf" class="font-semibold text-accent hover:underline">PDF</a>
+      ·
+      <a href="/unelte/formulare/proces-verbal-predare-primire.docx" download data-pvpp-blank="docx" class="font-semibold text-accent hover:underline">Word (.docx)</a>
+      <span class="block mt-1">Formular gol pentru completare de mână. Procedura și numărul de exemplare le stabiliți în casa dumneavoastră.</span>
+    </p>
+  </div>
+
+  <div id="pvpp-tool" class="mt-6 space-y-4">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="pvpp-preset">Șablon (preset)</label>
+        <select class="ut-select" id="pvpp-preset">
+          <option value="marfa">Mărfuri / bunuri</option>
+          <option value="gestiune">Predare gestiune (schimbare gestionar)</option>
+          <option value="echipament">Echipament / casă de marcat</option>
+          <option value="inventar">Obiecte de inventar</option>
+          <option value="documente">Documente</option>
+          <option value="alte">Alte bunuri (general)</option>
+        </select>
+      </div>
+      <div>
+        <label class="ut-label" for="pvpp-subject">Titlu proces-verbal (opțional)</label>
+        <input class="ut-input" id="pvpp-subject" type="text" maxlength="120" placeholder="Se completează după șablon" />
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="pvpp-company">Firmă / unitate (opțional)</label>
+        <input class="ut-input" id="pvpp-company" type="text" maxlength="120" autocomplete="organization" />
+      </div>
+      <div>
+        <label class="ut-label" for="pvpp-cui">CUI firmă (opțional)</label>
+        <input class="ut-input" id="pvpp-cui" type="text" maxlength="20" placeholder="RO12345678" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <label class="ut-label" for="pvpp-number">Nr. proces-verbal</label>
+        <input class="ut-input" id="pvpp-number" type="text" maxlength="30" placeholder="1" />
+      </div>
+      <div>
+        <label class="ut-label" for="pvpp-date">Data</label>
+        <input class="ut-input" id="pvpp-date" type="date" />
+      </div>
+      <div>
+        <label class="ut-label" for="pvpp-place">Locul (localitate / punct de lucru)</label>
+        <input class="ut-input" id="pvpp-place" type="text" maxlength="120" />
+      </div>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <fieldset class="rounded-lg border border-border-light bg-surface-muted/40 p-4 space-y-3">
+        <legend class="px-1 text-sm font-semibold text-primary">Predător</legend>
+        <div>
+          <label class="ut-label" for="pvpp-pred-name">Nume și prenume</label>
+          <input class="ut-input" id="pvpp-pred-name" type="text" maxlength="120" autocomplete="name" />
+        </div>
+        <div>
+          <label class="ut-label" for="pvpp-pred-role">Funcție</label>
+          <input class="ut-input" id="pvpp-pred-role" type="text" maxlength="80" placeholder="Gestionar" />
+        </div>
+        <div>
+          <label class="ut-label" for="pvpp-pred-cui">CUI (opțional, persoană juridică)</label>
+          <input class="ut-input" id="pvpp-pred-cui" type="text" maxlength="20" />
+        </div>
+      </fieldset>
+      <fieldset class="rounded-lg border border-border-light bg-surface-muted/40 p-4 space-y-3">
+        <legend class="px-1 text-sm font-semibold text-primary">Primitor</legend>
+        <div>
+          <label class="ut-label" for="pvpp-prim-name">Nume și prenume</label>
+          <input class="ut-input" id="pvpp-prim-name" type="text" maxlength="120" />
+        </div>
+        <div>
+          <label class="ut-label" for="pvpp-prim-role">Funcție</label>
+          <input class="ut-input" id="pvpp-prim-role" type="text" maxlength="80" placeholder="Gestionar" />
+        </div>
+        <div>
+          <label class="ut-label" for="pvpp-prim-cui">CUI (opțional)</label>
+          <input class="ut-input" id="pvpp-prim-cui" type="text" maxlength="20" />
+        </div>
+      </fieldset>
+    </div>
+
+    <label class="flex items-center gap-2 text-sm text-text-secondary">
+      <input type="checkbox" id="pvpp-show-values" class="rounded border-border-light" checked />
+      Afișează coloanele de preț/valoare în document
+    </label>
+
+    <div class="ut-table-wrap">
+      <table class="ut-table ut-stack" id="pvpp-table">
+        <thead>
+          <tr>
+            <th scope="col">Denumire</th>
+            <th scope="col">U/M</th>
+            <th scope="col">Cantitate</th>
+            <th scope="col" class="pvpp-col-val">Preț/valoare (opțional)</th>
+            <th scope="col">Stare</th>
+            <th scope="col"><span class="sr-only">Acțiuni</span></th>
+          </tr>
+        </thead>
+        <tbody id="pvpp-rows"></tbody>
+      </table>
+    </div>
+    <button type="button" class="ut-btn ut-btn-secondary" id="pvpp-add-row">+ Linie</button>
+
+    <div>
+      <label class="ut-label" for="pvpp-obs">Observații</label>
+      <textarea class="ut-input min-h-[4rem]" id="pvpp-obs" maxlength="800" rows="3" placeholder="Defecte, lipsuri, mențiuni despre casă de marcat, chei etc."></textarea>
+    </div>
+
+    <p class="text-sm text-text-secondary">
+      Confidențialitate: conținutul formularului rămâne în browser. Opțional, salvăm local doar denumirea firmei și CUI-ul. Analytics înregistrează doar acțiunea (PDF, Word sau model gol), fără câmpuri din formular.
+    </p>
+
+    <p class="ut-err hidden" id="pvpp-err" role="alert"></p>
+
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="ut-btn ut-btn-primary" id="pvpp-pdf">Salvați PDF</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="pvpp-docx">Descărcați Word</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="pvpp-print">Printați</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import type { PvPredarePrimireLine, PvPredarePrimirePayload, PvPredarePrimirePreset } from "../../lib/generators/types.ts";
+  import { PRESET_LABEL, pvPredarePrimireDocxBlocks } from "../../lib/generators/pv-predare-primire.ts";
+  import { localIsoDate } from "../../lib/unelte/dates.ts";
+  import { parseRoNumber } from "../../lib/unelte/parse.ts";
+  import { trackToolUsed } from "../../lib/analytics-client.ts";
+  import { downloadMinimalDocx } from "../../lib/unelte/minimal-docx.ts";
+  import {
+    downloadPvPredarePrimirePdfViaPrint,
+    pvPredarePrimireHtml,
+    openPrintHtml,
+  } from "../../lib/unelte/document-export.ts";
+
+  const STORAGE_KEY = "tapselo_pvpp_unit";
+  const tbody = document.getElementById("pvpp-rows") as HTMLTableSectionElement;
+  const errEl = document.getElementById("pvpp-err") as HTMLElement;
+  const presetEl = document.getElementById("pvpp-preset") as HTMLSelectElement;
+  const subjectEl = document.getElementById("pvpp-subject") as HTMLInputElement;
+  const showValEl = document.getElementById("pvpp-show-values") as HTMLInputElement;
+  const dateEl = document.getElementById("pvpp-date") as HTMLInputElement;
+  if (!dateEl.value) dateEl.value = localIsoDate();
+
+  const PRESET_ROWS: Record<PvPredarePrimirePreset, PvPredarePrimireLine[]> = {
+    marfa: [
+      { name: "Marfă diversă — raft alimentar", unit: "lot", quantity: 1, condition: "conform inventar" },
+    ],
+    gestiune: [
+      { name: "Gestiune magazin / responsabilități de casă", unit: "buc", quantity: 1, condition: "preluată" },
+    ],
+    echipament: [
+      { name: "Casa de marcat fiscală", unit: "buc", quantity: 1, condition: "funcțională" },
+      { name: "Sertar de numerar", unit: "buc", quantity: 1, condition: "complet" },
+    ],
+    inventar: [
+      { name: "Cântar electronic", unit: "buc", quantity: 1, condition: "bună" },
+    ],
+    documente: [
+      { name: "Registru de casă — caiet curent", unit: "buc", quantity: 1, condition: "complet până la data predării" },
+    ],
+    alte: [{ name: "Bunuri diverse", unit: "buc", quantity: 1, condition: "conform listei" }],
+  };
+
+  let subjectTouched = false;
+
+  function input(id: string) {
+    return document.getElementById(id) as HTMLInputElement;
+  }
+  function text(id: string) {
+    return input(id).value.trim();
+  }
+
+  function syncValueCols() {
+    const show = showValEl.checked;
+    document.querySelectorAll(".pvpp-col-val").forEach((el) => {
+      (el as HTMLElement).style.display = show ? "" : "none";
+    });
+    tbody.querySelectorAll(".pvpp-val-cell").forEach((el) => {
+      (el as HTMLElement).style.display = show ? "" : "none";
+    });
+  }
+
+  function rowHtml(line?: PvPredarePrimireLine) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><input class="ut-input ut-input-compact" type="text" data-f="name" maxlength="200" value="${line?.name ?? ""}" /></td>
+<td><input class="ut-input ut-input-compact w-16" type="text" data-f="unit" maxlength="12" value="${line?.unit ?? "buc"}" /></td>
+<td><input class="ut-input ut-input-compact w-20" type="text" data-f="qty" inputmode="decimal" value="${line?.quantity ?? "1"}" /></td>
+<td class="pvpp-val-cell"><input class="ut-input ut-input-compact w-24" type="text" data-f="val" inputmode="decimal" value="${line?.unit_value != null ? String(line.unit_value) : ""}" placeholder="—" /></td>
+<td><input class="ut-input ut-input-compact" type="text" data-f="stare" maxlength="80" value="${line?.condition ?? ""}" placeholder="bună" /></td>
+<td><button type="button" class="ut-btn ut-btn-ghost text-sm" data-rm aria-label="Șterge linia">✕</button></td>`;
+    tr.querySelector("[data-rm]")?.addEventListener("click", () => {
+      tr.remove();
+      if (!tbody.children.length) addRow();
+    });
+    return tr;
+  }
+
+  function addRow(line?: PvPredarePrimireLine) {
+    tbody.appendChild(rowHtml(line));
+    syncValueCols();
+  }
+
+  function clearRows() {
+    tbody.replaceChildren();
+  }
+
+  function applyPreset(preset: PvPredarePrimirePreset, refillRows: boolean) {
+    if (!subjectTouched) subjectEl.value = PRESET_LABEL[preset];
+    if (refillRows) {
+      clearRows();
+      for (const l of PRESET_ROWS[preset]) addRow(l);
+    }
+    if (preset === "documente") showValEl.checked = false;
+    else if (preset === "marfa" || preset === "inventar") showValEl.checked = true;
+    syncValueCols();
+  }
+
+  function loadUnit() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw) as { company?: string; cui?: string };
+      if (data.company) input("pvpp-company").value = data.company;
+      if (data.cui) input("pvpp-cui").value = data.cui;
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function saveUnit() {
+    const company = text("pvpp-company");
+    const cui = text("pvpp-cui");
+    if (!company && !cui) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ company, cui }));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  loadUnit();
+  document.getElementById("pvpp-tool")?.addEventListener("input", saveUnit);
+  subjectEl.addEventListener("input", () => {
+    subjectTouched = true;
+  });
+  showValEl.addEventListener("change", syncValueCols);
+
+  document.querySelectorAll("[data-pvpp-blank]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const kind = (el as HTMLElement).dataset.pvppBlank;
+      trackToolUsed("pv_predare_primire", "download_blank", { format: kind === "docx" ? "docx" : "pdf" });
+    });
+  });
+
+  presetEl.addEventListener("change", () => {
+    applyPreset(presetEl.value as PvPredarePrimirePreset, true);
+  });
+
+  applyPreset("marfa", true);
+  document.getElementById("pvpp-add-row")?.addEventListener("click", () => addRow());
+
+  function showError(msg: string) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+  }
+  function hideError() {
+    errEl.classList.add("hidden");
+    errEl.textContent = "";
+  }
+
+  function collectLines(): PvPredarePrimireLine[] | null {
+    const lines: PvPredarePrimireLine[] = [];
+    for (const tr of [...tbody.querySelectorAll("tr")]) {
+      const name = (tr.querySelector('[data-f="name"]') as HTMLInputElement).value.trim();
+      const unit = (tr.querySelector('[data-f="unit"]') as HTMLInputElement).value.trim() || "buc";
+      const qtyRaw = (tr.querySelector('[data-f="qty"]') as HTMLInputElement).value;
+      const valRaw = (tr.querySelector('[data-f="val"]') as HTMLInputElement).value;
+      const condition = (tr.querySelector('[data-f="stare"]') as HTMLInputElement).value.trim();
+      if (!name) continue;
+      const qty = parseRoNumber(qtyRaw);
+      if (qty.kind !== "ok" || qty.value <= 0) {
+        showError(`Cantitate invalidă pentru „${name}”.`);
+        return null;
+      }
+      let unit_value: number | undefined;
+      if (valRaw.trim()) {
+        const v = parseRoNumber(valRaw);
+        if (v.kind !== "ok" || v.value < 0) {
+          showError(`Valoare invalidă pentru „${name}”.`);
+          return null;
+        }
+        unit_value = v.value;
+      }
+      lines.push({ name, unit, quantity: qty.value, unit_value, condition: condition || undefined });
+    }
+    if (!lines.length) {
+      showError("Adăugați cel puțin o linie în tabel.");
+      return null;
+    }
+    return lines;
+  }
+
+  function collect(): PvPredarePrimirePayload | null {
+    hideError();
+    const doc_number = text("pvpp-number");
+    const date = dateEl.value.trim();
+    const place = text("pvpp-place");
+    const predName = text("pvpp-pred-name");
+    const primName = text("pvpp-prim-name");
+    if (!doc_number) {
+      showError("Completați numărul procesului-verbal.");
+      return null;
+    }
+    if (!date) {
+      showError("Completați data.");
+      return null;
+    }
+    if (!place) {
+      showError("Completați locul (localitate sau punct de lucru).");
+      return null;
+    }
+    if (!predName || !primName) {
+      showError("Completați numele predătorului și al primitorului.");
+      return null;
+    }
+    const lines = collectLines();
+    if (!lines) return null;
+
+    const preset = presetEl.value as PvPredarePrimirePreset;
+    return {
+      preset,
+      doc_number,
+      date,
+      place,
+      company: text("pvpp-company") || undefined,
+      company_tax_id: text("pvpp-cui") || undefined,
+      subject: subjectEl.value.trim() || undefined,
+      predator: {
+        name: predName,
+        role: text("pvpp-pred-role") || undefined,
+        tax_id: text("pvpp-pred-cui") || undefined,
+      },
+      primitor: {
+        name: primName,
+        role: text("pvpp-prim-role") || undefined,
+        tax_id: text("pvpp-prim-cui") || undefined,
+      },
+      lines,
+      observations: text("pvpp-obs") || undefined,
+      show_values: showValEl.checked,
+    };
+  }
+
+  function track(action: "generate_pdf" | "print" | "download_docx") {
+    trackToolUsed("pv_predare_primire", action, { preset: presetEl.value });
+  }
+
+  document.getElementById("pvpp-pdf")?.addEventListener("click", () => {
+    const p = collect();
+    if (!p) return;
+    if (!downloadPvPredarePrimirePdfViaPrint(p)) {
+      showError("Permiteți ferestre popup pentru a salva PDF-ul.");
+      return;
+    }
+    track("generate_pdf");
+  });
+
+  document.getElementById("pvpp-print")?.addEventListener("click", () => {
+    const p = collect();
+    if (!p) return;
+    if (!openPrintHtml(pvPredarePrimireHtml(p))) {
+      showError("Permiteți ferestre popup pentru print.");
+      return;
+    }
+    track("print");
+  });
+
+  document.getElementById("pvpp-docx")?.addEventListener("click", () => {
+    const p = collect();
+    if (!p) return;
+    const slug = p.doc_number.replace(/[^\w-]+/g, "-");
+    downloadMinimalDocx(pvPredarePrimireDocxBlocks(p), `proces-verbal-predare-primire-${slug}.docx`);
+    track("download_docx");
+  });
+</script>

@@ -12,14 +12,15 @@ import {
 
 const articlesJson = JSON.parse(readFileSync(join(process.cwd(), "src/lib/kb/articles.json"), "utf8"));
 
-test("articles.json validates and includes six live articles", () => {
+test("articles.json validates and includes seven live articles", () => {
   const articles = parseArticlesFile(articlesJson);
-  assert.equal(articles.length, 6);
+  assert.equal(articles.length, 7);
   const slugs = articles.map((a) => a.slug).sort();
   assert.deepEqual(slugs, [
     "casa-de-marcat-fara-internet",
     "cod-qr-bon-fiscal",
     "depunere-a4200",
+    "dukintegrator-descarcare-instalare",
     "erori-dukintegrator",
     "export-p7b-anaf",
     "raport-z-datecs-fp-70",
@@ -68,6 +69,20 @@ test("article paths match route prefix", () => {
   }
 });
 
+test("dukintegrator-descarcare-instalare: HowTo steps, FAQ and sources from anaf.ro", () => {
+  const articles = parseArticlesFile(articlesJson);
+  const duk = articles.find((a) => a.slug === "dukintegrator-descarcare-instalare");
+  assert.ok(duk);
+  assert.match(duk.seoTitle ?? "", /descărcare/i);
+  assert.equal(duk.verifiedOn, "2026-11-30");
+  assert.ok((duk.steps?.length ?? 0) >= 5);
+  assert.ok((duk.faq?.length ?? 0) >= 5);
+  assert.ok(duk.sources.every((s) => s.url.includes("anaf.ro")));
+  const nodes = buildArticleJsonLd(duk, articles);
+  assert.ok(nodes.some((n) => n["@type"] === "HowTo"));
+  assert.ok(nodes.some((n) => n["@type"] === "FAQPage"));
+});
+
 test("optional seoTitle and summaryBox parse when set", () => {
   const articles = parseArticlesFile(articlesJson);
   const qr = articles.find((a) => a.slug === "cod-qr-bon-fiscal");
@@ -96,7 +111,7 @@ test("cod-qr-bon-fiscal reflects OUG 43/2026 suspension through 31 Oct 2027", ()
   const articles = parseArticlesFile(articlesJson);
   const qr = articles.find((a) => a.slug === "cod-qr-bon-fiscal");
   assert.ok(qr);
-  assert.equal(qr.updated, "2026-11-18");
+  assert.equal(qr.updated, "2026-11-25");
   assert.equal(qr.verifiedOn, "2026-11-18");
   assert.match(qr.description, /31\.10\.2027/);
   assert.doesNotMatch(qr.description, /1 noiembrie 2026/);

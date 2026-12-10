@@ -19,12 +19,17 @@ export type AnalyticsTool =
   | "calculator_reducere"
   | "verificare_cod_de_bare"
   | "verificare_cui"
+  | "verificare_vies"
   | "afise_obligatorii"
   | "fisa_de_magazie"
   | "dispozitie_de_plata"
   | "generator_aviz"
   | "declaratie_conformitate_alimente"
   | "pv_anulare_bon"
+  | "pv_predare_primire"
+  | "inventar_anual"
+  | "ordin_de_deplasare"
+  | "model_imputernicire"
   | "grafic_temperatura_frigider";
 
 export type ToolAction =

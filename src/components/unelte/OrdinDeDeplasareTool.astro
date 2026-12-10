@@ -1,0 +1,323 @@
+---
+---
+
+<section class="ut-card" aria-labelledby="odd-title">
+  <h2 id="odd-title" class="font-display text-2xl italic text-primary">Completați ordinul de deplasare</h2>
+  <p class="mt-2 text-sm text-text-secondary">
+    Completați unitatea, salariatul delegat, destinația, scopul și perioada. Descărcați PDF sau Word în browser — documentul nu pleacă pe server.
+  </p>
+
+  <div id="odd-blank" class="mt-4 flex flex-wrap items-center gap-4 rounded-lg border border-border-light bg-surface-elevated p-3">
+    <a href="/unelte/formulare/ordin-de-deplasare-a4.pdf" data-odd-blank="pdf" class="shrink-0" aria-label="Model necompletat PDF">
+      <img
+        src="/unelte/formulare/ordin-de-deplasare-preview.png"
+        width="600"
+        height="780"
+        alt="Model ordin de deplasare necompletat"
+        decoding="async"
+        class="h-auto w-24 rounded border border-border-light bg-white sm:w-28"
+      />
+    </a>
+    <p class="text-sm text-text-secondary">
+      <strong class="text-primary">Descărcați model necompletat:</strong>
+      <a href="/unelte/formulare/ordin-de-deplasare-a4.pdf" download data-odd-blank="pdf" class="font-semibold text-accent hover:underline">PDF</a>
+      ·
+      <a href="/unelte/formulare/ordin-de-deplasare.docx" download data-odd-blank="docx" class="font-semibold text-accent hover:underline">Word (.docx)</a>
+      <span class="block mt-1">Formular gol pentru completare de mână sau print. Adaptați rubricile la procedura internă a firmei dumneavoastră.</span>
+    </p>
+  </div>
+
+  <div id="odd-tool" class="mt-6 space-y-4">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="odd-company">Unitate — denumire</label>
+        <input class="ut-input" id="odd-company" type="text" maxlength="120" autocomplete="organization" />
+      </div>
+      <div>
+        <label class="ut-label" for="odd-cui">CUI (opțional)</label>
+        <input class="ut-input" id="odd-cui" type="text" maxlength="20" placeholder="RO12345678" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <label class="ut-label" for="odd-number">Nr. ordin</label>
+        <input class="ut-input" id="odd-number" type="text" maxlength="30" placeholder="1" />
+      </div>
+      <div>
+        <label class="ut-label" for="odd-date">Data ordinului</label>
+        <input class="ut-input" id="odd-date" type="date" />
+      </div>
+      <div>
+        <label class="ut-label" for="odd-transport">Mijloc de transport</label>
+        <input class="ut-input" id="odd-transport" type="text" maxlength="80" placeholder="Autoturism, tren…" />
+      </div>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <fieldset class="rounded-lg border border-border-light bg-surface-muted/40 p-4 space-y-3">
+        <legend class="px-1 text-sm font-semibold text-primary">Salariat delegat</legend>
+        <div>
+          <label class="ut-label" for="odd-emp-name">Nume și prenume</label>
+          <input class="ut-input" id="odd-emp-name" type="text" maxlength="120" autocomplete="name" />
+        </div>
+        <div>
+          <label class="ut-label" for="odd-emp-role">Funcție</label>
+          <input class="ut-input" id="odd-emp-role" type="text" maxlength="80" placeholder="Gestionar" />
+        </div>
+      </fieldset>
+      <fieldset class="rounded-lg border border-border-light bg-surface-muted/40 p-4 space-y-3">
+        <legend class="px-1 text-sm font-semibold text-primary">Destinație</legend>
+        <div>
+          <label class="ut-label" for="odd-country">Țară (opțional, pentru străinătate)</label>
+          <input class="ut-input" id="odd-country" type="text" maxlength="60" placeholder="România" />
+        </div>
+        <div>
+          <label class="ut-label" for="odd-city">Oraș / localitate</label>
+          <input class="ut-input" id="odd-city" type="text" maxlength="120" />
+        </div>
+        <div>
+          <label class="ut-label" for="odd-dest-detail">Adresă sau detalii (opțional)</label>
+          <input class="ut-input" id="odd-dest-detail" type="text" maxlength="160" />
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="odd-scop">Scopul deplasării (preset)</label>
+        <select class="ut-select" id="odd-scop">
+          <option value="ridicare_marfa">Ridicare marfă de la furnizor</option>
+          <option value="depunere_numerar">Depunere numerar la bancă</option>
+          <option value="curs">Curs / instruire</option>
+          <option value="intalnire_furnizor">Întâlnire cu furnizor</option>
+          <option value="altul">Alt scop</option>
+        </select>
+      </div>
+      <div>
+        <label class="ut-label" for="odd-scop-detail">Detalii scop (opțional)</label>
+        <input class="ut-input" id="odd-scop-detail" type="text" maxlength="200" placeholder="Furnizor, bancă, curs…" />
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="odd-departure">Dată plecare</label>
+        <input class="ut-input" id="odd-departure" type="date" />
+      </div>
+      <div>
+        <label class="ut-label" for="odd-return">Dată sosire</label>
+        <input class="ut-input" id="odd-return" type="date" />
+      </div>
+    </div>
+
+    <div>
+      <label class="ut-label" for="odd-diurna">Diurnă / mențiuni (opțional, fără calcul automat)</label>
+      <input class="ut-input" id="odd-diurna" type="text" maxlength="200" placeholder="Completați doar dacă aveți nevoie de acest rând în document" />
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="odd-approver-name">Aprobare — nume (opțional)</label>
+        <input class="ut-input" id="odd-approver-name" type="text" maxlength="120" />
+      </div>
+      <div>
+        <label class="ut-label" for="odd-approver-role">Aprobare — funcție (opțional)</label>
+        <input class="ut-input" id="odd-approver-role" type="text" maxlength="80" placeholder="Administrator" />
+      </div>
+    </div>
+
+    <div>
+      <label class="ut-label" for="odd-obs">Observații</label>
+      <textarea class="ut-input min-h-[4rem]" id="odd-obs" maxlength="600" rows="3" placeholder="Instrucțiuni suplimentare, persoană de contact la destinație etc."></textarea>
+    </div>
+
+    <p class="text-sm text-text-secondary">
+      Confidențialitate: conținutul formularului rămâne în browser. Opțional, salvăm local doar denumirea unității și CUI-ul. Analytics înregistrează doar acțiunea (PDF, Word sau model gol), fără câmpuri din formular.
+    </p>
+
+    <p class="ut-err hidden" id="odd-err" role="alert"></p>
+
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="ut-btn ut-btn-primary" id="odd-pdf">Salvați PDF</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="odd-docx">Descărcați Word</button>
+      <button type="button" class="ut-btn ut-btn-secondary" id="odd-print">Printați</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import type { OrdinDeDeplasarePayload, OrdinDeplasareScopPreset } from "../../lib/generators/types.ts";
+  import { ordinDeDeplasareDocxBlocks } from "../../lib/generators/ordin-de-deplasare.ts";
+  import { localIsoDate } from "../../lib/unelte/dates.ts";
+  import { trackToolUsed } from "../../lib/analytics-client.ts";
+  import { downloadMinimalDocx } from "../../lib/unelte/minimal-docx.ts";
+  import {
+    downloadOrdinDeDeplasarePdfViaPrint,
+    ordinDeDeplasareHtml,
+    openPrintHtml,
+  } from "../../lib/unelte/document-export.ts";
+
+  const STORAGE_KEY = "tapselo_odd_unit";
+  const errEl = document.getElementById("odd-err") as HTMLElement;
+  const dateEl = document.getElementById("odd-date") as HTMLInputElement;
+  const departureEl = document.getElementById("odd-departure") as HTMLInputElement;
+  const returnEl = document.getElementById("odd-return") as HTMLInputElement;
+  const scopEl = document.getElementById("odd-scop") as HTMLSelectElement;
+  if (!dateEl.value) dateEl.value = localIsoDate();
+  if (!departureEl.value) departureEl.value = localIsoDate();
+  if (!returnEl.value) returnEl.value = localIsoDate();
+
+  function input(id: string) {
+    return document.getElementById(id) as HTMLInputElement;
+  }
+  function text(id: string) {
+    return input(id).value.trim();
+  }
+
+  function loadUnit() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw) as { company?: string; cui?: string };
+      if (data.company) input("odd-company").value = data.company;
+      if (data.cui) input("odd-cui").value = data.cui;
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function saveUnit() {
+    const company = text("odd-company");
+    const cui = text("odd-cui");
+    if (!company && !cui) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ company, cui }));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  loadUnit();
+  document.getElementById("odd-tool")?.addEventListener("input", saveUnit);
+
+  document.querySelectorAll("[data-odd-blank]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const kind = (el as HTMLElement).dataset.oddBlank;
+      trackToolUsed("ordin_de_deplasare", "download_blank", { format: kind === "docx" ? "docx" : "pdf" });
+    });
+  });
+
+  function showError(msg: string) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+  }
+  function hideError() {
+    errEl.classList.add("hidden");
+    errEl.textContent = "";
+  }
+
+  function collect(): OrdinDeDeplasarePayload | null {
+    hideError();
+    const doc_number = text("odd-number");
+    const date = dateEl.value.trim();
+    const company = text("odd-company");
+    const employee_name = text("odd-emp-name");
+    const employee_role = text("odd-emp-role");
+    const destination_city = text("odd-city");
+    const departure_date = departureEl.value.trim();
+    const return_date = returnEl.value.trim();
+    const transport = text("odd-transport");
+    if (!doc_number) {
+      showError("Completați numărul ordinului.");
+      return null;
+    }
+    if (!date) {
+      showError("Completați data ordinului.");
+      return null;
+    }
+    if (!company) {
+      showError("Completați denumirea unității.");
+      return null;
+    }
+    if (!employee_name || !employee_role) {
+      showError("Completați numele și funcția salariatului delegat.");
+      return null;
+    }
+    if (!destination_city) {
+      showError("Completați orașul sau localitatea destinației.");
+      return null;
+    }
+    if (!departure_date || !return_date) {
+      showError("Completați datele de plecare și de sosire.");
+      return null;
+    }
+    if (return_date < departure_date) {
+      showError("Data sosirii nu poate fi anterioară datei plecării.");
+      return null;
+    }
+    if (!transport) {
+      showError("Completați mijlocul de transport.");
+      return null;
+    }
+    const scop_preset = scopEl.value as OrdinDeplasareScopPreset;
+    const scop_detail = text("odd-scop-detail");
+    if (scop_preset === "altul" && !scop_detail) {
+      showError("Pentru „Alt scop”, completați detaliile scopului deplasării.");
+      return null;
+    }
+
+    return {
+      doc_number,
+      date,
+      company,
+      company_tax_id: text("odd-cui") || undefined,
+      employee_name,
+      employee_role,
+      destination_country: text("odd-country") || undefined,
+      destination_city,
+      destination_detail: text("odd-dest-detail") || undefined,
+      scop_preset,
+      scop_detail: scop_detail || undefined,
+      departure_date,
+      return_date,
+      transport,
+      per_diem_note: text("odd-diurna") || undefined,
+      observations: text("odd-obs") || undefined,
+      approver_name: text("odd-approver-name") || undefined,
+      approver_role: text("odd-approver-role") || undefined,
+    };
+  }
+
+  function track(action: "generate_pdf" | "print" | "download_docx") {
+    trackToolUsed("ordin_de_deplasare", action, { scop: scopEl.value });
+  }
+
+  document.getElementById("odd-pdf")?.addEventListener("click", () => {
+    const p = collect();
+    if (!p) return;
+    if (!downloadOrdinDeDeplasarePdfViaPrint(p)) {
+      showError("Permiteți ferestre popup pentru a salva PDF-ul.");
+      return;
+    }
+    track("generate_pdf");
+  });
+
+  document.getElementById("odd-print")?.addEventListener("click", () => {
+    const p = collect();
+    if (!p) return;
+    if (!openPrintHtml(ordinDeDeplasareHtml(p))) {
+      showError("Permiteți ferestre popup pentru print.");
+      return;
+    }
+    track("print");
+  });
+
+  document.getElementById("odd-docx")?.addEventListener("click", () => {
+    const p = collect();
+    if (!p) return;
+    const slug = p.doc_number.replace(/[^\w-]+/g, "-");
+    downloadMinimalDocx(ordinDeDeplasareDocxBlocks(p), `ordin-de-deplasare-${slug}.docx`);
+    track("download_docx");
+  });
+</script>

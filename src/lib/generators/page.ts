@@ -26,6 +26,11 @@ export const KIND_TITLES: Record<string, string> = {
   aviz: "Aviz de însoțire a mărfii",
   food_conformity: "Declarație de conformitate produse alimentare",
   pv_anulare_bon: "Proces verbal anulare bon fiscal",
+  pv_predare_primire: "Proces-verbal predare-primire",
+  ordin_de_deplasare: "Ordin de deplasare (delegație)",
+  model_imputernicire: "Model împuternicire",
+  inventar_anual_lista: "Listă de inventariere",
+  inventar_anual_pv: "Proces-verbal inventariere",
   fridge_temp_log: "Grafic temperatură frigider",
   fridge_cleaning_log: "Grafic curățenie și dezinfecție",
 };
@@ -66,7 +71,7 @@ function shellHref(kind: string, local: boolean): string {
 export const PUBLIC_PAGE_NOTICE =
   "Această pagină este publică pentru oricine are linkul. Nu indexăm documentele în motoarele de căutare.";
 
-export function bannerHtml(kind: string, local = false): string {
+export function bannerHtml(kind: string, local = false, printLabel = "Printează / Salvează PDF"): string {
   const href = shellHref(kind, local);
   const publicLine = local
     ? ""
@@ -74,7 +79,7 @@ export function bannerHtml(kind: string, local = false): string {
   return `<div class="g-banner no-print" role="note">
 ${publicLine}
 <p>Document creat gratuit cu Tapselo, casa de marcat pentru magazine mici. <a href="${escapeHtml(href)}">Află mai mult</a></p>
-<button type="button" id="print-btn" class="g-print">Printează / Salvează PDF</button>
+<button type="button" id="print-btn" class="g-print">${escapeHtml(printLabel)}</button>
 </div>`;
 }
 
@@ -150,6 +155,8 @@ export interface ShellOptions {
   sheetClass?: string;
   /** Built in the browser by /unelte: no abuse line, web-tool UTM tags. */
   local?: boolean;
+  /** Print banner button label (default tu-form; unelte PV predare-primire uses dumneavoastră). */
+  printLabel?: string;
 }
 
 export function renderShell(o: ShellOptions): string {
@@ -168,7 +175,7 @@ export function renderShell(o: ShellOptions): string {
 <style>${pageRule}${DOC_CSS}${CHROME_CSS}${o.css ?? ""}</style>
 </head>
 <body data-kind="${escapeHtml(o.kind)}">
-${bannerHtml(o.kind, o.local)}
+${bannerHtml(o.kind, o.local, o.printLabel)}
 <main class="sheet${o.landscape ? " landscape" : ""}${sheetExtra}">
 ${o.body}
 ${footerHtml(o.kind, o.expiresAt, o.local)}

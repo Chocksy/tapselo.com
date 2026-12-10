@@ -218,6 +218,166 @@ export interface AvizLine {
   unit_price?: number;
 }
 
+export type PvPredarePrimirePreset = "marfa" | "gestiune" | "echipament" | "inventar" | "documente" | "alte";
+
+export interface PvPredarePrimireLine {
+  name: string;
+  unit: string;
+  quantity: number;
+  /** Valoare unitară, lei (opțional). */
+  unit_value?: number;
+  /** Starea bunului la predare. */
+  condition?: string;
+}
+
+export interface PvPredarePrimireParty {
+  name: string;
+  role?: string;
+  tax_id?: string;
+}
+
+export type ModelImputernicireGrantorKind = "pf" | "pj";
+
+export type ModelImputernicirePurpose =
+  | "ridicare_marfa"
+  | "ridicare_documente"
+  | "depunere_documente"
+  | "reprezentare"
+  | "alt_scop";
+
+/** Model de împuternicire simplă (PF sau PJ) — practică uzuală, fără formă notarială. */
+export interface ModelImputernicirePayload {
+  grantor_kind: ModelImputernicireGrantorKind;
+  /** PF: nume complet */
+  grantor_name: string;
+  grantor_id_series?: string;
+  grantor_id_number?: string;
+  grantor_id_issuer?: string;
+  /** PJ */
+  grantor_company?: string;
+  grantor_cui?: string;
+  grantor_rep_name?: string;
+  grantor_rep_role?: string;
+  /** Împuternicit */
+  agent_name: string;
+  agent_id_series?: string;
+  agent_id_number?: string;
+  agent_id_issuer?: string;
+  purpose: ModelImputernicirePurpose;
+  /** Text liber când purpose = alt_scop sau detalii suplimentare */
+  purpose_detail?: string;
+  validity?: string;
+  place: string;
+  /** YYYY-MM-DD */
+  date: string;
+  observations?: string;
+}
+
+/** Proces-verbal de predare-primire (practică de piață, fără cod unic în OMFP pentru toate cazurile). */
+export interface PvPredarePrimirePayload {
+  preset: PvPredarePrimirePreset;
+  doc_number: string;
+  /** YYYY-MM-DD */
+  date: string;
+  place: string;
+  company?: string;
+  company_tax_id?: string;
+  /** Titlu personalizat; implicit după preset. */
+  subject?: string;
+  predator: PvPredarePrimireParty;
+  primitor: PvPredarePrimireParty;
+  lines: PvPredarePrimireLine[];
+  observations?: string;
+  /** Afișează coloanele de preț/valoare când există date. */
+  show_values: boolean;
+}
+
+export type OrdinDeplasareScopPreset =
+  | "ridicare_marfa"
+  | "depunere_numerar"
+  | "curs"
+  | "intalnire_furnizor"
+  | "altul";
+
+/** Ordin de deplasare (delegație) — model practic, fără cod unic impus pentru toate cazurile. */
+export interface OrdinDeDeplasarePayload {
+  doc_number: string;
+  /** YYYY-MM-DD — data ordinului */
+  date: string;
+  company: string;
+  company_tax_id?: string;
+  employee_name: string;
+  employee_role: string;
+  destination_country?: string;
+  destination_city: string;
+  destination_detail?: string;
+  scop_preset: OrdinDeplasareScopPreset;
+  scop_detail?: string;
+  /** YYYY-MM-DD */
+  departure_date: string;
+  /** YYYY-MM-DD */
+  return_date: string;
+  transport: string;
+  /** Câmp liber opțional — fără calcul automat de sume. */
+  per_diem_note?: string;
+  observations?: string;
+  approver_name?: string;
+  approver_role?: string;
+}
+
+export interface InventarAnualLine {
+  name: string;
+  unit: string;
+  quantity: number;
+  unit_price?: number;
+  observations?: string;
+}
+
+export interface InventarAnualMember {
+  name: string;
+  role?: string;
+}
+
+/** Listă de inventariere (model practic OMFP 2.861/2009). */
+export interface InventarAnualListaPayload {
+  company?: string;
+  company_tax_id?: string;
+  gestiune: string;
+  /** YYYY-MM-DD */
+  date: string;
+  list_number?: string;
+  lines: InventarAnualLine[];
+  commission: InventarAnualMember[];
+  manager_name: string;
+  manager_role?: string;
+  manager_declaration?: string;
+  manager_objections?: string;
+}
+
+/** Proces-verbal privind rezultatele inventarierii (câmpuri pct. 4 Norme OMFP 2.861/2009). */
+export interface InventarAnualPvPayload {
+  company?: string;
+  company_tax_id?: string;
+  /** YYYY-MM-DD — data întocmirii */
+  doc_date: string;
+  commission_members: InventarAnualMember[];
+  decision_number: string;
+  /** YYYY-MM-DD */
+  decision_date: string;
+  gestiune: string;
+  /** YYYY-MM-DD */
+  start_date: string;
+  /** YYYY-MM-DD */
+  end_date: string;
+  plus_results: string;
+  minus_results: string;
+  conclusions: string;
+  causes_and_measures: string;
+  depreciated_stock: string;
+  decommission_proposals: string;
+  storage_findings: string;
+}
+
 export type PvAnulareMotiv = "pret_gresit" | "cantitate" | "produs" | "altul";
 
 /** Dosar art. 36 HG 479/2003 — sesizare + decizie (generator Tapselo, practică de piață). */

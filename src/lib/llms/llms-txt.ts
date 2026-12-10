@@ -14,11 +14,39 @@ const ENTRIES: Record<string, Entry> = {
   "/unelte/calculator-tva/": { title: "Calculator TVA", desc: "Calculează TVA-ul inclus sau adăugat, pe cotele în vigoare." },
   "/unelte/verificare-cod-de-bare/": { title: "Verificare cod de bare", desc: "Verifică cifra de control EAN și caută produsul după codul de bare." },
   "/unelte/verificare-cui/": { title: "Verificare CUI ANAF", desc: "Verifică o firmă după CUI în registrul public ANAF: TVA, TVA la încasare, e-Factura." },
+  "/unelte/verificare-vies/": {
+    title: "Verificare VIES",
+    desc: "Verificați codul de TVA intracomunitar în serviciul oficial VIES al Comisiei Europene.",
+  },
+  "/unelte/verificare-firma-inactiva/": {
+    title: "Verificare firmă inactivă ANAF",
+    desc: "Verificați după CUI dacă o firmă apare în registrul contribuabililor inactivi: inactiv, reactivat, TVA.",
+  },
+  "/unelte/verificare-tva-la-incasare/": {
+    title: "Verificare TVA la încasare",
+    desc: "Verificați dacă o firmă aplică sistemul TVA la încasare, cu datele publicate de ANAF.",
+  },
   "/unelte/registru-de-casa/": { title: "Registru de casă", desc: "Completează și printează registrul de casă zilnic, cu soldul după fiecare înregistrare." },
   "/unelte/dispozitie-de-plata/": { title: "Dispoziție de plată", desc: "Generează dispoziția de plată sau încasare către casierie, gata de printat." },
   "/unelte/proces-verbal-anulare-bon-fiscal/": {
     title: "Proces verbal anulare bon fiscal",
     desc: "Sesizare și decizie pentru dosarul art. 36 HG 479/2003, PDF și Word în browser.",
+  },
+  "/unelte/proces-verbal-predare-primire/": {
+    title: "Proces-verbal predare-primire",
+    desc: "Generator gratuit proces-verbal predare-primire pentru magazin și gestiune: PDF și Word în browser.",
+  },
+  "/unelte/ordin-de-deplasare/": {
+    title: "Ordin de deplasare (delegație)",
+    desc: "Completați online ordinul de deplasare pentru salariat și descărcați PDF sau Word, gratuit.",
+  },
+  "/unelte/inventar-anual/": {
+    title: "Inventar anual magazin",
+    desc: "Checklist și generatoare pentru inventar anual: listă de inventariere și proces-verbal al rezultatelor, PDF și Word în browser.",
+  },
+  "/unelte/model-imputernicire/": {
+    title: "Model împuternicire PF și PJ",
+    desc: "Model împuternicire pentru ridicare marfă, documente sau reprezentare — PDF și Word gratuite în browser.",
   },
   "/unelte/generator-nir/": {
     title: "Generator NIR (notă de recepție)",
@@ -89,6 +117,10 @@ const ENTRIES: Record<string, Entry> = {
   "/ghid/deschide-magazin-nealimentar/": { title: "Deschiderea unui magazin nealimentar", desc: "Codul CAEN potrivit, acordul primăriei, verificarea ISU și casa de marcat." },
   // Ghiduri: articole
   "/ghid/articole/depunere-a4200/": { title: "Depunerea declarației A4200 cu DUKIntegrator", desc: "Pașii pentru validarea și depunerea declarației A4200." },
+  "/ghid/articole/dukintegrator-descarcare-instalare/": {
+    title: "DUKIntegrator: descărcare, instalare și Java",
+    desc: "Descărcare kit ANAF, Java, instalare Windows, prima validare A4200, legătură la verificatorul Tapselo.",
+  },
   "/ghid/articole/erori-dukintegrator/": { title: "Erori DUKIntegrator la A4200", desc: "Erorile frecvente la validarea A4200 și cum le rezolvați." },
   "/ghid/articole/export-p7b-anaf/": { title: "Exportul fișierului .p7b pentru ANAF", desc: "Cum exportați din casa de marcat fișierele .p7b cerute de ANAF." },
   "/ghid/articole/raport-z-datecs-fp-70/": { title: "Raportul Z pe Datecs FP-70", desc: "Cum emiteți raportul Z pe casa de marcat Datecs FP-70." },
@@ -103,6 +135,10 @@ const ENTRIES: Record<string, Entry> = {
   "/comparatie/tapselo-vs-smartbill-pos/": {
     title: "Tapselo vs SmartBill POS",
     desc: "Comparație onestă pentru magazin alimentar mic: aceleași criterii, surse oficiale, prețuri publice.",
+  },
+  "/comparatie/smartbill-vs-oblio-casa-de-marcat/": {
+    title: "SmartBill POS vs Oblio",
+    desc: "Comparație neutră între SmartBill POS și Oblio pentru casă de marcat: prețuri, stocuri, e-Factura, surse oficiale.",
   },
   // Despre Tapselo
   "/": { title: "Tapselo", desc: "Prezentarea programului de casă de marcat Tapselo." },

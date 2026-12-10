@@ -42,6 +42,7 @@ export function isCuiListedNotFound(data: Obj, cui: string): boolean {
 export function mapFoundRowToCompany(row: Obj, cui: string): CompanyInfo {
   const g = o(row.date_generale);
   const inactive = o(row.stare_inactiv);
+  const rtvai = o(row.inregistrare_RTVAI);
   return {
     cui,
     name: str(g.denumire) ?? "",
@@ -50,10 +51,16 @@ export function mapFoundRowToCompany(row: Obj, cui: string): CompanyInfo {
     caen: str(g.cod_CAEN),
     status: str(g.stare_inregistrare),
     vat_payer: o(row.inregistrare_scop_Tva).scpTVA === true,
-    vat_on_cash: o(row.inregistrare_RTVAI).statusTvaIncasare === true,
+    vat_on_cash: rtvai.statusTvaIncasare === true,
     split_vat: o(row.inregistrare_SplitTVA).statusSplitTVA === true,
     inactive: inactive.statusInactivi === true,
+    inactive_since: str(inactive.dataInactivare),
+    inactive_reactivated_on: str(inactive.dataReactivare),
+    inactive_published_on: str(inactive.dataPublicare),
     deregistered_on: str(inactive.dataRadiere),
+    vat_on_cash_since: str(rtvai.dataInceputTvaInc),
+    vat_on_cash_until: str(rtvai.dataSfarsitTvaInc),
+    vat_on_cash_published: str(rtvai.dataPublicareTvaInc),
     efactura_registry: g.statusRO_e_Factura === true,
     efactura_since: str(g.data_inreg_Reg_RO_e_Factura),
     date: str(g.data) ?? "",

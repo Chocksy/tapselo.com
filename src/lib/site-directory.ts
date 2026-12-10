@@ -12,9 +12,16 @@ export const toolLinks: SiteLink[] = [
   { href: internalPath("/unelte/calculator-tva"), label: "Calculator TVA" },
   { href: internalPath("/unelte/verificare-cod-de-bare"), label: "Verificare cod de bare" },
   { href: internalPath("/unelte/verificare-cui"), label: "Verificare CUI ANAF" },
+  { href: internalPath("/unelte/verificare-vies"), label: "Verificare VIES (TVA intracomunitar)" },
+  { href: internalPath("/unelte/verificare-firma-inactiva"), label: "Verificare firmă inactivă ANAF" },
+  { href: internalPath("/unelte/verificare-tva-la-incasare"), label: "Verificare TVA la încasare" },
   { href: internalPath("/unelte/registru-de-casa"), label: "Registru de casă" },
   { href: internalPath("/unelte/dispozitie-de-plata"), label: "Dispoziție de plată" },
   { href: internalPath("/unelte/proces-verbal-anulare-bon-fiscal"), label: "Proces verbal anulare bon fiscal" },
+  { href: internalPath("/unelte/proces-verbal-predare-primire"), label: "Proces-verbal predare-primire" },
+  { href: internalPath("/unelte/inventar-anual"), label: "Inventar anual magazin" },
+  { href: internalPath("/unelte/ordin-de-deplasare"), label: "Ordin de deplasare (delegație)" },
+  { href: internalPath("/unelte/model-imputernicire"), label: "Model împuternicire PF și PJ" },
   { href: internalPath("/unelte/generator-nir"), label: "Generator NIR (notă de recepție)" },
   { href: internalPath("/unelte/generator-aviz-de-insotire"), label: "Aviz de însoțire a mărfii" },
   { href: internalPath("/unelte/declaratie-de-conformitate-produse-alimentare"), label: "Declarație conformitate alimente" },
@@ -36,6 +43,7 @@ export const guideHubLinks: SiteLink[] = [
   { href: internalPath("/comparatie"), label: "Comparație POS" },
   { href: internalPath("/comparatie/cel-mai-bun-program-casa-de-marcat"), label: "Cel mai bun program de casă de marcat" },
   { href: internalPath("/comparatie/tapselo-vs-smartbill-pos"), label: "Tapselo vs SmartBill POS" },
+  { href: internalPath("/comparatie/smartbill-vs-oblio-casa-de-marcat"), label: "SmartBill POS vs Oblio" },
 ];
 
 export const ruleGuideLinks: SiteLink[] = [

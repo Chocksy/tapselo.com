@@ -45,8 +45,12 @@ const jsonLd = toolJsonLd({
   ctaTitle="NIR din poză de factură, în Tapselo"
   ctaBody="Fotografiezi factura la recepție și Tapselo completează liniile, stocul și NIR-ul — fără rescriere în Excel."
   related={[
+    { href: "/unelte/verificare-vies/", label: "Verificare VIES (furnizor UE)" },
     { href: "/ghid/nir-nota-receptie", label: "NIR: nota de recepție și constatare de diferențe" },
     { href: "/unelte/generator-aviz-de-insotire/", label: "Generator aviz de însoțire a mărfii" },
+    { href: "/unelte/model-imputernicire/", label: "Model împuternicire (ridicare marfă)" },
+    { href: "/unelte/proces-verbal-predare-primire/", label: "Proces-verbal predare-primire" },
+    { href: "/unelte/inventar-anual/", label: "Inventar anual magazin" },
   ]}
   jsonLd={jsonLd}
   faq={faq}
@@ -54,7 +58,9 @@ const jsonLd = toolJsonLd({
   <NirGeneratorTool />
 
   <p class="text-sm text-text-secondary">
-    Cumperi marfă de la persoane fizice? Normele OMFP nr. 2.634/2015 prevăd NIR-ul și pentru bunurile procurate de la persoane fizice;
+    Cumpărați de la un furnizor din UE? Verificați codul său de TVA intracomunitar în{" "}
+    <a href={internalPath("/unelte/verificare-vies/")} class="font-semibold text-accent hover:underline">Verificare VIES</a> înainte de
+    recepție. Cumperi marfă de la persoane fizice? Normele OMFP nr. 2.634/2015 prevăd NIR-ul și pentru bunurile procurate de la persoane fizice;
     documentul de achiziție este
     <a href={internalPath("/unelte/generator-borderou-de-achizitie/")} class="font-semibold text-accent hover:underline">borderoul de achiziție (14-4-13)</a>.
   </p>

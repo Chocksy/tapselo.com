@@ -13,28 +13,29 @@ export function getStaticPaths() {
     .map((rule) => ({ params: { id: rule.page.replace(/^\/ghid\//, "") }, props: { rule } }));
 }
 
-const RELATED_TOOLS: Record<string, { href: string; label: string }> = {
-  "cote-tva-casa-de-marcat": { href: internalPath("/unelte/calculator-tva"), label: "Calculator TVA 21% și 11%" },
-  "plafoane-numerar": { href: internalPath("/unelte/registru-de-casa"), label: "Generator registru de casă" },
-  "registrul-de-casa": { href: internalPath("/unelte/registru-de-casa"), label: "Generator registru de casă" },
-  "nir-nota-receptie": { href: internalPath("/unelte/generator-nir"), label: "Generator NIR" },
-  "pret-unitar-kg-litru": { href: internalPath("/unelte/calculator-adaos-comercial"), label: "Calculator adaos comercial" },
-  "garantie-sgr-bon-fiscal": {
-    href: internalPath("/unelte/afise-obligatorii-magazin"),
-    label: "Generator afișe obligatorii (SGR, ANPC, program)",
-  },
-  "e-factura-b2b-b2c": {
-    href: internalPath("/unelte/verificare-cui"),
-    label: "Verificare CUI ANAF (TVA, e-Factura în registru)",
-  },
-  "raport-z-memorie-fiscala-p7b": {
-    href: internalPath("/unelte/afise-obligatorii-magazin"),
-    label: "Generator afiș casă de marcat",
-  },
+const RELATED_TOOLS: Record<string, { href: string; label: string }[]> = {
+  "cote-tva-casa-de-marcat": [{ href: internalPath("/unelte/calculator-tva"), label: "Calculator TVA 21% și 11%" }],
+  "plafoane-numerar": [{ href: internalPath("/unelte/registru-de-casa"), label: "Generator registru de casă" }],
+  "registrul-de-casa": [{ href: internalPath("/unelte/registru-de-casa"), label: "Generator registru de casă" }],
+  "nir-nota-receptie": [{ href: internalPath("/unelte/generator-nir"), label: "Generator NIR" }],
+  "pret-unitar-kg-litru": [{ href: internalPath("/unelte/calculator-adaos-comercial"), label: "Calculator adaos comercial" }],
+  "garantie-sgr-bon-fiscal": [
+    {
+      href: internalPath("/unelte/afise-obligatorii-magazin"),
+      label: "Generator afișe obligatorii (SGR, ANPC, program)",
+    },
+  ],
+  "e-factura-b2b-b2c": [
+    { href: internalPath("/unelte/verificare-cui"), label: "Verificare CUI ANAF (TVA, e-Factura în registru)" },
+    { href: internalPath("/unelte/verificare-vies"), label: "Verificare VIES (partener UE)" },
+  ],
+  "raport-z-memorie-fiscala-p7b": [
+    { href: internalPath("/unelte/afise-obligatorii-magazin"), label: "Generator afiș casă de marcat" },
+  ],
 };
 
 const { rule } = Astro.props;
-const tool = RELATED_TOOLS[rule.id];
+const relatedTools = RELATED_TOOLS[rule.id] ?? [];
 ---
 
 <GuideShell
@@ -48,10 +49,14 @@ const tool = RELATED_TOOLS[rule.id];
   contentWidth="reading"
 >
   <article class="kb-prose" set:html={markdownToHtml(rule.body)} />
-  {tool && (
-    <p class="rounded-xl border border-border-light p-5 text-sm text-text-secondary">
-      Unealtă gratuită:{" "}
-      <a href={tool.href} class="font-semibold text-primary underline underline-offset-2 hover:text-accent">{tool.label}</a>
-    </p>
+  {relatedTools.length > 0 && (
+    <div class="space-y-3">
+      {relatedTools.map((tool) => (
+        <p class="rounded-xl border border-border-light p-5 text-sm text-text-secondary">
+          Unealtă gratuită:{" "}
+          <a href={tool.href} class="font-semibold text-primary underline underline-offset-2 hover:text-accent">{tool.label}</a>
+        </p>
+      ))}
+    </div>
   )}
 </GuideShell>
