@@ -101,7 +101,7 @@
   function renumber() {
     tbody.querySelectorAll("tr").forEach((tr, i) => {
       FIELDS.forEach(({ f, label }) => tr.querySelector(`[data-f="${f}"]`)?.setAttribute("aria-label", `${label}, rândul ${i + 1}`));
-      tr.querySelector("[data-del]")?.setAttribute("aria-label", `Șterge rândul ${i + 1}`);
+      tr.querySelector("[data-del]")?.setAttribute("aria-label", `Ștergeți rândul ${i + 1}`);
     });
   }
 
@@ -144,7 +144,7 @@
     del.type = "button";
     del.className = "ut-del";
     del.dataset.del = "";
-    del.textContent = "Șterge";
+    del.textContent = "Ștergeți";
     del.addEventListener("click", () => {
       tr.remove();
       renumber();
@@ -183,7 +183,7 @@
       if (inn.kind === "invalid" || out.kind === "invalid") {
         return { ok: false, error: `Cantitatea de pe rândul ${i + 1} nu este validă.` };
       }
-      if (!date) return { ok: false, error: `Completează data pe rândul ${i + 1}.` };
+      if (!date) return { ok: false, error: `Completați data pe rândul ${i + 1}.` };
       rows.push({
         date,
         doc_number: doc_number || "-",
@@ -193,7 +193,7 @@
         control_signature: control_signature || undefined,
       });
     }
-    if (!rows.length) return { ok: false, error: "Adaugă cel puțin o mișcare sau șterge rândurile goale." };
+    if (!rows.length) return { ok: false, error: "Adăugați cel puțin o mișcare sau ștergeți rândurile goale." };
     return { ok: true, payload: { opening_stock: opening.value, rows } };
   }
 

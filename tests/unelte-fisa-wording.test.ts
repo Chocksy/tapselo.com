@@ -1,5 +1,5 @@
 // Run after `npm run build` — fișă de magazie title/H1/lead/FAQ (TAP-FISA-MODEL).
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -82,6 +82,19 @@ test("fișă de magazie: JSON-LD WebApplication cu H1 și cod", () => {
   assert.equal(app?.name, "Fișă de magazie (cod 14-3-8): model PDF | Tapselo");
   assert.match(app?.description ?? "", /14-3-8/);
   assert.match(app?.description ?? "", /model fișă de magazie/i);
+});
+
+test("fișă de magazie: generator fără imperativ tu (Completează / Șterge)", () => {
+  const html = dist(PAGE);
+  const astroDir = join(process.cwd(), "dist/_astro");
+  const toolBundle = readdirSync(astroDir).find((f) => f.startsWith("FisaMagazieTool.") && f.endsWith(".js"));
+  assert.ok(toolBundle, "lipsește bundle-ul FisaMagazieTool din dist/_astro");
+  const toolJs = readFileSync(join(astroDir, toolBundle), "utf8");
+  const source = `${html}\n${toolJs}`;
+  assert.doesNotMatch(source, /Completează /);
+  assert.doesNotMatch(source, />Șterge</);
+  assert.doesNotMatch(toolJs, /textContent\s*=\s*["']Șterge["']/);
+  assert.match(toolJs, /Ștergeți/);
 });
 
 test("fișă de magazie: sitemap lastmod pinned", () => {
