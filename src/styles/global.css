@@ -359,6 +359,20 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
 .pg-lead { margin-top: 1rem; max-width: 44rem; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
 /* Tool pages use the full site-container width in the hero (no .site-reading column). */
 .pg-lead--tool { max-width: none; }
+.a4200-checker { width: 100%; max-width: 36rem; margin-inline: auto; }
+.ut-dropzone { width: 100%; max-width: 100%; box-sizing: border-box; }
+/* Thumbnail rows: drop width/height attributes on preview PNGs; size with this class. */
+.ut-blank-preview {
+  width: 6rem !important;
+  max-width: 6rem !important;
+  height: auto !important;
+}
+@media (min-width: 640px) {
+  .ut-blank-preview {
+    width: 7rem !important;
+    max-width: 7rem !important;
+  }
+}
 .pg-by { margin-top: 1.5rem; font-size: 0.875rem; color: var(--color-ink-3); }
 .pg-back { font-size: 14px; font-weight: 500; color: var(--color-ink-3); text-decoration: none; }
 .pg-back:hover { color: var(--color-ink); }
