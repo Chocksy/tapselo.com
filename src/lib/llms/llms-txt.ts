@@ -105,6 +105,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Declarare punct de lucru la ANAF (2026)",
     desc: "ONRC, apoi 060 cu salariați (aceeași UAT, 30 zile); fără salariați la adresă: 061 sau D700 secțiunea G.",
   },
+  "/ghid/firma-inactiva-fara-cont-bancar/": {
+    title: "Firmă inactivă fără cont bancar",
+    desc: "Art. 92 CPF: lipsa contului de plăți, situațiile financiare și reactivarea unei persoane juridice.",
+  },
   "/ghid/casa-de-marcat-obligatorie/": {
     title: "Casă de marcat obligatorie (2026)",
     desc: "Când vi se cere AMEF (OUG 28/1999), târg de Crăciun, comerț ocazional și acceptarea cardului din 2026.",
