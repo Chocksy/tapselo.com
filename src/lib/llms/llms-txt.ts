@@ -124,6 +124,10 @@ const ENTRIES: Record<string, Entry> = {
   },
   "/ghid/articole/erori-dukintegrator/": { title: "Erori DUKIntegrator la A4200", desc: "Erorile frecvente la validarea A4200 și cum le rezolvați." },
   "/ghid/articole/export-p7b-anaf/": { title: "Exportul fișierului .p7b pentru ANAF", desc: "Cum exportați din casa de marcat fișierele .p7b cerute de ANAF." },
+  "/ghid/articole/export-saga/": {
+    title: "Export CSV pentru Saga din Tapselo",
+    desc: "Din Raport contabil: fișiere CSV articole și ieșiri pentru import manual în Saga, cu mapare coloane.",
+  },
   "/ghid/articole/raport-z-datecs-fp-70/": { title: "Raportul Z pe Datecs FP-70", desc: "Cum emiteți raportul Z pe casa de marcat Datecs FP-70." },
   "/ghid/articole/casa-de-marcat-fara-internet/": { title: "Casa de marcat fără internet", desc: "Bonuri offline, transmiterea către ANAF și formularul F4110." },
   "/ghid/articole/cod-qr-bon-fiscal/": {
