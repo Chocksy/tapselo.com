@@ -357,6 +357,8 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
 .pg-top { --tear: var(--color-paper-white); z-index: 1; background: var(--color-paper-white); color: var(--color-ink-2); padding-bottom: 3rem; }
 .pg-h1 { margin-top: 0.875rem; color: var(--color-ink); text-wrap: balance; }
 .pg-lead { margin-top: 1rem; max-width: 44rem; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
+/* Tool pages use the full site-container width in the hero (no .site-reading column). */
+.pg-lead--tool { max-width: none; }
 .pg-by { margin-top: 1.5rem; font-size: 0.875rem; color: var(--color-ink-3); }
 .pg-back { font-size: 14px; font-weight: 500; color: var(--color-ink-3); text-decoration: none; }
 .pg-back:hover { color: var(--color-ink); }
@@ -377,8 +379,19 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
    about 0.45em a character, so 68ch would still give ~95); tables, cards and grids keep the full width.
    In a layer, so a max-w-* utility on an element still wins. */
 @layer components {
-  .pg-main [data-guide-toc-root] :is(p, ul, ol, dd, blockquote):not([class*="grid"]):not([class*="flex"]):not(.site-prose) { max-width: 36em; }
-  .pg-main [data-guide-toc-root] :is(table, .ut-card, .pg-box) :is(p, ul, ol, dd, blockquote) { max-width: none; }
+  /* :where() keeps specificity below the card/center exceptions (the :not() list was winning over .ut-card). */
+  :where(.pg-main) :where([data-guide-toc-root]) :is(p, ul, ol, dd, blockquote):not([class*="grid"]):not([class*="flex"]):not(.site-prose) {
+    max-width: 36em;
+  }
+  .pg-main [data-guide-toc-root] :is(.ut-card, .pg-box, table) :is(p, ul, ol, dd, blockquote) {
+    max-width: none;
+  }
+  /* Centered file-upload panels (flex layout); prose cap must not shrink these paragraphs. */
+  .pg-main [data-guide-toc-root] .ut-dropzone :is(p, ul, ol, dd, blockquote) {
+    max-width: none;
+    width: 100%;
+    text-align: center;
+  }
 }
 
 /* A8: 44px tap targets on phones for buttons and chips inside page bodies. */

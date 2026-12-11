@@ -53,10 +53,10 @@ const breadcrumbs = breadcrumbLinks(toolBreadcrumbs(heading, path));
 
   <header class="site-hero pg-top tear-bottom">
     <div class="site-container">
-      <div class="site-reading">
+      <div class="w-full">
         <Breadcrumbs items={breadcrumbs} />
         <h1 class="pg-h1">{heading}</h1>
-        {lead && <p class="pg-lead">{lead}</p>}
+        {lead && <p class="pg-lead pg-lead--tool">{lead}</p>}
         <slot name="hero-actions" />
       </div>
     </div>
