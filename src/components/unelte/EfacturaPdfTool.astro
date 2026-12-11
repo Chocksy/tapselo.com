@@ -1,0 +1,176 @@
+---
+import { EFACTURA_PDF_ENDPOINT } from "../../lib/efactura-pdf/client.ts";
+
+interface Props {
+  endpoint?: string;
+}
+
+const { endpoint = EFACTURA_PDF_ENDPOINT } = Astro.props;
+---
+
+<section class="ut-card" aria-labelledby="xmlpdf-title">
+  <h2 id="xmlpdf-title" class="font-display text-2xl italic text-primary">Transformă factura XML în PDF</h2>
+  <p class="mt-2 text-sm text-text-secondary">
+    Încarcă XML-ul e-Factura sau arhiva ZIP descărcată din SPV. Primești PDF-ul generat de convertorul oficial ANAF. Merge și pentru note de
+    credit, fără cont.
+  </p>
+
+  <div
+    id="xmlpdf-drop"
+    class="mt-6 rounded-xl border-2 border-dashed border-border-light bg-surface p-6 text-center transition-colors sm:p-8"
+    data-endpoint={endpoint}
+  >
+    <p class="text-base font-semibold text-primary sm:text-lg">Trage aici fișierul XML sau ZIP</p>
+    <p class="mt-2 text-sm text-text-secondary">Poți pune mai multe facturi: le transformăm pe rând. Maximum 5 MB pe fișier.</p>
+    <input
+      type="file"
+      id="xmlpdf-input"
+      class="peer sr-only"
+      multiple
+      accept=".xml,.zip,application/xml,text/xml,application/zip"
+      aria-describedby="xmlpdf-help"
+    />
+    <label
+      for="xmlpdf-input"
+      class="mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent-hover peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
+    >
+      Alege fișier XML sau ZIP
+    </label>
+    <p id="xmlpdf-help" class="ut-hint mt-4">
+      Fișierul ajunge la ANAF doar pentru generarea PDF-ului. Tapselo nu îl salvează.
+    </p>
+  </div>
+
+  <p id="xmlpdf-status" class="mt-4 text-sm font-semibold text-primary" role="status" aria-live="polite"></p>
+
+  <ol id="xmlpdf-results" class="mt-4 space-y-3" aria-label="Fișiere transformate"></ol>
+</section>
+
+<script>
+  import { trackToolUsed } from "../../lib/analytics-client.ts";
+  import { convertFileViaApi, precheckFile, type ConvertOutcome } from "../../lib/efactura-pdf/client.ts";
+
+  const drop = document.getElementById("xmlpdf-drop") as HTMLDivElement;
+  const input = document.getElementById("xmlpdf-input") as HTMLInputElement;
+  const status = document.getElementById("xmlpdf-status") as HTMLParagraphElement;
+  const results = document.getElementById("xmlpdf-results") as HTMLOListElement;
+  const endpoint = drop.dataset.endpoint || "/api/efactura/pdf";
+  const activeClasses = ["border-accent", "bg-accent-light"];
+
+  const queue: { file: File; item: HTMLLIElement }[] = [];
+  let running = false;
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text = ""): HTMLElementTagNameMap[K] {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function messageList(messages: string[]): HTMLUListElement {
+    const ul = el("ul", "mt-2 list-disc space-y-1 pl-5 break-words");
+    for (const m of messages) ul.append(el("li", "", m));
+    return ul;
+  }
+
+  function download(url: string, filename: string) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+
+  function newItem(file: File): HTMLLIElement {
+    const item = el("li", "rounded-lg border border-border-light bg-surface-white p-4");
+    item.append(el("p", "break-all font-semibold text-primary", file.name));
+    item.append(el("p", "xmlpdf-state mt-1 text-sm text-text-secondary", "În așteptare…"));
+    results.prepend(item);
+    return item;
+  }
+
+  function setState(item: HTMLLIElement, text: string) {
+    const state = item.querySelector(".xmlpdf-state");
+    if (state) state.textContent = text;
+  }
+
+  function renderResult(item: HTMLLIElement, file: File, out: ConvertOutcome) {
+    if (!out.ok) {
+      setState(item, "Nu am putut genera PDF-ul.");
+      const box = el("div", "ut-warn");
+      box.setAttribute("role", "alert");
+      box.append(el("p", "font-semibold", out.error));
+      if (out.details.length > 0) box.append(messageList(out.details));
+      item.append(box);
+      return;
+    }
+
+    const url = URL.createObjectURL(out.blob);
+    setState(item, `PDF gata: ${out.filename}`);
+    if (!out.validated) {
+      const box = el("div", "ut-warn");
+      box.append(
+        el(
+          "p",
+          "font-semibold",
+          "ANAF a generat PDF-ul fără validare, pentru că XML-ul nu a trecut verificarea. ANAF nu garantează corectitudinea acestui PDF.",
+        ),
+      );
+      if (out.validationMessages.length > 0) box.append(messageList(out.validationMessages));
+      item.append(box);
+    }
+    const again = el("button", "ut-btn ut-btn-secondary mt-3", "Descarcă din nou");
+    again.type = "button";
+    again.setAttribute("aria-label", `Descarcă din nou ${out.filename}`);
+    again.addEventListener("click", () => download(url, out.filename));
+    item.append(again);
+    download(url, out.filename);
+    trackToolUsed("transformare_xml_pdf", "generate_pdf", {
+      validated: out.validated,
+      zip: file.name.toLowerCase().endsWith(".zip"),
+    });
+  }
+
+  async function runQueue() {
+    if (running) return;
+    running = true;
+    while (queue.length > 0) {
+      const { file, item } = queue.shift()!;
+      const left = queue.length;
+      status.textContent = `Se transformă ${file.name}${left > 0 ? ` (încă ${left} în așteptare)` : ""}…`;
+      setState(item, "Se transformă la ANAF…");
+      const problem = precheckFile(file);
+      const out: ConvertOutcome = problem
+        ? { ok: false, error: problem, details: [] }
+        : await convertFileViaApi(file, endpoint);
+      renderResult(item, file, out);
+      status.textContent = out.ok ? `Gata: ${out.filename} a fost descărcat.` : `Eroare la ${file.name}: ${out.error}`;
+    }
+    running = false;
+  }
+
+  function addFiles(files: FileList | File[]) {
+    for (const file of Array.from(files)) queue.push({ file, item: newItem(file) });
+    void runQueue();
+  }
+
+  ["dragenter", "dragover", "dragleave", "drop"].forEach((ev) =>
+    drop.addEventListener(ev, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    }),
+  );
+  drop.addEventListener("dragenter", () => drop.classList.add(...activeClasses));
+  drop.addEventListener("dragover", () => drop.classList.add(...activeClasses));
+  drop.addEventListener("dragleave", () => drop.classList.remove(...activeClasses));
+  drop.addEventListener("drop", (e) => {
+    drop.classList.remove(...activeClasses);
+    if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
+  });
+  input.addEventListener("change", () => {
+    if (input.files?.length) addFiles(input.files);
+    input.value = "";
+  });
+</script>

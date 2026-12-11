@@ -26,6 +26,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Verificare TVA la încasare",
     desc: "Verificați dacă o firmă aplică sistemul TVA la încasare, cu datele publicate de ANAF.",
   },
+  "/unelte/transformare-xml-in-pdf/": {
+    title: "Transformare XML în PDF (e-Factura)",
+    desc: "Încărcați XML-ul e-Factura sau arhiva ZIP din SPV și descărcați PDF-ul generat de convertorul oficial ANAF.",
+  },
   "/unelte/registru-de-casa/": { title: "Registru de casă", desc: "Completează și printează registrul de casă zilnic, cu soldul după fiecare înregistrare." },
   "/unelte/dispozitie-de-plata/": { title: "Dispoziție de plată", desc: "Generează dispoziția de plată sau încasare către casierie, gata de printat." },
   "/unelte/proces-verbal-anulare-bon-fiscal/": {
