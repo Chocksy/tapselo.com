@@ -1,0 +1,82 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import EfacturaPdfTool from "../../components/unelte/EfacturaPdfTool.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+
+const path = "/unelte/transformare-xml-in-pdf/";
+const heading = "Transformare XML în PDF (e-Factura)";
+
+const faq = [
+  {
+    q: "Ce face convertorul XML în PDF?",
+    a: "Transformă factura e-Factura primită în SPV (fișierul XML sau arhiva ZIP) în PDF lizibil, gata de printat sau de trimis contabilului. PDF-ul este generat de serviciul public de transformare al ANAF.",
+  },
+  {
+    q: "PDF-ul este în format oficial ANAF?",
+    a: "Da. PDF-ul vine direct de la convertorul ANAF, în același format ca vizualizarea din SPV. Originalul legal al facturii rămâne însă XML-ul semnat de ANAF: păstrează arhiva ZIP din SPV, iar PDF-ul folosește-l pentru citit și printat.",
+  },
+  {
+    q: "Salvați fișierele pe care le încarc?",
+    a: "Nu. Fișierul trece prin serverul Tapselo doar ca să ajungă la ANAF, care generează PDF-ul. Nu păstrăm și nu logăm conținutul facturilor, iar PDF-ul se descarcă direct în browserul tău.",
+  },
+  {
+    q: "Pot încărca arhiva ZIP descărcată din SPV?",
+    a: "Da. Arhiva din SPV conține XML-ul facturii și un fișier semnatura_*.xml. Alegem automat XML-ul facturii și ignorăm semnătura.",
+  },
+  {
+    q: "Merge și pentru note de credit (storno)?",
+    a: "Da. Documentele cu elementul CreditNote sunt trimise la convertorul ANAF pentru note de credit; facturile obișnuite (Invoice) la cel pentru facturi.",
+  },
+  {
+    q: "Ce înseamnă „PDF generat fără validare”?",
+    a: "Dacă XML-ul nu trece validarea ANAF (de exemplu, lipsește un câmp obligatoriu CIUS-RO), cerem PDF-ul fără validare și îți afișăm mesajele ANAF. În acest caz ANAF nu garantează corectitudinea PDF-ului.",
+  },
+  {
+    q: "Am nevoie de cont sau de certificat digital?",
+    a: "Nu. Unealta este gratuită și nu cere cont Tapselo sau certificat digital. Certificatul îți trebuie doar ca să descarci factura din SPV.",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Convertor XML în PDF e-Factura Tapselo",
+  description:
+    "Transformare XML în PDF pentru e-Factura: încarci XML-ul sau arhiva ZIP din SPV și primești PDF-ul generat de convertorul oficial ANAF. Gratuit, fără cont.",
+  faq,
+});
+---
+
+<ToolShell
+  title="Transformare XML în PDF e-Factura – gratuit, format ANAF"
+  description="Convertor XML în PDF gratuit pentru e-Factura: încarci XML-ul sau arhiva ZIP din SPV și primești PDF-ul oficial ANAF. Facturi și note de credit, fără cont."
+  heading={heading}
+  path={path}
+  lead="Încarcă factura XML sau arhiva ZIP din SPV și descarci imediat PDF-ul generat de convertorul ANAF. Gratuit, fără cont, fără să păstrăm fișierele."
+  campaign="transformare-xml-in-pdf"
+  ctaTitle="Facturile de la furnizori ajung singure în Tapselo"
+  ctaBody="Tapselo preia din e-Factura facturile primite de la furnizori, cu XML-ul și PDF-ul ANAF, ca să faci recepția și NIR-ul fără descărcări din SPV."
+  related={[
+    { href: "/ghid/e-factura-b2b-b2c", label: "e-Factura B2B și B2C: ce trebuie să știi" },
+    { href: "/unelte/verificare-cui", label: "Verificare CUI ANAF (TVA, Registrul RO e-Factura)" },
+    { href: "/unelte/generator-nir", label: "Generator NIR din factura furnizorului" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <EfacturaPdfTool />
+
+  <section class="site-prose" aria-labelledby="xmlpdf-how">
+    <h2 id="xmlpdf-how" class="font-display text-3xl italic text-primary">Cum transformi XML-ul e-Factura în PDF</h2>
+    <ol class="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-text-secondary">
+      <li>Descarcă factura din SPV (arhiva ZIP) sau ia fișierul XML primit de la furnizor.</li>
+      <li>Trage fișierul în chenarul de mai sus sau apasă „Alege fișier XML sau ZIP”.</li>
+      <li>PDF-ul se descarcă automat. Dacă browserul îl blochează, apasă „Descarcă din nou”.</li>
+    </ol>
+    <p class="mt-4 leading-relaxed text-text-secondary">
+      Ai primit marfa pe factura asta? Completează recepția cu
+      <a href={internalPath("/unelte/generator-nir/")} class="font-semibold text-accent hover:underline">generatorul de NIR</a>.
+    </p>
+  </section>
+</ToolShell>
