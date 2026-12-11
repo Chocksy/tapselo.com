@@ -17,6 +17,7 @@ import {
 import {
   TAPS_FISCAL_INSTALL_SUPPORT,
   TAPS_FISCAL_PRINTERS_TABLE,
+  TAPS_PRICE_CANON,
 } from "../../data/tapselo-product-copy.ts";
 
 const PATH = "/comparatie/cel-mai-bun-program-casa-de-marcat/";
@@ -28,7 +29,7 @@ const DESCRIPTION =
 
 /** UPDATED only changes with the content. */
 const PUBLISHED = "2026-10-20";
-const UPDATED = "2026-10-26";
+const UPDATED = "2026-12-09";
 const VERIFIED = "2026-10-18";
 
 const AUTHOR = AUTHORS["razvan-ciocanel"];
@@ -37,12 +38,50 @@ const SITE_ORIGIN = new URL(PAGE_URL).origin;
 const OG_IMAGE = `${SITE_ORIGIN}/og/cel-mai-bun-program-casa-de-marcat.png`;
 
 /** Competitor prices: only from the official pricing pages, re-read on PRICES_ACCESSED. */
-const PRICES_ACCESSED = "20.10.2026";
+const PRICES_ACCESSED = "09.12.2026";
 const PRICE_PAGES = {
   smartbill: "https://www.smartbill.ro/preturi/vanzare-cu-casa-marcat",
+  smartbillCasaGratis: "https://www.smartbill.ro/case-marcat-gratis",
   oblio: "https://www.oblio.eu/cat-costa",
   noxta: "https://noxta.ro/pricing",
+  facturisPachet:
+    "https://facturis-online.ro/casa-de-marcat/oferta-casa-de-marcat-custom-big-plus-facturis-online-12-luni-la-doar-550-lei-tva.html",
+  tapselo: "https://tapselo.com/",
 };
+
+/** Total-cost snapshot: official pricing pages, re-read on PRICES_ACCESSED. */
+const COST_TOTAL_ROWS = [
+  {
+    id: "tapselo",
+    label: "Tapselo",
+    receive: "Program de casă de marcat (fără casă de marcat în preț)",
+    price: TAPS_PRICE_CANON,
+    source: { href: PRICE_PAGES.tapselo, label: "tapselo.com" },
+  },
+  {
+    id: "facturis",
+    label: "Pachet Facturis",
+    receive: "Casă de marcat + 12 luni program (clienți noi Facturis)",
+    price:
+      "550 lei + TVA pachetul complet · 665,50 lei cu TVA; ofertă pe perioadă limitată; după 12 luni, prețurile obișnuite",
+    source: { href: PRICE_PAGES.facturisPachet, label: "Facturis" },
+  },
+  {
+    id: "smartbill-pos",
+    label: "SmartBill POS",
+    receive: "Program POS; campanie SmartBill cu casă de marcat gratuită la abonare (condiții pe site)",
+    price: "POS 10,9 €/lună + TVA",
+    source: { href: PRICE_PAGES.smartbill, label: "Preț POS" },
+    campaign: { href: PRICE_PAGES.smartbillCasaGratis, label: "campanie casă de marcat" },
+  },
+  {
+    id: "oblio",
+    label: "Oblio",
+    receive: "Program cu stocuri și bon fiscal (fără casă de marcat în preț)",
+    price: "29 €/an (TVA nespecificat)",
+    source: { href: PRICE_PAGES.oblio, label: "Cât costă Oblio" },
+  },
+] as const;
 
 const DEMO = "https://app.tapselo.com/?demo=1";
 const APP = "https://app.tapselo.com";
@@ -69,6 +108,10 @@ const faq: FaqItem[] = [
   {
     q: "Cât costă un program de casă de marcat?",
     a: "Prețurile publice pornesc de la 0 RON la Noxta (plan Free, 30 de plăți pe zi) și 29 €/an la Oblio, iar SmartBill POS costă 10,9 €/lună + TVA. Tapselo e gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA. FreyaPOS, Conexa și Selectsoft au preț la cerere.",
+  },
+  {
+    q: "Cât costă în total o casă de marcat cu program?",
+    a: `La Tapselo și Oblio plătești programul; casa de marcat (AMEF) o cumperi separat. Tapselo e ${TAPS_PRICE_CANON}, fără casă de marcat inclusă. Facturis vinde un pachet cu casă de marcat și 12 luni de program la 550 lei + TVA, pentru clienți noi (oferta Facturis, accesată la ${PRICES_ACCESSED}). SmartBill POS afișează 10,9 €/lună + TVA pentru program (prețurile de pe site-urile SmartBill, accesate la ${PRICES_ACCESSED}), iar Oblio 29 €/an (TVA nespecificat; pagina Cât costă Oblio, accesată la ${PRICES_ACCESSED}). SmartBill are o campanie cu casă de marcat gratuită la abonarea la SmartBill POS.`,
   },
   {
     q: "Ce diferență e între programul de casă de marcat și casa de marcat?",
@@ -174,6 +217,71 @@ const ext = { rel: "noopener", target: "_blank" };
       </ul>
     </section>
 
+    <section id="cost-total-casa-marcat-program" class="cost-total-section">
+      <h2 class="kb-h2">Ce plătești pentru program și casa de marcat</h2>
+      <p class="cost-total-intro">
+        La Tapselo și Oblio plătești programul; casa de marcat (AMEF) o cumperi separat. Tapselo e {TAPS_PRICE_CANON}. Facturis vinde un pachet cu casă de marcat și 12 luni de program la 550 lei + TVA, pentru clienți noi (oferta Facturis, accesată la {PRICES_ACCESSED}). SmartBill are o campanie în care plătește casa de marcat la abonarea la SmartBill POS.
+      </p>
+      <p class="table-hint">Prețurile concurenților sunt cele afișate pe site-urile lor la data accesării.</p>
+      <div class="table-scroll table-scroll--cost">
+        <table class="kb-table bestof-table bestof-table--cost cost-table-stack">
+          <caption>Ce plătești pentru program și casa de marcat: prețuri de pe site-urile producătorilor, accesate la {PRICES_ACCESSED}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ce primești</th>
+              <th scope="col">Preț</th>
+              <th scope="col">Sursă</th>
+            </tr>
+          </thead>
+          <tbody>
+            {COST_TOTAL_ROWS.map((row) => (
+              <tr class:list={{ "is-tapselo": row.id === "tapselo" }}>
+                <th scope="row">
+                  {row.label}
+                  <span class="bestof-note">{row.receive}</span>
+                </th>
+                <td class="cost-td-price" data-label="Preț">
+                  {row.id === "oblio" ? (
+                    <span class="cost-oblio-price">
+                      <span class="cost-oblio-price-rate">29&nbsp;€/an</span>{" "}
+                      <span class="cost-price-chunk">(TVA</span>{" "}
+                      <span class="cost-price-chunk">nespecificat)</span>
+                    </span>
+                  ) : row.id === "smartbill-pos" ? (
+                    <>
+                      POS{" "}
+                      <span class="cost-price-wrap">10,9 €/<wbr class="cost-price-wbr" />lună</span>{" "}
+                      <span class="cost-price-chunk">+ TVA</span>
+                    </>
+                  ) : row.id === "tapselo" ? (
+                    <>
+                      <span class="cost-tapselo-lead">gratuit cât timp e în beta, apoi</span>{" "}
+                      <span class="cost-price-wrap">79/129<wbr class="cost-price-wbr" /> lei/lună</span>{" "}
+                      <span class="cost-price-chunk">+ TVA</span>
+                    </>
+                  ) : (
+                    row.price
+                  )}
+                </td>
+                <td data-label="Sursă">
+                  {row.id === "tapselo" ? (
+                    <a href={row.source.href}>{row.source.label}</a>
+                  ) : row.id === "smartbill-pos" && "campaign" in row && row.campaign ? (
+                    <>
+                      <a href={row.source.href} {...ext}>{row.source.label}</a>;{" "}
+                      <a href={row.campaign.href} {...ext}>{row.campaign.label}</a>
+                    </>
+                  ) : (
+                    <a href={row.source.href} {...ext}>{row.source.label}</a>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <p>
       Până alegi un program, poți folosi uneltele noastre pentru magazin direct în browser, fără cont Tapselo: <a href={internalPath("/unelte/")} data-tapselo-cta="bestof-leadmagnet">calculator TVA, generator NIR, registru de casă și altele</a>.
     </p>
@@ -245,7 +353,7 @@ const ext = { rel: "noopener", target: "_blank" };
         <p>SmartBill POS e aplicația de vânzare a SmartBill, care scrie pe site că are „Peste 170.000 de clienti” (pentru toate produsele sale). Conform SmartBill, aplicația „Functioneaza pe PC cu Windows si pe dispozitive mobile cu Android” și poate fi folosită la casa fixă sau mobil, la masă ori la stand.</p>
         <p><strong>Fără internet:</strong> SmartBill scrie că POS-ul „functioneaza atat offline, cat si online”. Dacă e conectat la SmartBill Gestiune și rămâi fără net, poți emite în continuare bonuri, iar acestea se trimit automat în cloud când revine conexiunea.</p>
         <p><strong>Echipamente:</strong> pe pagina de prețuri scrie „Se leaga la casa de marcat si la cantar”, cu posibilitatea de a folosi sertarul de bani și „Integrare POS Bancar”. Configurarea caselor de marcat și a cântarului e descrisă în centrul de ajutor SmartBill POS.</p>
-        <p><strong>Preț (<a href={PRICE_PAGES.smartbill} {...ext}>pagina de prețuri SmartBill</a>, accesat la {PRICES_ACCESSED}):</strong> POS 10,9 €/lună + TVA. POS + Gestiune 27,22 €/lună + TVA, care adaugă NIR, gestiuni, inventar și integrare cu magazinul online. Un utilizator suplimentar costă 3,5 €/lună + TVA. Poți încerca 30 de zile. Firmele aflate în primul an de la înființare au 12 luni de SmartBill POS gratuit, dacă îl folosesc conectat la SmartBill Facturare sau Gestiune. SmartBill are și o campanie în care casa de marcat Daisy Compact S e oferită gratuit la abonarea la SmartBill POS, prin partenerul Zeus Services.</p>
+        <p><strong>Preț (<a href={PRICE_PAGES.smartbill} {...ext}>pagina de prețuri SmartBill</a>, accesat la {PRICES_ACCESSED}):</strong> POS 10,9 €/lună + TVA. POS + Gestiune 27,22 €/lună + TVA, care adaugă NIR, gestiuni, inventar și integrare cu magazinul online. Un utilizator suplimentar costă 3,5 €/lună + TVA. Poți încerca 30 de zile. Firmele aflate în primul an de la înființare au 12 luni de SmartBill POS gratuit, dacă îl folosesc conectat la SmartBill Facturare sau Gestiune. SmartBill are și o campanie în care casa de marcat Daisy Compact S e oferită gratuit la abonarea la SmartBill POS, prin partenerul Zeus Services (<a href={PRICE_PAGES.smartbillCasaGratis} {...ext}>campania casă de marcat gratis</a>, accesată la {PRICES_ACCESSED}).</p>
         <p><strong>Ecosistem:</strong> POS-ul se poate lega de SmartBill Gestiune (e-Factura, stocuri, oricâte stații), de magazine online și de SmartBill Conta.</p>
         <p class="bestof-fit"><strong>Potrivit pentru:</strong> magazine care vor să vândă de pe telefon sau tabletă Android, au POS bancar legat de program ori folosesc deja SmartBill Facturare sau Gestiune. Merită comparat cu atenție dacă ai nevoie de stocuri, pentru că acestea sunt în planul POS + Gestiune.</p>
       </div>
@@ -266,7 +374,7 @@ const ext = { rel: "noopener", target: "_blank" };
         <h3 class="kb-h3">4. Noxta, cel mai bun pentru afaceri foarte mici care vor să înceapă de la 0 lei</h3>
         <p>Noxta (Riveat Software SRL, Arad) e o aplicație de vânzare pentru cafenele, restaurante, magazine și saloane. Emite bonul fiscal prin case Datecs sau Tremol. Pe pagina principală scrie „Android + iOS + Windows”.</p>
         <p><strong>Fără internet:</strong> Noxta scrie că „vinzi și fără internet”. Vânzările se salvează pe dispozitiv și, pe planurile cu cloud, se sincronizează automat când revine conexiunea.</p>
-        <p><strong>Preț (<a href={PRICE_PAGES.noxta} {...ext}>pagina de prețuri Noxta</a>, accesat la {PRICES_ACCESSED}, fără TVA):</strong> planul Free costă 0 RON și include „1 dispozitiv, 30 plăți/zi, bon fiscal și funcționare offline”. Starter costă 149 RON/lună (sau 1.488 RON/an). Professional costă 349 RON/lună (sau 3.490 RON/an) și adaugă 3 dispozitive, gestiune de stocuri, furnizori și NIR. Business costă 599 RON/lună (sau 5.990 RON/an). Planurile plătite au 14 zile de test, fără card.</p>
+        <p><strong>Preț (<a href={PRICE_PAGES.noxta} {...ext}>pagina de prețuri Noxta</a>, accesat la {PRICES_ACCESSED}, fără TVA):</strong> planul Free costă 0 RON și include „1 dispozitiv, 2 operatori, 30 plăți/zi, bon fiscal și funcționare offline”. Starter costă 149 RON/lună (sau 124 RON/lună la plata anuală). Professional costă 349 RON/lună (sau 291 RON/lună la plata anuală) și adaugă 3 dispozitive, 10 operatori, gestiune de stocuri, furnizori și NIR. Business costă 599 RON/lună (sau 499 RON/lună la plata anuală). Planurile plătite au 14 zile de test, fără card.</p>
         <p><strong>De știut:</strong> Starter e descris „Pentru localuri mici, cu servire la masă”, iar gestiunea de stocuri începe de la Professional. Pe paginile verificate nu apare cântarul.</p>
         <p class="bestof-fit"><strong>Potrivit pentru:</strong> afaceri foarte mici, cu sub 30 de plăți pe zi, care vor să emită bon fiscal de pe telefon, tabletă sau PC fără să plătească de la început. Pentru un magazin cu stoc și NIR, compară prețul planului Professional cu celelalte variante.</p>
       </div>
@@ -495,10 +603,11 @@ const ext = { rel: "noopener", target: "_blank" };
 
     <section id="surse">
       <h2 class="kb-h2">Surse</h2>
-      <p>Toate verificate la 18.10.2026. Paginile de prețuri SmartBill, Oblio și Noxta au fost accesate din nou la 20.10.2026.</p>
+      <p>Toate verificate la 18.10.2026. Paginile de prețuri SmartBill, Oblio, Noxta și oferta Facturis au fost accesate din nou la {PRICES_ACCESSED}.</p>
       <ul>
         <li>Tapselo: <a href="https://tapselo.com/">tapselo.com</a> (echipamente, prețuri, întrebări frecvente); <a href="https://tapselo.com/program-gestiune-magazin/">program gestiune magazin</a>; <a href="https://tapselo.com/program-casa-de-marcat-pe-calculator/">program casă de marcat pe calculator</a></li>
-        <li>SmartBill POS: <a href="https://www.smartbill.ro/produse/pos" {...ext}>smartbill.ro/produse/pos</a>; <a href="https://www.smartbill.ro/preturi/vanzare-cu-casa-marcat" {...ext}>prețuri program vânzare cu casa de marcat</a>; <a href="https://www.smartbill.ro/case-marcat-gratis" {...ext}>campania casă de marcat gratis</a>; <a href="https://ajutorpos.smartbill.ro/collection/548-instalare-si-configurare-smartbill-pos" {...ext}>centrul de ajutor SmartBill POS: instalare și configurare</a></li>
+        <li>Facturis: <a href={PRICE_PAGES.facturisPachet} {...ext}>oferta casă de marcat + 12 luni Facturis</a></li>
+        <li>SmartBill POS: <a href="https://www.smartbill.ro/produse/pos" {...ext}>smartbill.ro/produse/pos</a>; <a href={PRICE_PAGES.smartbill} {...ext}>prețuri program vânzare cu casa de marcat</a>; <a href={PRICE_PAGES.smartbillCasaGratis} {...ext}>campania casă de marcat gratis</a>; <a href="https://ajutorpos.smartbill.ro/collection/548-instalare-si-configurare-smartbill-pos" {...ext}>centrul de ajutor SmartBill POS: instalare și configurare</a></li>
         <li>Oblio: <a href="https://www.oblio.eu/stocuri" {...ext}>stocuri</a>; <a href="https://www.oblio.eu/cat-costa" {...ext}>cât costă</a>; <a href="https://www.oblio.eu/integrari/datecs" {...ext}>integrare Datecs</a></li>
         <li>Noxta: <a href="https://noxta.ro/" {...ext}>noxta.ro</a>; <a href="https://noxta.ro/pricing" {...ext}>prețuri</a></li>
         <li>FreyaPOS: <a href="https://freyapos.ro/solutii/software-pentru-retail/" {...ext}>soft gestiune magazin (retail)</a></li>
@@ -544,7 +653,119 @@ const ext = { rel: "noopener", target: "_blank" };
   .bestof-table th[scope="row"] { position: sticky; left: 0; z-index: 1; background: var(--color-surface-white); min-width: 9rem; max-width: 12rem; box-shadow: 1px 0 0 var(--color-border-light); }
   .bestof-table thead th:first-child { position: sticky; left: 0; z-index: 2; box-shadow: 1px 0 0 var(--color-border-light); }
   .bestof-table tr.is-tapselo th, .bestof-table tr.is-tapselo td { background: var(--color-accent-light); }
-  .bestof-table tr.is-tapselo .bestof-note { display: block; font-weight: 500; color: var(--color-text-muted); }
+  .bestof-table th[scope="row"] .bestof-note { display: block; font-weight: 500; color: var(--color-text-muted); }
+  .table-scroll--cost { overflow-x: visible; }
+  @supports (animation-timeline: scroll()) {
+    .table-scroll--cost { mask-image: none; animation: none; }
+  }
+  .bestof-table--cost {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .bestof-table--cost th[scope="col"],
+  .bestof-table--cost td {
+    min-width: 0;
+    vertical-align: top;
+  }
+  .bestof-table--cost td.cost-td-price,
+  .bestof-table--cost th[scope="row"],
+  .bestof-table--cost td[data-label="Sursă"] {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  @media (min-width: 361px) {
+    .bestof-table--cost .cost-price-wrap {
+      white-space: nowrap;
+    }
+    .bestof-table--cost .cost-price-wbr {
+      display: none;
+    }
+  }
+  @media (min-width: 361px) and (max-width: 400px) {
+    .bestof-table--cost {
+      table-layout: auto;
+    }
+    .bestof-table--cost .cost-tapselo-lead {
+      display: block;
+    }
+    .bestof-table--cost .cost-td-price .cost-price-chunk {
+      display: block;
+      margin-top: 0.15rem;
+    }
+  }
+  .bestof-table--cost th[scope="col"]:nth-child(1),
+  .bestof-table--cost th[scope="row"] { width: 34%; }
+  .bestof-table--cost th[scope="col"]:nth-child(2) { width: 30%; }
+  .bestof-table--cost th[scope="col"]:nth-child(3) { width: 36%; }
+  .bestof-table--cost th[scope="row"] {
+    position: static;
+    max-width: none;
+    min-width: 0;
+    box-shadow: none;
+  }
+  .bestof-table--cost thead th:first-child {
+    position: static;
+    box-shadow: none;
+  }
+  .bestof-table--cost .cost-price-chunk { white-space: nowrap; }
+  /* Stacked cards (same data-label pattern as ToolShell .ut-stack). */
+  @media (max-width: 360px) {
+    .bestof-table--cost .cost-price-wrap {
+      white-space: normal;
+    }
+    .bestof-table--cost.cost-table-stack {
+      table-layout: auto;
+    }
+    .bestof-table--cost.cost-table-stack thead {
+      display: none;
+    }
+    .bestof-table--cost.cost-table-stack,
+    .bestof-table--cost.cost-table-stack caption,
+    .bestof-table--cost.cost-table-stack tbody,
+    .bestof-table--cost.cost-table-stack tr,
+    .bestof-table--cost.cost-table-stack th,
+    .bestof-table--cost.cost-table-stack td {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .bestof-table--cost.cost-table-stack caption {
+      padding: 0.875rem 0.75rem 0.35rem;
+    }
+    .bestof-table--cost.cost-table-stack tr {
+      padding: 0.875rem 0.75rem;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .bestof-table--cost.cost-table-stack tr:last-child {
+      border-bottom: 0;
+    }
+    .bestof-table--cost.cost-table-stack th[scope="row"] {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      padding: 0;
+    }
+    .bestof-table--cost.cost-table-stack td {
+      padding: 0.65rem 0 0;
+      min-width: 0;
+    }
+    .bestof-table--cost.cost-table-stack td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 0.2rem;
+    }
+    .bestof-table--cost.cost-table-stack .cost-oblio-price-rate,
+    .bestof-table--cost.cost-table-stack .cost-oblio-price .cost-price-chunk {
+      display: inline;
+    }
+    .table-scroll--cost {
+      overflow-x: visible;
+    }
+  }
   .bestof-faq { display: grid; gap: 0.75rem; }
   .bestof-faq details { border: 1px solid var(--color-border-light); border-radius: 0.75rem; padding: 1rem 1.125rem; background: var(--color-surface-white); }
   .bestof-faq summary { cursor: pointer; font-weight: 600; color: var(--color-primary); }
