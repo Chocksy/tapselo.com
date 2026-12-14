@@ -314,7 +314,6 @@ const monthNames = [
     rowsRoot.appendChild(node);
     syncRowsEmpty();
     announce(`Rândul ${rowIndex} a fost adăugat.`);
-    row.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   document.querySelectorAll("[data-egd-preset]").forEach((btn) => {
@@ -344,7 +343,7 @@ const monthNames = [
     });
     if (idx >= 0 && options[idx]) {
       searchInp.setAttribute("aria-activedescendant", options[idx].id);
-      options[idx].scrollIntoView({ block: "nearest" });
+      options[idx].scrollIntoView({ block: "nearest", behavior: "instant" });
     } else {
       searchInp.removeAttribute("aria-activedescendant");
     }
