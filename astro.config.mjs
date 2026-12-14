@@ -16,6 +16,7 @@ const articleLastmod = articleLastmodByPath(parseArticlesFile(articlesRaw));
 const datecsPages = JSON.parse(readFileSync(join(__dirname, 'src/lib/kb/datecs-error-pages.json'), 'utf8'));
 for (const p of datecsPages.pages) articleLastmod.set(`/ghid/erori-datecs/${p.slug}`, datecsPages.verified_on);
 articleLastmod.set('/ghid/declarare-punct-de-lucru-anaf', '2026-11-25');
+articleLastmod.set('/ghid/firma-inactiva-fara-cont-bancar', '2026-12-09');
 articleLastmod.set('/ghid/erori-datecs/bon-deschis', '2026-11-25');
 articleLastmod.set('/unelte/grafic-temperatura-frigider', '2026-11-25');
 articleLastmod.set('/ghid/casa-de-marcat-obligatorie', '2026-11-13');
