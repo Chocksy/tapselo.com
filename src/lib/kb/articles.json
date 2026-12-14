@@ -558,6 +558,81 @@
         }
       ],
       "body": "Obligația de a include datele cerute sub formă de cod QR pe bon rămâne în vigoare; **sancțiunile** pentru bonuri emise fără cod QR (și, acolo unde legea o cere, fără codul de identificare al beneficiarului sau fără numărul de identificare al bonului) sunt **suspendate până la 31 octombrie 2027 inclusiv** (termen inițial: **1 noiembrie 2026**). **Codul QR este tipărit de aparatul de marcat electronic fiscal (AMEF)**, nu de programul de vânzare. Verificați cu unitatea de service autorizată dacă aparatul dumneavoastră poate tipări QR-ul și dacă are nevoie de actualizare.\n\n## Ce cere legea\n\nBonul fiscal trebuie să conțină data și ora emiterii, numărul de identificare al bonului și seria fiscală a aparatului — **și aceleași date sub formă de cod QR** ([OUG 28/1999, art. 4 alin. (2^1)](https://legislatie.just.ro/Public/DetaliiDocument/17431), introdus prin OUG 69/2024). Codul QR codifică data și ora, numărul de identificare al bonului și seria fiscală a AMEF.\n\nSeparat, acolo unde este cazul, bonul trebuie să includă și **codul de identificare al beneficiarului**.\n\nEmiterea unui bon **fără toate datele** prevăzute la art. 4 alin. (1), (2) și (2^1) — inclusiv lipsa datelor sub formă de cod QR prin trimiterea la alin. (2^1) — intră sub [art. 10 lit. f) din OUG 28/1999](https://legislatie.just.ro/Public/DetaliiDocument/17431) (emitere cu date eronate sau incomplete). Sancțiunea pentru această faptă este amendă **2.000–4.000 lei** la [art. 11 alin. (1) lit. h)](https://legislatie.just.ro/Public/DetaliiDocument/17431), cu grila din [Legea nr. 296/2023](https://legislatie.just.ro/Public/DetaliiDocument/274421) aplicabilă din **11.11.2023**. Dacă bonul a fost deja emis greșit și închis, corectarea în evidențe urmează dosarul din art. 36 — puteți completa [modelul de proces-verbal pentru anularea bonului](/unelte/proces-verbal-anulare-bon-fiscal/) în browser.\n\n## Starea suspendării (datată)\n\n**Actualizat: 18 noiembrie 2026** · **Verificat la: 18 noiembrie 2026**\n\nConform [OUG 43/2026, art. III](https://legislatie.just.ro/Public/DetaliiDocumentAfis/315973) (MO nr. 915 din 30.10.2026), care modifică [OUG 68/2025, art. IV](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_68_2025.pdf), aplicarea dispozițiilor art. 10 lit. f) și art. 11 alin. (1) lit. h) din [OUG 28/1999](https://legislatie.just.ro/Public/DetaliiDocument/17431) — pentru fapta de emitere a bonului fiscal fără codul de identificare al beneficiarului, fără numărul de identificare al bonului și fără datele de la art. 4 alin. (2^1) sub formă de cod QR — **se suspendă până la data de 31 octombrie 2027 inclusiv**.\n\nTermenul inițial al suspendării, stabilit prin OUG 68/2025 art. IV (MO 1132/08.12.2025), era **1 noiembrie 2026**.\n\n## Trebuie actualizată casa de marcat pentru codul QR?\n\nCodul QR îl tipărește aparatul de marcat electronic fiscal (AMEF), nu programul de vânzare. Dacă aparatul are nevoie de actualizare de firmware sau de parametrizare pentru QR, aceasta se face la unitatea de service autorizată. După intervenție, cereți un bon de probă și verificați că QR-ul apare. Tapselo nu înlocuiește acest pas.\n\n## Ce face casa de marcat vs ce face Tapselo\n\n- **AMEF (casa de marcat)** tipărește bonul fiscal și **codul QR** pe hârtie.\n- **Tapselo** trimite comanda de vânzare către aparatul conectat (de exemplu **Datecs FP-700** pe USB); **nu tipărește** QR-ul și **nu garantează** conformitatea bonului față de cerințele de la art. 4 alin. (2^1).\n- Actualizarea de firmware, parametrizarea sau capacitatea aparatului de a emite QR se rezolvă la **unitatea de service autorizată** și la producătorul AMEF — nu există o setare în Tapselo care să înlocuiască acest pas.\n\nPentru închiderea zilei și bonuri de probă: [Raport Z pe Datecs FP-70](/ghid/articole/raport-z-datecs-fp-70). Context separat pentru rețea: [Casa de marcat fără internet](/ghid/articole/casa-de-marcat-fara-internet).\n\n## Ce să întrebați service-ul autorizat\n\n1. Modelul și seria aparatului meu pot tipări **cod QR** pe bon, conform art. 4 alin. (2^1)?\n2. Este nevoie de **actualizare de firmware** sau parametrizare? **Când** o puteți programa?\n3. După intervenție, cum verific pe un **bon de probă** că QR-ul apare și conține datele cerute?\n4. Dacă aparatul **nu poate încă** să tipărească QR: ce opțiuni îmi comunicați (de exemplu înlocuire sau așteptare), documentate de service — fără promisiuni din partea noastră despre echipamente pe care nu le furnizăm.\n\n## Changelog\n\n- **2026-11-18** — reverificat OUG 43/2026 art. III (static.anaf.ro) și OUG 28/1999 art. 4 alin. (2^1), art. 11 alin. (1) lit. h) (legislatie.just.ro); fără schimbări de fond; adăugat răspunsul despre actualizarea casei de marcat.\n- **2026-11-02** — suspendare sancțiuni prelungită până la **31.10.2027 inclusiv** conform [OUG 43/2026 art. III](https://legislatie.just.ro/Public/DetaliiDocumentAfis/315973) (MO 915/30.10.2026); termen inițial **1.11.2026** (OUG 68/2025 art. IV).\n- **2026-10-28** — pagină publicată; suspendare sancțiuni până la **1.11.2026** conform OUG 68/2025 art. IV ([PDF ANAF](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_68_2025.pdf)); cuantum amendă art. 11 alin. (1) lit. h) verificat pe forma consolidată OUG 28/1999.\n\n## Tapselo\n\n[Tapselo](/) este programul de vânzare pentru magazine mici: conectați casa de marcat, emiteți bonuri din aplicație și păstrați exporturile utile contabilului. **gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA** — [demo](/demo/) sau [comparație programe POS](/comparatie/)."
+    },
+    {
+      "slug": "export-saga",
+      "title": "Cum exportați din Tapselo fișiere CSV pentru Saga",
+      "seoTitle": "Export pentru Saga: CSV articole și ieșiri | Tapselo",
+      "description": "Din Raport contabil descărcați CSV pentru Saga: produse „De vanzare” și ieșiri pe interval. Fișiere pentru import manual, fără legătură automată cu Saga.",
+      "summaryBox": "Din admin, la Raport contabil, descărcați două fișiere CSV: nomenclatorul de articole și liniile de vânzare (ieșiri). Sunt fișiere pe care le importați în Saga și în care mapați coloanele; Tapselo nu se conectează direct la Saga.",
+      "type": "howto",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "tags": [
+        "Saga",
+        "export",
+        "contabilitate",
+        "CSV"
+      ],
+      "showCta": false,
+      "related": [
+        "export-p7b-anaf",
+        "depunere-a4200",
+        "casa-de-marcat-fara-internet"
+      ],
+      "sources": [
+        {
+          "title": "Saga C. — Articole (import; mapare din câmpul „Nepreluat”)",
+          "url": "https://manual.sagasoft.ro/sagac/topic-21-articole.html"
+        },
+        {
+          "title": "Saga C. — Ieșiri în lei (import; mapare din câmpul „Nepreluat”)",
+          "url": "https://manual.sagasoft.ro/sagac/topic-32-iesiri---lei.html"
+        }
+      ],
+      "sourcesVerifiedNote": "Actualizat la 09.12.2026",
+      "steps": [
+        {
+          "name": "Deschideți Raport contabil în admin",
+          "text": "Din [panoul de administrare Tapselo](/admin/), accesați **Raport contabil**."
+        },
+        {
+          "name": "Alegeți perioada",
+          "text": "Folosiți selectorul de perioadă de pe ecran (interval de dată). Perioada prestabilită corespunde butonului „Luna trecuta”; o puteți ajusta înainte de exportul de ieșiri."
+        },
+        {
+          "name": "Alegeți formatul SAGA",
+          "text": "La export, selectați formatul **SAGA** (există și variantă Conta, dacă contabilul o folosește)."
+        },
+        {
+          "name": "Descărcați Articole și Iesiri / linii vanzari",
+          "text": "Descărcați **Articole (nomenclator)**, apoi **Iesiri / linii vanzari** pentru perioada aleasă. În coloana **Cod**: SKU-ul rămâne neschimbat; codul de cântar devine `S` + cod; codul de bare devine `B` + cifre; altfel se folosește `P` + fragment din id al produsului. EAN-ul complet este în coloana `Cod bare`."
+        },
+        {
+          "name": "Importați în Saga și mapați coloanele",
+          "text": "În Saga C., **importați fișierele CSV** descărcate și asociați fiecare coloană cu câmpul Saga potrivit, din lista derulantă a câmpului **Nepreluat** (conform manualului Saga)."
+        },
+        {
+          "name": "Testați pe o copie de firmă",
+          "text": "Înainte de firma de producție, încercați importul pe o **firmă de test** sau pe o **copie** a bazei Saga. Nu există, la momentul redactării, confirmare publică a unui import reușit din exportul Tapselo într-o instalare Saga reală."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Pot exporta din Tapselo pentru Saga?",
+          "a": "Da. Din admin, la Raport contabil, descărcați două fișiere **CSV** în format SAGA: **Articole (nomenclator)** și **Iesiri / linii vanzari** pe intervalul ales."
+        },
+        {
+          "q": "Tapselo se conectează automat la Saga?",
+          "a": "Nu. Exportul este doar pe fișier: descărcați CSV-urile din Tapselo și le încărcați manual în Saga. Nu există legătură în timp real între cele două programe."
+        },
+        {
+          "q": "Trebuie să mapez coloanele în Saga?",
+          "a": "Da. După ce selectați fișierul în Saga, alegeți ce coloană din CSV corespunde fiecărui câmp Saga, din lista derulantă a câmpului **Nepreluat**, așa cum descrie manualul Saga C."
+        }
+      ],
+      "body": "Tapselo oferă **export pe fișier** pentru Saga: din [panoul de administrare Tapselo](/admin/), la **Raport contabil**, descărcați **doar fișiere CSV** în format **SAGA** (există și format Conta, separat). Nu există transmitere în timp real între Tapselo și Saga; fluxul este descărcare → import manual → mapare coloane în Saga.\n\n## Ce conține fiecare fișier\n\n| Fișier | Ce este | Interval |\n| --- | --- | --- |\n| **Articole (nomenclator)** | Produsele marcate „De vanzare” (nu ingredientele): denumire, prețuri, TVA, unitate de măsură; coloana `Cod` folosește SKU-ul ca atare, `S` + cod cântar, `B` + cifre din cod de bare sau `P` + fragment din id; EAN-ul complet este în `Cod bare` | La momentul exportului (fără interval de vânzări) |\n| **Iesiri / linii vanzari** | Câte o linie pentru fiecare linie de vânzare din bonuri **închise**, în perioada aleasă; coloana `Cod` folosește aceleași reguli ca la articole | De la data de început până la data de sfârșit din selectorul de perioadă |\n\nFolosiți ambele butoane când trimiteți o lună sau o perioadă către contabil: liniile de ieșire trebuie să folosească aceleași coduri ca în fișierul de articole.\n\n## Formatul fișierelor\n\nFișierele exportate în format SAGA respectă, în Tapselo:\n\n- **Separator** de coloane: punct și virgulă (`;`), fără spațiu după el între câmpuri\n- **Zecimale**: virgulă (exemplu: `12,34`)\n- **Codificare**: UTF-8 cu BOM\n- **Linii**: CRLF (Windows)\n- Coloana `Pret unitar cu TVA` este **prețul unitar efectiv încasat, cu TVA, după reducerea de pe linie** (cantitate × preț minus reducere pe linie, împărțit la cantitate)\n\nÎn Saga C., importul se face manual din ecranul **Articole**, respectiv **Ieșiri în lei**, folosind **CSV-ul** descărcat din Tapselo; manualul Saga descrie maparea din câmpul **Nepreluat** (în sursele de mai jos).\n\n## Ce nu este inclus\n\n- Liniile de **garanție SGR** nu sunt incluse deloc în exportul de ieșiri (nu se comasează în alte linii). Totalurile din **Iesiri / linii vanzari** pot fi **mai mici** decât sumele din raportul Z al casei de marcat.\n- **Ieșirile** acoperă vânzările recente păstrate online în Tapselo (în practică, aproximativ ultimele **13 luni**); vânzările arhivate mai vechi nu intră în fișier.\n- **Nicio legătură în timp real** cu Saga: doar fișiere descărcate din browser.\n- **Nicio verificare** în această pagină a unui import complet în Saga la un client real; recomandăm testarea pe o firmă copie înainte de datele de producție.\n\n## Raport contabil în Tapselo\n\nÎn același ecran **Raport contabil** găsiți și alte exporturi utile contabilului (de exemplu reduceri pe zi și pe cotă TVA). Pentru Saga aveți nevoie de cele două CSV-uri SAGA: **Articole (nomenclator)** și **Iesiri / linii vanzari**."
     }
   ]
 }
