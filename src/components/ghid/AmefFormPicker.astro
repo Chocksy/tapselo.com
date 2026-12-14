@@ -1,6 +1,38 @@
 ---
 // Interactive helper: which AMEF form to file (F4109 / F4105 / A4200 / none).
 const PLACEHOLDER = "Răspundeți la cele trei întrebări.";
+
+const questions = [
+  {
+    id: "amef-q1",
+    legend: "1. Ați emis bonuri sau rapoarte Z în luna de raportare, pentru acest AMEF?",
+    options: [
+      { value: "yes", label: "Da — a existat cel puțin o zi cu bonuri sau raport Z în lună" },
+      { value: "no", label: "Nu — nicio zi cu bonuri sau raport Z în lună" },
+    ],
+  },
+  {
+    id: "amef-q2",
+    legend: "2. AMEF-ul este conectat la serverul ANAF?",
+    options: [
+      { value: "yes", label: "Da — transmisie online după raportul Z" },
+      { value: "no", label: "Nu — depun export lunar (A4200) sau încă nu e conectat" },
+    ],
+  },
+  {
+    id: "amef-q3",
+    legend:
+      "3. În ultimele 5 zile lucrătoare: ați mutat AMEF-ul în alt punct de lucru, a fost furat, pierdut, distrus sau vândut, ați închis punctul de lucru sau firma?",
+    options: [
+      {
+        value: "yes",
+        label:
+          "Da — una dintre situațiile din formularul F4105 (mutare, furt, pierdere, distrugere, vânzare, închidere sau altele)",
+      },
+      { value: "no", label: "Nu — nu s-a produs o astfel de situație recent" },
+    ],
+  },
+] as const;
 ---
 
 <section class="rounded-xl border border-border-light bg-surface-muted/30 p-5 sm:p-6" aria-labelledby="amef-picker-title">
@@ -10,45 +42,24 @@ const PLACEHOLDER = "Răspundeți la cele trei întrebări.";
   </p>
 
   <form id="amef-picker-form" class="mt-6 space-y-6" novalidate>
-    <fieldset class="space-y-3 rounded-lg border border-border-light bg-white p-4">
-      <legend class="text-sm font-semibold text-primary">
-        1. Ați emis bonuri sau rapoarte Z în luna de raportare, pentru acest AMEF?
-      </legend>
-      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
-        <input type="radio" name="amef-q1" value="yes" class="mt-1" />
-        Da — a existat cel puțin o zi cu bonuri sau raport Z în lună
-      </label>
-      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
-        <input type="radio" name="amef-q1" value="no" class="mt-1" />
-        Nu — nicio zi cu bonuri sau raport Z în lună
-      </label>
-    </fieldset>
-
-    <fieldset class="space-y-3 rounded-lg border border-border-light bg-white p-4">
-      <legend class="text-sm font-semibold text-primary">2. AMEF-ul este conectat la serverul ANAF?</legend>
-      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
-        <input type="radio" name="amef-q2" value="yes" class="mt-1" />
-        Da — transmisie online după raportul Z
-      </label>
-      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
-        <input type="radio" name="amef-q2" value="no" class="mt-1" />
-        Nu — depun export lunar (A4200) sau încă nu e conectat
-      </label>
-    </fieldset>
-
-    <fieldset class="space-y-3 rounded-lg border border-border-light bg-white p-4">
-      <legend class="text-sm font-semibold text-primary">
-        3. În ultimele 5 zile lucrătoare: ați mutat AMEF-ul în alt punct de lucru, a fost furat, pierdut, distrus sau vândut, ați închis punctul de lucru sau firma?
-      </legend>
-      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
-        <input type="radio" name="amef-q3" value="yes" class="mt-1" />
-        Da — una dintre situațiile din formularul F4105 (mutare, furt, pierdere, distrugere, vânzare, închidere sau altele)
-      </label>
-      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
-        <input type="radio" name="amef-q3" value="no" class="mt-1" />
-        Nu — nu s-a produs o astfel de situație recent
-      </label>
-    </fieldset>
+    {
+      questions.map((q) => (
+        <fieldset class="amef-picker-field">
+          <legend class="sr-only">{q.legend}</legend>
+          <p class="amef-picker-q" aria-hidden="true">
+            {q.legend}
+          </p>
+          <div class="amef-picker-options">
+            {q.options.map((opt) => (
+              <label class="amef-picker-option">
+                <input type="radio" name={q.id} value={opt.value} class="mt-0.5 shrink-0" />
+                <span>{opt.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
   </form>
 
   <div
@@ -61,6 +72,41 @@ const PLACEHOLDER = "Răspundeți la cele trei întrebări.";
     <p id="amef-picker-result-text" class="text-text-muted">{PLACEHOLDER}</p>
   </div>
 </section>
+
+<style>
+  .amef-picker-field {
+    margin: 0;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border-light);
+    background: #fff;
+    padding: 1rem 1rem 1.125rem;
+  }
+
+  .amef-picker-q {
+    margin: 0 0 0.75rem;
+    width: 100%;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .amef-picker-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .amef-picker-option {
+    display: flex;
+    cursor: pointer;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+</style>
 
 <script>
   import { pickAmefForms, type AmefFormChoice } from "../../lib/ghid/amef-form-picker.ts";
@@ -79,7 +125,7 @@ const PLACEHOLDER = "Răspundeți la cele trei întrebări.";
   function labelFor(choice: AmefFormChoice): string {
     switch (choice) {
       case "F4109":
-        return "Depuneți declarația F4109 (AMEF neutilizată în toată luna), până pe 20 ale lunii următoare.";
+        return "Depuneți declarația F4109 (AMEF neutilizat în toată luna), până pe 20 ale lunii următoare.";
       case "A4200":
         return "Depuneți declarația A4200 (export lunar .p7b), până pe 20 ale lunii următoare — pentru AMEF neconectate la serverul ANAF.";
       case "F4105":
