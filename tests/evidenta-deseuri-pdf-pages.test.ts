@@ -1,12 +1,12 @@
 // PDF page count for evidența deșeuri (needs Chrome).
-import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { resolveChromeExecutable } from "../scripts/playwright-chrome.mjs";
 
-const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
+const chrome = resolveChromeExecutable();
 
 test("evidența PDF: 1 tip = 1 pagină, 5 tipuri = 5 pagini (fără pagină doar cu footer)", {
-  skip: !existsSync(CHROME) && "no Chrome",
+  skip: !chrome && "no Chrome",
   timeout: 60_000,
 }, async () => {
   const { chromium } = await import("playwright-core");
@@ -40,7 +40,7 @@ test("evidența PDF: 1 tip = 1 pagină, 5 tipuri = 5 pagini (fără pagină doar
     name: `Tip deșeu ${i + 1}`,
   }));
 
-  const browser = await chromium.launch({ headless: true, executablePath: CHROME });
+  const browser = await chromium.launch({ headless: true, executablePath: chrome! });
   const page = await browser.newPage();
   try {
     for (const [label, rows, expect] of [
