@@ -1,0 +1,5037 @@
+{
+  "source": {
+    "label": "Lista deșeurilor — HG nr. 856/2002, anexa nr. 2 (nomenclator UE); codificarea aplicabilă: OUG nr. 92/2021, art. 7 alin. (1) lit. a) și lit. b) (anexa nr. 4)",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/38294",
+    "verified": "2026-12-14"
+  },
+  "entries": [
+    {
+      "code": "01 01 01",
+      "name": "deșeuri de la excavarea minereurilor metalifere",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 01 02",
+      "name": "deșeuri de la excavarea minereurilor ne-metalifere 01 03 deșeuri de la procesarea fizica și chimica a minereurilor metalifere",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 03 04",
+      "name": "reziduuri acide generate de la procesarea minereurilor cu sulfuri",
+      "chapter": "01",
+      "hazardous": true
+    },
+    {
+      "code": "01 03 05",
+      "name": "alte reziduuri cu conținut de substanțe periculoase",
+      "chapter": "01",
+      "hazardous": true
+    },
+    {
+      "code": "01 03 06",
+      "name": "reziduuri, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 03 07",
+      "name": "alte deșeuri cu conținut de substanțe periculoase de la procesarea fizica și chimica a minereurilor metalifere",
+      "chapter": "01",
+      "hazardous": true
+    },
+    {
+      "code": "01 03 08",
+      "name": "deșeuri sub forma de praf și pulberi, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 03 09",
+      "name": "namoluri roșii de la producerea aluminei, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 03 99",
+      "name": "alte deșeuri nespecificate 01 04 deșeuri de la procesarea fizica și chimica a minereurilor nemetalifere",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 04 07",
+      "name": "deșeuri cu conținut de substanțe periculoase de la procesarea fizica și chimica a minereurilor nemetalifere",
+      "chapter": "01",
+      "hazardous": true
+    },
+    {
+      "code": "01 04 08",
+      "name": "deșeuri de pietriș și sparturi de piatra, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 04 09",
+      "name": "deșeuri de nisip și argila",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 04 10",
+      "name": "deșeuri sub forma de praf\" și pulberi, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 04 11",
+      "name": "deșeuri de la procesarea lesiei și rocilor care conțin saruri, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 04 12",
+      "name": "reziduuri și alte deșeuri de la spalarea și purificarea minereurilor, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 04 13",
+      "name": "deșeuri de la taierea și slefuirea pietrei, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 04 99",
+      "name": "alte deșeuri nespecificate 01 05 noroaie de foraj și alte deșeuri de la forare",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 05 04",
+      "name": "deșeuri și noroaie de foraj pe bază de apa dulce",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 05 05",
+      "name": "deșeuri și noroaie de foraj cu conținut de uleiuri",
+      "chapter": "01",
+      "hazardous": true
+    },
+    {
+      "code": "01 05 06",
+      "name": "noroaie de foraj și alte deșeuri de forare cu conținut de substanțe periculoase",
+      "chapter": "01",
+      "hazardous": true
+    },
+    {
+      "code": "01 05 07",
+      "name": "noroaie de foraj și deșeuri cu conținut de baritina, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 05 08",
+      "name": "noroaie de foraj și deșeuri cu conținut de cloruri, altele decât cele specificate la",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "01 05 99",
+      "name": "alte deșeuri nespecificate 02 DEȘEURI DIN AGRICULTURA, HORTICULTURA, ACVACULTURA, SILVICULTURA, VANATOARE ȘI PESCUIT, DE LA PREPARAREA ȘI PROCESAREA ALIMENTELOR 02 01 deșeuri din agricultura, horticultura, acvacultura, silvicultura, vânătoare și pescuit",
+      "chapter": "01",
+      "hazardous": false
+    },
+    {
+      "code": "02 01 01",
+      "name": "namoluri de la spalare și curatare",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 01 02",
+      "name": "deșeuri de tesuturi animale",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 01 03",
+      "name": "deșeuri de tesuturi vegetale",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 01 04",
+      "name": "deșeuri de materiale plastice (cu excepția ambalajelor)",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 01 06",
+      "name": "dejectii animaliere (materii fecale, urina, inclusiv resturi de paie) colectate separat și tratate în afară incintei",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 01 07",
+      "name": "deșeuri din exploatarea forestieră",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 01 08",
+      "name": "deșeuri agrochimice cu conținut de substanțe periculoase",
+      "chapter": "02",
+      "hazardous": true
+    },
+    {
+      "code": "02 01 09",
+      "name": "deșeuri agrochimice, altele decât cele specificate la",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 01 10",
+      "name": "deșeuri metalice",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 01 99",
+      "name": "alte deșeuri nespecificate 02 02 deșeuri de la prepararea și procesarea carnii, peștelui și altor alimente de origine animala",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 02 01",
+      "name": "namoluri de la spalare și curatare",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 02 02",
+      "name": "deșeuri de tesuturi animale",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 02 03",
+      "name": "materii care nu se preteaza consumului sau procesarii",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 02 04",
+      "name": "namoluri de la epurarea efluentilor proprii",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 02 99",
+      "name": "alte deșeuri nespecificate 02 03 deșeuri de la prepararea și procesarea fructelor, legumelor, cerealelor, uleiurilor comestibile, pulberei de cacao, cafelei, ceaiului și tutunului; producerea conservelor; prepararea și fermentarea drojdiei și extractului de drojdie și melasei",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 03 01",
+      "name": "namoluri de la spalare, curatare, decojire, centrifugare și separare",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 03 02",
+      "name": "deșeuri de agenți de conservare",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 03 03",
+      "name": "deșeuri de la extractia cu solventi",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 03 04",
+      "name": "materii care nu se preteaza consumului sau procesarii",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 03 05",
+      "name": "namoluri de la epurarea efluentilor proprii",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 03 99",
+      "name": "alte deșeuri nespecificate 02 04 deșeuri de la procesarea zahărului",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 04 01",
+      "name": "namoluri de la curatarea și spalarea sfeclei de zahăr",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 04 02",
+      "name": "deșeuri de carbonat de calciu",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 04 03",
+      "name": "namoluri de la epurarea efluentilor proprii",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 04 99",
+      "name": "alte deșeuri nespecificate 02 05 deșeuri din industria produselor lactate",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 05 01",
+      "name": "materii care nu se preteaza consumului sau procesarii",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 05 02",
+      "name": "namoluri de la epurarea efluentilor proprii",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 05 99",
+      "name": "alte deșeuri nespecificate 02 06 deșeuri din industria produselor de panificatie și cofetarie",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 06 01",
+      "name": "materii care nu se preteaza consumului sau procesarii",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 06 02",
+      "name": "deșeuri de agenți de conservare",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 06 03",
+      "name": "namoluri de la epurarea efluentilor proprii",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 06 99",
+      "name": "alte deșeuri nespecificate 02 07 deșeuri de la producerea băuturilor alcoolice și nealcoolice (exceptând cafeaua, ceaiul și cacaua)",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 07 01",
+      "name": "deșeuri de la spalarea, curatarea și prelucrarea mecanică a materiei prime",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 07 02",
+      "name": "deșeuri de la distilarea băuturilor alcoolice",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 07 03",
+      "name": "deșeuri de la tratamente chimice",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 07 04",
+      "name": "materii care nu se preteaza consumului sau procesarii 02 O7 05 namoluri de la epurarea efluentilor în incinta",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "02 07 99",
+      "name": "alte deșeuri nespecificate 03 DEȘEURI DE LA PRELUCRAREA LEMNULUI ȘI PRODUCEREA PLACILOR ȘI MOBILEI, PASTEI DE HÂRTIE, HÂRTIEI ȘI CARTONULUI 03 01 deșeuri de la procesarea lemnului și producerea placilor și mobilei",
+      "chapter": "02",
+      "hazardous": false
+    },
+    {
+      "code": "03 01 01",
+      "name": "deșeuri de scoarta și de pluta",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 01 04",
+      "name": "rumegus, talas, aschii, resturi de scandura și furnir cu conținut de substanțe periculoase",
+      "chapter": "03",
+      "hazardous": true
+    },
+    {
+      "code": "03 01 05",
+      "name": "rumegus, talas, aschii, resturi de scandura și furnir, altele decât cele specificate la",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 01 99",
+      "name": "alte deșeuri nespecificate 03 02 deșeuri de la conservarea lemnului",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 02 01",
+      "name": "agenți de conservare organici nehalogenati pentru lemn",
+      "chapter": "03",
+      "hazardous": true
+    },
+    {
+      "code": "03 02 02",
+      "name": "agenți de conservare organoclorurati pentru lemn",
+      "chapter": "03",
+      "hazardous": true
+    },
+    {
+      "code": "03 02 03",
+      "name": "agenți de conservare organometalici pentru lemn",
+      "chapter": "03",
+      "hazardous": true
+    },
+    {
+      "code": "03 02 04",
+      "name": "agenți de conservare anorganici pentru lemn",
+      "chapter": "03",
+      "hazardous": true
+    },
+    {
+      "code": "03 02 05",
+      "name": "alți agenți de conservare pentru lemn, cu conținut de substanțe periculoase",
+      "chapter": "03",
+      "hazardous": true
+    },
+    {
+      "code": "03 02 99",
+      "name": "alți agenți de conservare pentru lemn, nespecificati 03 03 deșeuri de la producerea și procesarea pastei de hârtie, hârtiei și cartonului",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 03 01",
+      "name": "deșeuri de lemn și de scoarta",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 03 02",
+      "name": "namoluri de lesie verde (de la recuperarea soluțiilor de fierbere)",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 03 05",
+      "name": "namoluri de la eliminarea cernelii din procesul de reciclare a hârtiei",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 03 07",
+      "name": "deșeuri mecanice de la fierberea hârtiei și cartonului reciclate",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 03 08",
+      "name": "deșeuri de la sortarea hârtiei și cartonului destinate reciclarii",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 03 09",
+      "name": "deșeuri de namol de caustificare",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 03 10",
+      "name": "fibre, namoluri de la separarea mecanică, cu conținut de fibre, material de umplutura, cretare",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 03 11",
+      "name": "namoluri de la epurarea efluentilor proprii, altele decât cele specificate la",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "03 03 99",
+      "name": "alte deșeuri nespecificate 04 DEȘEURI DIN INDUSTRIILE PIELARIEI, BLANARIEI ȘI TEXTILA 04 01 deșeuri din industriile pielariei și blanariei",
+      "chapter": "03",
+      "hazardous": false
+    },
+    {
+      "code": "04 01 01",
+      "name": "deșeuri de la seruire",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 01 02",
+      "name": "deșeuri de la cenusarire",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 01 03",
+      "name": "deșeuri de la degresare cu conținut de solventi fără faza lichidă",
+      "chapter": "04",
+      "hazardous": true
+    },
+    {
+      "code": "04 01 04",
+      "name": "flota de tabacire cu conținut de crom",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 01 05",
+      "name": "flota de tabacire fără conținut de crom",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 01 06",
+      "name": "namoluri, în special de la epurarea efluentilor în incinta cu conținut de crom",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 01 07",
+      "name": "namoluri, în special de la epurarea efluentilor în incinta fără conținut de crom",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 01 08",
+      "name": "deșeuri de piele tabacita (razaturi, stutuituri, taieturi, praf de lustruit) cu conținut de crom",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 01 09",
+      "name": "deșeuri de la apretare și finisare",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 01 99",
+      "name": "alte deșeuri nespecificate 04 02 deșeuri din industria textila",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 02 09",
+      "name": "deșeuri de la materialele compozite (textile impregnate, elastomeri, plastomeri)",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 02 10",
+      "name": "materii organice din produse naturale (grasime, ceara)",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 02 14",
+      "name": "deșeuri de la finisare cu conținut de solventi organici",
+      "chapter": "04",
+      "hazardous": true
+    },
+    {
+      "code": "04 02 15",
+      "name": "deșeuri de la finisare cu alt conținut decât cel specificat la",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 02 16",
+      "name": "coloranti și pigmenti cu conținut de substanțe periculoase",
+      "chapter": "04",
+      "hazardous": true
+    },
+    {
+      "code": "04 02 17",
+      "name": "coloranti și pigmenti, alții decât cei specificati la",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 02 19",
+      "name": "namoluri de la epurarea efluentilor în incinta cu conținut de substanțe periculoase",
+      "chapter": "04",
+      "hazardous": true
+    },
+    {
+      "code": "04 02 20",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 02 21",
+      "name": "deșeuri de fibre textile neprocesate",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 02 22",
+      "name": "deșeuri de fibre textile procesate",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "04 02 99",
+      "name": "alte deșeuri nespecificate 05 DEȘEURI DE LA RAFINAREA PETROLULUI, PURIFICAREA GAZELOR NATURALE ȘI TRATAREA PIROLITICA A CARBUNILOR 05 01 deșeuri de la rafinarea petrolului",
+      "chapter": "04",
+      "hazardous": false
+    },
+    {
+      "code": "05 01 02",
+      "name": "slamuri de la desalinizare",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 03",
+      "name": "slamuri din rezervoare",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 04",
+      "name": "namoluri acide alchilice",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 05",
+      "name": "reziduuri uleioase",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 06",
+      "name": "namoluri uleioase de la operațiile de întreținere a instalațiilor și echipamentelor",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 07",
+      "name": "gudroane acide",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 08",
+      "name": "alte gudroane",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 09",
+      "name": "namoluri de la epurarea efluentilor în incinta cu conținut de substanțe periculoase",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 10",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "05 01 11",
+      "name": "deșeuri de la spalarea combustibililor cu baze",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 12",
+      "name": "acizi cu conținut de uleiuri",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 13",
+      "name": "namoluri de la cazanul apei de alimentare",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "05 01 14",
+      "name": "deșeuri de la coloanele de răcire",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "05 01 15",
+      "name": "argile de filtrare epuizate",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 01 16",
+      "name": "deșeuri cu conținut de sulf de la desulfurarea petrolului",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "05 01 17",
+      "name": "bitum",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "05 01 99",
+      "name": "alte deșeuri nespecificate 05 06 deșeuri de la tratarea pirolitica a carbunilor",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "05 06 01",
+      "name": "gudroane acide",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 06 03",
+      "name": "alte gudroane",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 06 04",
+      "name": "deșeuri de la coloanele de răcire",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "05 06 99",
+      "name": "alte deșeuri nespecificate 05 07 deșeuri de la purificarea și transportul gazelor naturale",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "05 07 01",
+      "name": "deșeuri cu conținut de mercur",
+      "chapter": "05",
+      "hazardous": true
+    },
+    {
+      "code": "05 07 02",
+      "name": "deșeuri cu conținut de sulf",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "05 07 99",
+      "name": "alte deșeuri nespecificate 06 DEȘEURI DIN PROCESE CHIMICE ANORGANICE 06 01 deșeuri de la producerea, prepararea, furnizarea și utilizarea acizilor",
+      "chapter": "05",
+      "hazardous": false
+    },
+    {
+      "code": "06 01 01",
+      "name": "acid sulfuric și acid sulfuros",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 01 02",
+      "name": "acid clorhidric",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 01 03",
+      "name": "acid fluorhidric",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 01 04",
+      "name": "acid fosforic și acid fosforos",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 01 05",
+      "name": "acid azotic și acid azotos",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 01 06",
+      "name": "alți acizi",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 01 99",
+      "name": "alte deșeuri nespecificate 06 02 deșeuri de la PPFU bazelor",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 02 01",
+      "name": "hidroxid de calciu",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 02 03",
+      "name": "hidroxid de amoniu",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 02 04",
+      "name": "hidroxid de sodiu și potasiu",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 02 05",
+      "name": "alte baze",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 02 99",
+      "name": "alte deșeuri nespecificate 06 03 deșeuri de la PPFU sarurilor și a soluțiilor lor și a oxizilor metalici",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 03 11",
+      "name": "saruri solide și soluții cu conținut de cianuri",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 03 13",
+      "name": "saruri solide și soluții cu conținut de metale grele",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 03 14",
+      "name": "saruri solide și soluții, altele decât cele specificate la",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 03 15",
+      "name": "oxizi metalici cu conținut de metale grele",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 03 16",
+      "name": "oxizi metalici, alții decât cei specificati la",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 03 99",
+      "name": "alte deșeuri nespecificate 06 04 deșeuri cu conținut de metale, altele decât cele specificate la",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 03 06",
+      "name": "04 03* deșeuri cu conținut de arsen",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 04 04",
+      "name": "deșeuri cu conținut de mercur",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 04 05",
+      "name": "deșeuri cu conținut de alte metale grele",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 04 99",
+      "name": "alte deșeuri nespecificate 06 05 namoluri de la epurarea efluentilor proprii",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 05 02",
+      "name": "namoluri de la epurarea efluentilor în incinta, cu conținut de substanțe periculoase",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 05 03",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 06 02",
+      "name": "deșeuri cu conținut de sulfuri periculoase",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 06 03",
+      "name": "deșeuri cu conținut de sulfuri, altele decât cele specificate la",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 06 99",
+      "name": "alte deșeuri nespecificate 06 07 deșeuri de la PPFU halogenilor și a proceselor chimice cu halogeni",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 07 01",
+      "name": "deșeuri cu conținut de azbest de la electroliza",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 07 02",
+      "name": "cărbune activ de la producerea clorului",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 07 03",
+      "name": "namol de sulfat de bariu cu conținut de mercur",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 07 04",
+      "name": "soluții și acizi, de exemplu acid de contact 07 02 deșeuri de la PPFU materialelor plastice, cauciucului sintetic și fibrelor artificiale",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 01",
+      "name": "lichide apoase de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 03",
+      "name": "solventi organici halogenati, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 04",
+      "name": "alți solventi organici, soluții de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 07",
+      "name": "reziduuri halogenate din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 08",
+      "name": "alte reziduuri din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 09",
+      "name": "turte de filtrare halogenate și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 10",
+      "name": "alte turte de filtrare și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 11",
+      "name": "namoluri de la epurarea efluentilor în incinta, cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 12",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 02 13",
+      "name": "deșeuri de materiale plastice",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 02 14",
+      "name": "deșeuri de aditivi cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 15",
+      "name": "deșeuri de aditivi, altele decât cele specificate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 02 16",
+      "name": "deșeuri cu conținut de siliconi periculosi",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 02 17",
+      "name": "deșeuri cu conținut de siliconi altele decât cele menționate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 02 99",
+      "name": "alte deșeuri nespecificate 07 03 deșeuri de la PPFU vopselelor și pigmentilor organici (cu excepția 06 11)",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 03 01",
+      "name": "lichide apoase de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 03 03",
+      "name": "solventi organici halogenati, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 03 04",
+      "name": "alți solventi organici, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 03 07",
+      "name": "reziduuri halogenate din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 03 08",
+      "name": "alte reziduuri din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 03 09",
+      "name": "turte de filtrare halogenate și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 03 10",
+      "name": "alte turte de filtrare și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 03 11",
+      "name": "namoluri de la epurarea efluentilor în incinta, cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 03 12",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 03 99",
+      "name": "alte deșeuri nespecificate 07 04 deșeuri de la PPFU produselor de protecție a instalațiilor (cu excepția",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 04 01",
+      "name": "lichide apoase de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 04 03",
+      "name": "solventi organici halogenati, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 04 04",
+      "name": "alți solventi organici, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 04 07",
+      "name": "reziduuri halogenate din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 04 08",
+      "name": "alte reziduuri din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 04 09",
+      "name": "turte de filtrare halogenate și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 04 10",
+      "name": "alte turte de filtrare și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 04 11",
+      "name": "namoluri de la tratarea efluentilor în incinta, cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 04 12",
+      "name": "namoluri de la tratarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 04 13",
+      "name": "deșeuri solide cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 04 99",
+      "name": "alte deșeuri nespecificate",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "06 07 99",
+      "name": "alte deșeuri nespecificate 06 08 deșeuri de la PPFU siliconului și a derivatilor din silicon",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 08 02",
+      "name": "deșeuri cu conținut de siliconi periculosi",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 08 99",
+      "name": "alte deșeuri nespecificate 06 09 deșeuri de la PPFU produselor, chimice cu fosfor și de la procesele chimice cu fosfor",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 09 02",
+      "name": "zgura fosforoasa",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 09 03",
+      "name": "deșeuri pe bază de calciu care conțin sau sunt contaminate cu substanțe periculoase",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 09 04",
+      "name": "deșeuri pe bază de calciu, altele decât cele specificate la",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 09 99",
+      "name": "alte deșeuri nespecificate 06 10 deșeuri de la PPFU produselor chimice cu azot, procesele chimice cu azot și obținerea ingrasamintelor",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 10 02",
+      "name": "deșeuri cu conținut de substanțe periculoase",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 10 99",
+      "name": "alte deșeuri nespecificate 06 11 deșeuri de la producerea pigmentilor anorganici și a opacizantilor",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 11 01",
+      "name": "deșeuri pe bază de calciu de la producerea bioxidului de titan",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 11 99",
+      "name": "alte deșeuri nespecificate 06 13 deșeuri de la procese chimice anorganice fără alta specificație",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 13 01",
+      "name": "produși anorganici de protecție a instalației, agenți de conservare a lemnului și alte biocide.",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 13 02",
+      "name": "cărbune activ epuizat (cu excepția",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 13 03",
+      "name": "negru de fum",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "06 13 04",
+      "name": "deșeuri de la procesele cu azbest",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 13 05",
+      "name": "funingine",
+      "chapter": "06",
+      "hazardous": true
+    },
+    {
+      "code": "06 13 99",
+      "name": "alte deșeuri nespecificate 07 DEȘEURI DIN PROCESE CHIMICE ORGANICE 07 01 deșeuri de la producerea, prepararea, furnizarea și utilizarea (PPFU) produsilor chimici organici de baza",
+      "chapter": "06",
+      "hazardous": false
+    },
+    {
+      "code": "07 01 01",
+      "name": "soluții apoase de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 01 03",
+      "name": "solventi organici halogenati, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 01 04",
+      "name": "alți solventi organici, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 01 07",
+      "name": "reziduuri halogenate din blazul coloanelor de distilare și reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 01 08",
+      "name": "alte reziduuri din blazul coloanelor de distilare și reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 01 09",
+      "name": "turte de filtrare halogenate și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 01 10",
+      "name": "alte turte de filtrare și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 01 11",
+      "name": "namoluri de la epurarea efluentilor în incinta, cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 01 12",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 01 99",
+      "name": "alte deșeuri nespecificate 07 05 deșeuri de la PPFU produselor farmaceutice",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 05 01",
+      "name": "lichide apoase de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 05 03",
+      "name": "solventi organici halogenati, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 05 04",
+      "name": "alți solventi organici, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 05 07",
+      "name": "reziduuri halogenate din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 05 08",
+      "name": "alte reziduuri din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 05 09",
+      "name": "turte de filtrare halogenate și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 05 10",
+      "name": "alte turte de filtrare și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 05 11",
+      "name": "namoluri de la epurarea efluentilor în incinta, cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 05 12",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 05 13",
+      "name": "deșeuri solide cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 05 14",
+      "name": "deșeuri solide, altele decât cele specificate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 05 99",
+      "name": "alte deșeuri nespecificate 07 06 deșeuri de la PPFU grasimilor, unsorilor, sapunurilor, detergentilor, dezinfectantilor și produselor cosmetice",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 06 01",
+      "name": "lichide apoase de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 06 03",
+      "name": "solventi organici halogenati, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 06 04",
+      "name": "alți solventi organici, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 06 07",
+      "name": "reziduuri halogenate din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 06 08",
+      "name": "alte reziduuri din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 06 09",
+      "name": "turte de filtrare halogenate și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 06 10",
+      "name": "alte turte de filtrare și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 06 11",
+      "name": "namoluri de la epurarea efluentilor în incinta, cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 06 12",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 06 99",
+      "name": "alte deșeuri nespecificate 07 07 deșeuri de la PPFU produselor chimice innobilate și a produselor chimice nespecificate în lista",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 07 01",
+      "name": "lichide apoase de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 07 03",
+      "name": "solventi organici halogenati, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 07 04",
+      "name": "alți solventi organici, lichide de spalare și soluții muma",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 07 07",
+      "name": "reziduuri halogenate din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 07 08",
+      "name": "alte reziduuri din blazul coloanelor de reactie",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 07 09",
+      "name": "turte de filtrare halogenate și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 07 10",
+      "name": "alte turte de filtrare și absorbanti epuizati",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 07 11",
+      "name": "namoluri de la epurarea efluentilor în incinta, cu conținut de substanțe periculoase",
+      "chapter": "07",
+      "hazardous": true
+    },
+    {
+      "code": "07 07 12",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "07 07 99",
+      "name": "alte deșeuri nespecificate 08 DEȘEURI DE LA PRODUCEREA, PREPARAREA, FURNIZAREA ȘI UTILIZAREA (PPFU) STRATURILOR DE ACOPERIRE (VOPSELE, LACURI ȘI EMAILURI VITROASE), A ADEZIVILOR, CLEIURILOR ȘI CERNELURILOR TIPOGRAFICE 08 01 deșeuri de la PPFU vopselelor și lacurilor și îndepărtarea acestora",
+      "chapter": "07",
+      "hazardous": false
+    },
+    {
+      "code": "08 01 11",
+      "name": "deșeuri de vopsele și lacuri cu conținut de solventi organici sau alte substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 01 12",
+      "name": "deșeuri de vopsele și lacuri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 01 13",
+      "name": "namoluri de la vopsele și lacuri cu conținut de solventi organici sau alte substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 01 14",
+      "name": "namoluri de la vopsele și lacuri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 01 15",
+      "name": "namoluri apoase cu conținut de vopsele și lacuri și solventi organici sau alte substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 01 16",
+      "name": "namoluri apoase cu conținut de vopsele și lacuri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 01 17",
+      "name": "deșeuri de la îndepărtarea vopselelor și lacurilor cu conținut de solventi organici sau alte substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 01 18",
+      "name": "deșeuri de la îndepărtarea \"vopselelor și lacurilor, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 01 19",
+      "name": "suspensii apoase cu conținut de vopsele și lacuri și solventi organici sau alte substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 01 20",
+      "name": "suspensii apoase cu conținut de vopsele și lacuri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 01 21",
+      "name": "deșeuri de la îndepărtarea vopselelor și lacurilor",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 01 99",
+      "name": "alte deșeuri nespecificate 08 02 deșeuri de la PPFU altor materiale de acoperire (inclusiv materiale ceramice)",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 02 01",
+      "name": "deșeuri de pulberi de acoperire",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 02 02",
+      "name": "namoluri apoase cu conținut de materiale ceramice",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 02 03",
+      "name": "suspensii apoase cu conținut de materiale ceramice",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 02 99",
+      "name": "alte deșeuri nespecificate 08 03 deșeuri de la PPFU cernelurilor tipografice",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 03 07",
+      "name": "namoluri apoase cu conținut de cerneluri",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 03 08",
+      "name": "deșeuri lichide apoase cu conținut de cerneluri",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 03 12",
+      "name": "deșeuri de cerneluri cu conținut de substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 03 13",
+      "name": "deșeuri de cerneluri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 03 14",
+      "name": "namoluri de cerneluri cu conținut de substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 03 15",
+      "name": "namoluri de cerneluri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 03 16",
+      "name": "deșeuri de soluții de gravare",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 03 17",
+      "name": "deșeuri de tonere de imprimante cu conținut de substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 03 18",
+      "name": "deșeuri de tonere de imprimante, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 03 19",
+      "name": "ulei de dispersie",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 03 99",
+      "name": "alte deșeuri nespecificate 08 04 deșeuri de la PPFU adezivilor și cleiurilor (inclusiv produsele impermeabile)",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 04 09",
+      "name": "deșeuri de adezivi și cleiuri cu conținut de solventi organici sau alte substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 04 10",
+      "name": "deșeuri de adezivi și cleiuri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 04 11",
+      "name": "namoluri de adezivi și cleiuri cu conținut de solventi organici sau alte substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 04 12",
+      "name": "namoluri de adezivi și cleiuri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 04 13",
+      "name": "namoluri apoase cu conținut de adezivi și cleiuri și solventi organici sau alte substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 04 14",
+      "name": "namoluri apoase cu conținut de adezivi și cleiuri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 04 15",
+      "name": "deșeuri lichide apoase cu conținut de adezivi și cleiuri și solventi organici sau alte substanțe periculoase",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 04 16",
+      "name": "deșeuri lichide apoase cu conținut de adezivi și cleiuri, altele decât cele specificate la",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 04 17",
+      "name": "ulei de colofoniu",
+      "chapter": "08",
+      "hazardous": true
+    },
+    {
+      "code": "08 04 99",
+      "name": "alte deșeuri nespecificate 08 05 alte deșeuri nespecificate în",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "08 08 05",
+      "name": "01* deșeuri de izocianati 09 DEȘEURI DIN INDUSTRIA FOTOGRAFICA 09 01 deșeuri din industria fotografica",
+      "chapter": "08",
+      "hazardous": false
+    },
+    {
+      "code": "09 01 01",
+      "name": "developanti pe bază de apa și soluții de activare",
+      "chapter": "09",
+      "hazardous": true
+    },
+    {
+      "code": "09 01 02",
+      "name": "soluții de developare pe bază de apa pentru plăcile offset",
+      "chapter": "09",
+      "hazardous": true
+    },
+    {
+      "code": "09 01 03",
+      "name": "soluții de developare pe bază de solventi",
+      "chapter": "09",
+      "hazardous": true
+    },
+    {
+      "code": "09 01 04",
+      "name": "soluții de fixare",
+      "chapter": "09",
+      "hazardous": true
+    },
+    {
+      "code": "09 01 05",
+      "name": "soluții de albire și soluții de albire fixatoare",
+      "chapter": "09",
+      "hazardous": true
+    },
+    {
+      "code": "09 01 06",
+      "name": "deșeuri cu conținut de argint de la tratarea în incinta a deșeurilor fotografice",
+      "chapter": "09",
+      "hazardous": true
+    },
+    {
+      "code": "09 01 07",
+      "name": "film sau hârtie fotografica cu conținut de argint sau compuși de argint",
+      "chapter": "09",
+      "hazardous": false
+    },
+    {
+      "code": "09 01 08",
+      "name": "film sau hârtie fotografica fără conținut de argint sau compuși de argint",
+      "chapter": "09",
+      "hazardous": false
+    },
+    {
+      "code": "09 01 10",
+      "name": "camere de unica folosință fără baterii",
+      "chapter": "09",
+      "hazardous": false
+    },
+    {
+      "code": "09 01 11",
+      "name": "camera de unica folosință cu baterii incluse la",
+      "chapter": "09",
+      "hazardous": true
+    },
+    {
+      "code": "16 06 02",
+      "name": "sau",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "09 01 12",
+      "name": "camere de unica folosință cu baterii, altele decât cele specificate la",
+      "chapter": "09",
+      "hazardous": false
+    },
+    {
+      "code": "09 01 13",
+      "name": "deșeuri apoase lichide de la recuperarea în incinta a argintului, altele decât cele specificate la",
+      "chapter": "09",
+      "hazardous": true
+    },
+    {
+      "code": "09 01 99",
+      "name": "alte deșeuri nespecificate 10 DEȘEURI DIN PROCESELE TERMICE 10 01 deșeuri de la centralele termice și de la alte instalații de combustie (cu excepția 19)",
+      "chapter": "09",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 01",
+      "name": "cenusa de vatra, zgura și praf de cazan (cu excepția prafului de cazan specificat la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 02",
+      "name": "cenusa zburătoare de la arderea carbunelui",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 03",
+      "name": "cenusa zburătoare de la arderea turbei și lemnului netratat",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 04",
+      "name": "cenusa zburătoare de la arderea uleiului și praf de cazan",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 01 05",
+      "name": "deșeuri solide, pe bază de calciu, de la desulfurarea gazelor de ardere",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 07",
+      "name": "namoluri pe bază de calciu, de la desulfurarea gazelor de ardere",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 09",
+      "name": "acid sulfuric",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 01 13",
+      "name": "cenusi zburătoare de la hidrocarburile emulsionate folosite drept combustibil",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 01 14",
+      "name": "cenusa de vatra, zgura și praf de cazan de la co-incinerarea deșeurilor cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 01 15",
+      "name": "cenusa de vatra, zgura și praf de cazan de la co-incinerarea altor deșeuri decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 16",
+      "name": "cenusa zburătoare de la co-incinerare cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 01 17",
+      "name": "cenusa zburătoare de la co-incinerare, alta decât cea specificată la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 18",
+      "name": "deșeuri de la spalarea gazelor cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 01 19",
+      "name": "deșeuri de la spalarea gazelor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 20",
+      "name": "namoluri de la epurarea efluentilor în incinta, cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 01 21",
+      "name": "namoluri de la epurarea efluentilor în incinta, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 22",
+      "name": "namoluri apoase de la spalarea cazanului de ardere cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 01 23",
+      "name": "namoluri apoase de la spalarea cazanului de ardere, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 24",
+      "name": "nisipuri de la paturile fluidizate",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 25",
+      "name": "deșeuri de la depozitarea combustibilului și de la pregătirea carbunelui de ardere pentru instalațiile termice",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 26",
+      "name": "deșeuri de la epurarea apelor de răcire",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 01 99",
+      "name": "alte deșeuri nespecificate 10 02 deșeuri din industria siderurgica",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 02 01",
+      "name": "deșeuri de la procesarea zgurii",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 02 02",
+      "name": "zgura neprocesata",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 02 07",
+      "name": "deșeuri solide de la epurarea gazelor cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 02 08",
+      "name": "deșeuri solide de la epurarea gazelor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 02 10",
+      "name": "cruste de tunder",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 02 11",
+      "name": "deșeuri de la epurarea apelor de răcire cu conținut de uleiuri",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 02 12",
+      "name": "deșeuri de la epurarea apelor de răcire, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 02 13",
+      "name": "namoluri și turte de filtrare de Ia epurarea gazelor cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 02 14",
+      "name": "namoluri și turte de filtrare, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 02 15",
+      "name": "alte namoluri și turte de filtrare",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 02 99",
+      "name": "alte deșeuri nespecificate 10 03 deșeuri din metalurgia termica a aluminiului",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 02",
+      "name": "resturi de anozi",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 04",
+      "name": "zguri de la topirea primara",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 05",
+      "name": "deșeuri de alumina",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 08",
+      "name": "zguri saline de la topirea secundară",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 09",
+      "name": "scorii negre de la topirea secundară",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 15",
+      "name": "cruste care sunt inflamabile sau emit în, contact cu apa, gaze inflamabile în cantități periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 16",
+      "name": "cruste, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 17",
+      "name": "deșeuri cu conținut de gudroane de la producerea anozilor",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 18",
+      "name": "deșeuri cu conținut de carbon de la producerea anozilor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 19",
+      "name": "praf din gazele de ardere cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 20",
+      "name": "praf din gazele de ardere, altul decât cel specificat la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 21",
+      "name": "alte particule și praf (inclusiv praf de la morile cu bile) cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 22",
+      "name": "alte particule și praf (inclusiv praf de la morile cu bile), altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 23",
+      "name": "deșeuri solide de la epurarea gazelor cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 24",
+      "name": "deșeuri solide de la epurarea gazelor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 25",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 26",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 27",
+      "name": "deșeuri de la epurarea apelor de răcire cu conținut de ulei",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 28",
+      "name": "deșeuri de la epurarea apelor de răcire, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 29",
+      "name": "deșeuri de la epurarea zgurilor saline și scoriile negre cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 03 30",
+      "name": "deșeuri de la epurarea zgurilor saline și scoriile negre, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 03 99",
+      "name": "alte deșeuri nespecificate 10 04 deșeuri din metalurgia termica a plumbului",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 04 01",
+      "name": "zguri de la topirea primara și secundară",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 04 02",
+      "name": "scorii și cruste de la topirea primara și secundară",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 04 03",
+      "name": "arseniat de calciu",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 04 04",
+      "name": "praf din gazul de ardere",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 04 05",
+      "name": "alte particule și praf",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 04 06",
+      "name": "deșeuri solide de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 04 07",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 04 09",
+      "name": "deșeuri de la epurarea apelor de răcire cu conținut de ulei",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 04 10",
+      "name": "deșeuri de la epurarea apelor de răcire, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 04 99",
+      "name": "alte deșeuri nespecificate 10 05 deșeuri din metalurgia termica a zincului",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 05 01",
+      "name": "zguri de la topirea primara și secundară",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 05 03",
+      "name": "praf din gazul de ardere",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 05 04",
+      "name": "alte particule și praf",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 05 05",
+      "name": "deșeuri solide de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 05 06",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 05 08",
+      "name": "deșeuri de la epurarea apelor de răcire cu conținut de ulei",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 05 09",
+      "name": "deșeuri de la epurarea apelor de răcire, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 05 10",
+      "name": "scorii și cruste care sunt inflamabile sau emit, în contactul cu apa, gaze inflamabile în cantități periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 05 11",
+      "name": "scorii și cruste, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 05 99",
+      "name": "alte deșeuri nespecificate 10 06 deșeuri din metalurgia termica a cuprului",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 06 01",
+      "name": "zguri de la topirea primara și secundară",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 06 02",
+      "name": "scorii și cruste de la topirea primara și secundară",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 06 03",
+      "name": "praf din gazul de ardere",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 06 04",
+      "name": "alte particule și praf",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 06 06",
+      "name": "deșeuri solide de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 06 07",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 06 09",
+      "name": "deșeuri de la epurarea apelor de răcire cu conținut de ulei",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 06 10",
+      "name": "deșeuri de la epurarea apelor de răcire, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 06 99",
+      "name": "alte deșeuri nespecificate 10 07 deșeuri din metalurgia termica a argintului, aurului și platinei",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 07 01",
+      "name": "zguri de la topirea primara și secundară",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 07 02",
+      "name": "scorii și cruste de la topirea primara și secundară",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 07 03",
+      "name": "deșeuri solide de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 07 04",
+      "name": "alte particule și praf",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 07 05",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 07 07",
+      "name": "deșeuri de la epurarea apelor de răcire cu conținut de ulei",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 07 08",
+      "name": "deșeuri de la epurarea apelor de răcire, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 07 99",
+      "name": "alte deșeuri nespecificate 10 08 deșeuri din metalurgia termica a altor neferoase",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 08 04",
+      "name": "particule și praf",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 08 08",
+      "name": "zgura salina de la topirea primara și secundară",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 08 09",
+      "name": "alte zguri",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 08 10",
+      "name": "scorii și cruste care sunt inflamabile sau care emit, în contact cu apa, gaze inflamabile în cantități periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 08 11",
+      "name": "scorii și cruste, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 08 12",
+      "name": "deșeuri cu conținut de gudron de la producerea anozilor",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 08 13",
+      "name": "deșeuri cu conținut de carbon de la producerea anozilor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 08 14",
+      "name": "resturi de anozi",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 08 15",
+      "name": "praf din gazul de ardere cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 08 16",
+      "name": "praf din gazul de ardere, altul decât cel specificat la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 08 17",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor de ardere cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 08 18",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor de ardere, altele decât cele menționate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 08 19",
+      "name": "deșeuri de la epurarea apelor de răcire cu conținut de ulei",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 08 20",
+      "name": "deșeuri de la epurarea apelor de răcire, altele decât cele menționate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 08 99",
+      "name": "alte deșeuri nespecificate 10 09 deșeuri de la turnarea pieselor feroase",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 09 03",
+      "name": "zgura de topitorie",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 09 05",
+      "name": "miezuri și forme de turnare care nu au fost încă folosite la turnare cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 09 06",
+      "name": "miezuri și forme de turnare care nu au fost încă folosite la turnare, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 09 07",
+      "name": "miezuri și forme de turnare care au fost folosite la turnare cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 09 08",
+      "name": "miezuri și forme de turnare care au fost folosite la turnare, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 09 09",
+      "name": "praf din gazul de ardere cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 09 10",
+      "name": "praf din gazul de ardere, altul decât cel specificat la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 09 11",
+      "name": "alte particule care conțin substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 09 12",
+      "name": "alte particule decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 09 13",
+      "name": "deșeuri de lianti cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 09 14",
+      "name": "deșeuri de lianti, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 09 15",
+      "name": "deșeuri de agenți pentru detectarea fisurilor, cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 09 16",
+      "name": "deșeuri de agenți pentru detectarea fisurilor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 09 99",
+      "name": "alte deșeuri nespecificate 10 10 deșeuri de la turnarea pieselor neferoase",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 10 03",
+      "name": "zgura de topitorie",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 10 05",
+      "name": "miezuri și forme de turnare care nu au fost încă folosite la turnare cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 10 06",
+      "name": "miezuri și forme de turnare care nu au fost încă folosite la turnare, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 10 07",
+      "name": "miezuri și forme de turnare care au fost folosite la turnare cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 10 08",
+      "name": "miezuri și forme de turnare care au fost folosite la turnare, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 10 09",
+      "name": "praf din gazul de ardere cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 10 10",
+      "name": "praf din gazul de ardere, altul decât cel specificat la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 10 11",
+      "name": "alte particule cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 10 12",
+      "name": "alte particule, decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 10 13",
+      "name": "deșeuri de lianti cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 10 14",
+      "name": "deșeuri de lianti, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 10 15",
+      "name": "deșeuri de agenți pentru detectarea fisurilor, cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 10 16",
+      "name": "deșeuri de agenți pentru detectarea fisurilor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 10 99",
+      "name": "alte deșeuri nespecificate 10 11 deșeuri de la producerea sticlei și a produselor din sticlă",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 11 03",
+      "name": "deșeuri din fibre de sticlă",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 11 05",
+      "name": "particule și praf",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 11 09",
+      "name": "deșeuri de la prepararea amestecurilor, anterior procesarii termice, cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 11 10",
+      "name": "deșeuri de la prepararea amestecurilor, anterior procesarii termice, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 11 11",
+      "name": "deșeuri de sticlă sub forma de particule fine și pudra de sticlă cu conținut de metale grele (de ex: de la tuburile catodice)",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 11 12",
+      "name": "deșeuri de sticlă, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 11 13",
+      "name": "namoluri de la slefuirea și polizarea sticlei cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 11 14",
+      "name": "namoluri de la slefuirea și polizarea sticlei, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 11 15",
+      "name": "deșeuri solide de la epurarea gazelor de ardere cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 11 16",
+      "name": "deșeuri solide de la epurarea gazelor de ardere, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 11 17",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor de ardere cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 11 18",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor de ardere, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 11 19",
+      "name": "deșeuri solide de la epurarea efluentilor proprii cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 11 20",
+      "name": "deșeuri solide de la epurarea efluentilor proprii, altele decît cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 11 99",
+      "name": "alte deșeuri nespecificate 10 12 deșeuri de la fabricarea materialelor ceramice, caramizilor, tiglelor și materialelor de construcție",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 12 01",
+      "name": "deșeuri de la prepararea amestecurilor anterior procesarii termice",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 12 03",
+      "name": "particule și praf",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 12 05",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 12 06",
+      "name": "forme și mulaje uzate",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 12 08",
+      "name": "deșeuri ceramice, de caramizi, tigle sau materiale de construcție (după procesarea termica)",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 12 09",
+      "name": "deșeuri solide de la epurarea gazelor cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 12 10",
+      "name": "deșeuri solide de la epurarea gazelor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 12 11",
+      "name": "deșeuri de la smaltuire cu conținut de metale grele",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 12 12",
+      "name": "deșeuri de la smaltuire, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 12 13",
+      "name": "namoluri de la epurarea efluentilor proprii",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 12 99",
+      "name": "alte deșeuri nespecificate 10 13 deșeuri de la fabricarea cimentului, varului și gipsului, a articolelor și produselor derivate din ele",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 13 01",
+      "name": "deșeuri de la prepararea amestecului, anterior procesarii termice",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 13 04",
+      "name": "deșeuri de la calcinarea și hidratarea varului",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 13 06",
+      "name": "particule și praf (cu excepția",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 13 07",
+      "name": "namoluri și turte de filtrare de la epurarea gazelor",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 13 09",
+      "name": "deșeuri de la fabricarea azbesto-cimenturilor, cu conținut de azbest",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 13 10",
+      "name": "deșeuri de la producerea azbesto-cimenturilor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 13 11",
+      "name": "deșeuri de materiale compozite pe bază de ciment, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 13 12",
+      "name": "deșeuri solide de la epurarea gazelor cu conținut de substanțe periculoase",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "10 13 13",
+      "name": "deșeuri solide de la epurarea gazelor, altele decât cele specificate la",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 13 14",
+      "name": "deșeuri de beton și namoluri cu beton",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 13 99",
+      "name": "alte deșeuri nespecificate 10 14 deșeuri de la crematorii",
+      "chapter": "10",
+      "hazardous": false
+    },
+    {
+      "code": "10 14 01",
+      "name": "deșeuri de la spalarea gazelor cu conținut de mercur 11 DEȘEURI DE LA TRATAREA CHIMICA A SUPRAFEȚELOR ȘI ACOPERIREA METALELOR ȘI ALTOR MATERIALE; HIDROMETALURGIE NEFEROASA 11 01 deșeuri de la tratarea chimica de suprafața și acoperirea metalelor și altor materiale (de ex: procese galvanice, de zincare, de decapare, de gravare, de fosfatare, de degresare alcalina, de fabricare a anozilor)",
+      "chapter": "10",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 05",
+      "name": "acizi de decapare",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 06",
+      "name": "acizi fără alta specificație",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 07",
+      "name": "baze de decapare",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 08",
+      "name": "namoluri cu conținut de fosfati",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 09",
+      "name": "namoluri și turte de filtrare cu conținut de substanțe periculoase",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 10",
+      "name": "namoluri și turte de filtrare, altele decât cele specificate la",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "11 01 11",
+      "name": "lichide apoase de clatire cu conținut de substanțe periculoase",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 12",
+      "name": "lichide apoase de clatire, altele decât cele specificate la",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "11 01 13",
+      "name": "deșeuri de degresare cu conținut de substanțe periculoase",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 14",
+      "name": "deșeuri de degresare, altele decât cele specificate la",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "11 01 15",
+      "name": "eluati și namoluri de la sistemele de membrane sau de schimbatori de ioni care conțin substanțe periculoase",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 16",
+      "name": "rasini schimbatoare de ioni saturate sau epuizate",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 98",
+      "name": "alte deșeuri conținând substanțe periculoase",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 01 99",
+      "name": "alte deșeuri nespecificate 11 02 deșeuri din procesele de hidrometalurgie neferoasa",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "11 02 02",
+      "name": "namoluri de la hidrometalurgia zincului (inclusiv jarosit, goethit)",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 02 03",
+      "name": "deșeuri de la producerea anozilor pentru procesele de electroliza în soluție",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "11 02 05",
+      "name": "deșeuri de la procesele de hidrometalurgie a cuprului, cu conținut de substanțe periculoase",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 02 06",
+      "name": "deșeuri de la procesele de hidrometalurgie a cuprului, altele decât cele specificate la",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "11 02 07",
+      "name": "alte deșeuri cu conținut de substanțe periculoase",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 02 99",
+      "name": "alte deșeuri nespecificate 11 03 namoluri și solide de la procesele de calire",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "11 03 01",
+      "name": "deșeuri cu conținut de cianuri",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 03 02",
+      "name": "alte deșeuri 11 05 deșeuri de la procesele de galvanizare la cald",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 05 01",
+      "name": "zinc dur",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "11 05 02",
+      "name": "cenusa de zinc",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "11 05 03",
+      "name": "deșeuri solide de la epurarea gazelor",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 05 04",
+      "name": "baie uzata",
+      "chapter": "11",
+      "hazardous": true
+    },
+    {
+      "code": "11 05 99",
+      "name": "alte deșeuri nespecificate 12 DEȘEURI DE LA MODELAREA, TRATAREA MECANICĂ ȘI FIZICA A SUPRAFEȚELOR METALELOR ȘI A MATERIALELOR PLASTICE 12 01 deșeuri de la modelarea și tratamentul fizic și mecanic al suprafețelor metalelor și materialelor plastice",
+      "chapter": "11",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 01",
+      "name": "pilitura și span feros",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 02",
+      "name": "praf și suspensii de metale feroase",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 03",
+      "name": "pilitura și span neferos",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 04",
+      "name": "praf și particule de metale neferoase",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 05",
+      "name": "pilitura și span de materiale plastice",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 06",
+      "name": "uleiuri minerale de ungere uzate cu conținut de halogeni (cu excepția emulsiilor și soluțiilor)",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 07",
+      "name": "uleiuri minerale de ungere uzate fără halogeni (cu excepția emulsiilor și soluțiilor)",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 08",
+      "name": "emulsii și soluții de ungere uzate cu conținut de halogeni",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 09",
+      "name": "emulsii și soluții de ungere uzate fără halogeni",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 10",
+      "name": "uleiuri sintetice de ungere uzate",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 12",
+      "name": "ceruri și grăsimi uzate",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 13",
+      "name": "deșeuri de la sudura",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 14",
+      "name": "namoluri de la mașini-unelte cu conținut de substanțe periculoase",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 15",
+      "name": "namoluri de la mașini-unelte, altele decât cele specificate la",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 16",
+      "name": "deșeuri de materiale de sablare cu conținut de substanțe periculoase",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 17",
+      "name": "deșeuri de materiale de sablare, altele decât cele specificate la",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 18",
+      "name": "namoluri metalice (de la maruntire, honuire, lepuire) cu conținut de ulei",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 19",
+      "name": "uleiuri de ungere ușor biodegradabile",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 20",
+      "name": "piese de polizare uzate maruntite și materiale de polizare maruntite cu conținut de substanțe periculoase",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 01 21",
+      "name": "piese vizate de polizare maruntite și materiale de polizare maruntite, altele decât cele specificate la",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 01 99",
+      "name": "alte deșeuri nespecificate 12 03 deșeuri de la procesele de degresare cu apa sau abur (cu excepția 11)",
+      "chapter": "12",
+      "hazardous": false
+    },
+    {
+      "code": "12 03 01",
+      "name": "lichide apoase de spalare",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "12 03 02",
+      "name": "deșeuri de la degresarea cu abur 13 DEȘEURI ULEIOASE ȘI DEȘEURI DE COMBUSTIBILI LICHIZI (cu excepția uleiurilor comestibile și a celor din capitolele 05, 12 și 19) 13 01 deșeuri de uleiuri hidraulice",
+      "chapter": "12",
+      "hazardous": true
+    },
+    {
+      "code": "13 01 01",
+      "name": "uleiuri hidraulice cu conținut de PCB*1)",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 01 04",
+      "name": "emulsii clorurate",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 01 05",
+      "name": "emulsii neclorurate",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 01 09",
+      "name": "uleiuri hidraulice minerale clorinate",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 01 10",
+      "name": "uleiuri minerale hidraulice neclorinate",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 01 11",
+      "name": "uleiuri hidraulice sintetice",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 01 12",
+      "name": "uleiuri hidraulice ușor biodegradabile",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 01 13",
+      "name": "alte uleiuri hidraulice----------- *1) Pentru scopul acestei liste de deșeuri PCB se va defini conform Hotărârii Guvernului 173/2000. 13 02 uleiuri uzate de motor, de transmisie și de ungere",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 02 04",
+      "name": "uleiuri minerale clorurate de motor, de transmisie și de ungere",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 02 05",
+      "name": "uleiuri minerale neclorurate de motor, de transmisie și de ungere",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 02 06",
+      "name": "uleiuri sintetice de motor, de transmisie și de ungere",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 02 07",
+      "name": "uleiuri de motor, de transmisie și de ungere ușor biodegradabile",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 02 08",
+      "name": "alte uleiuri de motor, de transmisie și de ungere 13 03 deșeuri de uleiuri izolante și de transmitere a caldurii",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 03 01",
+      "name": "uleiuri izolante și de transmitere a caldurii cu conținut de PCB",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 03 06",
+      "name": "uleiuri minerale clorinate izolante și de transmitere a caldurii, altele decât cele specificate la",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 03 07",
+      "name": "uleiuri minerale neclorinate izolante și de transmitere a caldurii",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 03 08",
+      "name": "uleiuri sintetice izolante și de transmitere a caldurii",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 03 09",
+      "name": "uleiuri izolante și de transmitere a caldurii ușor biodegradabile",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 03 10",
+      "name": "alte uleiuri izolante și de transmitere a caldurii 13 04 uleiuri de santina",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 04 01",
+      "name": "uleiuri de santina din navigația pe apele interioare",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 04 02",
+      "name": "uleiuri de santina din colectoarele de debarcader",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 04 03",
+      "name": "uleiuri de santina din alte tipuri de navigație 13 05 deșeuri de la separarea ulei/apa",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 05 01",
+      "name": "solide din paturile de nisip și separatoarele ulei/apa",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 05 02",
+      "name": "namoluri de la separatoarele ulei/apa",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 05 03",
+      "name": "namoluri de interceptie",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 05 06",
+      "name": "ulei de la separatoarele ulei/apa",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 05 07",
+      "name": "ape uleioase de la separatoarele ulei/apa",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 05 08",
+      "name": "amestecuri de deșeuri de la paturile de nisip și separatoarele ulei/apa 13 07 deșeuri de combustibili lichizi",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 07 01",
+      "name": "ulei combustibil și combustibil diesel",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 07 02",
+      "name": "benzina",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 07 03",
+      "name": "alți combustibili (inclusiv amestecuri) 13 08 alte deșeuri uleioase nespecificate",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 08 01",
+      "name": "namoluri și emulsii de la desalinizare",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 08 02",
+      "name": "alte emulsii",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "13 08 99",
+      "name": "alte deșeuri nespecificate 14 DEȘEURI DE SOLVENTI ORGANICI, AGENȚI DE RĂCIRE ȘI AGENȚI DE PROPULSARE (cu excepția 07 și OS) 14 06 deșeuri de solventi organici, agenți de răcire și agenți de propulsare pentru formarea spumei și a aerosolilor",
+      "chapter": "13",
+      "hazardous": true
+    },
+    {
+      "code": "14 06 01",
+      "name": "clorofluorocarburi, HCFC, HFC",
+      "chapter": "14",
+      "hazardous": true
+    },
+    {
+      "code": "14 06 02",
+      "name": "alți solventi halogenati și amestecuri de solventi",
+      "chapter": "14",
+      "hazardous": true
+    },
+    {
+      "code": "14 06 03",
+      "name": "alți solventi și amestecuri de solventi",
+      "chapter": "14",
+      "hazardous": true
+    },
+    {
+      "code": "14 06 04",
+      "name": "namoluri sau deșeuri solide cu conținut de solventi halogenati",
+      "chapter": "14",
+      "hazardous": true
+    },
+    {
+      "code": "14 06 05",
+      "name": "namoluri sau deșeuri solide cu conținut de alți solventi 15 DEȘEURI DE AMBALAJE; MATERIALE ABSORBANTE, MATERIALE DE LUSTRUIRE, FILTRANTE ȘI ÎMBRĂCĂMINTE DE PROTECȚIE, NESPECIFICATE ÎN ALTA PARTE 15 01 ambalaje (inclusiv deșeurile de ambalaje municipale colectate separat)",
+      "chapter": "14",
+      "hazardous": true
+    },
+    {
+      "code": "15 01 01",
+      "name": "ambalaje de hârtie și carton",
+      "chapter": "15",
+      "hazardous": false
+    },
+    {
+      "code": "15 01 02",
+      "name": "ambalaje de materiale plastice",
+      "chapter": "15",
+      "hazardous": false
+    },
+    {
+      "code": "15 01 03",
+      "name": "ambalaje de lemn",
+      "chapter": "15",
+      "hazardous": false
+    },
+    {
+      "code": "15 01 04",
+      "name": "ambalaje metalice",
+      "chapter": "15",
+      "hazardous": false
+    },
+    {
+      "code": "15 01 05",
+      "name": "ambalaje de materiale compozite",
+      "chapter": "15",
+      "hazardous": false
+    },
+    {
+      "code": "15 01 06",
+      "name": "ambalaje amestecate",
+      "chapter": "15",
+      "hazardous": false
+    },
+    {
+      "code": "15 01 07",
+      "name": "ambalaje de sticlă",
+      "chapter": "15",
+      "hazardous": false
+    },
+    {
+      "code": "15 01 09",
+      "name": "ambalaje din materiale textile",
+      "chapter": "15",
+      "hazardous": false
+    },
+    {
+      "code": "15 01 10",
+      "name": "ambalaje care conțin reziduuri sau sunt contaminate cu substanțe periculoase",
+      "chapter": "15",
+      "hazardous": true
+    },
+    {
+      "code": "15 01 11",
+      "name": "ambalaje metalice care conțin o matrita poroasa formată din materiale periculoase (de ex. azbest), inclusiv containere goale pentru stocarea sub presiune 15 02 absorbanti, materiale filtrante, materiale de lustruire și echipamente de protecție",
+      "chapter": "15",
+      "hazardous": true
+    },
+    {
+      "code": "15 02 02",
+      "name": "absorbanti, materiale filtrante (inclusiv filtre de ulei fără alta specificație), materiale de lustruire, îmbrăcăminte de protecție contaminata cu substanțe periculoase",
+      "chapter": "15",
+      "hazardous": true
+    },
+    {
+      "code": "15 02 03",
+      "name": "absorbanti, materiale filtrante, materiale de lustruire și îmbrăcăminte de protecție, altele decât cele specificate la",
+      "chapter": "15",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 03",
+      "name": "anvelope scoase din uz",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 04",
+      "name": "vehicule scoase din uz",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 01 06",
+      "name": "vehicule scoase din uz, care nu conțin lichide sau alte componente periculoase",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 07",
+      "name": "filtre de ulei",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 01 08",
+      "name": "componente cu conținut de mercur",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 01 09",
+      "name": "componente cu conținut de PCB",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 01 10",
+      "name": "componente explozive (de ex. perne de protecție (air bags))",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 01 11",
+      "name": "plăcuțe de frana cu conținut de azbest",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 01 12",
+      "name": "plăcuțe de frana, altele decât cele specificate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 13",
+      "name": "lichide de frana",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 01 14",
+      "name": "fluide antigel cu conținut de substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 01 15",
+      "name": "fluide antigel, altele decât cele specificate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 16",
+      "name": "rezervoare pentru gaz lichefiat",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 17",
+      "name": "metale feroase",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 18",
+      "name": "metale neferoase",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 19",
+      "name": "materiale plastice",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 20",
+      "name": "sticlă",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 21",
+      "name": "componente periculoase, altele decât cele specificate de la",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 01 22",
+      "name": "componente fără alta specificație",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 01 99",
+      "name": "alte deșeuri nespecificate 16 02 deșeuri de la echipamente electrice și electronice",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 02 09",
+      "name": "transformatori și condensatori conținând PCB",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 02 10",
+      "name": "echipamente casate cu conținut de PCB sau contaminate cu PCB, altele decât cele specificate la",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 02 11",
+      "name": "echipamente casate cu conținut de clorofluorcarburi, HCFC, HFC",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 02 12",
+      "name": "echipamente casate cu conținut de azbest liber",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 02 13",
+      "name": "echipamente casate cu conținut de componente periculoase*2) altele decât cele specificate de la",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 02 14",
+      "name": "echipamente casate, altele decât cele specificate de la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 02 15",
+      "name": "componente periculoase demontate din echipamente casate",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 02 16",
+      "name": "componente demontate din echipamente casate, altele decât cele specificate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 03 03",
+      "name": "deșeuri anorganice cu conținut de substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 03 04",
+      "name": "deșeuri anorganice, altele decât cele specificate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 03 05",
+      "name": "deșeuri organice cu conținut de substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 03 06",
+      "name": "deșeuri organice, altele decât cele specificate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 04 01",
+      "name": "deșeuri de munitie",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 04 02",
+      "name": "deșeuri de artificii",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 04 03",
+      "name": "alte deșeuri de explozivi 16 05 containere pentru gaze sub presiune și chimicale expirate",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 05 04",
+      "name": "butelii de gaze sub presiune (inclusiv haloni) cu conținut de substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 05 05",
+      "name": "butelii de gaze sub presiune cu conținut de alte substanțe decât cele specificate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 05 06",
+      "name": "substanțe chimice de laborator constând din sau conținând substanțe periculoase inclusiv amestecurile de substanțe chimice de laborator",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 05 07",
+      "name": "substanțe chimice anorganice de laborator expirate constând din sau conținând substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 05 08",
+      "name": "substanțe chimice organice de laborator expirate, constând din sau conținând substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 05 09",
+      "name": "substanțe chimice expirate, altele decât cele menționate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 06 01",
+      "name": "baterii cu plumb",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 06 03",
+      "name": "baterii cu conținut de mercur",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 06 04",
+      "name": "baterii alcaline (cu excepția",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 06 05",
+      "name": "alte baterii și acumulatori",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 06 06",
+      "name": "electroliti colectati separat din baterii și acumulatori 16 07 deșeuri de la curatarea cisternelor de transport și de stocare (cu excepția 05 și 13)",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 07 08",
+      "name": "deșeuri cu conținut de țiței",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 07 09",
+      "name": "deșeuri conținând alte substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 07 99",
+      "name": "alte deșeuri nespecificate 16 08 catalizatori uzati",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 08 01",
+      "name": "catalizatori uzati cu conținut de aur, argint, reniu, rodiu, paladiu, iridiu sau platina (cu excepția",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 08 02",
+      "name": "catalizatori uzati cu conținut de metale tranzitionale periculoase*3) sau compuși ai metalelor tranzitionale periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 08 03",
+      "name": "catalizatori uzati cu conținut de metale tranzitionale sau compuși ai metalelor tranzitionale, fără alte specificații",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 08 04",
+      "name": "catalizatori uzati de la cracare catalitica (cu excepția",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 08 05",
+      "name": "catalizatori uzati cu conținut de acid fosforic",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 08 06",
+      "name": "lichide uzate folosite drept catalizatori",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 08 07",
+      "name": "catalizatori uzati contaminati cu substanțe periculoase------------- *3) Pentru aceasta poziție materialele tranzitionale sunt: scandiu, vanadiu, mangan, cobalt, cupru, ytriu, niobiu, hafniu, wolfram, titan, crom, fier, nichel, zinc, zirconiu, molibden și tantal. Aceste metale și compusii lor sunt periculosi dacă sunt clasificati ca atare substanțe periculoase. Aceasta clasificare a substanțelor periculoase poate determina în ce măsura aceste metale tranzitionale și care dintre compusii lor reprezintă substanțe periculoase. 16 09 substanțe oxidante",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 09 01",
+      "name": "permanganati, de ex. permanganat de potasiu",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 09 02",
+      "name": "cromati, de ex. cromat de potasiu, bicromat de potasiu sau sodiu",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 09 03",
+      "name": "peroxizi, de ex. apa oxigenata",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 09 04",
+      "name": "substanțe oxidante, fără alte specificații 16 10 deșeuri lichide apoase destinate tratarii în afară unității",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 10 01",
+      "name": "deșeuri lichide apoase cu conținut de substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 10 02",
+      "name": "deșeuri lichide apoase, altele decât cele menționate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 10 03",
+      "name": "concentrate apoase cu conținut de substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 10 04",
+      "name": "concentrate apoase, altele decât cele specificate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 11 01",
+      "name": "materiale de captusire și refractare pe bază de carbon din procesele metalurgice, cu conținut de substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 11 02",
+      "name": "materiale de captusire și refractare pe bază de carbon din procesele metalurgice, altele decât cele specificate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 11 03",
+      "name": "alte materiale de captusire și refractare din procesele metalurgice, cu conținut de substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 11 04",
+      "name": "materiale de captusire și refractare din procesele metalurgice, altele decât cele menționate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "16 11 05",
+      "name": "materiale de captusire și refractare din procesele ne-metalurgice, cu conținut de substanțe periculoase",
+      "chapter": "16",
+      "hazardous": true
+    },
+    {
+      "code": "16 11 06",
+      "name": "materiale de captusire și refractare din procesele ne-metalurgice, altele decât cele specificate la",
+      "chapter": "16",
+      "hazardous": false
+    },
+    {
+      "code": "17 01 01",
+      "name": "beton",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 01 02",
+      "name": "caramizi",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 01 03",
+      "name": "tigle și materiale ceramice",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 01 06",
+      "name": "amestecuri sau fractii separate de beton, caramizi, tigle sau materiale ceramice cu conținut de substanțe periculoase",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 01 07",
+      "name": "amestecuri de beton, caramizi, tigle și materiale ceramice, altele decât cele specificate la",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 02 01",
+      "name": "lemn",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 02 02",
+      "name": "sticlă",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 02 03",
+      "name": "materiale plastice",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 02 04",
+      "name": "sticlă, materiale plastice sau lemn cu conținut de sau contaminate cu substanțe periculoase 17 03 amestecuri bituminoase, gudron de huila și produse gudronate",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 03 01",
+      "name": "asfalturi cu conținut de gudron de huila",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 03 02",
+      "name": "asfalturi, altele decât cele specificate la",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 03 03",
+      "name": "gudron de huila și produse gudronate 17 04 metale (inclusiv aliajele lor)",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 04 01",
+      "name": "cupru, bronz, alama",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 04 02",
+      "name": "aluminiu",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 04 03",
+      "name": "plumb",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 04 04",
+      "name": "zinc",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 04 05",
+      "name": "fier și oțel",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 04 06",
+      "name": "staniu",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 04 07",
+      "name": "amestecuri metalice",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 04 09",
+      "name": "deșeuri metalice contaminate cu substanțe periculoase",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 04 10",
+      "name": "cabluri cu conținut de ulei, gudron sau alte substanțe periculoase",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 04 11",
+      "name": "cabluri, altele decât cele specificate la",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 05 03",
+      "name": "pământ și pietre cu conținut de substanțe periculoase",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 05 04",
+      "name": "pământ și pietre, altele decât cele specificate la",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 05 05",
+      "name": "deșeuri de la dragare cu conținut de substanțe periculoase",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 05 06",
+      "name": "deșeuri de la dragare, altele decât cele specificate la",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 05 07",
+      "name": "resturi de balast cu conținut de substanțe periculoase",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 05 08",
+      "name": "resturi de balast, altele decât cele specificate la",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 06 01",
+      "name": "materiale izolante cu conținut de azbest",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 06 03",
+      "name": "alte materiale izolante constând din sau cu conținut de substanțe periculoase",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 06 04",
+      "name": "materiale izolante, altele decât cele specificate la",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 06 05",
+      "name": "materiale de construcție cu conținut de azbest 17 08 materiale de construcție pe bază de gips",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 08 01",
+      "name": "materiale de construcție pe bază de gips contaminate cu substanțe periculoase",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 08 02",
+      "name": "materiale de construcție pe bază de gips, altele decât cele specificate la",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "17 09 01",
+      "name": "deșeuri de la construcții și demolări cu conținut de mercur",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 09 02",
+      "name": "deșeuri de la construcții și demolări cu conținut de PCB (de ex: cleiuri cu conținut de PCB, dușumele pe bază de rasini cu conținut de PCB, elemente cu cleiuri de glazura cu PCB, condensatori cu conținut de PCB)",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 09 03",
+      "name": "alte deșeuri de la construcții și demolări (inclusiv amestecuri de deșeuri) cu conținut de substanțe periculoase",
+      "chapter": "17",
+      "hazardous": true
+    },
+    {
+      "code": "17 09 04",
+      "name": "amestecuri de deșeuri de la construcții și demolări, altele decât cele specificate la",
+      "chapter": "17",
+      "hazardous": false
+    },
+    {
+      "code": "18 01 01",
+      "name": "obiecte ascutite (cu excepția",
+      "chapter": "18",
+      "hazardous": false
+    },
+    {
+      "code": "18 01 02",
+      "name": "fragmente și organe umane, inclusiv recipienți de sânge și sânge conservat (cu excepția",
+      "chapter": "18",
+      "hazardous": false
+    },
+    {
+      "code": "18 01 03",
+      "name": "deșeuri a căror colectare și eliminare fac obiectul unor măsuri speciale privind prevenirea infectiilor",
+      "chapter": "18",
+      "hazardous": true
+    },
+    {
+      "code": "18 01 04",
+      "name": "deșeuri a căror colectare și eliminare nu fac obiectul unor măsuri speciale privind prevenirea infectiilor (de ex: îmbrăcăminte, aparate gipsate, lenjerie, îmbrăcăminte disponibilă, scutece)",
+      "chapter": "18",
+      "hazardous": false
+    },
+    {
+      "code": "18 01 06",
+      "name": "chimicale constând din sau conținând substanțe periculoase",
+      "chapter": "18",
+      "hazardous": true
+    },
+    {
+      "code": "18 01 07",
+      "name": "chimicale, altele decât cele specificate la",
+      "chapter": "18",
+      "hazardous": false
+    },
+    {
+      "code": "18 01 08",
+      "name": "medicamente citotoxice și citostatice",
+      "chapter": "18",
+      "hazardous": true
+    },
+    {
+      "code": "18 01 09",
+      "name": "medicamente, altele decât cele specificate la",
+      "chapter": "18",
+      "hazardous": false
+    },
+    {
+      "code": "18 01 10",
+      "name": "deșeuri de amalgam de la tratamentele stomatologice 18 02 deșeuri din unitățile veterinare de cercetare, diagnostic, tratament și prevenire a bolilor",
+      "chapter": "18",
+      "hazardous": true
+    },
+    {
+      "code": "18 02 01",
+      "name": "obiecte ascutite (cu excepția",
+      "chapter": "18",
+      "hazardous": false
+    },
+    {
+      "code": "18 02 02",
+      "name": "deșeuri a căror colectare și eliminare fac obiectul unor măsuri speciale pentru prevenirea infectiilor",
+      "chapter": "18",
+      "hazardous": true
+    },
+    {
+      "code": "18 02 03",
+      "name": "deșeuri a căror colectare și eliminare nu fac obiectul unor măsuri speciale pentru prevenirea infectiilor",
+      "chapter": "18",
+      "hazardous": false
+    },
+    {
+      "code": "18 02 05",
+      "name": "chimicale constând din sau conținând substanțe periculoase",
+      "chapter": "18",
+      "hazardous": true
+    },
+    {
+      "code": "18 02 06",
+      "name": "chimicale, altele decât cele specificate la",
+      "chapter": "18",
+      "hazardous": false
+    },
+    {
+      "code": "18 02 07",
+      "name": "medicamente citotoxice și citostatice",
+      "chapter": "18",
+      "hazardous": true
+    },
+    {
+      "code": "18 02 08",
+      "name": "medicamente, altele decât cele specificate la",
+      "chapter": "18",
+      "hazardous": false
+    },
+    {
+      "code": "19 01 02",
+      "name": "materiale feroase din cenusile de ardere",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 01 05",
+      "name": "turte de filtrare de la epurarea gazelor",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 01 06",
+      "name": "deșeuri lichide apoase de la epurarea gazelor și alte deșeuri lichide apoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 01 07",
+      "name": "deșeuri solide de la epurarea gazelor",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 01 10",
+      "name": "cărbune activ epuizat de la epurarea gazelor de ardere",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 01 11",
+      "name": "cenusi de ardere și zguri cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 01 12",
+      "name": "cenusi de ardere și zguri, altele decât cele menționate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 01 13",
+      "name": "cenusi zburătoare cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 01 14",
+      "name": "cenusi zburătoare, altele decât cele menționate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 01 15",
+      "name": "praf de cazan cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 01 16",
+      "name": "praf de cazan, altul decât cel menționat la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 01 17",
+      "name": "deșeuri de piroliza cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 01 18",
+      "name": "deșeuri de piroliza, altele decât cele menționate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 01 19",
+      "name": "nisipuri de la paturile fluidizate",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 01 99",
+      "name": "alte deșeuri nespecificate 19 02 deșeuri de la tratarea fizico-chimica a deșeurilor (inclusiv decromare, decianurare, neutralizare)",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 02 03",
+      "name": "deșeuri preamestecate conținând numai deșeuri nepericuloase",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 02 04",
+      "name": "deșeuri preamestecate conținând cel puțin un deseu periculos",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 02 05",
+      "name": "namoluri de la tratarea fizico-chimica cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 02 06",
+      "name": "namoluri de la tratarea fizico-chimica, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 02 07",
+      "name": "ulei și concentrate de la separare",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 02 08",
+      "name": "deșeuri lichide combustibile cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 02 09",
+      "name": "deșeuri solide combustibile cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 02 10",
+      "name": "deșeuri combustibile, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 02 11",
+      "name": "alte deșeuri cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 02 99",
+      "name": "alte deșeuri nespecificate 19 03 deșeuri stabilizate/solidificate*4)",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 03 04",
+      "name": "deșeuri încadrate ca periculoase, parțial*5) stabilizate",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 03 05",
+      "name": "deșeuri stabilizate, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 03 06",
+      "name": "deșeuri încadrate ca periculoase, solidificate",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 03 07",
+      "name": "deșeuri solidificate, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 04 01",
+      "name": "deșeuri vitrificate",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 04 02",
+      "name": "cenusa zburătoare sau alte deșeuri de la epurarea gazelor de ardere",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 04 03",
+      "name": "faza solida nevitrificata",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 04 04",
+      "name": "deșeuri lichide apoase de la vitrificarea deșeurilor 19 05 deșeuri de la tratarea aeroba a deșeurilor solide",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 05 01",
+      "name": "fracțiunea necompostata din deșeurile municipale și asimilabile",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 05 02",
+      "name": "fracțiunea necompostata din deșeurile animaliere și vegetale",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 05 03",
+      "name": "compost fără specificarea provenientei",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 05 99",
+      "name": "alte deșeuri nespecificate 19 06 deșeuri de la tratarea anaeroba a deșeurilor",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 06 03",
+      "name": "faza lichidă de la tratarea anaeroba a deșeurilor municipale",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 06 04",
+      "name": "faza fermentată de la tratarea anaeroba a deșeurilor municipale",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 06 05",
+      "name": "faza lichidă de la tratarea anaeroba a deșeurilor animale și vegetale",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 06 06",
+      "name": "faza fermentată de la tratarea anaeroba a deșeurilor animale și vegetale",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 06 99",
+      "name": "alte deșeuri nespecificate 19 07 levigate din halde",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 07 02",
+      "name": "levigate din depozite de deșeuri cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 07 03",
+      "name": "levigate din depozite de deșeuri, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 08 01",
+      "name": "deșeuri reținute pe site",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 08 02",
+      "name": "deșeuri de la deznisipatoare",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 08 05",
+      "name": "namoluri de la epurarea apelor uzate orășenești",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 08 06",
+      "name": "rasini schimbatoare de ioni saturate sau epuizate",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 08 07",
+      "name": "soluții sau namoluri de la regenerarea rasinilor schimbatoare de ioni",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 08 08",
+      "name": "deșeuri ale sistemelor cu membrana cu conținut de metale grele",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 08 09",
+      "name": "amestecuri de grăsimi și uleiuri de la separarea amestecurilor apa/ulei din sectorul uleiurilor și grasimilor comestibile",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 08 10",
+      "name": "amestecuri de grăsimi și uleiuri de la separarea amestecurilor apa/ulei din alte sectoare decât cel specificat la",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 08 11",
+      "name": "namoluri cu conținut de substanțe periculoase de la epurarea biologica a apelor reziduale industriale",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 08 12",
+      "name": "namoluri de la epurarea biologica a apelor reziduale industriale, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 08 13",
+      "name": "namoluri cu conținut de substanțe periculoase provenite din alte procedee de epurare a apelor reziduale industriale",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 08 14",
+      "name": "namoluri provenite din alte procedee de epurare a apelor reziduale industriale decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 08 99",
+      "name": "alte deșeuri nespecificate 19 09 deșeuri de la potabilizarea apei pentru consum sau obținerea apei pentru uz industrial",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 09 01",
+      "name": "deșeuri solide de la filtrarea primara și separarea cu site",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 09 02",
+      "name": "namoluri de la limpezirea apei",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 09 03",
+      "name": "namoluri de la decarbonatare",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 09 04",
+      "name": "cărbune activ epuizat",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 09 05",
+      "name": "rasini schimbatoare de ioni saturate sau epuizate",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 09 06",
+      "name": "soluții și namoluri de la regenerarea schimbatorilor de ioni",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 09 99",
+      "name": "alte deșeuri nespecificate 19 10 deșeuri de la maruntirea deșeurilor cu conținut de metale",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 10 01",
+      "name": "deșeuri de fier și oțel",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 10 02",
+      "name": "deșeuri neferoase",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 10 03",
+      "name": "fractii de span ușor și praf conținând substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 10 04",
+      "name": "fractii de span ușor și praf, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 10 05",
+      "name": "alte fractii cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 10 06",
+      "name": "alte fractii decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 11 01",
+      "name": "argile de filtrare epuizate",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 11 02",
+      "name": "gudroane acide",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 11 03",
+      "name": "deșeuri lichide apoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 11 04",
+      "name": "deșeuri de la spalarea combustibililor cu baze",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 11 05",
+      "name": "namoluri de la epurarea efluentilor proprii cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 11 06",
+      "name": "namoluri de la epurarea efluentilor proprii, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 11 07",
+      "name": "deșeuri de la spalarea gazelor de ardere",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 11 99",
+      "name": "alte deșeuri nespecificate 19 12 deșeuri de la tratarea mecanică a deșeurilor (de ex. sortare, maruntire, compactare, granulare) nespecificate în alta poziție a catalogului",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 01",
+      "name": "hârtie și carton",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 02",
+      "name": "metale feroase",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 03",
+      "name": "metale neferoase",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 04",
+      "name": "materiale plastice și de cauciuc",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 05",
+      "name": "sticlă",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 06",
+      "name": "lemn cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 12 07",
+      "name": "lemn, altul decât cel specificat la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 08",
+      "name": "materiale textile",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 09",
+      "name": "minerale (de ex: nisip, pietre)",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 10",
+      "name": "deșeuri combustibile (rebuturi de derivati de combustibili)",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 12 11",
+      "name": "alte deșeuri (inclusiv amestecuri de materiale) de la tratarea mecanică a deșeurilor cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 12 12",
+      "name": "alte deșeuri (inclusiv amestecuri de materiale) de la tratarea mecanică a deșeurilor, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 13 01",
+      "name": "deșeuri solide de la remedierea solului cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 13 02",
+      "name": "deșeuri solide de la remedierea solului, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 13 03",
+      "name": "namoluri de la remedierea solului cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 13 04",
+      "name": "namoluri de la remedierea solului, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 13 05",
+      "name": "namoluri de la remedierea apelor subterane cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 13 06",
+      "name": "namoluri de la remedierea apelor subterane, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "19 13 07",
+      "name": "deșeuri lichide apoase și concentrate apoase de la remedierea apelor subterane cu conținut de substanțe periculoase",
+      "chapter": "19",
+      "hazardous": true
+    },
+    {
+      "code": "19 13 08",
+      "name": "deșeuri lichide apoase și concentrate apoase de la remedierea apelor subterane, altele decât cele specificate la",
+      "chapter": "19",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 01",
+      "name": "hârtie și carton",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 02",
+      "name": "sticlă",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 08",
+      "name": "deșeuri biodegradabile de la bucatarii și cantine",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 10",
+      "name": "îmbrăcăminte",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 11",
+      "name": "textile",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 13",
+      "name": "solventi",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 14",
+      "name": "acizi",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 15",
+      "name": "baze",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 17",
+      "name": "substanțe chimice fotografice",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 19",
+      "name": "pesticide",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 21",
+      "name": "tuburi fluorescente și alte deșeuri cu conținut de mercur",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 23",
+      "name": "echipamente abandonate cu conținut de CFC (clorofluorocarburi)",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 25",
+      "name": "uleiuri și grăsimi comestibile",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 26",
+      "name": "uleiuri și grăsimi, altele decât cele specificate la",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 27",
+      "name": "vopsele, cerneluri, adezivi și rasini conținând substanțe periculoase",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 28",
+      "name": "vopsele, cerneluri, adezivi și rasini, altele decât cele specificate la",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 29",
+      "name": "detergenti cu conținut de substanțe periculoase",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 30",
+      "name": "detergenti, alții decât cei specificati la",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 31",
+      "name": "medicamente citotoxice și citostatice",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 32",
+      "name": "medicamente, altele decât cele menționate la",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 33",
+      "name": "baterii și acumulatori incluși în",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 34",
+      "name": "baterii și acumulatori, altele decât cele specificate la",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 35",
+      "name": "echipamente electrice și electronice casate, altele decât cele specificate la",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 36",
+      "name": "echipamente electrice și electronice casate, altele decât cele specificate la",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 37",
+      "name": "lemn cu conținut de substanțe periculoase",
+      "chapter": "20",
+      "hazardous": true
+    },
+    {
+      "code": "20 01 38",
+      "name": "lemn, altul decât cel specificat la",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 39",
+      "name": "materiale plastice",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 40",
+      "name": "metale",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 41",
+      "name": "deșeuri de la curatatul coșurilor",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 01 99",
+      "name": "alte fractii, nespecificate 20 02 deșeuri din grădini și parcuri (incluzând deșeuri din cimitire)",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 02 01",
+      "name": "deșeuri biodegradabile",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 02 02",
+      "name": "pământ și pietre",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 02 03",
+      "name": "alte deșeuri nebiodegradabile 20 03 alte deșeuri municipale",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 03 01",
+      "name": "deșeuri municipale amestecate",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 03 02",
+      "name": "deșeuri din piețe",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 03 03",
+      "name": "deșeuri stradale",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 03 04",
+      "name": "namoluri din fosele septice",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 03 06",
+      "name": "deșeuri de la curatarea canalizarii",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 03 07",
+      "name": "deșeuri voluminoase",
+      "chapter": "20",
+      "hazardous": false
+    },
+    {
+      "code": "20 03 99",
+      "name": "deșeuri municipale, fără alta specificație----------- *6) Componentele periculoase de la echipamentele electrice și electronice pot include acumulatorii și bateriile menționate la 16 06 și notate ca periculoase; comutatoare cu mercur; sticlă de la tuburile catodice sau alta sticlă activata.---------",
+      "chapter": "20",
+      "hazardous": false
+    }
+  ]
+}

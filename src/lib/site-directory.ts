@@ -33,6 +33,7 @@ export const toolLinks: SiteLink[] = [
   { href: internalPath("/unelte/calculator-reducere"), label: "Calculator reducere" },
   { href: internalPath("/unelte/generator-cod-de-bare"), label: "Generator cod de bare" },
   { href: internalPath("/unelte/afise-obligatorii-magazin"), label: "Afișe obligatorii magazin" },
+  { href: internalPath("/unelte/evidenta-gestiunii-deseurilor"), label: "Evidența gestiunii deșeurilor" },
   { href: internalPath(A4200_CHECKER_PATH), label: "Verificare A4200" },
 ];
 

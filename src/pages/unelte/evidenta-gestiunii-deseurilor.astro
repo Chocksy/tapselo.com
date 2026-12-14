@@ -1,0 +1,118 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import EvidentaGestiuniiDeseurilorTool from "../../components/unelte/EvidentaGestiuniiDeseurilorTool.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+import {
+  EGD_FAQ_CLAIMS,
+  LEGAL_DISCLAIMER,
+  LEGAL_SOURCES,
+  SOURCES_VERIFIED,
+} from "../../lib/kb/evidenta-deseuri-quotes.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+
+const path = "/unelte/evidenta-gestiunii-deseurilor/";
+const heading = "Evidența gestiunii deșeurilor în magazin";
+const verifiedOnRo = "14.12.2026";
+
+const faq = [
+  {
+    q: "Cine trebuie să țină evidența gestiunii deșeurilor?",
+    a: `${EGD_FAQ_CLAIMS.hg856Obligatie} ${EGD_FAQ_CLAIMS.oug92Evidenta} Verificați încadrarea firmei dumneavoastră — nu toți agenții economici intră în toate categoriile din art. 48 alin. (1) OUG nr. 92/2021.`,
+  },
+  {
+    q: "Cât de des se completează registrul?",
+    a: `${EGD_FAQ_CLAIMS.modelAnexa1} Generatorul vă ajută să completați rândul pentru luna selectată; păstrați documentele aliniate evidenței pe care o țineți la firmă.`,
+  },
+  {
+    q: "Cât timp se păstrează evidența?",
+    a: EGD_FAQ_CLAIMS.oug92Pastrare,
+  },
+  {
+    q: "Unde raportez anual și ce înseamnă SIM?",
+    a: `${EGD_FAQ_CLAIMS.oug92Evidenta} ${EGD_FAQ_CLAIMS.hg856Transmitere} Textul OUG nr. 92/2021, art. 48 alin. (7), prevede instituirea unui registru electronic național de către ANPM; denumirea practică «SIM» nu apare în aceste articole verificate — folosiți procedura și platforma comunicate de APM/ANPM pentru județul dumneavoastră.`,
+  },
+  {
+    q: "Ce cod folosesc pentru ambalaje sau resturi alimentare?",
+    a: `${EGD_FAQ_CLAIMS.oug92Coduri} Exemple frecvente în magazine: 15 01 01 (ambalaje hârtie/carton), 15 01 02 (ambalaje plastic), 20 03 01 (deșeuri municipale amestecate), 20 01 08 (deșeuri biodegradabile de la bucătării și cantine). Căutați codul exact în lista din instrument.`,
+  },
+  {
+    q: "Datele mele sunt trimise la server?",
+    a: "Nu. PDF-ul și Excelul se generează în browserul dumneavoastră; Tapselo nu primește cantitățile sau denumirile firmei.",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Evidența gestiunii deșeurilor Tapselo",
+  description:
+    "Generator registru deșeuri magazin: coduri oficiale, model Anexa 1 HG 856/2002, export PDF și Excel lunar.",
+  faq,
+});
+
+const link = "font-semibold text-accent hover:underline";
+const S = LEGAL_SOURCES;
+---
+
+<ToolShell
+  title="Evidența deșeurilor magazin — PDF Anexa 1 | Tapselo"
+  description="Generator evidență gestiuni deșeuri: coduri oficiale, registru lunar model HG 856 Anexa 1, PDF și Excel în browser, fără cont."
+  heading={heading}
+  path={path}
+  lead={`Firmele care generează deșeuri trebuie să își țină evidența gestiunii acestora. ${EGD_FAQ_CLAIMS.hg856Obligatie} Mai jos completați cantitățile pentru luna aleasă, căutați codul de deșeu în lista oficială și descărcați PDF aliniat anexei nr. 1 (patru capitole) sau un fișier Excel de lucru.`}
+  campaign="evidenta-gestiunii-deseurilor"
+  ctaTitle="Mai puțină birocrație la recepție"
+  ctaBody="Tapselo vă ajută cu NIR, stocuri și vânzările — gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
+  ctaHref={internalPath("/program-gestiune-magazin/")}
+  related={[
+    { href: "/unelte/grafic-temperatura-frigider/", label: "Grafic temperatură frigider" },
+    { href: "/unelte/generator-nir/", label: "Generator NIR" },
+    { href: "/unelte/afise-obligatorii-magazin/", label: "Afișe obligatorii magazin" },
+    { href: "/ghid/deschide-minimarket-alimentara/", label: "Deschiderea unui minimarket" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <EvidentaGestiuniiDeseurilorTool />
+
+  <article class="site-prose prose-tapselo space-y-8 text-text-secondary leading-relaxed">
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Pe scurt</h2>
+      <p>
+        {EGD_FAQ_CLAIMS.hg856Obligatie} Lista de coduri folosită în practică urmează nomenclatorul european —
+        astăzi reglementat prin {EGD_FAQ_CLAIMS.oug92Coduri} Generatorul reproduce structura tabelară din anexa nr. 1 HG nr. 856/2002
+        (generare, valorificare, eliminare pe luni) și vă permite să adăugați mai multe tipuri de deșeuri într-un singur PDF.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Coduri de deșeuri pentru magazine</h2>
+      <p>
+        Alegeți codul de șase cifre care descrie cel mai bine deșeul generat în activitatea dumneavoastră. Pentru ambalaje folosiți
+        capitolul 15, pentru deșeuri asemănătoare celor menajere capitolul 20, iar pentru resturi din alimente la punctele cu bucătărie
+        codul <strong class="text-primary">20 01 08</strong> (nu confundați cu codurile din capitolul 02, care privesc activități agricole).
+        Codurile marcate cu asterisc (*) sunt periculoase în lista oficială.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Raportare și păstrare</h2>
+      <p>
+        {EGD_FAQ_CLAIMS.oug92Evidenta} {EGD_FAQ_CLAIMS.oug92Pastrare} {EGD_FAQ_CLAIMS.hg856Transmitere} Detaliile procedurii electronice
+        și ale platformei naționale pot fi actualizate prin ordine ale autorității de mediu — verificați comunicările APM/ANPM din județul
+        punctului de lucru.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Surse</h2>
+      <p>Verificat la {verifiedOnRo}. {LEGAL_DISCLAIMER}</p>
+      <ul class="list-disc space-y-2 pl-5">
+        <li><a class={link} href={S.hg856.href} rel="noopener noreferrer">{S.hg856.label}</a></li>
+        <li><a class={link} href={S.oug92.href} rel="noopener noreferrer">{S.oug92.label}</a></li>
+        <li><a class={link} href={S.oug92Art48.href} rel="noopener noreferrer">{S.oug92Art48.label}</a></li>
+        <li><a class={link} href={S.dec532.href} rel="noopener noreferrer">{S.dec532.label}</a></li>
+      </ul>
+    </section>
+  </article>
+</ToolShell>

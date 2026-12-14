@@ -71,6 +71,10 @@ const ENTRIES: Record<string, Entry> = {
   "/unelte/calculator-reducere/": { title: "Calculator reducere", desc: "Prețul după reducere, suma economisită și reduceri succesive." },
   "/unelte/generator-cod-de-bare/": { title: "Generator cod de bare", desc: "Generează coduri EAN-13, EAN-8 și Code 128, ca imagine sau pe foaie A4 cu etichete." },
   "/unelte/afise-obligatorii-magazin/": { title: "Afișe obligatorii magazin", desc: "Generează afișele obligatorii pentru magazin (casă de marcat, program, ANPC, SGR), ca PDF." },
+  "/unelte/evidenta-gestiunii-deseurilor/": {
+    title: "Evidența gestiunii deșeurilor",
+    desc: "Registru lunar deșeuri pentru magazine: căutare coduri oficiale, model Anexa 1 HG 856, PDF și Excel în browser.",
+  },
   "/ghid/verificare-a4200/": { title: "Verificare A4200", desc: "Asistent în patru pași pentru declarația A4200: verificarea exportului, PDF-ul și depunerea la ANAF." },
   // Ghiduri: hub-uri
   "/ghid/": { title: "Ghid pentru magazine", desc: "Index cu regulile fiscale și pașii practici pentru magazinele mici din România, cu surse oficiale." },

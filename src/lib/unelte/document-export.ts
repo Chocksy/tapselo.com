@@ -11,6 +11,9 @@ import { renderPurchaseSlip } from "../generators/purchase-slip.ts";
 import { renderWarehouseCard } from "../generators/warehouse-card.ts";
 import { renderFoodConformityDeclaration } from "../generators/food-conformity-declaration.ts";
 import { renderFridgeCleaningLog, renderFridgeTempLog } from "../generators/fridge-temp-log.ts";
+import { renderEvidentaDeseuri } from "../generators/evidenta-deseuri.ts";
+import type { EvidentaDeseuriPayload } from "./evidenta-deseuri-types.ts";
+import { downloadEvidentaDeseuriExcel } from "./evidenta-deseuri-xlsx.ts";
 import type { FridgeCleaningLogPayload, FridgeTempLogPayload } from "./fridge-temp-types.ts";
 import type {
   AvizPayload,
@@ -184,3 +187,17 @@ export function modelImputernicireHtml(payload: ModelImputernicirePayload, blank
 export function downloadModelImputernicirePdfViaPrint(payload: ModelImputernicirePayload): boolean {
   return openPrintHtml(modelImputernicireHtml(payload));
 }
+
+export function evidentaDeseuriHtml(payload: EvidentaDeseuriPayload, blank = false): string {
+  return renderEvidentaDeseuri(payload, { ...LOCAL_DRAFT, kind: "evidenta_deseuri" }, { local: true, blank });
+}
+
+export function downloadEvidentaDeseuriPdfViaPrint(payload: EvidentaDeseuriPayload): boolean {
+  return openPrintHtml(evidentaDeseuriHtml(payload));
+}
+
+export function downloadEvidentaDeseuriBlankPdfViaPrint(payload: EvidentaDeseuriPayload): boolean {
+  return openPrintHtml(evidentaDeseuriHtml(payload, true));
+}
+
+export { downloadEvidentaDeseuriExcel };
