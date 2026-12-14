@@ -70,6 +70,7 @@ test("evidență HTML: Anexa 1 capitole, lună Martie, UTM, fără XSS", () => {
   assert.match(html, /120/);
   assert.match(html, /Martie/);
   assert.match(html, /CUI:<\/b> RO123/);
+  assert.match(html, /lista deșeurilor, art\. 7 OUG nr\. 92\/2021 și Decizia 2000\/532\/CE/);
   assert.match(html, /utm_source=unelte&amp;utm_medium=document&amp;utm_campaign=g_evidenta_deseuri/);
   const evil = structuredClone(SAMPLE);
   evil.company = EVIL;
@@ -97,11 +98,15 @@ test("PDF HTML: one waste block per row, CUI în fiecare bloc", () => {
 
 test("pagina dist: title, FAQ claims, fără cedilla", () => {
   const html = readFileSync(join(process.cwd(), "dist/unelte/evidenta-gestiunii-deseurilor/index.html"), "utf8");
-  assert.match(html, /<title>Evidența deșeurilor magazin — PDF Anexa 1 \| Tapselo<\/title>/);
+  assert.match(html, /<title>Evidența gestiunii deșeurilor — PDF Anexa 1 \| Tapselo<\/title>/);
+  assert.match(
+    html,
+    /name="description" content="Evidența gestiunii deșeurilor pentru magazin: coduri oficiale, registru lunar model Anexa 1 HG 856\/2002, export PDF și Excel, fără cont\."/,
+  );
   assert.ok(html.includes("Verificat la 14.12.2026"));
   assert.ok(html.includes(EGD_FAQ_CLAIMS.hg856Obligatie.slice(0, 40)));
   assert.doesNotMatch(html, /[şţŞŢ]/);
   assert.doesNotMatch(html, /magazinele mici/);
   assert.ok(html.includes("egd-pdf"));
-  assert.ok(html.includes("gestiunii"));
+  assert.doesNotMatch(html, /anexa nr\. 2.*art\. 7/);
 });

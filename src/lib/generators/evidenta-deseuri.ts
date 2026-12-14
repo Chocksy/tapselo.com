@@ -115,7 +115,7 @@ function renderWasteBlock(p: EvidentaDeseuriPayload, row: EvidentaDeseuriRow, bl
 <div><b>CUI:</b> ${cui}</div>
 <div><b>Punct de lucru:</b> ${loc}</div>
 <div><b>Tipul de deșeu:</b> ${name}</div>
-<div><b>Cod</b> (conform codificării din anexa nr. 2 / lista art. 7 OUG 92/2021): ${code}</div>
+<div><b>Cod deșeu</b> (lista deșeurilor, art. 7 OUG nr. 92/2021 și Decizia 2000/532/CE): ${code}</div>
 <div><b>Starea fizică:</b> ${state}</div>
 <div><b>Unitatea de măsură:</b> ${unit}</div>
 </div>
