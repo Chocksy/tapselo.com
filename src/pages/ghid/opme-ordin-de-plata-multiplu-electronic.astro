@@ -17,93 +17,104 @@ const description =
   "OPME (F1129) pentru plăți din cont la Trezorerie: cine îl folosește, completare, e-guvernare și recipisa în SPV. Ghid pentru firme și contabili.";
 const verifiedOn = "2026-12-14";
 
+const normeUrl = "https://legislatie.just.ro/Public/DetaliiDocument/59921";
 const f1129Pdf =
   "https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/31.OrdinPlataElectronic_2026_11_18_A2.0.49.pdf";
 const anafFormulare =
   "https://static.anaf.ro/static/10/Anaf/Declaratii_R/descarcare_declaratii.htm";
+const omfp1459Pdf = "https://static.anaf.ro/static/10/Anaf/legislatie/OMF_1459_2021.pdf";
 
-const body = `
-**Ordinul de plată multiplu electronic (OPME)**, formularul **F1129**, este instrumentul prin care dispuneți **plăți din conturile deschise la Trezoreria Statului** — nu din contul de la o bancă comercială. Îl folosesc instituțiile publice, firmele și alte entități cu cont la Trezorerie, precum și anumite persoane fizice pentru titlurile de stat din programul Tezaur (**art. 6^1 alin. (1^1)**, norme OMFP nr. 246/2005, forma consolidată). Dacă plătiți impozite prin virament de la bancă, calea obișnuită este ordinul de plată bancar către IBAN-ul din decizie sau din lista ANAF, nu OPME.
+const bodyIntro = `
+**Ordinul de plată multiplu electronic (OPME)**, formularul **F1129**, este modul prin care dispuneți plăți **din conturile deschise la Trezoreria Statului** — nu din contul de la o bancă comercială. Instituțiile publice, firmele cu cont la Trezorerie și anumite persoane fizice (programul Tezaur) îl pot folosi pentru a grupa mai multe plăți într-un singur formular electronic. Dacă plătiți impozite prin virament de la bancă, calea obișnuită este ordinul de plată bancar către IBAN-ul din decizie sau din lista ANAF, nu OPME.
+`;
 
-## Cine poate folosi OPME (și când nu vi se aplică)
+const bodyBeforeCompare = `
+## Cine poate folosi OPME
 
-Potrivit **art. 6^1 alin. (1^1)** din normele aprobate prin **OMFP nr. 246/2005** (consolidat pe Portal Legislativ), OPME **poate** fi utilizat de:
+OPME **poate** fi utilizat de:
 
 - **instituțiile publice** înregistrate în Registrul entităților publice;
-- **operatorii economici** și **alte entități** decât instituțiile publice — pentru plăți din conturile deschise la unitățile Trezoreriei Statului prin care își desfășoară activitatea;
-- **persoanele fizice înregistrate în SPV**, pentru operațiuni cu titluri de stat destinate populației în cadrul Programului Tezaur (OG nr. 660/2017).
+- **operatorii economici** și **alte entități** — pentru plăți din conturile deschise la unitățile Trezoreriei Statului prin care își desfășoară activitatea;
+- **persoanele fizice înregistrate în SPV**, pentru titluri de stat din programul Tezaur.
 
-**Articolul 1** din aceleași norme clarifică diferența față de **OPT (ordinul de plată pentru Trezoreria Statului)**: OPT servește plăți **către și de la** Trezorerie; OPME servește plăți **de la** Trezorerie (din conturile de acolo). **Art. 6^1 alin. (14)** prevede că instituțiile publice, operatorii economici și celelalte entități **pot continua** să folosească OPT pentru plăți din conturi la Trezorerie — OPME nu este singura opțiune.
+**OPT** (ordinul de plată pentru Trezoreria Statului) servește plăți **către și de la** Trezorerie; **OPME** servește plăți **de la** Trezorerie, din conturile de acolo. Puteți **continua pe OPT** pentru plăți din cont la Trezorerie — OPME nu este singura opțiune.
 
-Dacă firma dumneavoastră **nu** are cont la Trezorerie și plătește ANAF din **internet banking**, urmăriți secțiunea despre virament bancar și [codurile IBAN oficiale](#iban-uri-trezorerie-pentru-plati-fiscale), nu fluxul OPME.
+Dacă firma dumneavoastră **nu** are cont la Trezorerie și plătește ANAF din **internet banking**, urmăriți secțiunea [Plată din bancă (fără OPME)](#plata-din-banca-fara-opme) și [IBAN-uri pentru plăți fiscale](#iban-uri-pentru-plati-fiscale), nu fluxul OPME.
 
-## Baza legală și formularul F1129 actual
+*Sursă: [Norme OMFP nr. 246/2005](${normeUrl}) (art. 1, art. 6^1).*
+`;
 
-Normele de completare sunt **Normele metodologice privind OPT și OPME**, aprobate prin **OMFP nr. 246/2005** ([Portal Legislativ, document consolidat](https://legislatie.just.ro/Public/DetaliiDocument/59921)). Ultima modificare notabilă a câmpurilor de beneficiar, CIF și IBAN include **OMFP nr. 2.538/2023** (MO nr. 830 / 14.09.2023) — [text ANAF (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OMF_2538_2023.pdf), [Portal Legislativ](https://legislatie.just.ro/Public/DetaliiDocument/274483).
+const bodyAfterCompare = `
+## Formularul F1129 actual
 
-Formularul tip **F1129** este publicat în catalogul ANAF „Descărcare declarații”. La verificarea din **14.12.2026**, lista indica **versiunea V.2.0.49** (actualizare **23.11.2026**) și legătura de descărcare către [F1129 – PDF interactiv](${f1129Pdf}). Descărcați întotdeauna din [pagina oficială](${anafFormulare}), nu din copii vechi din e-mail.
+Normele de completare sunt **Normele metodologice privind OPT și OPME**, aprobate prin **OMFP nr. 246/2005** ([Portal Legislativ](${normeUrl})). Câmpurile de beneficiar, CIF și IBAN au fost actualizate și prin **OMFP nr. 2.538/2023** — [text ANAF (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OMF_2538_2023.pdf), [Portal Legislativ](https://legislatie.just.ro/Public/DetaliiDocument/274483).
 
-**Art. 6^1 alin. (3)** descrie sursele de unde se poate obține formularul (site MF/Forexebug, portal ANAF — secțiunea declarații electronice —, sau unitățile teritoriale ale Trezoreriei).
+Formularul tip **F1129** este în catalogul ANAF „Descărcare declarații”. La verificarea din **14.12.2026**, lista indica **versiunea V.2.0.49** (actualizare **23.11.2026**) și legătura către [F1129 – PDF interactiv](${f1129Pdf}). Descărcați întotdeauna din [pagina oficială](${anafFormulare}), nu din copii vechi din e-mail.
 
-## Completarea F1129 (PDF, validare, semnătură)
+Formularul se poate obține și prin Forexebug, unitățile teritoriale ale Trezoreriei sau secțiunea de declarații electronice de pe portalul ANAF.
 
-1. Deschideți PDF-ul F1129 în **Adobe Acrobat Reader** (formular cu câmpuri editabile; versiunea curentă este cea din catalogul ANAF).
-2. Completați rubricile conform **art. 5** din normele OMFP 246/2005 (actualizate, după caz, prin OMFP 2.538/2023): plătitor, beneficiar, cod fiscal, **cod IBAN beneficiar**, sumă, reprezentând, precum și **numărul de evidență a plății** când actul normativ îl cere.
-3. Rulați validarea din formular și generați fișierul pentru depunere (procedura detaliată este în **anexa nr. 9** la **OPANAF nr. 517/2016**, citată la **art. 6^1 alin. (4^1)** prin **OMFP nr. 1.459/2021**).
-4. Semnați cu **certificat digital calificat**, în condițiile **art. 6^1** (persoana semnatară trebuie să fie autorizată în SPV și în relația cu Trezoreria pentru contul respectiv; nerespectarea regulilor de semnătură duce la respingere — **alin. (12)**).
-5. Păstrați o evidență internă a sumelor și beneficiarilor; **art. 6^1 alin. (15)** impune verificarea zilnică a concordanței între OPME și extrasul de cont.
+*Sursă: Norme OMFP 246/2005, art. 6^1 alin. (3); [catalog ANAF](${anafFormulare}).*
+
+## Completarea F1129
+
+1. Deschideți PDF-ul F1129 în **Adobe Acrobat Reader** (formular cu câmpuri editabile; luați versiunea curentă din catalogul ANAF).
+2. Completați plătitorul, beneficiarul, codul fiscal, **codul IBAN al beneficiarului**, suma și reprezentarea; adăugați **numărul de evidență a plății** când legislația îl cere.
+3. Rulați validarea din formular și generați fișierul pentru depunere (detaliile procedurii sunt în **anexa nr. 9** la **OPANAF nr. 517/2016**).
+4. Semnați cu **certificat digital calificat**; persoana semnatară trebuie să fie autorizată în SPV și în relația cu Trezoreria pentru contul respectiv. Nerespectarea regulilor de semnătură duce la respingere.
+5. Verificați zilnic concordanța între OPME și extrasul de cont.
 
 Instrucțiunile din interiorul PDF-ului F1129 și mesajele de eroare la validare prevalează asupra oricărei rezumări de ghid.
 
-## Depunerea online și urmărirea recipisei
+*Sursă: Norme OMFP 246/2005, art. 5 și art. 6^1; OPANAF 517/2016, anexa 9 (procedură OPME).*
 
-**Art. 6^1 alin. (3)** stabilește canalele de depunere: **instituțiile publice** prin Forexebug; **operatorii economici** și celelalte entități prin serviciul «Depunere declarații» pe e-guvernare.ro; **persoanele fizice** pentru Tezaur prin SPV sau Tezaur Online. Aceleași canale sunt rezumate în [catalogul ANAF](${anafFormulare}) la rândul F1129.
+## Depunere online și recipisă
 
-După depunere, validarea și procesarea pentru operatorii economici se fac conform cap. II din anexa OPANAF 517/2016 (**art. 6^1 alin. (4^1)**). **Recipisele** de validare sau respingere pentru operatorii economici se consultă în **Spațiul privat virtual (SPV)**, la **Mesaje** (modificări introduse prin **OMFP nr. 1.459/2021**).
+- **Instituțiile publice** depun prin **Forexebug**.
+- **Operatorii economici** și celelalte entități depun prin serviciul **«Depunere declarații»** pe [e-guvernare.ro](https://www.e-guvernare.ro/).
+- **Persoanele fizice** pentru Tezaur: SPV sau Tezaur Online.
 
-**Art. 6^2** (norme OMFP 246/2005): OPME depuse **până la ora-limită** comunicată de ANAF pentru unitatea Trezoreriei se procesează, dacă nu există erori de validare, în **aceeași zi lucrătoare**; după ora-limită, cu data **următoarei zile lucrătoare**. Ora-limită diferă după unitate — verificați anunțul AFJ/DRAF de arondare, nu presupuneți un orar unic.
+Canalele sunt rezumate și la [rândul F1129](${anafFormulare}) din catalogul ANAF. După depunere, validarea și procesarea pentru operatorii economici urmează procedura din anexa OPANAF 517/2016. **Recipisele** de validare sau respingere se consultă în **SPV → Mesaje** (conform modificărilor din **OMFP nr. 1.459/2021**, care actualizează normele OMFP 246/2005 și trimiterea la OPANAF 517/2016).
 
-## Ordin de plată pentru Trezorerie (OPT)
+OPME depuse **până la ora-limită** comunicată de ANAF pentru unitatea Trezoreriei se procesează, dacă nu există erori, în **aceeași zi lucrătoare**; după limită, cu data **următoarei zile lucrătoare**. Ora-limită diferă după unitate — verificați anunțul AFJ/DRAF de arondare.
 
-**OPT** este formularul clasic pentru plăți **către și de la** Trezoreria Statului (**art. 1**). Îl depuneți la ghișeul Trezoreriei în programul de funcționare (**art. 2^1 alin. (1)**). OPT-urile depuse până la **ora-limită** se procesează în aceeași zi lucrătoare; cele după limită, în ziua lucrătoare următoare (**art. 2^1 alin. (2)–(3)**).
+*Sursă: Norme OMFP 246/2005, art. 6^1 și art. 6^2; [OMFP nr. 1.459/2021 (PDF)](${omfp1459Pdf}).*
 
-Câmpurile esențiale urmează **art. 5**: beneficiar, cod fiscal beneficiar, cod IBAN beneficiar, sumă, reprezentând. Pentru obligațiile către bugetul general consolidat plătite în conturi unde ANAF încasează/recuperează, rubricile au fost actualizate prin **OMFP 2.538/2023** (de ex. mențiunea «bugetul general consolidat», CIF contribuabil sau organ fiscal, după caz).
+## OPT (ordin clasic)
 
-Dacă semnătura II este obligatorie la Trezorerie, fluxul poate rămâne pe **OPT**; OPME electronic presupune respectarea regulilor de semnătură din **art. 6^1**.
+**OPT** este formularul pentru plăți **către și de la** Trezoreria Statului. Îl depuneți la ghișeul Trezoreriei în programul de funcționare; documentele depuse până la **ora-limită** se procesează în aceeași zi lucrătoare, cele după limită în ziua lucrătoare următoare.
 
-## Foaie de vărsământ și plăți în numerar la Trezorerie
+Câmpurile esențiale sunt aceleași familii ca la OPME: beneficiar, cod fiscal, IBAN, sumă, reprezentând. Dacă la Trezorerie vi se cere semnătura II obligatorie, puteți rămâne pe **OPT**; OPME electronic presupune respectarea regulilor de semnătură digitală.
 
-În limbajul curent, „**foaia de vărsământ**” descrie **depunerea în numerar** la ghișeul Trezoreriei Statului. Formularul istoric „Foaie de vârsământ-chitanță” (cod 14.20.05/TS) a fost **scos din uz** prin **OMFP nr. 1.270/2004**; funcțiile au fost preluate de **«Chitanța pentru încasarea de impozite, taxe și contribuții»**, cod **14.20.09/TS** ([Portal Legislativ](https://legislatie.just.ro/Public/DetaliiDocument/55133)), folosită pentru depuneri în numerar la unitățile Trezoreriei.
+*Sursă: Norme OMFP 246/2005, art. 1, art. 2^1, art. 5.*
 
-La ghișeu completați datele contribuabilului, obligația, simbolul de cont și suma — conform modelului din ordin. Pentru unele creanțe, **numărul de evidență a plății** se generează din sistemul de asistență și se comunică contribuabilului (anexa la OM 1.270/2004).
+## Numerar la Trezorerie
 
-## IBAN-uri Trezorerie pentru plăți fiscale
+În limbajul curent, „**foaia de vărsământ**” descrie **depunerea în numerar** la ghișeul Trezoreriei. Formularul istoric „Foaie de vârsământ-chitanță” (cod 14.20.05/TS) a fost **scos din uz** prin **OMFP nr. 1.270/2004**; încasările folosesc **«Chitanța pentru încasarea de impozite, taxe și contribuții»**, cod **14.20.09/TS** ([Portal Legislativ](https://legislatie.just.ro/Public/DetaliiDocument/55133)).
 
-**Nu copiați IBAN-uri din ghiduri neoficiale.** Sursele de verificat:
+La ghișeu completați datele contribuabilului, obligația, simbolul de cont și suma. Pentru unele creanțe, **numărul de evidență a plății** se generează din sistemul de asistență și vi se comunică.
 
-- Decizia de impunere și comunicările ANAF pentru contul dumneavoastră.
-- [Codurile IBAN](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Iban2014.htm) — pagina ANAF „Asistență contribuabili”, cu conturi pe județe și tipuri de buget.
-- [Nomenclatorul obligațiilor plătite în contul unic](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/NomOblContUnic.htm) (OPANAF 1612/2018) — obligațiile din contul unic de disponibil.
-- Broșura ANAF privind plăți: codurile IBAN se găsesc pe decizie sau în secțiunea de asistență ([modalități virament bancar](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/brosura_plati/files/basic-html/page4.html)).
+*Sursă: [OMFP nr. 1.270/2004](https://legislatie.just.ro/Public/DetaliiDocument/55133).*
 
-La virament, în beneficiar completați **CIF/CNP-ul** pentru care se efectuează plata (conform aceleiași broșuri). Pentru punct de lucru cu obligații de salarii, normele OPT/OPME pot cere CIF-ul sediului secundar — verificați **art. 5 lit. k)** din norme.
+## IBAN-uri pentru plăți fiscale
 
-## Pași recomandați (operator economic cu cont la Trezorerie)
+**Nu copiați IBAN-uri din ghiduri neoficiale.** Verificați:
 
-1. Confirmați că plata se face **din contul la Trezorerie** (nu din bancă comercială).
-2. Descărcați **F1129 V.2.0.49** (sau versiunea curentă) de pe [catalogul ANAF](${anafFormulare}).
-3. Verificați **IBAN-ul beneficiarului** în lista oficială sau pe decizie.
-4. Completați și **validați** formularul; semnați digital.
-5. Depuneți prin **«Depunere declarații»** pe [e-guvernare.ro](https://www.e-guvernare.ro/).
-6. Citiți **recipisa** în **SPV → Mesaje** și reconciliați cu extrasul de cont (**art. 6^1 alin. (15)**).
+- decizia de impunere și comunicările ANAF;
+- [Codurile IBAN](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Iban2014.htm) (ANAF, pe județe și tipuri de buget);
+- [Nomenclatorul obligațiilor plătite în contul unic](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/NomOblContUnic.htm);
+- [broșura ANAF privind plăți](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/brosura_plati/files/basic-html/page4.html) (virament, OPFV, CIF la beneficiar).
 
-## Dacă plătiți din cont bancar comercial (fără OPME)
+La virament, în beneficiar completați **CIF/CNP-ul** pentru care se efectuează plata. Pentru punct de lucru cu obligații de salarii, normele pot cere CIF-ul sediului secundar — verificați modelul OPT/OPME actual.
 
-- **Virament / internet banking** către IBAN-ul din decizie sau din [pagina ANAF de coduri IBAN](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Iban2014.htm), cu CIF/CNP corect la beneficiar ([broșura ANAF](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/brosura_plati/files/basic-html/page4.html)).
-- Aplicația **OPFV** din zona „Programe utile” ANAF, pentru completarea unui ordin de plată tipărit la bancă (aceeași broșură).
-- **Numerar la Trezorerie** cu chitanța 14.20.09/TS (vezi secțiunea despre încasări în numerar).
+*Sursă: broșura și listele ANAF; Norme OMFP 246/2005, art. 5.*
 
-## Unelte și ghiduri Tapselo
+## Plată din bancă (fără OPME)
+
+- **Virament / internet banking** către IBAN-ul din decizie sau din [pagina ANAF de coduri IBAN](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Iban2014.htm), cu CIF/CNP corect la beneficiar.
+- Aplicația **OPFV** din zona „Programe utile” ANAF, pentru completarea unui ordin de plată tipărit la bancă.
+- **Numerar la Trezorerie** cu chitanța 14.20.09/TS (secțiunea despre încasări în numerar).
+
+## Unelte Tapselo
 
 Pentru documente de zi cu zi (registru de casă, NIR, verificări CUI), vedeți [uneltele gratuite](${internalPath("/unelte/")}) — Tapselo este **gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA**. Legături utile: [registrul de casă](${internalPath("/unelte/registru-de-casa/")}), [verificare CUI](${internalPath("/unelte/verificare-cui/")}), [certificat de atestare fiscală](${internalPath("/ghid/certificat-de-atestare-fiscala/")}), [declarare punct de lucru](${internalPath("/ghid/declarare-punct-de-lucru-anaf/")}).
 `;
@@ -111,7 +122,7 @@ Pentru documente de zi cu zi (registru de casă, NIR, verificări CUI), vedeți 
 const faq: FaqItem[] = [
   {
     q: "OPME înlocuiește ordinul de plată de la bancă către ANAF?",
-    a: "Nu. OPME (art. 1 și art. 6^1 din normele OMFP 246/2005) dispune plăți din conturi la Trezoreria Statului. Dacă plătiți din contul de la o bancă comercială, folosiți virament bancar sau OPFV, conform broșurii ANAF — nu F1129.",
+    a: "Nu. OPME dispune plăți din conturi la Trezoreria Statului. Din contul de la o bancă comercială folosiți virament bancar sau OPFV, conform broșurii ANAF — nu F1129.",
   },
   {
     q: "Unde descarc formularul F1129 actual?",
@@ -119,11 +130,11 @@ const faq: FaqItem[] = [
   },
   {
     q: "Cum depun OPME ca societate?",
-    a: "Art. 6^1 alin. (3): prin serviciul «Depunere declarații» de pe e-guvernare.ro. Instituțiile publice folosesc Forexebug. Recipisa pentru operatorii economici se vede în SPV, secțiunea Mesaje (OMFP 1.459/2021).",
+    a: "Prin serviciul «Depunere declarații» de pe e-guvernare.ro. Instituțiile publice folosesc Forexebug. Recipisa pentru operatorii economici apare în SPV, secțiunea Mesaje (OMFP nr. 1.459/2021).",
   },
   {
     q: "Pot rămâne pe OPT în loc de OPME?",
-    a: "Da. Art. 6^1 alin. (14) din normele consolidate permite continuarea utilizării OPT pentru plăți din conturi la Trezorerie.",
+    a: "Da. Normele OMFP 246/2005 permit continuarea utilizării OPT pentru plăți din conturi la Trezorerie.",
   },
   {
     q: "Unde găsesc IBAN-ul corect pentru impozite?",
@@ -137,20 +148,24 @@ const faq: FaqItem[] = [
 
 const howToSteps = [
   {
-    name: "Descărcați F1129 actual",
-    text: "Din catalogul ANAF «Descărcare declarații» — verificați numărul de versiune (V.2.0.49 la 14.12.2026) înainte de completare.",
+    name: "Descărcați F1129 din catalogul ANAF",
+    text: "Din «Descărcare declarații» — verificați versiunea curentă (V.2.0.49 la 14.12.2026) înainte de completare.",
   },
   {
-    name: "Completați și validați",
-    text: "Rubrici conform art. 5 din normele OMFP 246/2005, validare conform anexei OPANAF 517/2016, semnătură calificată conform art. 6^1.",
+    name: "Completați rubricile",
+    text: "Plătitor, beneficiar, cod fiscal, IBAN beneficiar, sumă și reprezentarea conform PDF-ului și normelor OMFP 246/2005.",
   },
   {
-    name: "Depuneți online",
-    text: "Operatorii economici: serviciul «Depunere declarații» pe e-guvernare.ro; instituțiile publice: Forexebug (art. 6^1 alin. (3)).",
+    name: "Validați formularul",
+    text: "Rulați validarea din PDF și generați fișierul pentru depunere conform anexei OPANAF 517/2016.",
   },
   {
-    name: "Urmăriți recipisa în SPV",
-    text: "Mesaje în Spațiul privat virtual; reconciliați cu extrasul de cont (art. 6^1 alin. (15)).",
+    name: "Semnați cu certificat calificat",
+    text: "Semnătura digitală calificată, cu persoană autorizată în SPV și la Trezorerie pentru contul respectiv.",
+  },
+  {
+    name: "Depuneți online și verificați recipisa în SPV",
+    text: "Operatorii economici: «Depunere declarații» pe e-guvernare.ro; recipisa în SPV → Mesaje; reconciliați cu extrasul de cont.",
   },
 ];
 
@@ -203,7 +218,11 @@ const jsonLd = [
 const sources = [
   {
     title: "Norme OMFP nr. 246/2005 (OPT și OPME) — forma consolidată",
-    url: "https://legislatie.just.ro/Public/DetaliiDocument/59921",
+    url: normeUrl,
+  },
+  {
+    title: "OMFP nr. 1.459/2021 — modificări norme OPT/OPME (OPANAF 517, recipisă SPV)",
+    url: omfp1459Pdf,
   },
   {
     title: "OMFP nr. 2.538/2023 — modificări norme OPT/OPME (MO 830 / 14.09.2023)",
@@ -254,10 +273,23 @@ const sources = [
   jsonLd={jsonLd}
   contentWidth="reading"
 >
-  <article class="kb-prose" set:html={markdownToHtml(body)} />
+  <article class="kb-prose" set:html={markdownToHtml(bodyIntro)} />
+
+  <div class="rounded-xl border border-ticket bg-ticket-light p-5 text-sm leading-relaxed text-primary">
+    <p class="font-semibold">Pe scurt: OPME în 5 pași</p>
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>Descărcați <strong>F1129</strong> din <a href={anafFormulare} class="text-accent hover:text-accent-hover">catalogul ANAF</a> (verificați versiunea curentă).</li>
+      <li>Completați rubricile în PDF (plătitor, beneficiar, IBAN, sume).</li>
+      <li>Rulați <strong>validarea</strong> din formular și generați fișierul pentru depunere.</li>
+      <li>Semnați cu <strong>certificat digital calificat</strong>.</li>
+      <li>Depuneți prin <strong>«Depunere declarații»</strong> pe e-guvernare → verificați <strong>recipisa în SPV (Mesaje)</strong>.</li>
+    </ol>
+  </div>
+
+  <article class="kb-prose" set:html={markdownToHtml(bodyBeforeCompare)} />
 
   <section>
-    <h2 class="font-display text-3xl italic text-primary">Comparație: OPME, OPT, virament bancar, numerar</h2>
+    <h2 class="font-display text-3xl italic text-primary">Comparație rapidă</h2>
     <div class="mt-6 overflow-x-auto">
       <table class="kb-table">
         <thead>
@@ -297,6 +329,8 @@ const sources = [
       </table>
     </div>
   </section>
+
+  <article class="kb-prose" set:html={markdownToHtml(bodyAfterCompare)} />
 
   <section>
     <h2 class="font-display text-3xl italic text-primary">Întrebări frecvente</h2>
