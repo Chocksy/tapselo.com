@@ -58,18 +58,19 @@ test("Article, FAQPage, HowTo JSON-LD", async () => {
 test("tabel comparativ: canale și recipisă corect scoase", async () => {
   const { main } = await page();
   const t = text(main);
-  assert.match(t, /Operatori economici: e-guvernare; instituții publice: Forexebug/);
-  assert.match(t, /Recipisă în SPV \(Mesaje\), pentru operatori economici/);
+  assert.match(t, /Operatori economici și alte entități \(nu instituții publice\): e-guvernare/);
+  assert.match(t, /Recipisă în SPV \(Mesaje\), pentru operatori economici și PF \(Tezaur\)/);
+  assert.match(t, /art\. 6\^1 alin\. \(4\^1\)/);
   assert.doesNotMatch(t, /Forexebug, SPV Tezaur/);
-  assert.match(main, /class="table-scroll"/);
+  assert.match(main, /class="mt-6 table-scroll"/);
   assert.match(main, /opme-compare-table/);
 });
 
-test("copy: un fișier nou (nu „nou fișier”)", async () => {
+test("copy: nouă fișă a specimenelor (art. 6^1 alin. (8))", async () => {
   const { main } = await page();
   const t = text(main);
-  assert.match(t, /un fișier nou cu specimenele de semnături/);
-  assert.doesNotMatch(t, /un nou fișier cu specimenele/);
+  assert.match(t, /o nouă fișă a specimenelor de semnături/);
+  assert.doesNotMatch(t, /un fișier nou cu specimenele/);
 });
 
 test("plată din bancă fără numerar la ghișeu", async () => {
