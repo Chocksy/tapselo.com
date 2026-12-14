@@ -25,6 +25,22 @@ const anafFormulare =
 const omfp1459Pdf = "https://static.anaf.ro/static/10/Anaf/legislatie/OMF_1459_2021.pdf";
 const omfp517Url = "https://legislatie.just.ro/Public/DetaliiDocument/177783";
 
+/** Alin. (4¹) OMFP 246/2005 — audiență recipisă: propoziție completă vs. etichetă scurtă (tabel). */
+const recipisaSpvWhoLong =
+  "operatorii economici, alte entități și persoanele fizice (Tezaur)";
+const recipisaSpvWhoShort =
+  "operatori economici, alte entități și persoane fizice (Tezaur)";
+const recipisaSpvSentence = `Recipisa apare în SPV (Mesaje) pentru ${recipisaSpvWhoLong}.`;
+const recipisaSpvShort = `Recipisă în SPV (Mesaje), pentru ${recipisaSpvWhoShort}`;
+
+const pfOpmeDepunere =
+  "**Persoanele fizice** (Tezaur) depun OPME prin **SPV** pe anaf.ro sau prin **Tezaur Online**, cu utilizator și parolă, ori prin **e-guvernare / SPV**, cu **certificat digital calificat**.";
+
+const recipisaBodySentence = `Recipisa de validare sau respingere apare în SPV (Mesaje) pentru ${recipisaSpvWhoLong}, conform art. 6¹ alin. (4¹) din Normele aprobate prin OMFP nr. 246/2005 ([Portal Legislativ](${normeUrl})).`;
+
+const faqDepunereSocietate =
+  `Operatorii economici și alte entități depun OPME prin serviciul „Depunere declarații” de pe e-guvernare.ro. Instituțiile publice folosesc Forexebug. Persoanele fizice (Tezaur) depun prin SPV / Tezaur Online sau prin e-guvernare, cu certificat digital calificat. ${recipisaSpvSentence}`;
+
 const bodyIntro = `
 **Ordinul de plată multiplu electronic (OPME)**, formularul **F1129**, este modul prin care dispuneți plăți **din conturile deschise la Trezoreria Statului** — nu din contul de la o bancă comercială. Instituțiile publice, firmele cu cont la Trezorerie și anumite persoane fizice (programul Tezaur) îl pot folosi pentru a grupa mai multe plăți într-un singur formular electronic. Dacă plătiți impozite prin virament de la bancă, calea obișnuită este ordinul de plată bancar către IBAN-ul din decizie sau din lista ANAF, nu OPME.
 `;
@@ -42,7 +58,7 @@ OPME **poate** fi utilizat de:
 
 Dacă firma dumneavoastră **nu** are cont la Trezorerie și plătește ANAF din **internet banking**, urmăriți secțiunea [Plată din bancă (fără OPME)](#plata-din-banca-fara-opme) și [IBAN-uri pentru plăți fiscale](#iban-uri-pentru-plati-fiscale), nu fluxul OPME.
 
-> **Sursă:** [Norme OMFP nr. 246/2005](${normeUrl}) (art. 1, art. 6^1).
+> **Sursă:** [Norme OMFP nr. 246/2005](${normeUrl}), art. 6¹ alin. (1¹).
 `;
 
 const bodyAfterCompare = `
@@ -54,7 +70,7 @@ Formularul tip **F1129** este în catalogul ANAF „Descărcare declarații”. 
 
 Formularul se poate obține și prin Forexebug, unitățile teritoriale ale Trezoreriei sau secțiunea de declarații electronice de pe portalul ANAF.
 
-> **Sursă:** Norme OMFP 246/2005, art. 6^1 alin. (3); [catalog ANAF](${anafFormulare}).
+> **Sursă:** [catalog ANAF](${anafFormulare}); [Norme OMFP nr. 246/2005](${normeUrl}).
 
 ## Completarea F1129
 
@@ -66,27 +82,27 @@ Formularul se poate obține și prin Forexebug, unitățile teritoriale ale Trez
 
 Instrucțiunile din interiorul PDF-ului F1129 și mesajele de eroare la validare prevalează asupra oricărei rezumări de ghid.
 
-> **Sursă:** Norme OMFP 246/2005, art. 5 și art. 6^1; [OMFP nr. 517/2016](${omfp517Url}), anexa 9.
+> **Sursă:** [OMFP nr. 517/2016](${omfp517Url}), anexa nr. 9; [Norme OMFP nr. 246/2005](${normeUrl}), art. 5.
 
 ## Depunere online și recipisă
 
 - **Instituțiile publice** depun prin **Forexebug**.
-- **Operatorii economici** și **alte entități decât instituțiile publice** depun prin serviciul **„Depunere declarații”** pe [e-guvernare.ro](https://www.e-guvernare.ro/) (art. 6^1 alin. (3)).
-- **Persoanele fizice** (Programul Tezaur), înregistrate în SPV: prin SPV (butonul **„Depunere declarație unică și alte formulare SPV-PF”** pe anaf.ro) sau **Tezaur Online** (mfinante.ro), cu cont SPV pe utilizator și parolă; sau prin **„Depunere declarații”** pe e-guvernare.ro / în SPV, cu **certificat digital calificat** (art. 6^1 alin. (3)).
+- **Operatorii economici** și **alte entități** depun prin serviciul **„Depunere declarații”** pe [e-guvernare.ro](https://www.e-guvernare.ro/).
+- ${pfOpmeDepunere}
 
-Canalele sunt rezumate și la [rândul F1129](${anafFormulare}) din catalogul ANAF. După depunere, validarea și procesarea pentru operatorii economici urmează procedura din **anexa nr. 9** la [OMFP nr. 517/2016](${omfp517Url}). **Recipisele** de validare sau respingere pentru OPME depuse online de operatorii economici, de celelalte entități decât instituțiile publice și de persoanele fizice se consultă în **SPV → Mesaje** ([Norme OMFP 246/2005](${normeUrl}), art. 6^1 alin. (4^1); actualizări în [OMFP nr. 1.459/2021](${omfp1459Pdf})).
+Canalele sunt rezumate și la [rândul F1129](${anafFormulare}) din catalogul ANAF. După depunere, validarea și procesarea urmează procedura din **anexa nr. 9** la [OMFP nr. 517/2016](${omfp517Url}). ${recipisaBodySentence}
 
 OPME depuse **până la ora-limită** se procesează, dacă nu există erori de validare, în **aceeași zi lucrătoare**; cele depuse după limită, cu data **următoarei zile lucrătoare**. Ora-limită se stabilește prin **ordin al președintelui ANAF**, se publică pe site-urile direcțiilor generale regionale ale finanțelor publice și se afișează la unitățile Trezoreriei Statului.
 
-> **Sursă:** [Norme OMFP 246/2005](${normeUrl}), art. 6^1 și art. 6^2 alin. (1); [OMFP nr. 1.459/2021 (PDF)](${omfp1459Pdf}).
+> **Sursă:** [Norme OMFP nr. 246/2005](${normeUrl}), art. 6¹ și art. 6² alin. (1); [OMFP nr. 1.459/2021 (PDF)](${omfp1459Pdf}).
 
 ## OPT (ordin clasic)
 
 **OPT** este formularul pentru plăți **către și de la** Trezoreria Statului. Îl completați și îl depuneți la **instituția inițiatoare**: **instituție de credit** (OPT pe hârtie sau electronic, inclusiv prin internet banking și OPFV) **sau** **unitate a Trezoreriei Statului** la ghișeu, conform art. 4 alin. (1). Pentru plățile fiscale de la bancă, aceasta este calea obișnuită — distinctă de OPME, care dispune plăți din contul de la Trezorerie.
 
-Câmpurile esențiale sunt aceleași familii ca la OPME: beneficiar, cod fiscal, IBAN, sumă, reprezentând. Dacă entitatea dumneavoastră efectuează plăți cu **semnătura 1 și semnătura 2**, normele prevăd că **nu poate utiliza OPME**, ci **OPT**; puteți trece la OPME doar după ce optați pentru **o singură semnătură** și depuneți **o nouă fișă a specimenelor de semnături** la Trezorerie (art. 6^1 alin. (8) și (9)).
+Câmpurile esențiale sunt aceleași familii ca la OPME: beneficiar, cod fiscal, IBAN, sumă, reprezentând. Dacă entitatea dumneavoastră efectuează plăți cu **semnătura 1 și semnătura 2**, normele prevăd că **nu poate utiliza OPME**, ci **OPT**; puteți trece la OPME doar după ce optați pentru **o singură semnătură** și depuneți **o nouă fișă a specimenelor de semnături** la Trezorerie (art. 6¹ alin. (8)).
 
-> **Sursă:** [Norme OMFP 246/2005](${normeUrl}), art. 1, art. 4 alin. (1), art. 2^1, art. 5, art. 6^1 alin. (8)–(9).
+> **Sursă:** [Norme OMFP 246/2005](${normeUrl}), art. 4 alin. (1).
 
 ## Numerar la Trezorerie
 
@@ -134,7 +150,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Cum depun OPME ca societate?",
-    a: "Operatorii economici și alte entități decât instituțiile publice: „Depunere declarații” pe e-guvernare.ro. Instituțiile publice: Forexebug. Recipisa în SPV → Mesaje, pentru operatorii economici și PF (Tezaur) (Norme OMFP 246/2005, art. 6^1 alin. (4^1)).",
+    a: faqDepunereSocietate,
   },
   {
     q: "Pot rămâne pe OPT în loc de OPME?",
@@ -169,7 +185,7 @@ const howToSteps = [
   },
   {
     name: "Depuneți online și verificați recipisa în SPV",
-    text: "Depunere online (e-guvernare sau Forexebug, după caz); recipisa în SPV → Mesaje, pentru operatorii economici și PF (Tezaur); reconciliați cu extrasul de cont.",
+    text: `Depuneți online: operatorii economici și alte entități — „Depunere declarații” pe e-guvernare; instituții publice — Forexebug; persoane fizice (Tezaur) — SPV pe anaf.ro, Tezaur Online sau e-guvernare cu certificat calificat. ${recipisaSpvSentence} Reconciliați cu extrasul de cont.`,
   },
 ];
 
@@ -271,7 +287,7 @@ const sources = [
   title="OPME (F1129): ordin de plată multiplu electronic | Tapselo"
   description={description}
   heading={heading}
-  lead="OPME (formularul F1129) este folosit pentru plăți din conturi la Trezoreria Statului — nu din banca comercială. Operatorii economici și alte entități decât instituțiile publice îl depun prin e-guvernare; instituțiile publice folosesc Forexebug. Recipisa apare în SPV (Mesaje) pentru operatorii economici și pentru persoanele fizice (Tezaur)."
+  lead={`OPME (formularul F1129) este folosit pentru plăți din conturi la Trezoreria Statului — nu din banca comercială. Operatorii economici și alte entități îl depun prin e-guvernare; instituțiile publice folosesc Forexebug. ${recipisaSpvSentence}`}
   sources={sources}
   verifiedOn={verifiedOn}
   campaign="opme-ordin-plata-multiplu-electronic"
@@ -290,7 +306,7 @@ const sources = [
       <li>Completați rubricile în PDF (plătitor, beneficiar, IBAN, sume).</li>
       <li>Rulați <strong>validarea</strong> din formular și generați fișierul pentru depunere.</li>
       <li>Semnați cu <strong>certificat digital calificat</strong>.</li>
-      <li>Depuneți online (e-guvernare sau Forexebug, după caz) → verificați <strong>recipisa în SPV (Mesaje), pentru operatori economici și PF (Tezaur)</strong>.</li>
+      <li>Depuneți online (e-guvernare, Forexebug sau SPV / Tezaur Online pentru persoane fizice, după caz) → <strong>{recipisaSpvSentence}</strong></li>
     </ol>
   </div>
 
@@ -312,8 +328,8 @@ const sources = [
           <tr>
             <th scope="row">OPME (F1129)</th>
             <td data-label="Cont sursă">Trezoreria Statului</td>
-            <td data-label="Canal">Operatori economici și alte entități (nu instituții publice): e-guvernare („Depunere declarații”); instituții publice: Forexebug; PF (Tezaur): SPV / Tezaur Online sau e-guvernare cu certificat calificat</td>
-            <td data-label="Dovadă / urmărire">Recipisă în SPV (Mesaje), pentru operatori economici și PF (Tezaur)</td>
+            <td data-label="Canal">Operatori economici și alte entități: e-guvernare („Depunere declarații”); instituții publice: Forexebug; persoane fizice (Tezaur): SPV / Tezaur Online sau e-guvernare cu certificat calificat</td>
+            <td data-label="Dovadă / urmărire">{recipisaSpvShort}</td>
           </tr>
           <tr>
             <th scope="row">OPT</th>

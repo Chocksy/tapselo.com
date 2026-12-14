@@ -1,6 +1,7 @@
 import type { DraftRecord } from "./types.ts";
 import type { EvidentaDeseuriPayload, EvidentaDeseuriRow } from "../unelte/evidenta-deseuri-types.ts";
 import { stockRemaining } from "../unelte/evidenta-deseuri-validate.ts";
+import { trackedUrl } from "../mcp/links.ts";
 import { escapeHtml, fmtQty, localDocumentHref, renderShell } from "./page.ts";
 
 const MONTH_NAMES = [
@@ -218,7 +219,9 @@ export function renderEvidentaDeseuri(
     : p.rows.length
       ? p.rows
       : [{ code: "", name: "" }];
-  const madeHref = localDocumentHref("evidenta_deseuri");
+  const madeHref = opts.local
+    ? localDocumentHref("evidenta_deseuri")
+    : trackedUrl("/", "g_evidenta_deseuri");
   const printMade = `<p class="doc-print-made">Generat cu <a href="${escapeHtml(madeHref)}">tapselo.com</a></p>`;
   const body = rows
     .map((r, i) => renderWasteBlock(p, r, blank, i === rows.length - 1 ? printMade : ""))
