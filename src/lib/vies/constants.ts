@@ -1,3 +1,5 @@
+import { ANAF_OPERATOR_REGISTERS_URL } from "../cui-anaf/constants.ts";
+
 /** Official European Commission VIES REST endpoints (VoW). */
 export const VIES_CHECK_URL =
   "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number";
@@ -6,7 +8,7 @@ export const VIES_CHECK_TEST_URL =
 
 export const VIES_PUBLIC_PAGE_URL = "https://ec.europa.eu/taxation_customs/vies/";
 
-export const ANAF_VAT_REGISTRY_URL = "https://www.anaf.ro/RegistruTVA/searchVAT";
+export const ANAF_VAT_REGISTRY_URL = ANAF_OPERATOR_REGISTERS_URL;
 
 /** Minimum gap between user submits in the browser (client cooldown). */
 export const VIES_CLIENT_COOLDOWN_MS = 5_000;
