@@ -57,6 +57,7 @@ export const ruleGuideLinks: SiteLink[] = [
   { href: internalPath("/ghid/declarare-punct-de-lucru-anaf"), label: "Declarare punct de lucru la ANAF (2026)" },
   { href: internalPath("/ghid/firma-inactiva-fara-cont-bancar"), label: "Firmă inactivă fără cont bancar (art. 92 CPF)" },
   { href: internalPath("/ghid/casa-de-marcat-obligatorie"), label: "Casă de marcat obligatorie (2026)" },
+  { href: internalPath("/ghid/declaratia-f4109"), label: "Declarația F4109 (AMEF neutilizat)" },
 ];
 
 export const shopGuideLinks: SiteLink[] = checklists.map((c) => ({
@@ -93,6 +94,7 @@ export function allGhidUneltePaths(): string[] {
   paths.add(internalPath("/ghid/declarare-punct-de-lucru-anaf"));
   paths.add(internalPath("/ghid/firma-inactiva-fara-cont-bancar"));
   paths.add(internalPath("/ghid/casa-de-marcat-obligatorie"));
+  paths.add(internalPath("/ghid/declaratia-f4109"));
   paths.add(internalPath("/ghid/articole"));
   return [...paths].sort();
 }
