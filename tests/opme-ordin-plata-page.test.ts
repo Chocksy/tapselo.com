@@ -97,7 +97,11 @@ test("FAQ depunere societate: recipisă și JSON-LD aliniat", async () => {
 test("PF Tezaur: SPV pe anaf.ro, Tezaur Online separat", async () => {
   const { main } = await page();
   const t = text(main);
-  assert.match(t, /SPV pe anaf\.ro sau prin Tezaur Online, cu utilizator și parolă/);
+  assert.match(
+    t,
+    /prin SPV pe anaf\.ro.*sau prin Tezaur Online.*cu utilizator și parolă/s,
+  );
+  assert.match(main, /href="https:\/\/mfinante\.gov\.ro\/web\/trezor\/tezaur-online"/);
   assert.doesNotMatch(t, /Tezaur Online \(anaf\.ro/);
 });
 

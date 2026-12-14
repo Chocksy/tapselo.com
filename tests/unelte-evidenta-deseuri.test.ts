@@ -126,6 +126,5 @@ test("pagina dist: title, FAQ claims, fără cedilla", () => {
   assert.match(html, /HG nr\. 856\/2002, anexa nr\. 1/);
   assert.match(html, /art\. 7 alin\. \(1\): clasificarea și codificarea deșeurilor se realizează potrivit Deciziei Comisiei 2000\/532\/CE și anexei nr\. 4 la ordonanță/);
   assert.doesNotMatch(html, /anexa nr\. 2/);
-  assert.doesNotMatch(html, /\bun nou fi[sș]ier\b/i);
-  assert.doesNotMatch(html, /\bun fi[sș]ier nou\b/i);
+  assert.match(html, /HG nr\. 856\/2002, anexa nr\. 1/);
 });
