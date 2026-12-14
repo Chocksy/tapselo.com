@@ -35,6 +35,17 @@ test("title, H1 and meta description", async () => {
   assert.ok((/<meta name="description" content="([^"]*)"/.exec(decode(html))?.[1]?.length ?? 999) <= 155);
 });
 
+test("hero lead: recipisă SPV fără citare în antet", async () => {
+  const { html } = await page();
+  const leadHtml = /<p class="pg-lead">([\s\S]*?)<\/p>/.exec(html)?.[1] ?? "";
+  const lead = text(leadHtml);
+  assert.match(
+    lead,
+    /Recipisa apare în SPV \(Mesaje\) pentru operatorii economici și pentru persoanele fizice \(Tezaur\)\./,
+  );
+  assert.doesNotMatch(lead, /art\. 6\^1/);
+});
+
 test("verified date and legal anchors", async () => {
   const { main } = await page();
   const t = text(main);
