@@ -1,6 +1,7 @@
 ---
 import ToolShell from "../../components/ToolShell.astro";
 import OrdinDeDeplasareTool from "../../components/unelte/OrdinDeDeplasareTool.astro";
+import { ANAF_PORTAL_HOME_URL } from "../../lib/cui-anaf/constants.ts";
 import { internalPath } from "../../lib/internal-url.ts";
 import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
 
@@ -178,7 +179,7 @@ const link = "font-semibold text-accent hover:underline";
       <p class="text-sm">
         Surse generale de informare (acces {updatedOnRo}):{" "}
         <a href="https://legislatie.just.ro/" class={link}>Portal Legislativ — legislatie.just.ro</a>;{" "}
-        <a href="https://www.anaf.ro/" class={link}>ANAF — anaf.ro</a>.
+        <a href={ANAF_PORTAL_HOME_URL} class={link}>ANAF — anaf.ro</a>.
       </p>
       <p class="text-sm text-text-secondary">Pagina actualizată la {updatedOnRo}.</p>
     </section>
