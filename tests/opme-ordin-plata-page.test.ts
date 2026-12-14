@@ -41,16 +41,16 @@ test("hero lead: recipisă SPV fără citare în antet", async () => {
   const lead = text(leadHtml);
   assert.match(
     lead,
-    /Recipisa apare în SPV \(Mesaje\) pentru operatorii economici și pentru persoanele fizice \(Tezaur\)\./,
+    /Recipisă în SPV \(Mesaje\), pentru operatori economici, alte entități și persoane fizice \(Tezaur\)\./,
   );
-  assert.doesNotMatch(lead, /art\. 6\^1/);
+  assert.doesNotMatch(lead, /art\. 6/);
 });
 
 test("verified date and legal anchors", async () => {
   const { main } = await page();
   const t = text(main);
   assert.match(t, /Verificat la 14\.12\.2026/i);
-  assert.match(t, /art\. 6\^1/i);
+  assert.match(t, /art\. 6¹/i);
   assert.match(t, /OMFP nr\. 246\/2005/i);
   assert.match(t, /V\.2\.0\.49/i);
   assert.match(t, /e-guvernare/i);
@@ -69,15 +69,29 @@ test("Article, FAQPage, HowTo JSON-LD", async () => {
 test("tabel comparativ: canale și recipisă corect scoase", async () => {
   const { main } = await page();
   const t = text(main);
-  assert.match(t, /Operatori economici și alte entități \(nu instituții publice\): e-guvernare/);
-  assert.match(t, /Recipisă în SPV \(Mesaje\), pentru operatori economici și PF \(Tezaur\)/);
-  assert.match(t, /art\. 6\^1 alin\. \(4\^1\)/);
+  assert.match(t, /Operatori economici și alte entități: e-guvernare/);
+  assert.match(t, /Recipisă în SPV \(Mesaje\), pentru operatori economici, alte entități și persoane fizice \(Tezaur\)/);
+  assert.match(t, /art\. 6¹ alin\. \(4¹\)/);
   assert.doesNotMatch(t, /Forexebug, SPV Tezaur/);
+  assert.doesNotMatch(t, /6\^1/);
   assert.match(main, /class="mt-6 table-scroll"/);
   assert.match(main, /opme-compare-table/);
 });
 
-test("copy: nouă fișă a specimenelor (art. 6^1 alin. (8))", async () => {
+test("FAQ depunere societate: recipisă și JSON-LD aliniat", async () => {
+  const { blocks, main } = await page();
+  const t = text(main);
+  const faqBlock = blocks.find((b) => b["@type"] === "FAQPage");
+  const faqAnswer =
+    faqBlock?.mainEntity?.find((e: { name: string }) => e.name === "Cum depun OPME ca societate?")?.acceptedAnswer
+      ?.text ?? "";
+  const expected =
+    "Depuneți OPME prin serviciul „Depunere declarații” de pe e-guvernare.ro. Instituțiile publice folosesc Forexebug. Persoanele fizice (Tezaur) depun prin SPV / Tezaur Online sau prin e-guvernare, cu certificat digital calificat. Recipisa apare în SPV → Mesaje, pentru operatori economici, alte entități și persoane fizice (Tezaur).";
+  assert.equal(faqAnswer, expected);
+  assert.ok(t.includes(expected));
+});
+
+test("copy: nouă fișă a specimenelor (art. 6¹ alin. (8))", async () => {
   const { main } = await page();
   const t = text(main);
   assert.match(t, /o nouă fișă a specimenelor de semnături/);

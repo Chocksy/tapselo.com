@@ -102,6 +102,15 @@ test("PDF HTML: one waste block per row, CUI în fiecare bloc", () => {
   assert.doesNotMatch(html, /426\/2001/);
 });
 
+test("PDF HTML: made-with link respects local", () => {
+  const draft = { kind: "evidenta_deseuri" as const, payload: SAMPLE, expires_at: null };
+  const localHtml = renderEvidentaDeseuri(SAMPLE, draft, { local: true });
+  const remoteHtml = renderEvidentaDeseuri(SAMPLE, draft, { local: false });
+  assert.match(localHtml, /utm_source=unelte&amp;utm_medium=document&amp;utm_campaign=g_evidenta_deseuri/);
+  assert.match(remoteHtml, /utm_source=ai-plugin&amp;utm_medium=mcp&amp;utm_campaign=g_evidenta_deseuri/);
+  assert.doesNotMatch(remoteHtml, /utm_source=unelte&amp;utm_medium=document/);
+});
+
 test("pagina dist: title, FAQ claims, fără cedilla", () => {
   const html = readFileSync(join(process.cwd(), "dist/unelte/evidenta-gestiunii-deseurilor/index.html"), "utf8");
   assert.match(html, /<title>Evidența gestiunii deșeurilor — PDF Anexa 1 \| Tapselo<\/title>/);
@@ -114,6 +123,9 @@ test("pagina dist: title, FAQ claims, fără cedilla", () => {
   assert.doesNotMatch(html, /[şţŞŢ]/);
   assert.doesNotMatch(html, /magazinele mici/);
   assert.ok(html.includes("egd-pdf"));
-  assert.doesNotMatch(html, /anexa nr\. 2.*art\. 7/);
-  assert.doesNotMatch(html, /nou[aă]\s+fi[sș][aă]/i);
+  assert.match(html, /HG nr\. 856\/2002, anexa nr\. 1/);
+  assert.match(html, /art\. 7 alin\. \(1\): clasificarea și codificarea deșeurilor se realizează potrivit Deciziei Comisiei 2000\/532\/CE și anexei nr\. 4 la ordonanță/);
+  assert.doesNotMatch(html, /anexa nr\. 2/);
+  assert.doesNotMatch(html, /\bun nou fi[sș]ier\b/i);
+  assert.doesNotMatch(html, /\bun fi[sș]ier nou\b/i);
 });
