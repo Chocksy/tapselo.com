@@ -274,6 +274,16 @@ const monthNames = [
     ["Contract eliminare", ".egd-elim-contract", "egd-lbl-elim-contract"],
   ];
 
+  function revealRow(row) {
+    const first = row.querySelector(".egd-code");
+    if (first instanceof HTMLElement) first.focus({ preventScroll: true });
+    const rect = row.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.bottom > vh || rect.top < 0) {
+      row.scrollIntoView({ block: "nearest", behavior: "auto" });
+    }
+  }
+
   function wireRowA11y(row, index) {
     for (const [label, sel, lblCls] of ROW_FIELDS) {
       const input = row.querySelector(sel);
@@ -312,8 +322,10 @@ const monthNames = [
       announce(`Rândul ${rowIndex} a fost eliminat.`);
     });
     rowsRoot.appendChild(node);
+    const rowEl = rowsRoot.lastElementChild;
     syncRowsEmpty();
     announce(`Rândul ${rowIndex} a fost adăugat.`);
+    if (rowEl instanceof HTMLElement) revealRow(rowEl);
   }
 
   document.querySelectorAll("[data-egd-preset]").forEach((btn) => {

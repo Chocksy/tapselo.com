@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { guides } from "../src/data/resources.ts";
 
 const file = join(process.cwd(), "dist/ghid/opme-ordin-de-plata-multiplu-electronic/index.html");
 const decode = (s: string) =>
@@ -54,6 +55,34 @@ test("Article, FAQPage, HowTo JSON-LD", async () => {
   assert.ok(types.includes("HowTo"));
 });
 
+test("tabel comparativ: canale și recipisă corect scoase", async () => {
+  const { main } = await page();
+  const t = text(main);
+  assert.match(t, /Operatori economici: e-guvernare; instituții publice: Forexebug/);
+  assert.match(t, /Recipisă în SPV \(Mesaje\), pentru operatori economici/);
+  assert.doesNotMatch(t, /Forexebug, SPV Tezaur/);
+  assert.match(main, /class="table-scroll"/);
+  assert.match(main, /opme-compare-table/);
+});
+
+test("copy: un fișier nou (nu „nou fișier”)", async () => {
+  const { main } = await page();
+  const t = text(main);
+  assert.match(t, /un fișier nou cu specimenele de semnături/);
+  assert.doesNotMatch(t, /un nou fișier cu specimenele/);
+});
+
+test("plată din bancă fără numerar la ghișeu", async () => {
+  const { main } = await page();
+  const t = text(main);
+  const bankStart = t.indexOf("Plată din bancă (fără OPME)");
+  const numerarStart = t.indexOf("Numerar la Trezorerie");
+  assert.ok(bankStart >= 0 && numerarStart > bankStart);
+  const bankSection = t.slice(bankStart, numerarStart);
+  assert.doesNotMatch(bankSection, /Numerar la Trezorerie cu chitanța/);
+  assert.match(t, /Pentru numerar la ghișeul Trezoreriei/);
+});
+
 test("sitemap și resources hub", async () => {
   const sitemap = await readFile(join(process.cwd(), "dist/sitemap-0.xml"), "utf8");
   assert.match(
@@ -62,4 +91,11 @@ test("sitemap și resources hub", async () => {
   );
   const hub = await readFile(join(process.cwd(), "dist/ghid/index.html"), "utf8");
   assert.match(hub, /href="\/ghid\/opme-ordin-de-plata-multiplu-electronic\/"/);
+});
+
+test("resources hub: ordin de plată în titlu", () => {
+  const row = guides.find((g) => g.href === "/ghid/opme-ordin-de-plata-multiplu-electronic/");
+  assert.ok(row);
+  assert.match(row!.title, /ordin de plată multiplu electronic/);
+  assert.doesNotMatch(row!.title, /ordin plată multiplu/);
 });

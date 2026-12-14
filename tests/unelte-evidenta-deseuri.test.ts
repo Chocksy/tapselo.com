@@ -85,6 +85,12 @@ test("evidență xlsx: zip produs", () => {
   assert.equal(buf[1], 0x4b);
 });
 
+test("PDF HTML: atribuire print fără pagină doar cu footer", () => {
+  const html = evidentaDeseuriHtml(SAMPLE);
+  assert.match(html, /class="doc-print-made"/);
+  assert.match(html, /main\.sheet>\.g-footer\{display:none/);
+});
+
 test("PDF HTML: one waste block per row, CUI în fiecare bloc", () => {
   const html = renderEvidentaDeseuri(
     SAMPLE,
@@ -109,4 +115,5 @@ test("pagina dist: title, FAQ claims, fără cedilla", () => {
   assert.doesNotMatch(html, /magazinele mici/);
   assert.ok(html.includes("egd-pdf"));
   assert.doesNotMatch(html, /anexa nr\. 2.*art\. 7/);
+  assert.doesNotMatch(html, /nou[aă]\s+fi[sș][aă]/i);
 });
