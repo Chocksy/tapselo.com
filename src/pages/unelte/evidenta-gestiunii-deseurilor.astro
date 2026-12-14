@@ -17,19 +17,19 @@ const verifiedOnRo = "14.12.2026";
 const faq = [
   {
     q: "Cine trebuie să țină evidența gestiunii deșeurilor?",
-    a: `${EGD_FAQ_CLAIMS.hg856Obligatie} ${EGD_FAQ_CLAIMS.oug92Evidenta} Verificați încadrarea firmei dumneavoastră — nu toți agenții economici intră în toate categoriile din art. 48 alin. (1) OUG nr. 92/2021.`,
+    a: `Orice agent economic care generează deșeuri trebuie să țină evidența pe modelul anexei 1, pentru fiecare tip în parte. Pe lângă acest registru, OUG nr. 92/2021 cere anumitor categorii de operatori (art. 48 alin. (1)) o evidență cronologică lunară și raportare către APM. Verificați încadrarea firmei dumneavoastră — lista din lege nu cuprinde automat toate magazinele mici.`,
   },
   {
     q: "Cât de des se completează registrul?",
-    a: `${EGD_FAQ_CLAIMS.modelAnexa1} Generatorul vă ajută să completați rândul pentru luna selectată; păstrați documentele aliniate evidenței pe care o țineți la firmă.`,
+    a: `${EGD_FAQ_CLAIMS.modelAnexa1} Generatorul completează rândul lunii selectate; la final de an puteți centraliza cele 12 luni în dosarul firmei.`,
   },
   {
     q: "Cât timp se păstrează evidența?",
     a: EGD_FAQ_CLAIMS.oug92Pastrare,
   },
   {
-    q: "Unde raportez anual și ce înseamnă SIM?",
-    a: `${EGD_FAQ_CLAIMS.oug92Evidenta} ${EGD_FAQ_CLAIMS.hg856Transmitere} Textul OUG nr. 92/2021, art. 48 alin. (7), prevede instituirea unui registru electronic național de către ANPM; denumirea practică «SIM» nu apare în aceste articole verificate — folosiți procedura și platforma comunicate de APM/ANPM pentru județul dumneavoastră.`,
+    q: "Unde se raportează datele anual?",
+    a: `${EGD_FAQ_CLAIMS.oug92Evidenta} ${EGD_FAQ_CLAIMS.oug92Registru} ${EGD_FAQ_CLAIMS.hg856Transmitere} Procedura concretă și platforma electronică sunt comunicate de APM/ANPM din județul punctului de lucru.`,
   },
   {
     q: "Ce cod folosesc pentru ambalaje sau resturi alimentare?",
@@ -59,7 +59,7 @@ const S = LEGAL_SOURCES;
   description="Generator evidență gestiuni deșeuri: coduri oficiale, registru lunar model HG 856 Anexa 1, PDF și Excel în browser, fără cont."
   heading={heading}
   path={path}
-  lead={`Firmele care generează deșeuri trebuie să își țină evidența gestiunii acestora. ${EGD_FAQ_CLAIMS.hg856Obligatie} Mai jos completați cantitățile pentru luna aleasă, căutați codul de deșeu în lista oficială și descărcați PDF aliniat anexei nr. 1 (patru capitole) sau un fișier Excel de lucru.`}
+  lead="Dacă generați deșeuri în activitate, țineți evidența lunară pentru fiecare tip de deșeu, pe modelul Anexa 1 din HG nr. 856/2002. Completați luna, codurile și cantitățile mai jos, apoi exportați registrul ca PDF sau Excel — direct din browser, fără cont."
   campaign="evidenta-gestiunii-deseurilor"
   ctaTitle="Mai puțină birocrație la recepție"
   ctaBody="Tapselo vă ajută cu NIR, stocuri și vânzările — gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
@@ -79,9 +79,8 @@ const S = LEGAL_SOURCES;
     <section>
       <h2 class="font-display text-2xl italic text-primary">Pe scurt</h2>
       <p>
-        {EGD_FAQ_CLAIMS.hg856Obligatie} Lista de coduri folosită în practică urmează nomenclatorul european —
-        astăzi reglementat prin {EGD_FAQ_CLAIMS.oug92Coduri} Generatorul reproduce structura tabelară din anexa nr. 1 HG nr. 856/2002
-        (generare, valorificare, eliminare pe luni) și vă permite să adăugați mai multe tipuri de deșeuri într-un singur PDF.
+        {EGD_FAQ_CLAIMS.hg856Obligatie} Codurile de șase cifre provin din nomenclatorul european aplicabil în România         ({EGD_FAQ_CLAIMS.oug92Coduri}).
+        Instrumentul de mai sus reproduce tabelele din anexa nr. 1 (generare, valorificare, eliminare pe luni) și permite mai multe tipuri de deșeuri într-un singur PDF.
       </p>
     </section>
 
@@ -98,9 +97,9 @@ const S = LEGAL_SOURCES;
     <section>
       <h2 class="font-display text-2xl italic text-primary">Raportare și păstrare</h2>
       <p>
-        {EGD_FAQ_CLAIMS.oug92Evidenta} {EGD_FAQ_CLAIMS.oug92Pastrare} {EGD_FAQ_CLAIMS.hg856Transmitere} Detaliile procedurii electronice
-        și ale platformei naționale pot fi actualizate prin ordine ale autorității de mediu — verificați comunicările APM/ANPM din județul
-        punctului de lucru.
+        Pentru categoriile din OUG nr. 92/2021, art. 48, există obligații de păstrare, raportare electronică către APM (termen 15 martie) și, la nivel național,
+        un registru electronic instituit de ANPM. HG nr. 856/2002 prevede și transmiterea datelor centralizate anual către APM, la cerere.
+        Termenul de păstrare pentru operatorii din art. 48 este de cel puțin 3 ani (12 luni pentru transport). Verificați circularile APM/ANPM din județul dumneavoastră pentru pașii actuali.
       </p>
     </section>
 
@@ -111,7 +110,7 @@ const S = LEGAL_SOURCES;
         <li><a class={link} href={S.hg856.href} rel="noopener noreferrer">{S.hg856.label}</a></li>
         <li><a class={link} href={S.oug92.href} rel="noopener noreferrer">{S.oug92.label}</a></li>
         <li><a class={link} href={S.oug92Art48.href} rel="noopener noreferrer">{S.oug92Art48.label}</a></li>
-        <li><a class={link} href={S.dec532.href} rel="noopener noreferrer">{S.dec532.label}</a></li>
+        <li><a class={link} href={S.dec532.href} rel="noopener noreferrer">{S.dec532.label}</a> (lista de coduri din instrument)</li>
       </ul>
     </section>
   </article>

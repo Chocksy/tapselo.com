@@ -1,33 +1,58 @@
 ---
-import wasteList from "../../data/waste-codes/eu-list-ro.json";
-const wasteEntries = wasteList.entries;
+const now = new Date();
+const currentMonth = now.getMonth() + 1;
+const currentYear = now.getFullYear();
+const monthNames = [
+  "Ianuarie",
+  "Februarie",
+  "Martie",
+  "Aprilie",
+  "Mai",
+  "Iunie",
+  "Iulie",
+  "August",
+  "Septembrie",
+  "Octombrie",
+  "Noiembrie",
+  "Decembrie",
+];
 ---
 
 <div class="ut-card" aria-labelledby="egd-title">
   <h2 id="egd-title" class="font-display text-2xl italic text-primary">Generator registru deșeuri (Anexa 1)</h2>
 
-  <div class="grid gap-4 sm:grid-cols-2">
-    <div>
-      <label class="ut-label" for="egd-company">Firmă (denumire)</label>
-      <input class="ut-input" id="egd-company" type="text" maxlength="120" autocomplete="organization" />
+  <div class="mt-6 space-y-4" id="egd-form-fields">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="egd-company">Firmă (denumire)</label>
+        <input class="ut-input" id="egd-company" type="text" maxlength="120" autocomplete="organization" />
+      </div>
+      <div>
+        <label class="ut-label" for="egd-cui">CUI</label>
+        <input class="ut-input" id="egd-cui" type="text" maxlength="20" autocomplete="off" />
+      </div>
     </div>
     <div>
-      <label class="ut-label" for="egd-cui">CUI</label>
-      <input class="ut-input" id="egd-cui" type="text" maxlength="20" autocomplete="off" />
+      <label class="ut-label" for="egd-location">Punct de lucru / adresă</label>
+      <input class="ut-input" id="egd-location" type="text" maxlength="160" />
     </div>
-  </div>
-  <div>
-    <label class="ut-label" for="egd-location">Punct de lucru / adresă</label>
-    <input class="ut-input" id="egd-location" type="text" maxlength="160" />
-  </div>
-  <div class="grid gap-4 sm:grid-cols-2">
-    <div>
-      <label class="ut-label" for="egd-month">Luna</label>
-      <select class="ut-input" id="egd-month"></select>
-    </div>
-    <div>
-      <label class="ut-label" for="egd-year">Anul</label>
-      <input class="ut-input" id="egd-year" type="number" min="2020" max="2100" step="1" />
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="egd-month">Luna</label>
+        <select class="ut-input" id="egd-month">
+          {
+            monthNames.map((name, i) => (
+              <option value={String(i + 1)} selected={i + 1 === currentMonth}>
+                {name}
+              </option>
+            ))
+          }
+        </select>
+      </div>
+      <div>
+        <label class="ut-label" for="egd-year">Anul</label>
+        <input class="ut-input" id="egd-year" type="number" min="2020" max="2100" step="1" value={currentYear} />
+      </div>
     </div>
   </div>
 
@@ -38,7 +63,9 @@ const wasteEntries = wasteList.entries;
       <input class="ut-input" id="egd-code-search" type="search" maxlength="80" placeholder="ex. 15 01 01 sau carton" autocomplete="off" />
       <ul id="egd-code-results" class="absolute z-20 mt-1 max-h-48 w-full overflow-auto rounded-md border border-border bg-surface shadow-lg hidden" role="listbox"></ul>
     </div>
-    <p class="text-xs text-text-muted">Lista este extrasă din nomenclatorul oficial (HG 856/2002, anexa 2; codificare în vigoare — OUG 92/2021, art. 7). Codurile cu * sunt periculoase.</p>
+    <p class="text-xs text-text-muted">
+      Lista urmează Decizia 2000/532/CE consolidată pe EUR-Lex (actualizări inclusiv 2014/955/UE), folosită în România prin OUG nr. 92/2021, art. 7. Codurile cu * sunt periculoase.
+    </p>
   </section>
 
   <section class="mt-8 space-y-4" aria-labelledby="egd-rows-title">
@@ -52,6 +79,9 @@ const wasteEntries = wasteList.entries;
         <button type="button" class="ut-btn ut-btn-secondary text-sm" id="egd-add-row">+ Rând gol</button>
       </div>
     </div>
+    <p id="egd-rows-empty" class="rounded-lg border border-dashed border-border bg-muted/30 p-4 text-sm text-text-secondary">
+      Adăugați un tip de deșeu de mai sus (preset sau căutare cod), apoi completați cantitățile în fiecare rând.
+    </p>
     <div id="egd-rows" class="space-y-6"></div>
   </section>
 
@@ -95,7 +125,8 @@ const wasteEntries = wasteList.entries;
         <input class="ut-input egd-unit" type="text" maxlength="20" placeholder="kg, t..." />
       </div>
     </div>
-    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <fieldset class="grid gap-3 border-0 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      <legend class="sr-only">Cantități lunare</legend>
       <div>
         <label class="ut-label">Cantitate generată</label>
         <input class="ut-input egd-q-gen" type="text" inputmode="decimal" />
@@ -112,7 +143,7 @@ const wasteEntries = wasteList.entries;
         <label class="ut-label">predată (opțional)</label>
         <input class="ut-input egd-q-pred" type="text" inputmode="decimal" />
       </div>
-    </div>
+    </fieldset>
     <div class="grid gap-3 sm:grid-cols-2">
       <div>
         <label class="ut-label">Operator valorificare / colector</label>
@@ -134,7 +165,8 @@ const wasteEntries = wasteList.entries;
   </div>
 </template>
 
-<script define:vars={{ wasteEntries }}>
+<script>
+  import wasteList from "../../data/waste-codes/eu-list-ro.json";
   import { parseRoNumber } from "../../lib/unelte/parse.ts";
   import { trackToolUsed } from "../../lib/analytics-client.ts";
   import {
@@ -145,38 +177,21 @@ const wasteEntries = wasteList.entries;
     openPrintHtml,
   } from "../../lib/unelte/document-export.ts";
 
-  const MONTHS = [
-    "Ianuarie",
-    "Februarie",
-    "Martie",
-    "Aprilie",
-    "Mai",
-    "Iunie",
-    "Iulie",
-    "August",
-    "Septembrie",
-    "Octombrie",
-    "Noiembrie",
-    "Decembrie",
-  ];
+  const wasteEntries = wasteList.entries;
 
   const el = (id) => document.getElementById(id);
   const rowsRoot = el("egd-rows");
+  const rowsEmpty = el("egd-rows-empty");
   const tpl = el("egd-row-tpl");
   const monthSel = el("egd-month");
   const yearInp = el("egd-year");
   const errEl = el("egd-err");
   const annualChk = el("egd-xlsx-annual");
 
-  MONTHS.forEach((name, i) => {
-    const o = document.createElement("option");
-    o.value = String(i + 1);
-    o.textContent = name;
-    monthSel.appendChild(o);
-  });
-  const now = new Date();
-  monthSel.value = String(now.getMonth() + 1);
-  yearInp.value = String(now.getFullYear());
+  function syncRowsEmpty() {
+    const has = rowsRoot.querySelectorAll("[data-egd-row]").length > 0;
+    rowsEmpty.classList.toggle("hidden", has);
+  }
 
   function findEntry(code) {
     return wasteEntries.find((e) => e.code === code);
@@ -197,12 +212,15 @@ const wasteEntries = wasteList.entries;
       if (entry) {
         row.querySelector(".egd-name").value = entry.hazardous ? `${entry.name} (*)` : entry.name;
       }
-      if (preset === "15 01 01" || preset === "15 01 02") row.querySelector(".egd-unit").value = "kg";
-      if (preset === "20 03 01") row.querySelector(".egd-unit").value = "kg";
-      if (preset === "20 01 08") row.querySelector(".egd-unit").value = "kg";
+      if (preset.startsWith("15") || preset.startsWith("20 0")) row.querySelector(".egd-unit").value = "kg";
     }
-    row.querySelector(".egd-remove").addEventListener("click", () => row.remove());
+    row.querySelector(".egd-remove").addEventListener("click", () => {
+      row.remove();
+      syncRowsEmpty();
+    });
     rowsRoot.appendChild(node);
+    syncRowsEmpty();
+    row.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   document.querySelectorAll("[data-egd-preset]").forEach((btn) => {
@@ -265,7 +283,7 @@ const wasteEntries = wasteList.entries;
     if (!Number.isFinite(year) || year < 2020) throw new Error("An invalid.");
     if (!Number.isFinite(month) || month < 1 || month > 12) throw new Error("Lună invalidă.");
     const rowEls = [...rowsRoot.querySelectorAll("[data-egd-row]")];
-    if (!rowEls.length) throw new Error("Adăugați cel puțin un tip de deșeu.");
+    if (!rowEls.length) throw new Error("Adăugați cel puțin un tip de deșeu (preset sau căutare cod).");
     const rows = rowEls.map((rowEl, idx) => {
       const code = normalizeCode(rowEl.querySelector(".egd-code").value);
       const name = rowEl.querySelector(".egd-name").value.trim();
@@ -332,10 +350,11 @@ const wasteEntries = wasteList.entries;
   });
 
   el("egd-blank").addEventListener("click", () => {
+    const now = new Date();
     const payload = {
       company: "",
       year: Number(yearInp.value) || now.getFullYear(),
-      month: Number(monthSel.value) || 1,
+      month: Number(monthSel.value) || now.getMonth() + 1,
       rows: [{ code: "", name: "" }],
     };
     const ok = downloadEvidentaDeseuriBlankPdfViaPrint(payload);
@@ -343,6 +362,5 @@ const wasteEntries = wasteList.entries;
     else trackToolUsed("evidenta_deseuri", "download_blank", { format: "pdf" });
   });
 
-  addRow("15 01 02");
-  addRow("20 03 01");
+  syncRowsEmpty();
 </script>

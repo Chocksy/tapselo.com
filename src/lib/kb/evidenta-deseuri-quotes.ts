@@ -20,7 +20,7 @@ export const LEGAL_SOURCES = {
     href: "https://legislatie.just.ro/Public/FormaPrintabila/00000G17D6ABDEG92081BC99VUVDIKDA",
   },
   dec532: {
-    label: "Decizia Comisiei 2000/532/CE (nomenclator UE de coduri de deșeuri)",
+    label: "Decizia 2000/532/CE consolidată (nomenclator UE, inclusiv modificările din 2014/955/UE)",
     href: "https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:02000D0532-20150601",
   },
 } as const;
@@ -38,6 +38,8 @@ export const EGD_FAQ_CLAIMS = {
     "OUG nr. 92/2021, art. 7 alin. (1): clasificarea și codificarea deșeurilor se realizează potrivit Deciziei Comisiei 2000/532/CE și anexei nr. 4 la ordonanță.",
   modelAnexa1:
     "Modelul din HG nr. 856/2002, anexa nr. 1 («Evidența gestiunii deșeurilor») cuprinde patru capitole: generarea (lunar), stocare provizorie/tratare/transport, valorificare și eliminare — câte un rând pentru fiecare lună a anului.",
+  oug92Registru:
+    "OUG nr. 92/2021, art. 48 alin. (7): ANPM instituie un registru electronic sau registre coordonate pentru a înregistra datele privind deșeurile prevăzute la alin. (1), care acoperă întregul teritoriu geografic.",
 } as const;
 
 export const LEGAL_DISCLAIMER =

@@ -51,7 +51,8 @@ test("waste list JSON: preset shop codes present, hazardous flag", () => {
   const haz = find("02 01 08");
   assert.ok(haz?.hazardous);
   assert.equal(wasteList.source.verified, SOURCES_VERIFIED);
-  assert.ok(wasteList.entries.length > 500);
+  assert.ok(wasteList.entries.length >= 840);
+  assert.match(wasteList.source.eur_lex ?? "", /eur-lex\.europa\.eu/);
 });
 
 test("evidență HTML: Anexa 1 capitole, lună Martie, UTM, fără XSS", () => {
