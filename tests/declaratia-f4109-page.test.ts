@@ -43,6 +43,20 @@ test("termen legal și asistent formulare", () => {
   assert.match(t, /5 zile lucrătoare/);
 });
 
+test("asistentul apare înainte de secțiunea Când depuneți F4109", () => {
+  const html = readFileSync(file, "utf8");
+  const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  const picker = main.indexOf("amef-picker-title");
+  const cand = main.indexOf("Când depuneți F4109");
+  assert.ok(picker >= 0 && cand > picker, `picker@${picker} cand@${cand}`);
+});
+
+test("asistent: fără radio bifate implicit, rezultat ascuns inițial", () => {
+  const html = readFileSync(file, "utf8");
+  assert.doesNotMatch(html, /name="amef-q[123]"[^>]*\schecked/);
+  assert.match(html, /id="amef-picker-result"[^>]*class="[^"]*hidden/);
+});
+
 test("legături interne A4200", () => {
   const html = readFileSync(file, "utf8");
   assert.match(html, /href="\/ghid\/verificare-a4200\/"/);

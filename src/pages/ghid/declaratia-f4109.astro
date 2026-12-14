@@ -18,9 +18,11 @@ const description =
   "F4109 când AMEF-ul nu a generat date nicio zi din lună, până pe 20 ale lunii următoare. DUKIntegrator, F4105 și diferența față de A4200.";
 const verifiedOn = "2026-12-14";
 
-const body = `
+const intro = `
 **Declarația F4109** (formularul oficial „Declarație privind aparatele de marcat electronice fiscale neutilizate”) se depune când aveți cel puțin un AMEF care **nu a fost utilizat nicio zi** din luna calendaristică de raportare pentru generarea datelor fiscale prevăzute de procedura de transmitere — **până cel târziu în data de 20 a lunii următoare** acelei luni. Nu înlocuiește exportul lunar **A4200** atunci când ați emis bonuri sau rapoarte Z; pentru schimbări de situație (mutare, furt, închidere punct) folosiți **F4105**, în termen separat.
+`;
 
+const bodyAfterPicker = `
 ## Când depuneți F4109
 
 Potrivit **procedurii din anexa la OPANAF nr. 627/2018** (publicat în Monitorul Oficial, **19.03.2018**; text consolidat pe static.anaf.ro):
@@ -202,7 +204,7 @@ const sources = [
   title="F4109: AMEF neutilizată, termen și depunere ANAF | Tapselo"
   description={description}
   heading={heading}
-  lead="F4109 se depune când un AMEF nu a generat date fiscale nicio zi din luna calendaristică, cel târziu până pe 20 ale lunii următoare. Mai jos: asistent de formular, pași DUKIntegrator, F4105 și comparație cu A4200."
+  lead="F4109 se depune când un AMEF nu a generat date fiscale nicio zi din luna calendaristică, cel târziu până pe 20 ale lunii următoare. Imediat sub introducere: asistentul „Ce formular depuneți?”; apoi pași DUKIntegrator, F4105 și comparație cu A4200."
   sources={sources}
   verifiedOn={verifiedOn}
   campaign="declaratia-f4109"
@@ -214,11 +216,13 @@ const sources = [
   jsonLd={jsonLd}
   contentWidth="reading"
 >
-  <article class="kb-prose" set:html={markdownToHtml(body)} />
+  <article class="kb-prose" set:html={markdownToHtml(intro)} />
 
-  <div class="my-10">
+  <div class="my-8 sm:my-10">
     <AmefFormPicker />
   </div>
+
+  <article class="kb-prose" set:html={markdownToHtml(bodyAfterPicker)} />
 
   <article class="kb-prose" set:html={markdownToHtml(f4105Body)} />
 
