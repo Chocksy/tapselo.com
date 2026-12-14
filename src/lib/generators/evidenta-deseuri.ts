@@ -1,5 +1,6 @@
 import type { DraftRecord } from "./types.ts";
 import type { EvidentaDeseuriPayload, EvidentaDeseuriRow } from "../unelte/evidenta-deseuri-types.ts";
+import { stockRemaining } from "../unelte/evidenta-deseuri-validate.ts";
 import { escapeHtml, fmtQty, renderShell } from "./page.ts";
 
 const MONTH_NAMES = [
@@ -19,17 +20,19 @@ const MONTH_NAMES = [
 
 const EXTRA_CSS = `
 .doc-title-main{font-size:13pt;text-align:center;letter-spacing:0.02em;margin:0 0 4mm}
-.doc-subtitle{font-size:11pt;text-align:center;font-weight:700;margin:0 0 6mm}
-.cap-title{font-size:10pt;font-weight:700;margin:5mm 0 2mm;text-transform:uppercase}
-table.doc-evidenta{font-size:7.5pt}
-table.doc-evidenta th,table.doc-evidenta td{padding:1.2mm 1mm;border:1px solid #000;vertical-align:middle}
+.doc-subtitle{font-size:11pt;text-align:center;font-weight:700;margin:0 0 3mm}
+.cap-title{font-size:9pt;font-weight:700;margin:2.5mm 0 1mm;text-transform:uppercase}
+table.doc-evidenta{font-size:7pt}
+table.doc-evidenta th,table.doc-evidenta td{padding:0.7mm 0.6mm;border:1px solid #000;vertical-align:middle}
 table.doc-evidenta th{font-weight:600;text-align:center}
+table.doc-evidenta thead{break-inside:avoid;break-after:avoid}
 table.doc-evidenta td.num{text-align:right;white-space:nowrap}
-.waste-block{break-inside:avoid-page;margin-bottom:8mm}
+.waste-block{margin-bottom:3mm}
 .waste-block+.waste-block{break-before:page}
-.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm;font-size:10pt;margin-bottom:4mm}
+.waste-block-head{break-inside:avoid;break-after:avoid}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:1mm 4mm;font-size:8.5pt;margin-bottom:2mm}
 .meta-grid b{font-weight:600}
-.note-leg{font-size:7pt;line-height:1.35;margin-top:2mm}
+.note-leg{font-size:6.5pt;line-height:1.3;margin-top:1.5mm}
 `;
 
 export interface RenderOptions {
@@ -42,15 +45,6 @@ function qtyCell(n: number | undefined, blank: boolean): string {
   return escapeHtml(fmtQty(n));
 }
 
-function stockRemaining(row: EvidentaDeseuriRow): number | undefined {
-  const g = row.qty_generated;
-  if (g === undefined || !Number.isFinite(g)) return undefined;
-  const v = row.qty_valorificat ?? 0;
-  const e = row.qty_eliminat ?? 0;
-  const s = g - v - e;
-  return Number.isFinite(s) ? s : undefined;
-}
-
 function capitol1Rows(p: EvidentaDeseuriPayload, row: EvidentaDeseuriRow, blank: boolean): string {
   const m = p.month;
   return MONTH_NAMES.map((name, i) => {
@@ -59,7 +53,8 @@ function capitol1Rows(p: EvidentaDeseuriPayload, row: EvidentaDeseuriRow, blank:
     const gen = fill ? row.qty_generated : undefined;
     const val = fill ? row.qty_valorificat : undefined;
     const elim = fill ? row.qty_eliminat : undefined;
-    const stoc = fill ? stockRemaining(row) : undefined;
+    let stoc = fill ? stockRemaining(row) : undefined;
+    if (fill && stoc !== undefined && stoc < 0) stoc = undefined;
     return `<tr>
 <td class="ctr">${nr}</td>
 <td>${escapeHtml(name)}</td>
@@ -80,8 +75,8 @@ function capitol3Rows(p: EvidentaDeseuriPayload, row: EvidentaDeseuriRow, blank:
 <td class="ctr">${nr}</td>
 <td>${escapeHtml(name)}</td>
 <td class="num">${qtyCell(fill ? row.qty_valorificat : undefined, blank)}</td>
-<td>${fill ? escapeHtml([row.valorificare_operation, row.valorificare_contract].filter(Boolean).join(" — ")) : ""}</td>
-<td>${fill ? escapeHtml(row.valorificare_agent ?? "") : ""}</td>
+<td>${fill ? escapeHtml(row.valorificare_operation ?? "") : ""}</td>
+<td>${fill ? escapeHtml([row.valorificare_agent, row.valorificare_contract].filter(Boolean).join(" — ")) : ""}</td>
 </tr>`;
   }).join("\n");
 }
@@ -95,8 +90,8 @@ function capitol4Rows(p: EvidentaDeseuriPayload, row: EvidentaDeseuriRow, blank:
 <td class="ctr">${nr}</td>
 <td>${escapeHtml(name)}</td>
 <td class="num">${qtyCell(fill ? row.qty_eliminat : undefined, blank)}</td>
-<td>${fill ? escapeHtml([row.eliminare_operation, row.eliminare_contract].filter(Boolean).join(" — ")) : ""}</td>
-<td>${fill ? escapeHtml(row.eliminare_agent ?? "") : ""}</td>
+<td>${fill ? escapeHtml(row.eliminare_operation ?? "") : ""}</td>
+<td>${fill ? escapeHtml([row.eliminare_agent, row.eliminare_contract].filter(Boolean).join(" — ")) : ""}</td>
 </tr>`;
   }).join("\n");
 }
@@ -108,16 +103,22 @@ function renderWasteBlock(p: EvidentaDeseuriPayload, row: EvidentaDeseuriRow, bl
   const unit = blank ? "" : escapeHtml(row.unit ?? "");
   const company = blank ? "" : escapeHtml(p.company);
   const year = blank ? "" : escapeHtml(String(p.year));
+  const cui = blank ? "" : escapeHtml(p.company_tax_id ?? "");
+  const loc = blank ? "" : escapeHtml(p.location ?? "");
 
   return `<div class="waste-block">
+<div class="waste-block-head">
 <h2 class="doc-subtitle">EVIDENȚA GESTIUNII DEȘEURILOR</h2>
 <div class="meta-grid">
 <div><b>Agentul economic:</b> ${company}</div>
 <div><b>Anul:</b> ${year}</div>
+<div><b>CUI:</b> ${cui}</div>
+<div><b>Punct de lucru:</b> ${loc}</div>
 <div><b>Tipul de deșeu:</b> ${name}</div>
 <div><b>Cod</b> (conform codificării din anexa nr. 2 / lista art. 7 OUG 92/2021): ${code}</div>
 <div><b>Starea fizică:</b> ${state}</div>
 <div><b>Unitatea de măsură:</b> ${unit}</div>
+</div>
 </div>
 <p class="cap-title">Capitolul 1 — Generarea deșeurilor</p>
 <table class="doc doc-evidenta">
@@ -153,7 +154,7 @@ ${capitol1Rows(p, row, blank)}
 <th>Nr.</th>
 <th>Luna</th>
 <th>Cantitatea de deșeu valorificată</th>
-<th>Operația de valorificare (Anexa IIB Legea 426/2001)</th>
+<th>Operația de valorificare (anexa nr. 3 OUG nr. 92/2021)</th>
 <th>Agentul economic care efectuează operația</th>
 </tr>
 </thead>
@@ -175,7 +176,7 @@ ${capitol3Rows(p, row, blank)}
 <th>Nr.</th>
 <th>Luna</th>
 <th>Cantitatea de deșeu eliminată</th>
-<th>Operația de eliminare (Anexa IIA Legea 426/2001)</th>
+<th>Operația de eliminare (anexa nr. 7 OUG nr. 92/2021)</th>
 <th>Agentul economic care efectuează operația</th>
 </tr>
 </thead>
@@ -205,12 +206,7 @@ export function renderEvidentaDeseuri(
     : p.rows.length
       ? p.rows
       : [{ code: "", name: "" }];
-  const header =
-    p.company_tax_id || p.location
-      ? `<p class="doc-meta"><span><b>CUI:</b> ${escapeHtml(p.company_tax_id ?? "")}</span><span><b>Punct de lucru:</b> ${escapeHtml(p.location ?? "")}</span></p>`
-      : "";
-  const body = `${header}
-${rows.map((r) => renderWasteBlock(p, r, blank)).join("\n")}`;
+  const body = rows.map((r) => renderWasteBlock(p, r, blank)).join("\n");
   const monthLabel = MONTH_NAMES[p.month - 1] ?? String(p.month);
   return renderShell({
     kind: "evidenta_deseuri",

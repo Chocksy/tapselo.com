@@ -8,6 +8,7 @@ const wasteList = JSON.parse(
   source: { verified: string };
   entries: { code: string; name: string; hazardous: boolean }[];
 };
+import { renderEvidentaDeseuri } from "../src/lib/generators/evidenta-deseuri.ts";
 import { evidentaDeseuriHtml } from "../src/lib/unelte/document-export.ts";
 import { evidentaDeseuriXlsx } from "../src/lib/unelte/evidenta-deseuri-xlsx.ts";
 import { EGD_FAQ_CLAIMS, SOURCES_VERIFIED } from "../src/lib/kb/evidenta-deseuri-quotes.ts";
@@ -26,6 +27,7 @@ const SAMPLE: EvidentaDeseuriPayload = {
       unit: "kg",
       qty_generated: 120,
       qty_valorificat: 120,
+      valorificare_operation: "R3",
       valorificare_agent: "Reciclator SA",
       valorificare_contract: "ctr. 12/2026",
     },
@@ -60,9 +62,14 @@ test("evidență HTML: Anexa 1 capitole, lună Martie, UTM, fără XSS", () => {
   assert.match(html, /EVIDENȚA GESTIUNII DEȘEURILOR/);
   assert.match(html, /Capitolul 1 — Generarea/);
   assert.match(html, /Capitolul 3 — Valorificarea/);
+  assert.match(html, /anexa nr\. 3 OUG nr\. 92\/2021/);
+  assert.match(html, /anexa nr\. 7 OUG nr\. 92\/2021/);
   assert.match(html, /15 01 02/);
+  assert.match(html, />R3</);
+  assert.match(html, /ctr\. 12\/2026/);
   assert.match(html, /120/);
   assert.match(html, /Martie/);
+  assert.match(html, /CUI:<\/b> RO123/);
   assert.match(html, /utm_source=unelte&amp;utm_medium=document&amp;utm_campaign=g_evidenta_deseuri/);
   const evil = structuredClone(SAMPLE);
   evil.company = EVIL;
@@ -77,11 +84,24 @@ test("evidență xlsx: zip produs", () => {
   assert.equal(buf[1], 0x4b);
 });
 
+test("PDF HTML: one waste block per row, CUI în fiecare bloc", () => {
+  const html = renderEvidentaDeseuri(
+    SAMPLE,
+    { kind: "evidenta_deseuri", payload: SAMPLE, expires_at: null },
+    { local: true },
+  );
+  const blocks = html.match(/class="waste-block"/g) ?? [];
+  assert.equal(blocks.length, SAMPLE.rows.length);
+  assert.doesNotMatch(html, /426\/2001/);
+});
+
 test("pagina dist: title, FAQ claims, fără cedilla", () => {
   const html = readFileSync(join(process.cwd(), "dist/unelte/evidenta-gestiunii-deseurilor/index.html"), "utf8");
   assert.match(html, /<title>Evidența deșeurilor magazin — PDF Anexa 1 \| Tapselo<\/title>/);
   assert.ok(html.includes("Verificat la 14.12.2026"));
   assert.ok(html.includes(EGD_FAQ_CLAIMS.hg856Obligatie.slice(0, 40)));
   assert.doesNotMatch(html, /[şţŞŢ]/);
+  assert.doesNotMatch(html, /magazinele mici/);
   assert.ok(html.includes("egd-pdf"));
+  assert.ok(html.includes("gestiunii"));
 });

@@ -31,7 +31,8 @@ export type AnalyticsTool =
   | "ordin_de_deplasare"
   | "model_imputernicire"
   | "grafic_temperatura_frigider"
-  | "transformare_xml_pdf";
+  | "transformare_xml_pdf"
+  | "evidenta_deseuri";
 
 export type ToolAction =
   | "check"

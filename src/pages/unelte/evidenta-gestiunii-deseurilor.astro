@@ -17,7 +17,7 @@ const verifiedOnRo = "14.12.2026";
 const faq = [
   {
     q: "Cine trebuie să țină evidența gestiunii deșeurilor?",
-    a: `Orice agent economic care generează deșeuri trebuie să țină evidența pe modelul anexei 1, pentru fiecare tip în parte. Pe lângă acest registru, OUG nr. 92/2021 cere anumitor categorii de operatori (art. 48 alin. (1)) o evidență cronologică lunară și raportare către APM. Verificați încadrarea firmei dumneavoastră — lista din lege nu cuprinde automat toate magazinele mici.`,
+    a: `${EGD_FAQ_CLAIMS.hg856Obligatie} Pe lângă acest registru, ${EGD_FAQ_CLAIMS.oug92Art48Scope}`,
   },
   {
     q: "Cât de des se completează registrul?",
@@ -29,7 +29,7 @@ const faq = [
   },
   {
     q: "Unde se raportează datele anual?",
-    a: `${EGD_FAQ_CLAIMS.oug92Evidenta} ${EGD_FAQ_CLAIMS.oug92Registru} ${EGD_FAQ_CLAIMS.hg856Transmitere} Procedura concretă și platforma electronică sunt comunicate de APM/ANPM din județul punctului de lucru.`,
+    a: `${EGD_FAQ_CLAIMS.oug92Evidenta} ${EGD_FAQ_CLAIMS.oug92RaportareProcedura} ${EGD_FAQ_CLAIMS.oug92Registru} ${EGD_FAQ_CLAIMS.hg856Transmitere} Pașii de încărcare în sistemul APM din județ îi comunică agenția județeană pentru protecția mediului.`,
   },
   {
     q: "Ce cod folosesc pentru ambalaje sau resturi alimentare?",
@@ -56,7 +56,7 @@ const S = LEGAL_SOURCES;
 
 <ToolShell
   title="Evidența deșeurilor magazin — PDF Anexa 1 | Tapselo"
-  description="Generator evidență gestiuni deșeuri: coduri oficiale, registru lunar model HG 856 Anexa 1, PDF și Excel în browser, fără cont."
+  description="Generator evidență gestiunii deșeuri: coduri oficiale, registru lunar model HG 856 Anexa 1, PDF și Excel în browser, fără cont."
   heading={heading}
   path={path}
   lead="Dacă generați deșeuri în activitate, țineți evidența lunară pentru fiecare tip de deșeu, pe modelul Anexa 1 din HG nr. 856/2002. Completați luna, codurile și cantitățile mai jos, apoi exportați registrul ca PDF sau Excel — direct din browser, fără cont."
@@ -89,7 +89,7 @@ const S = LEGAL_SOURCES;
       <p>
         Alegeți codul de șase cifre care descrie cel mai bine deșeul generat în activitatea dumneavoastră. Pentru ambalaje folosiți
         capitolul 15, pentru deșeuri asemănătoare celor menajere capitolul 20, iar pentru resturi din alimente la punctele cu bucătărie
-        codul <strong class="text-primary">20 01 08</strong> (nu confundați cu codurile din capitolul 02, care privesc activități agricole).
+        codul <strong class="text-primary">20 01 08</strong> (nu confundați cu codurile din capitolul 02, care privesc deșeuri din agricultură, horticultură, acvacultură, piscicultură, silvicultură, vânătoare și pescuit, inclusiv din prelucrarea alimentelor).
         Codurile marcate cu asterisc (*) sunt periculoase în lista oficială.
       </p>
     </section>
@@ -97,9 +97,8 @@ const S = LEGAL_SOURCES;
     <section>
       <h2 class="font-display text-2xl italic text-primary">Raportare și păstrare</h2>
       <p>
-        Pentru categoriile din OUG nr. 92/2021, art. 48, există obligații de păstrare, raportare electronică către APM (termen 15 martie) și, la nivel național,
-        un registru electronic instituit de ANPM. HG nr. 856/2002 prevede și transmiterea datelor centralizate anual către APM, la cerere.
-        Termenul de păstrare pentru operatorii din art. 48 este de cel puțin 3 ani (12 luni pentru transport). Verificați circularile APM/ANPM din județul dumneavoastră pentru pașii actuali.
+        {EGD_FAQ_CLAIMS.oug92Art48Scope} {EGD_FAQ_CLAIMS.oug92Pastrare} {EGD_FAQ_CLAIMS.oug92Registru} {EGD_FAQ_CLAIMS.hg856Transmitere}
+        {EGD_FAQ_CLAIMS.oug92RaportareProcedura}
       </p>
     </section>
 
@@ -111,6 +110,7 @@ const S = LEGAL_SOURCES;
         <li><a class={link} href={S.oug92.href} rel="noopener noreferrer">{S.oug92.label}</a></li>
         <li><a class={link} href={S.oug92Art48.href} rel="noopener noreferrer">{S.oug92Art48.label}</a></li>
         <li><a class={link} href={S.dec532.href} rel="noopener noreferrer">{S.dec532.label}</a> (lista de coduri din instrument)</li>
+        <li><a class={link} href={S.lege26_2026.href} rel="noopener noreferrer">{S.lege26_2026.label}</a></li>
       </ul>
     </section>
   </article>
