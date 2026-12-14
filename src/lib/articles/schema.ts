@@ -25,7 +25,7 @@ export type ArticleStep = { name: string; text: string };
 export type SupportArticle = {
   slug: string;
   title: string;
-  /** Optional document &lt;title&gt; / og:title; H1 stays `title`. */
+  /** Optional document &lt;title&gt; / og:title (full string if it contains „|”, else „… | Ghid Tapselo”). H1 stays `title`. */
   seoTitle?: string;
   description: string;
   /** “Pe scurt” callout (markdown), rendered above the article body. */
@@ -46,6 +46,8 @@ export type SupportArticle = {
   steps?: ArticleStep[];
   /** Replaces default „Verificat la …” under Surse when set. */
   sourcesVerifiedNote?: string;
+  /** GuideShell closing CTA; default true. */
+  showCta?: boolean;
 };
 
 export type ArticlesFile = {
@@ -106,8 +108,9 @@ function validateArticle(raw: unknown, index: number): SupportArticle {
   const type = isNonEmptyString(o.type, `${field}.type`);
   if (type !== "howto" && type !== "article") throw new ArticleSchemaError(`${field}.type`, "howto | article");
 
-  const cta = isNonEmptyString(o.cta, `${field}.cta`);
-  if (cta !== "a4200" && cta !== "default") throw new ArticleSchemaError(`${field}.cta`, "a4200 | default");
+  const ctaRaw = o.cta === undefined ? "default" : isNonEmptyString(o.cta, `${field}.cta`);
+  if (ctaRaw !== "a4200" && ctaRaw !== "default") throw new ArticleSchemaError(`${field}.cta`, "a4200 | default");
+  const cta = ctaRaw as ArticleCta;
 
   if (!Array.isArray(o.sources) || o.sources.length === 0) {
     throw new ArticleSchemaError(`${field}.sources`, "at least one source required");
@@ -150,6 +153,12 @@ function validateArticle(raw: unknown, index: number): SupportArticle {
   const seoTitle = o.seoTitle === undefined ? undefined : isNonEmptyString(o.seoTitle, `${field}.seoTitle`);
   const summaryBox = o.summaryBox === undefined ? undefined : isNonEmptyString(o.summaryBox, `${field}.summaryBox`);
 
+  let showCta: boolean | undefined;
+  if (o.showCta !== undefined) {
+    if (typeof o.showCta !== "boolean") throw new ArticleSchemaError(`${field}.showCta`, "expected boolean");
+    showCta = o.showCta;
+  }
+
   let sourcesVerifiedNote: string | undefined;
   if (o.sourcesVerifiedNote !== undefined) {
     sourcesVerifiedNote = isNonEmptyString(o.sourcesVerifiedNote, `${field}.sourcesVerifiedNote`);
@@ -174,7 +183,16 @@ function validateArticle(raw: unknown, index: number): SupportArticle {
     faq,
     steps,
     sourcesVerifiedNote,
+    ...(showCta !== undefined ? { showCta } : {}),
   };
+}
+
+/** Layout &lt;title&gt; for a support article page. */
+export function articlePageTitle(article: SupportArticle): string {
+  if (article.seoTitle) {
+    return article.seoTitle.includes("|") ? article.seoTitle.trim() : `${article.seoTitle} | Ghid Tapselo`;
+  }
+  return `${article.title} | Ghid Tapselo`;
 }
 
 /** Parse and validate articles.json at build time. */
@@ -249,7 +267,7 @@ export function buildArticleJsonLd(article: SupportArticle, all: SupportArticle[
         "@type": "HowToStep",
         position: i + 1,
         name: s.name,
-        text: s.text,
+        text: markdownToPlainText(s.text),
       })),
     });
   }

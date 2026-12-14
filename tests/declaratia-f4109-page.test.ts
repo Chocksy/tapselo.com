@@ -51,10 +51,25 @@ test("asistentul apare înainte de secțiunea Când depuneți F4109", () => {
   assert.ok(picker >= 0 && cand > picker, `picker@${picker} cand@${cand}`);
 });
 
-test("asistent: fără radio bifate implicit, rezultat ascuns inițial", () => {
+test("asistent: fără radio bifate implicit, aria-live cu placeholder", () => {
   const html = readFileSync(file, "utf8");
   assert.doesNotMatch(html, /name="amef-q[123]"[^>]*\schecked/);
-  assert.match(html, /id="amef-picker-result"[^>]*class="[^"]*hidden/);
+  assert.match(html, /id="amef-picker-result"[^>]*aria-live="polite"/);
+  assert.match(text(html), /Răspundeți la cele trei întrebări/);
+  assert.match(text(html), /pentru acest AMEF/);
+  assert.doesNotMatch(text(html), /memorie fiscal/i);
+});
+
+test("pașii principali F4109 folosesc Soft A, nu DUKIntegrator ca rută obișnuită", () => {
+  const t = text(readFileSync(file, "utf8"));
+  assert.match(t, /Soft A/);
+  assert.match(t, /Soft J/);
+});
+
+test("un singur bloc CTA A4200 la final (fără articleCta duplicat)", () => {
+  const html = readFileSync(file, "utf8");
+  assert.doesNotMatch(html, /Verifică A4200 gratuit, în browser/);
+  assert.equal((html.match(/data-tapselo-cta="ghid-declaratia-f4109"/g) ?? []).length, 1);
 });
 
 test("legături interne A4200", () => {

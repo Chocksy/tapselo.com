@@ -1,4 +1,4 @@
-// Decision logic for „Ce formular depuneți?” — rules from OMFP 627/2018 and Calendar_obligatii_AMEF.htm only.
+// Decision logic for „Ce formular depuneți?” — OMFP 627/2018, Calendar_obligatii_AMEF.htm, F4105 structura XML (tipS d1–f0).
 
 export type AmefFormChoice = "none" | "A4200" | "F4109" | "F4105";
 
