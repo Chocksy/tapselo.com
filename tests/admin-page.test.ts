@@ -5,6 +5,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const file = join(process.cwd(), "dist/admin/index.html");
+const CONTABIL_FAQ_ANSWER =
+  "Din Raport contabil exporți CSV pentru SAGA sau Conta: nomenclatorul de articole și liniile de vânzare pe interval. Ai și raportul de reduceri pe zi și pe cota TVA.";
 const decode = (s: string) =>
   s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
@@ -42,6 +44,23 @@ test("copy rules: no 'în curând', no em dash, no cedilla", async () => {
   assert.doesNotMatch(t, /în curând/i);
   assert.ok(!main.includes("—") && !main.includes("&mdash;"), "em dash found");
   assert.ok(!/[şţŞŢ]/.test(t), "cedilla ş/ţ found");
+});
+
+test("contabil FAQ: original answer text and Saga guide link on CSV pentru SAGA", async () => {
+  const { blocks, main } = await page();
+  const faq = blocks.find((b) => b["@type"] === "FAQPage").mainEntity;
+  const contabil = faq.find((q: { name: string }) => q.name === "Cum ajung datele la contabil?");
+  assert.ok(contabil);
+  assert.equal(contabil.acceptedAnswer.text, CONTABIL_FAQ_ANSWER);
+  assert.match(
+    main,
+    new RegExp(
+      `Din Raport contabil exporți <a href="/ghid/articole/export-saga/">CSV pentru SAGA</a> sau Conta:`,
+    ),
+  );
+  const visible = [...main.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>[\s\S]*?Cum ajung datele la contabil\?[\s\S]*?<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/g)];
+  assert.equal(visible.length, 1);
+  assert.equal(text(visible[0][1]), CONTABIL_FAQ_ANSWER);
 });
 
 test("JSON-LD: WebApplication, breadcrumb, FAQPage equals visible FAQ", async () => {
