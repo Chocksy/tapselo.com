@@ -28,7 +28,7 @@ async function page() {
 
 test("title, H1 and meta description", async () => {
   const { html } = await page();
-  assert.equal(decode(/<title>([^<]*)<\/title>/.exec(html)![1]), "OPME (F1129): ordin plată multiplu electronic | Tapselo");
+  assert.equal(decode(/<title>([^<]*)<\/title>/.exec(html)![1]), "OPME (F1129): ordin de plată multiplu electronic | Tapselo");
   assert.match(text(html), /OPME \(F1129\): ordin de plată multiplu electronic, pas cu pas/);
   assert.match(decode(html), /name="description" content="[^"]*F1129[^"]*e-guvernare/);
   assert.ok((/<meta name="description" content="([^"]*)"/.exec(decode(html))?.[1]?.length ?? 999) <= 155);
