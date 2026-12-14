@@ -1,0 +1,106 @@
+---
+// Interactive helper: which AMEF form to file (F4109 / F4105 / A4200 / none).
+---
+
+<section class="rounded-xl border border-border-light bg-surface-muted/30 p-5 sm:p-6" aria-labelledby="amef-picker-title">
+  <h2 id="amef-picker-title" class="font-display text-2xl italic text-primary sm:text-3xl">Ce formular depuneți?</h2>
+  <p class="mt-2 text-sm leading-relaxed text-text-secondary">
+    Răspunsurile de mai jos aplică doar regulile publice ANAF citate în acest ghid. Pentru situații mixte (mai multe AMEF-uri, lună parțial folosită), confirmați cu contabilul sau AJFP.
+  </p>
+
+  <form id="amef-picker-form" class="mt-6 space-y-6" novalidate>
+    <fieldset class="space-y-3 rounded-lg border border-border-light bg-white p-4">
+      <legend class="text-sm font-semibold text-primary">1. Ați emis bonuri sau rapoarte Z în luna de raportare?</legend>
+      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
+        <input type="radio" name="amef-q1" value="yes" class="mt-1" />
+        Da — a existat cel puțin o zi cu bonuri sau raport Z în lună
+      </label>
+      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
+        <input type="radio" name="amef-q1" value="no" class="mt-1" />
+        Nu — nicio zi cu bonuri sau raport Z în lună
+      </label>
+    </fieldset>
+
+    <fieldset class="space-y-3 rounded-lg border border-border-light bg-white p-4">
+      <legend class="text-sm font-semibold text-primary">2. AMEF-ul este conectat la serverul ANAF?</legend>
+      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
+        <input type="radio" name="amef-q2" value="yes" class="mt-1" />
+        Da — transmisie online după raportul Z
+      </label>
+      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
+        <input type="radio" name="amef-q2" value="no" class="mt-1" />
+        Nu — depun export lunar (A4200) sau încă nu e conectat
+      </label>
+    </fieldset>
+
+    <fieldset class="space-y-3 rounded-lg border border-border-light bg-white p-4">
+      <legend class="text-sm font-semibold text-primary">
+        3. Ați schimbat memoria fiscală, locul de instalare sau ați închis punctul de lucru?
+      </legend>
+      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
+        <input type="radio" name="amef-q3" value="yes" class="mt-1" />
+        Da — în ultimele zile a apărut una dintre situațiile de mai sus
+      </label>
+      <label class="flex cursor-pointer items-start gap-2 text-sm text-text-secondary">
+        <input type="radio" name="amef-q3" value="no" class="mt-1" />
+        Nu — același AMEF, aceeași adresă, punct deschis
+      </label>
+    </fieldset>
+  </form>
+
+  <div
+    id="amef-picker-result"
+    class="mt-6 hidden rounded-lg border border-accent/30 bg-white p-4 text-sm leading-relaxed text-text-secondary"
+    role="status"
+    aria-live="polite"
+  ></div>
+</section>
+
+<script>
+  import { pickAmefForms, type AmefFormChoice } from "../../lib/ghid/amef-form-picker.ts";
+
+  const form = document.getElementById("amef-picker-form") as HTMLFormElement | null;
+  const resultEl = document.getElementById("amef-picker-result") as HTMLElement | null;
+
+  function readBool(name: string): boolean | null {
+    const checked = form?.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement | null;
+    if (!checked) return null;
+    return checked.value === "yes";
+  }
+
+  function labelFor(choice: AmefFormChoice): string {
+    switch (choice) {
+      case "F4109":
+        return "Depuneți declarația F4109 (AMEF neutilizată în toată luna), până pe 20 ale lunii următoare.";
+      case "A4200":
+        return "Depuneți declarația A4200 (export lunar .p7b), până pe 20 ale lunii următoare — pentru AMEF neconectate la serverul ANAF.";
+      case "F4105":
+        return "Notificați cu F4105 în maximum 5 zile lucrătoare de la data apariției situației (schimbare loc, furt, înstrăinare, închidere punct etc.).";
+      case "none":
+        return "Pentru luna cu activitate și AMEF conectat, calendarul ANAF nu prevede depunerea manuală a A4200; urmăriți SPV și transmisia automată. Dacă lipsesc Z-uri, reveniți la export și A4200.";
+      default: {
+        const _exhaustive: never = choice;
+        return _exhaustive;
+      }
+    }
+  }
+
+  function render() {
+    if (!form || !resultEl) return;
+    const choices = pickAmefForms({
+      issuedZ: readBool("amef-q1"),
+      connected: readBool("amef-q2"),
+      situationChange: readBool("amef-q3"),
+    });
+    if (choices.length === 0) {
+      resultEl.classList.add("hidden");
+      resultEl.textContent = "";
+      return;
+    }
+    resultEl.classList.remove("hidden");
+    const lines = choices.map((c) => `• ${labelFor(c)}`);
+    resultEl.innerHTML = `<p class="font-semibold text-primary">Rezultat orientativ</p><p class="mt-2">${lines.join("</p><p class=\"mt-2\">")}</p><p class="mt-3 text-xs text-text-muted">Acest rezumat nu înlocuiește verificarea la ANAF sau cu contabilul dumneavoastră.</p>`;
+  }
+
+  form?.addEventListener("change", render);
+</script>

@@ -29,6 +29,7 @@ articleLastmod.set('/unelte/verificare-vies', '2026-12-07');
 articleLastmod.set('/unelte/model-imputernicire', '2026-12-07');
 articleLastmod.set('/program-casa-de-marcat-magazin-alimentar', '2026-11-16');
 articleLastmod.set('/comparatie/smartbill-vs-oblio-casa-de-marcat', '2026-12-08');
+articleLastmod.set('/ghid/declaratia-f4109', '2026-12-14');
 
 // https://astro.build/config
 export default defineConfig({

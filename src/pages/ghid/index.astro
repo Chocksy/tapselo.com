@@ -115,12 +115,20 @@ const card = "block rounded-xl border border-border-light p-5 transition-colors 
 
   <section>
     <h2 class="font-display text-3xl italic text-primary">Declarație A4200</h2>
-    <a href={internalPath("/ghid/verificare-a4200")} class={`mt-6 ${card}`}>
-      <h3 class="text-primary">Verificare A4200 gratuită</h3>
-      <p class="mt-2 text-sm leading-relaxed text-text-secondary">
-        Verifică opisul și zilele fiscale .p7b înainte de DUKIntegrator. Fără upload, cu explicații în română și decoder .err.txt.
-      </p>
-    </a>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <a href={internalPath("/ghid/verificare-a4200")} class={card}>
+        <h3 class="text-primary">Verificare A4200 gratuită</h3>
+        <p class="mt-2 text-sm leading-relaxed text-text-secondary">
+          Verifică opisul și zilele fiscale .p7b înainte de DUKIntegrator. Fără upload, cu explicații în română și decoder .err.txt.
+        </p>
+      </a>
+      <a href={internalPath("/ghid/declaratia-f4109")} class={card}>
+        <h3 class="text-primary">Declarația F4109 (AMEF neutilizată)</h3>
+        <p class="mt-2 text-sm leading-relaxed text-text-secondary">
+          Casă oprită toată luna: termenul de 20, F4105 la mutare sau închidere, asistent de formular și depunere DUKIntegrator.
+        </p>
+      </a>
+    </div>
   </section>
 
   <section>

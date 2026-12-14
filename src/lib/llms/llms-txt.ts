@@ -109,6 +109,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Casă de marcat obligatorie (2026)",
     desc: "Când vi se cere AMEF (OUG 28/1999), târg de Crăciun, comerț ocazional și acceptarea cardului din 2026.",
   },
+  "/ghid/declaratia-f4109/": {
+    title: "Declarația F4109 (AMEF neutilizată)",
+    desc: "F4109 când casa de marcat nu a generat date toată luna, termenul de 20, F4105 și depunerea prin DUKIntegrator.",
+  },
   // Ghiduri: deschiderea unui magazin
   "/ghid/deschide-macelarie/": { title: "Deschiderea unei măcelării", desc: "Codul CAEN, înregistrarea DSVSA, acordul primăriei și casa de marcat." },
   "/ghid/deschide-brutarie-patiserie/": { title: "Deschiderea unei brutării sau patiserii", desc: "Codurile CAEN, DSVSA, acordul primăriei și casa de marcat." },

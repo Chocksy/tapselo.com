@@ -1,0 +1,238 @@
+---
+import GuideShell from "../../components/GuideShell.astro";
+import AmefFormPicker from "../../components/ghid/AmefFormPicker.astro";
+import { OPERATOR_LEGAL_NAME } from "../../data/site.ts";
+import { markdownToHtml } from "../../lib/markdown.ts";
+import { internalPath } from "../../lib/internal-url.ts";
+import {
+  breadcrumbJsonLd,
+  breadcrumbLinks,
+  canonicalUrl,
+  faqPageJsonLd,
+  type FaqItem,
+} from "../../lib/unelte/jsonld.ts";
+
+const path = "/ghid/declaratia-f4109";
+const heading = "Declarația F4109: casă de marcat nefolosită toată luna";
+const description =
+  "F4109 când AMEF-ul nu a generat date nicio zi din lună, până pe 20 ale lunii următoare. DUKIntegrator, F4105 și diferența față de A4200.";
+const verifiedOn = "2026-12-14";
+
+const body = `
+**Declarația F4109** (formularul oficial „Declarație privind aparatele de marcat electronice fiscale neutilizate”) se depune când aveți cel puțin un AMEF care **nu a fost utilizat nicio zi** din luna calendaristică de raportare pentru generarea datelor fiscale prevăzute de procedura de transmitere — **până cel târziu în data de 20 a lunii următoare** acelei luni. Nu înlocuiește exportul lunar **A4200** atunci când ați emis bonuri sau rapoarte Z; pentru schimbări de situație (mutare, furt, închidere punct) folosiți **F4105**, în termen separat.
+
+## Când depuneți F4109
+
+Potrivit **procedurii din anexa la OPANAF nr. 627/2018** (publicat în Monitorul Oficial, **19.03.2018**; text consolidat pe static.anaf.ro):
+
+- **Art. 3 alin. (1)–(2):** dacă există AMEF **neutilizate** — adică care nu au fost utilizate **în nicio zi** din perioada de raportare pentru generarea datelor — completați și transmiteți declarația F4109.
+- **Art. 3 alin. (5):** declarația se transmite prin **mijloace electronice de transmitere la distanță**, până cel târziu în **data de 20 a lunii următoare** perioadei de raportare în care aparatele nu au fost utilizate.
+- **Art. 2 alin. (4)** din aceeași procedură: perioada de raportare este **luna calendaristică**.
+
+**Calendarul obligațiilor AMEF** publicat de ANAF reia aceleași reguli pentru F4109 și pentru A4200 (cu mențiune distinctă pentru neconectare — vezi tabelul de mai jos).
+
+**AMEF conectat la serverul ANAF.** Procedura din OPANAF 627/2018 nu scuteste explicit aparatele conectate de F4109 atunci când nu au generat date în toată luna; calendarul ANAF listează F4109 fără nota de „doar neconectate” aplicată la A4200. Dacă aveți dubii (magazin sezonier, mai multe AMEF-uri, lună de instalare), **verificați cu ANAF sau cu contabilul**.
+
+## F4109 vs A4200
+
+| | **F4109** | **A4200** |
+| --- | --- | --- |
+| **Când** | Nicio zi din lună cu generare de date fiscale de la AMEF | Lună cu bonuri / rapoarte Z exportate; raportare jurnal electronic |
+| **Cine** | Utilizatorii AMEF cu aparate neutilizate în perioadă | Operatorii ale căror AMEF **nu sunt conectate** la sistemul informatic ANAF (conform calendarului ANAF); export manual |
+| **Termen** | Până pe **20** ale lunii următoare | Până pe **20** ale lunii următoare |
+| **Cum** | Model din anexa OPANAF 627/2018; validare și PDF semnat în **DUKIntegrator**; transmitere electronică | Fișiere .p7b validate în DUKIntegrator; PDF semnat; transmitere electronică |
+
+Pentru A4200 puteți verifica structura fișierelor înainte de Java: [verificare A4200](/ghid/verificare-a4200/). Ghiduri: [depunere A4200](/ghid/articole/depunere-a4200/), [DUKIntegrator](/ghid/articole/dukintegrator-descarcare-instalare/), [erori DUKIntegrator](/ghid/articole/erori-dukintegrator/).
+
+## Pașii de depunere F4109
+
+ANAF pune la dispoziție formularul editabil și kitul de validare pe [pagina F4109](https://static.anaf.ro/static/10/Anaf/Declaratii_R/4109.html) (PDF, JAR pentru DUKIntegrator, structură XML).
+
+1. **Instalați sau actualizați DUKIntegrator** — [descărcare și instalare](/ghid/articole/dukintegrator-descarcare-instalare/) de pe [static.anaf.ro](https://static.anaf.ro/static/DUKIntegrator/DUKIntegrator.htm); copiați \`F4109Validator.jar\` și \`F4109Pdf.jar\` în \`dist/lib\` conform \`modInstalare.txt\` din kit.
+2. **Completați declarația** în programul de asistență (art. 3 alin. (4) OPANAF 627/2018): CIF, luna de raportare, **NUI** pentru fiecare AMEF neutilizat în lună.
+3. **Validați și generați PDF-ul semnat** cu **certificat digital calificat** al contribuabilului sau al împuternicitului (art. 5 din procedură — Legea nr. 455/2001 privind semnătura electronică).
+4. **Încărcați PDF-ul semnat** prin mijloace electronice de transmitere la distanță (aceeași cale ca la A4200: portalul ANAF / e-guvernare și SPV; vezi [depunerea A4200](/ghid/articole/depunere-a4200/) pentru fluxul detaliat).
+
+Dacă descoperiți omisiuni sau erori după depunere, **art. 4** din procedură cere depunerea unei **noi declarații** cu datele corectate.
+
+## Greșeli frecvente (din surse ANAF)
+
+- **Lună parțial folosită** — F4109 este pentru AMEF **neutilizate toată luna** (art. 3 alin. (2)); dacă a existat o singură zi cu bonuri sau raport Z, obligația lunară de raportare a activității este pe altă cale (de regulă A4200 pentru neconectate).
+- **Fără certificat calificat** — transmiterea cerută la art. 5 nu se poate face fără certificat digital calificat al utilizatorului sau împuternicitului.
+- **Rectificare** — după depunere, erorile se corectează printr-o declarație nouă (art. 4), nu prin „corectiv” denumit altfel în textul OPANAF 627/2018.
+- **DUKIntegrator pe cale cu spații** — kitul F4109 recomandă instalarea conform instrucțiunilor ANAF, cu cale **fără spații** în foldere (fișier \`modInstalare.txt\` din arhiva JAR).
+`;
+
+const f4105Body = `
+## Notificarea F4105
+
+**F4105** este **notificarea privind situația aparatului de marcat electronic fiscal** (model în **Anexa 2E** la metodologia de înregistrare a AMEF, **OPANAF nr. 4.156/2017**, modificat prin **OPANAF nr. 857/2019** — conform [paginii F4105](https://static.anaf.ro/static/10/Anaf/Declaratii_R/4105.html)).
+
+**Când:** calendarul ANAF indică depunerea **în maximum 5 zile lucrătoare de la data apariției situației**, de exemplu:
+
+- schimbarea locului de utilizare a aparatului între puncte de lucru;
+- furtul, dispariția sau distrugerea AMEF;
+- înstrăinarea AMEF;
+- închiderea punctului de lucru;
+- încetarea activității prin lichidare, dizolvare, fuziune sau divizare.
+
+**Cine:** utilizatorii AMEF informează organul fiscal competent.
+
+**Cum:** formular și kit JAR pe [4105.html](https://static.anaf.ro/static/10/Anaf/Declaratii_R/4105.html); validare și PDF semnat în DUKIntegrator; transmitere electronică, ca la celelalte declarații AMEF.
+
+F4105 **nu înlocuiește** F4109 pentru o lună în care aparatul stă oprit fără eveniment de mai sus; sunt obligații diferite. La [declararea punctului de lucru](/ghid/declarare-punct-de-lucru-anaf/) găsiți pașii ONRC/ANAF când se mută sau se închide magazinul.
+`;
+
+const faq: FaqItem[] = [
+  {
+    q: "Care este termenul pentru F4109?",
+    a: "Până cel târziu în data de 20 a lunii următoare perioadei de raportare (luna calendaristică) în care AMEF nu au fost utilizate, conform art. 3 alin. (5) din procedura aprobată prin OPANAF nr. 627/2018 și calendarului obligațiilor AMEF ANAF.",
+  },
+  {
+    q: "Depun F4109 dacă am emis măcar un bon în lună?",
+    a: "Nu pentru acea lună și acel AMEF: F4109 vizează aparatele neutilizate în nicio zi din perioadă (art. 3 alin. (2)). Dacă ați avut activitate, urmați raportarea activității — de regulă A4200 pentru AMEF neconectate sau transmisia automată dacă aparatul este conectat la serverul ANAF.",
+  },
+  {
+    q: "Mai trebuie A4200 dacă depun F4109?",
+    a: "Nu pentru aceeași lună și același AMEF neutilizat: F4109 înlocuiește raportarea activității pentru luna fără date. Dacă aveți și alte AMEF-uri cu activitate sau Z netransmise, A4200 poate fi în continuare necesar.",
+  },
+  {
+    q: "Unde găsesc modelul oficial F4109?",
+    a: "Pe static.anaf.ro, pagina declaratie 4109: PDF editabil, arhiva JAR pentru DUKIntegrator și structura XML. Modelul din procedură este anexa la OPANAF nr. 627/2018.",
+  },
+  {
+    q: "F4105 și F4109 se depun împreună?",
+    a: "Numai dacă ambele situații coexista: de exemplu, notificarea F4105 pentru mutarea aparatului (în 5 zile lucrătoare) și, separat, F4109 pentru o lună întreagă fără utilizare. Termenele și temeiurile legale sunt distincte.",
+  },
+  {
+    q: "Ce se întâmplă dacă am greșit F4109?",
+    a: "Art. 4 din procedura OPANAF 627/2018 cere depunerea unei noi declarații cu datele corectate sau completate. Păstrați recipisa din SPV/e-guvernare.",
+  },
+];
+
+const howToSteps = [
+  {
+    name: "Descărcați formularul și kitul F4109",
+    text: "Deschideți pagina ANAF 4109.html și luați PDF-ul și arhiva JAVA actualizată (F4109Validator.jar, F4109Pdf.jar).",
+  },
+  {
+    name: "Completați în DUKIntegrator",
+    text: "Introduceți luna de raportare, CIF-ul și NUI-ul fiecărui AMEF neutilizat în toată luna.",
+  },
+  {
+    name: "Semnați și transmiteți",
+    text: "Generați PDF semnat cu certificat calificat și încărcați prin mijloace electronice de transmitere la distanță, înainte de termenul de 20 a lunii următoare.",
+  },
+];
+
+const crumbs = [
+  { name: "Acasă", path: "/" },
+  { name: "Ghid pentru magazine", path: "/ghid/" },
+  { name: heading, path },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: heading,
+    description,
+    dateModified: verifiedOn,
+    inLanguage: "ro-RO",
+    url: canonicalUrl(path),
+    mainEntityOfPage: canonicalUrl(path),
+    author: {
+      "@type": "Organization",
+      name: "Tapselo",
+      legalName: OPERATOR_LEGAL_NAME,
+      url: "https://tapselo.com",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Tapselo",
+      legalName: OPERATOR_LEGAL_NAME,
+      url: "https://tapselo.com",
+    },
+  },
+  faqPageJsonLd(faq),
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "Depunerea declarației F4109 la ANAF",
+    description: "Validare F4109 în DUKIntegrator și transmitere electronică conform OPANAF nr. 627/2018.",
+    step: howToSteps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  },
+  breadcrumbJsonLd(crumbs),
+];
+
+const sources = [
+  {
+    title: "OPANAF nr. 627/2018 — procedura de transmitere (PDF ANAF)",
+    url: "https://static.anaf.ro/static/10/Anaf/legislatie/OMFP_627_2018.pdf",
+  },
+  {
+    title: "Ordin nr. 627/2018 — Portal Legislativ",
+    url: "https://legislatie.just.ro/Public/DetaliiDocument/198796",
+  },
+  {
+    title: "ANAF — Calendar obligații declarative AMEF",
+    url: "https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Calendar/Calendar_obligatii_AMEF.htm",
+  },
+  {
+    title: "ANAF — Pagina formular F4109 (PDF, JAR, XSD)",
+    url: "https://static.anaf.ro/static/10/Anaf/Declaratii_R/4109.html",
+  },
+  {
+    title: "ANAF — Pagina notificare F4105 (PDF, JAR, XSD)",
+    url: "https://static.anaf.ro/static/10/Anaf/Declaratii_R/4105.html",
+  },
+  {
+    title: "ANAF — DUKIntegrator",
+    url: "https://static.anaf.ro/static/DUKIntegrator/DUKIntegrator.htm",
+  },
+];
+---
+
+<GuideShell
+  title="F4109: AMEF neutilizată, termen și depunere ANAF | Tapselo"
+  description={description}
+  heading={heading}
+  lead="F4109 se depune când un AMEF nu a generat date fiscale nicio zi din luna calendaristică, cel târziu până pe 20 ale lunii următoare. Mai jos: asistent de formular, pași DUKIntegrator, F4105 și comparație cu A4200."
+  sources={sources}
+  verifiedOn={verifiedOn}
+  campaign="declaratia-f4109"
+  breadcrumbs={breadcrumbLinks(crumbs)}
+  ctaTitle="Export lunar și verificare A4200 din casă"
+  ctaBody="Când AMEF-ul lucrează, Tapselo pregătește setul pentru contabil — gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
+  ctaHref={internalPath("/ghid/verificare-a4200/")}
+  articleCta="a4200"
+  jsonLd={jsonLd}
+  contentWidth="reading"
+>
+  <article class="kb-prose" set:html={markdownToHtml(body)} />
+
+  <div class="my-10">
+    <AmefFormPicker />
+  </div>
+
+  <article class="kb-prose" set:html={markdownToHtml(f4105Body)} />
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Întrebări frecvente</h2>
+    <div class="mt-6 space-y-6">
+      {
+        faq.map((item) => (
+          <div class="rounded-xl border border-border-light p-5">
+            <h3 class="text-lg font-semibold text-primary">{item.q}</h3>
+            <p class="mt-2 leading-relaxed text-text-secondary">{item.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</GuideShell>

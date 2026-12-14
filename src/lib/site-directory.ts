@@ -56,6 +56,7 @@ export const ruleGuideLinks: SiteLink[] = [
   { href: internalPath("/ghid/certificat-de-atestare-fiscala"), label: "Certificat de atestare fiscală (SPV)" },
   { href: internalPath("/ghid/declarare-punct-de-lucru-anaf"), label: "Declarare punct de lucru la ANAF (2026)" },
   { href: internalPath("/ghid/casa-de-marcat-obligatorie"), label: "Casă de marcat obligatorie (2026)" },
+  { href: internalPath("/ghid/declaratia-f4109"), label: "Declarația F4109 (AMEF neutilizată)" },
 ];
 
 export const shopGuideLinks: SiteLink[] = checklists.map((c) => ({
@@ -91,6 +92,7 @@ export function allGhidUneltePaths(): string[] {
   paths.add(internalPath("/ghid/certificat-de-atestare-fiscala"));
   paths.add(internalPath("/ghid/declarare-punct-de-lucru-anaf"));
   paths.add(internalPath("/ghid/casa-de-marcat-obligatorie"));
+  paths.add(internalPath("/ghid/declaratia-f4109"));
   paths.add(internalPath("/ghid/articole"));
   return [...paths].sort();
 }
