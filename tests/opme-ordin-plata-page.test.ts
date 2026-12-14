@@ -112,6 +112,20 @@ test("copy: nouă fișă a specimenelor (art. 6¹ alin. (8))", async () => {
   assert.doesNotMatch(t, /un fișier nou cu specimenele/);
 });
 
+test("copy: PF Tezaur nu semnează rubricile 1/2, fără condiție de canal (art. 6¹ alin. (5) lit. t))", async () => {
+  const { main } = await page();
+  const t = text(main);
+  assert.match(
+    t,
+    /Persoanele fizice înregistrate în SPV pentru operațiuni din Programul Tezaur nu aplică semnături în rubricile „Semnătura 1” și „Semnătura 2” \(art\. 6¹ alin\. \(5\) lit\. t\)\)/,
+  );
+  assert.doesNotMatch(t, /când depun cu utilizator și parolă/);
+  assert.match(
+    t,
+    /Semnați formularul cu certificatul digital calificat \(operatorii economici, alte entități și instituțiile publice\)\. Persoanele fizice din Programul Tezaur nu aplică semnături în rubricile „Semnătura 1” și „Semnătura 2”/,
+  );
+});
+
 test("plată din bancă fără numerar la ghișeu", async () => {
   const { main } = await page();
   const t = text(main);
