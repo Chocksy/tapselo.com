@@ -28,6 +28,7 @@ articleLastmod.set('/unelte/inventar-anual', '2026-12-02');
 articleLastmod.set('/unelte/ordin-de-deplasare', '2026-12-07');
 articleLastmod.set('/unelte/verificare-vies', '2026-12-07');
 articleLastmod.set('/unelte/model-imputernicire', '2026-12-07');
+articleLastmod.set('/unelte/evidenta-gestiunii-deseurilor', '2026-12-14');
 articleLastmod.set('/program-casa-de-marcat-magazin-alimentar', '2026-11-16');
 articleLastmod.set('/comparatie/smartbill-vs-oblio-casa-de-marcat', '2026-12-08');
 articleLastmod.set('/ghid/declaratia-f4109', '2026-12-14');

@@ -42,6 +42,7 @@ export const tools: Resource[] = [
   ["Ordin de deplasare (delegație)", "/unelte/ordin-de-deplasare/", "delegatie model pdf word"],
   ["Model împuternicire PF și PJ", "/unelte/model-imputernicire/", "imputernicire ridicare marfa documente"],
   ["Verificare A4200", "/ghid/verificare-a4200/", "declaratie a4200 export"],
+  ["Evidența gestiunii deșeurilor", "/unelte/evidenta-gestiunii-deseurilor/", "registru deseuri coduri hg 856"],
 ].map(([title, href, keys], i) => ({ title, href, keys, type: "u" as const, hot: i < 6 }));
 
 const g = (group: GuideGroup, type: ResourceType, title: string, href: string, keys = "", hot = false): Resource => ({ title, href, type, group, keys, hot });

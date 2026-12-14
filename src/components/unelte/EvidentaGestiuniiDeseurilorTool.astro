@@ -1,0 +1,510 @@
+---
+const now = new Date();
+const currentMonth = now.getMonth() + 1;
+const currentYear = now.getFullYear();
+const monthNames = [
+  "Ianuarie",
+  "Februarie",
+  "Martie",
+  "Aprilie",
+  "Mai",
+  "Iunie",
+  "Iulie",
+  "August",
+  "Septembrie",
+  "Octombrie",
+  "Noiembrie",
+  "Decembrie",
+];
+---
+
+<div class="ut-card" aria-labelledby="egd-title">
+  <h2 id="egd-title" class="font-display text-2xl italic text-primary">Generator registru deșeuri (Anexa 1)</h2>
+
+  <div class="mt-6 space-y-4" id="egd-form-fields">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="egd-company">Firmă (denumire)</label>
+        <input class="ut-input" id="egd-company" type="text" maxlength="120" autocomplete="organization" />
+      </div>
+      <div>
+        <label class="ut-label" for="egd-cui">CUI</label>
+        <input class="ut-input" id="egd-cui" type="text" maxlength="20" autocomplete="off" />
+      </div>
+    </div>
+    <div>
+      <label class="ut-label" for="egd-location">Punct de lucru / adresă</label>
+      <input class="ut-input" id="egd-location" type="text" maxlength="160" />
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="ut-label" for="egd-month">Luna</label>
+        <select class="ut-input" id="egd-month">
+          {
+            monthNames.map((name, i) => (
+              <option value={String(i + 1)} selected={i + 1 === currentMonth}>
+                {name}
+              </option>
+            ))
+          }
+        </select>
+      </div>
+      <div>
+        <label class="ut-label" for="egd-year">Anul</label>
+        <input class="ut-input" id="egd-year" type="number" min="2020" max="2100" step="1" value={currentYear} />
+      </div>
+    </div>
+  </div>
+
+  <section class="mt-6 space-y-4" aria-labelledby="egd-lookup-title">
+    <h3 id="egd-lookup-title" class="text-lg font-semibold text-primary">Căutare cod deșeu</h3>
+    <div class="relative">
+      <label class="ut-label" for="egd-code-search">Cod sau denumire</label>
+      <input
+        class="ut-input"
+        id="egd-code-search"
+        type="search"
+        maxlength="80"
+        placeholder="ex. 15 01 01 sau carton"
+        autocomplete="off"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="egd-code-results"
+        aria-autocomplete="list"
+      />
+      <ul
+        id="egd-code-results"
+        class="absolute z-20 mt-1 max-h-48 w-full overflow-auto rounded-md border border-border bg-surface shadow-lg hidden"
+        role="listbox"
+        aria-label="Rezultate cod deșeu"
+      ></ul>
+    </div>
+    <div id="egd-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <p class="text-xs text-text-muted">
+      Lista urmează Decizia 2000/532/CE consolidată pe EUR-Lex (actualizări inclusiv 2014/955/UE), folosită în România prin OUG nr. 92/2021, art. 7. Codurile cu * sunt periculoase.
+    </p>
+  </section>
+
+  <section class="mt-8 space-y-4" aria-labelledby="egd-rows-title">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 id="egd-rows-title" class="text-lg font-semibold text-primary">Tipuri de deșeuri (luna selectată)</h3>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="ut-btn ut-btn-secondary text-sm" data-egd-preset="15 01 01">+ Carton / hârtie</button>
+        <button type="button" class="ut-btn ut-btn-secondary text-sm" data-egd-preset="15 01 02">+ Plastic ambalaje</button>
+        <button type="button" class="ut-btn ut-btn-secondary text-sm" data-egd-preset="20 03 01">+ Municipal amestecat</button>
+        <button type="button" class="ut-btn ut-btn-secondary text-sm" data-egd-preset="20 01 08">+ Resturi alimentare</button>
+        <button type="button" class="ut-btn ut-btn-secondary text-sm" id="egd-add-row">+ Rând gol</button>
+      </div>
+    </div>
+    <p id="egd-rows-empty" class="rounded-lg border border-dashed border-border bg-muted/30 p-4 text-sm text-text-secondary">
+      Adăugați un tip de deșeu de mai sus (preset sau căutare cod), apoi completați cantitățile în fiecare rând.
+    </p>
+    <div id="egd-rows" class="space-y-6"></div>
+  </section>
+
+  <label class="mt-4 flex items-center gap-2 text-sm text-text-secondary">
+    <input type="checkbox" id="egd-xlsx-annual" class="rounded border-border" />
+    <span>Excel: foi anuale (capitol 1) pentru fiecare tip de deșeu</span>
+  </label>
+
+  <p class="ut-err hidden" id="egd-err" role="alert"></p>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <button type="button" class="ut-btn ut-btn-primary" id="egd-pdf">Salvați PDF</button>
+    <button type="button" class="ut-btn ut-btn-secondary" id="egd-xlsx">Descărcați Excel</button>
+    <button type="button" class="ut-btn ut-btn-secondary" id="egd-print">Printează</button>
+    <button type="button" class="ut-btn ut-btn-secondary" id="egd-blank">Model gol (PDF)</button>
+  </div>
+  <p class="text-xs text-text-muted">Generarea rulează în browser; datele nu sunt trimise către serverele Tapselo.</p>
+</div>
+
+<template id="egd-row-tpl">
+  <div class="egd-row rounded-lg border border-border bg-surface p-4 space-y-3" data-egd-row>
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <div class="grid flex-1 gap-3 sm:grid-cols-2 min-w-[12rem]">
+        <div>
+          <label class="ut-label egd-lbl-code">Cod deșeu</label>
+          <input class="ut-input egd-code" type="text" maxlength="12" placeholder="15 01 01" />
+        </div>
+        <div>
+          <label class="ut-label egd-lbl-name">Denumire</label>
+          <input class="ut-input egd-name" type="text" maxlength="120" />
+        </div>
+      </div>
+      <button type="button" class="ut-btn ut-btn-secondary text-sm egd-remove">Șterge</button>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div>
+        <label class="ut-label egd-lbl-state">Stare fizică</label>
+        <input class="ut-input egd-state" type="text" maxlength="40" placeholder="solid, ambalat..." />
+      </div>
+      <div>
+        <label class="ut-label egd-lbl-unit">Unitatea de măsură</label>
+        <input class="ut-input egd-unit" type="text" maxlength="20" placeholder="kg, t..." />
+      </div>
+    </div>
+    <fieldset class="grid gap-3 border-0 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      <legend class="sr-only">Cantități lunare</legend>
+      <div>
+        <label class="ut-label egd-lbl-q-gen">Cantitate generată</label>
+        <input class="ut-input egd-q-gen" type="text" inputmode="decimal" />
+      </div>
+      <div>
+        <label class="ut-label egd-lbl-q-val">din care valorificată</label>
+        <input class="ut-input egd-q-val" type="text" inputmode="decimal" />
+      </div>
+      <div>
+        <label class="ut-label egd-lbl-q-elim">eliminată final</label>
+        <input class="ut-input egd-q-elim" type="text" inputmode="decimal" />
+      </div>
+      <div>
+        <label class="ut-label egd-lbl-q-pred">predată (opțional)</label>
+        <input class="ut-input egd-q-pred" type="text" inputmode="decimal" />
+      </div>
+    </fieldset>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div>
+        <label class="ut-label egd-lbl-val-op">Operație valorificare (R1–R13)</label>
+        <input
+          class="ut-input egd-val-operation"
+          type="text"
+          maxlength="16"
+          list="egd-datalist-valorificare"
+          placeholder="ex. R3"
+        />
+      </div>
+      <div>
+        <label class="ut-label egd-lbl-val-agent">Operator valorificare / colector</label>
+        <input class="ut-input egd-val-agent" type="text" maxlength="100" />
+      </div>
+      <div>
+        <label class="ut-label egd-lbl-val-contract">Contract / document valorificare</label>
+        <input class="ut-input egd-val-contract" type="text" maxlength="80" />
+      </div>
+      <div>
+        <label class="ut-label egd-lbl-elim-op">Operație eliminare (D1–D15)</label>
+        <input
+          class="ut-input egd-elim-operation"
+          type="text"
+          maxlength="16"
+          list="egd-datalist-eliminare"
+          placeholder="ex. D1"
+        />
+      </div>
+      <div>
+        <label class="ut-label egd-lbl-elim-agent">Operator eliminare / colector</label>
+        <input class="ut-input egd-elim-agent" type="text" maxlength="100" />
+      </div>
+      <div>
+        <label class="ut-label egd-lbl-elim-contract">Contract / document eliminare</label>
+        <input class="ut-input egd-elim-contract" type="text" maxlength="80" />
+      </div>
+    </div>
+  </div>
+</template>
+
+<datalist id="egd-datalist-valorificare">
+  {
+    Array.from({ length: 13 }, (_, i) => (
+      <option value={`R${i + 1}`} />
+    ))
+  }
+</datalist>
+<datalist id="egd-datalist-eliminare">
+  {
+    Array.from({ length: 15 }, (_, i) => (
+      <option value={`D${i + 1}`} />
+    ))
+  }
+</datalist>
+
+<script>
+  import wasteList from "../../data/waste-codes/eu-list-ro.json";
+  import { filterWasteEntries, normalizeWasteCode } from "../../lib/unelte/evidenta-deseuri-search.ts";
+  import { assertNonNegativeStock } from "../../lib/unelte/evidenta-deseuri-validate.ts";
+  import { parseRoNumber } from "../../lib/unelte/parse.ts";
+  import { trackToolUsed } from "../../lib/analytics-client.ts";
+  import {
+    downloadEvidentaDeseuriExcel,
+    downloadEvidentaDeseuriBlankPdfViaPrint,
+    downloadEvidentaDeseuriPdfViaPrint,
+    evidentaDeseuriHtml,
+    openPrintHtml,
+  } from "../../lib/unelte/document-export.ts";
+
+  const wasteEntries = wasteList.entries;
+
+  const el = (id) => document.getElementById(id);
+  const rowsRoot = el("egd-rows");
+  const rowsEmpty = el("egd-rows-empty");
+  const tpl = el("egd-row-tpl");
+  const monthSel = el("egd-month");
+  const yearInp = el("egd-year");
+  const errEl = el("egd-err");
+  const annualChk = el("egd-xlsx-annual");
+  const liveRegion = el("egd-live");
+  let rowSeq = 0;
+
+  function announce(msg) {
+    if (liveRegion) liveRegion.textContent = msg;
+  }
+
+  function syncRowsEmpty() {
+    const has = rowsRoot.querySelectorAll("[data-egd-row]").length > 0;
+    rowsEmpty.classList.toggle("hidden", has);
+  }
+
+  function findEntry(code) {
+    return wasteEntries.find((e) => e.code === code);
+  }
+
+  const ROW_FIELDS = [
+    ["Cod deșeu", ".egd-code", "egd-lbl-code"],
+    ["Denumire", ".egd-name", "egd-lbl-name"],
+    ["Stare fizică", ".egd-state", "egd-lbl-state"],
+    ["Unitatea de măsură", ".egd-unit", "egd-lbl-unit"],
+    ["Cantitate generată", ".egd-q-gen", "egd-lbl-q-gen"],
+    ["Cantitate valorificată", ".egd-q-val", "egd-lbl-q-val"],
+    ["Cantitate eliminată", ".egd-q-elim", "egd-lbl-q-elim"],
+    ["Cantitate predată", ".egd-q-pred", "egd-lbl-q-pred"],
+    ["Operație valorificare", ".egd-val-operation", "egd-lbl-val-op"],
+    ["Operator valorificare", ".egd-val-agent", "egd-lbl-val-agent"],
+    ["Contract valorificare", ".egd-val-contract", "egd-lbl-val-contract"],
+    ["Operație eliminare", ".egd-elim-operation", "egd-lbl-elim-op"],
+    ["Operator eliminare", ".egd-elim-agent", "egd-lbl-elim-agent"],
+    ["Contract eliminare", ".egd-elim-contract", "egd-lbl-elim-contract"],
+  ];
+
+  function wireRowA11y(row, index) {
+    for (const [label, sel, lblCls] of ROW_FIELDS) {
+      const input = row.querySelector(sel);
+      if (!input) continue;
+      const id = `egd-r${index}-${sel.replace(".egd-", "")}`;
+      input.id = id;
+      const lab =
+        row.querySelector(`.${lblCls}`) || input.closest("div")?.querySelector(".ut-label");
+      if (lab) {
+        lab.setAttribute("for", id);
+        lab.classList.add(lblCls);
+      }
+      input.setAttribute("aria-label", `${label}, rândul ${index}`);
+    }
+    const legend = row.querySelector("fieldset legend");
+    if (legend) legend.textContent = `Cantități lunare, rândul ${index}`;
+  }
+
+  function addRow(preset) {
+    rowSeq += 1;
+    const rowIndex = rowSeq;
+    const node = tpl.content.cloneNode(true);
+    const row = node.querySelector("[data-egd-row]");
+    wireRowA11y(row, rowIndex);
+    if (preset) {
+      const entry = findEntry(preset);
+      row.querySelector(".egd-code").value = preset;
+      if (entry) {
+        row.querySelector(".egd-name").value = entry.hazardous ? `${entry.name} (*)` : entry.name;
+      }
+      if (preset.startsWith("15") || preset.startsWith("20 0")) row.querySelector(".egd-unit").value = "kg";
+    }
+    row.querySelector(".egd-remove").addEventListener("click", () => {
+      row.remove();
+      syncRowsEmpty();
+      announce(`Rândul ${rowIndex} a fost eliminat.`);
+    });
+    rowsRoot.appendChild(node);
+    syncRowsEmpty();
+    announce(`Rândul ${rowIndex} a fost adăugat.`);
+  }
+
+  document.querySelectorAll("[data-egd-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => addRow(btn.getAttribute("data-egd-preset")));
+  });
+  el("egd-add-row").addEventListener("click", () => addRow());
+
+  const searchInp = el("egd-code-search");
+  const resultsUl = el("egd-code-results");
+  let searchHits = [];
+  let activeIdx = -1;
+
+  function closeSearch() {
+    resultsUl.classList.add("hidden");
+    resultsUl.innerHTML = "";
+    searchHits = [];
+    activeIdx = -1;
+    searchInp.setAttribute("aria-expanded", "false");
+    searchInp.removeAttribute("aria-activedescendant");
+  }
+
+  function setActiveOption(idx) {
+    const options = [...resultsUl.querySelectorAll("[role=option]")];
+    options.forEach((opt, i) => {
+      opt.setAttribute("aria-selected", i === idx ? "true" : "false");
+      opt.classList.toggle("bg-muted", i === idx);
+    });
+    if (idx >= 0 && options[idx]) {
+      searchInp.setAttribute("aria-activedescendant", options[idx].id);
+      options[idx].scrollIntoView({ block: "nearest", behavior: "instant" });
+    } else {
+      searchInp.removeAttribute("aria-activedescendant");
+    }
+    activeIdx = idx;
+  }
+
+  function pickSearchCode(code) {
+    addRow(code);
+    searchInp.value = "";
+    closeSearch();
+  }
+
+  function renderSearch(q) {
+    const term = q.trim();
+    if (term.length < 2) {
+      closeSearch();
+      return;
+    }
+    searchHits = filterWasteEntries(wasteEntries, term, 12);
+    resultsUl.innerHTML = searchHits
+      .map(
+        (e, i) =>
+          `<li id="egd-opt-${i}" role="option" tabindex="-1" class="cursor-pointer px-3 py-2 text-sm" data-code="${e.code}"><span class="font-mono text-primary">${e.code}${e.hazardous ? "*" : ""}</span> — ${e.name}</li>`,
+      )
+      .join("");
+    const open = searchHits.length > 0;
+    resultsUl.classList.toggle("hidden", !open);
+    searchInp.setAttribute("aria-expanded", open ? "true" : "false");
+    announce(`${searchHits.length} coduri găsite.`);
+    setActiveOption(open ? 0 : -1);
+  }
+
+  searchInp.addEventListener("input", () => renderSearch(searchInp.value));
+  searchInp.addEventListener("keydown", (ev) => {
+    if (resultsUl.classList.contains("hidden")) return;
+    if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      setActiveOption(Math.min(activeIdx + 1, searchHits.length - 1));
+    } else if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      setActiveOption(Math.max(activeIdx - 1, 0));
+    } else if (ev.key === "Enter" && activeIdx >= 0) {
+      ev.preventDefault();
+      pickSearchCode(searchHits[activeIdx].code);
+    } else if (ev.key === "Escape") {
+      ev.preventDefault();
+      closeSearch();
+    }
+  });
+  resultsUl.addEventListener("click", (ev) => {
+    const li = ev.target.closest("[data-code]");
+    if (!li) return;
+    pickSearchCode(li.getAttribute("data-code"));
+  });
+
+  function showErr(msg) {
+    if (!msg) {
+      errEl.classList.add("hidden");
+      errEl.textContent = "";
+      return;
+    }
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+  }
+
+  function parseQty(raw, label) {
+    const p = parseRoNumber(raw, 3);
+    if (p.kind === "invalid") throw new Error(`Cantitate invalidă (${label}).`);
+    return p.kind === "empty" ? undefined : p.value;
+  }
+
+  function collectPayload() {
+    const company = el("egd-company").value.trim();
+    if (!company) throw new Error("Completați denumirea firmei.");
+    const year = Number(yearInp.value);
+    const month = Number(monthSel.value);
+    if (!Number.isFinite(year) || year < 2020) throw new Error("An invalid.");
+    if (!Number.isFinite(month) || month < 1 || month > 12) throw new Error("Lună invalidă.");
+    const rowEls = [...rowsRoot.querySelectorAll("[data-egd-row]")];
+    if (!rowEls.length) throw new Error("Adăugați cel puțin un tip de deșeu (preset sau căutare cod).");
+    const rows = rowEls.map((rowEl, idx) => {
+      const code = normalizeWasteCode(rowEl.querySelector(".egd-code").value);
+      const name = rowEl.querySelector(".egd-name").value.trim();
+      if (!code || !name) throw new Error(`Rândul ${idx + 1}: cod și denumire sunt obligatorii.`);
+      const rowData = {
+        code,
+        name,
+        physical_state: rowEl.querySelector(".egd-state").value.trim() || undefined,
+        unit: rowEl.querySelector(".egd-unit").value.trim() || undefined,
+        qty_generated: parseQty(rowEl.querySelector(".egd-q-gen").value, "generată"),
+        qty_valorificat: parseQty(rowEl.querySelector(".egd-q-val").value, "valorificată"),
+        qty_eliminat: parseQty(rowEl.querySelector(".egd-q-elim").value, "eliminată"),
+        qty_predat: parseQty(rowEl.querySelector(".egd-q-pred").value, "predată"),
+        valorificare_operation: rowEl.querySelector(".egd-val-operation").value.trim() || undefined,
+        valorificare_agent: rowEl.querySelector(".egd-val-agent").value.trim() || undefined,
+        valorificare_contract: rowEl.querySelector(".egd-val-contract").value.trim() || undefined,
+        eliminare_operation: rowEl.querySelector(".egd-elim-operation").value.trim() || undefined,
+        eliminare_agent: rowEl.querySelector(".egd-elim-agent").value.trim() || undefined,
+        eliminare_contract: rowEl.querySelector(".egd-elim-contract").value.trim() || undefined,
+      };
+      assertNonNegativeStock(rowData, `Rândul ${idx + 1}`);
+      return rowData;
+    });
+    return {
+      company,
+      company_tax_id: el("egd-cui").value.trim() || undefined,
+      location: el("egd-location").value.trim() || undefined,
+      year,
+      month,
+      rows,
+    };
+  }
+
+  function openPdf(action) {
+    try {
+      showErr("");
+      const payload = collectPayload();
+      const ok = downloadEvidentaDeseuriPdfViaPrint(payload);
+      if (!ok) showErr("Permiteți ferestrele popup pentru a deschide PDF-ul.");
+      else trackToolUsed("evidenta_deseuri", action, { rows: payload.rows.length });
+    } catch (e) {
+      showErr(e.message);
+    }
+  }
+
+  el("egd-pdf").addEventListener("click", () => openPdf("generate_pdf"));
+  el("egd-print").addEventListener("click", () => {
+    try {
+      showErr("");
+      const payload = collectPayload();
+      const ok = openPrintHtml(evidentaDeseuriHtml(payload));
+      if (!ok) showErr("Permiteți ferestrele popup pentru print.");
+      else trackToolUsed("evidenta_deseuri", "print");
+    } catch (e) {
+      showErr(e.message);
+    }
+  });
+
+  el("egd-xlsx").addEventListener("click", () => {
+    try {
+      showErr("");
+      const payload = collectPayload();
+      downloadEvidentaDeseuriExcel(payload, annualChk.checked);
+      trackToolUsed("evidenta_deseuri", "download", { format: "xlsx" });
+    } catch (e) {
+      showErr(e.message);
+    }
+  });
+
+  el("egd-blank").addEventListener("click", () => {
+    const now = new Date();
+    const payload = {
+      company: "",
+      year: Number(yearInp.value) || now.getFullYear(),
+      month: Number(monthSel.value) || now.getMonth() + 1,
+      rows: [{ code: "", name: "" }],
+    };
+    const ok = downloadEvidentaDeseuriBlankPdfViaPrint(payload);
+    if (!ok) showErr("Permiteți ferestrele popup.");
+    else trackToolUsed("evidenta_deseuri", "download_blank", { format: "pdf" });
+  });
+
+  syncRowsEmpty();
+</script>

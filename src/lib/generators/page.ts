@@ -33,6 +33,7 @@ export const KIND_TITLES: Record<string, string> = {
   inventar_anual_pv: "Proces-verbal inventariere",
   fridge_temp_log: "Grafic temperatură frigider",
   fridge_cleaning_log: "Grafic curățenie și dezinfecție",
+  evidenta_deseuri: "Evidența gestiunii deșeurilor",
 };
 
 // ---------- number formatting (Romanian: 1.234,56) ----------
