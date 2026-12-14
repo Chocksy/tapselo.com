@@ -55,6 +55,7 @@ export const ruleGuideLinks: SiteLink[] = [
   { href: internalPath("/ghid/registru-unic-de-control"), label: "Registrul unic de control (RUC)" },
   { href: internalPath("/ghid/certificat-de-atestare-fiscala"), label: "Certificat de atestare fiscală (SPV)" },
   { href: internalPath("/ghid/declarare-punct-de-lucru-anaf"), label: "Declarare punct de lucru la ANAF (2026)" },
+  { href: internalPath("/ghid/opme-ordin-de-plata-multiplu-electronic"), label: "OPME: ordin plată multiplu electronic (F1129)" },
   { href: internalPath("/ghid/casa-de-marcat-obligatorie"), label: "Casă de marcat obligatorie (2026)" },
 ];
 
@@ -90,6 +91,7 @@ export function allGhidUneltePaths(): string[] {
   paths.add(internalPath("/ghid/registru-unic-de-control"));
   paths.add(internalPath("/ghid/certificat-de-atestare-fiscala"));
   paths.add(internalPath("/ghid/declarare-punct-de-lucru-anaf"));
+  paths.add(internalPath("/ghid/opme-ordin-de-plata-multiplu-electronic"));
   paths.add(internalPath("/ghid/casa-de-marcat-obligatorie"));
   paths.add(internalPath("/ghid/articole"));
   return [...paths].sort();

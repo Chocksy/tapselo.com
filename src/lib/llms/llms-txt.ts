@@ -101,6 +101,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Certificat de atestare fiscală (SPV)",
     desc: "Cererea gratuită de certificat de atestare fiscală la ANAF prin SPV, termenul legal și valabilitatea.",
   },
+  "/ghid/opme-ordin-de-plata-multiplu-electronic/": {
+    title: "OPME: ordin de plată multiplu electronic (F1129)",
+    desc: "Plăți din cont la Trezorerie: completare F1129, depunere e-guvernare și recipisă SPV.",
+  },
   "/ghid/declarare-punct-de-lucru-anaf/": {
     title: "Declarare punct de lucru la ANAF (2026)",
     desc: "ONRC, apoi 060 cu salariați (aceeași UAT, 30 zile); fără salariați la adresă: 061 sau D700 secțiunea G.",

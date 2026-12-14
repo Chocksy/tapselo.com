@@ -1,0 +1,65 @@
+// Run after `npm run build`. /ghid/opme-ordin-de-plata-multiplu-electronic/
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+const file = join(process.cwd(), "dist/ghid/opme-ordin-de-plata-multiplu-electronic/index.html");
+const decode = (s: string) =>
+  s
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+const text = (html: string) =>
+  decode(html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .replace(/ ([.,:;?!])/g, "$1")
+    .trim();
+
+async function page() {
+  const html = await readFile(file, "utf8");
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const main = /<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? "";
+  return { html, blocks, main };
+}
+
+test("title, H1 and meta description", async () => {
+  const { html } = await page();
+  assert.equal(decode(/<title>([^<]*)<\/title>/.exec(html)![1]), "OPME (F1129): ordin plată multiplu electronic | Tapselo");
+  assert.match(text(html), /OPME \(F1129\): ordin de plată multiplu electronic, pas cu pas/);
+  assert.match(decode(html), /name="description" content="[^"]*F1129[^"]*e-guvernare/);
+  assert.ok((/<meta name="description" content="([^"]*)"/.exec(decode(html))?.[1]?.length ?? 999) <= 155);
+});
+
+test("verified date and legal anchors", async () => {
+  const { main } = await page();
+  const t = text(main);
+  assert.match(t, /Verificat la 14\.12\.2026/i);
+  assert.match(t, /art\. 6\^1/i);
+  assert.match(t, /OMFP nr\. 246\/2005/i);
+  assert.match(t, /V\.2\.0\.49/i);
+  assert.match(t, /e-guvernare/i);
+  assert.match(t, /Iban2014\.htm/i);
+  assert.doesNotMatch(t, /RO\d{2}TREZ\d{10,}/);
+});
+
+test("Article, FAQPage, HowTo JSON-LD", async () => {
+  const { blocks } = await page();
+  const types = blocks.map((b) => b["@type"]);
+  assert.ok(types.includes("Article"));
+  assert.ok(types.includes("FAQPage"));
+  assert.ok(types.includes("HowTo"));
+});
+
+test("sitemap și resources hub", async () => {
+  const sitemap = await readFile(join(process.cwd(), "dist/sitemap-0.xml"), "utf8");
+  assert.match(
+    sitemap,
+    /<loc>https:\/\/tapselo\.com\/ghid\/opme-ordin-de-plata-multiplu-electronic\/<\/loc>\s*<lastmod>2026-12-14/,
+  );
+  const hub = await readFile(join(process.cwd(), "dist/ghid/index.html"), "utf8");
+  assert.match(hub, /href="\/ghid\/opme-ordin-de-plata-multiplu-electronic\/"/);
+});
