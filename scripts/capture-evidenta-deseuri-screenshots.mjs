@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -20,7 +21,11 @@ async function resetViewportFocus(page) {
 }
 
 await mkdir(out, { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const chrome = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
+const browser = await chromium.launch({
+  headless: true,
+  ...(existsSync(chrome) ? { executablePath: chrome } : {}),
+});
 
 for (const width of [1280, 390]) {
   const page = await browser.newPage({

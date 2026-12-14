@@ -68,7 +68,7 @@ export const guides: Resource[] = [
   g("taxe", "g", "SAF-T (D406) pentru firmele mici", "/ghid/saf-t-d406-firme-mici/", "saft"),
   g("taxe", "g", "Certificat de atestare fiscală", "/ghid/certificat-de-atestare-fiscala/", "anaf"),
   g("taxe", "g", "Declarare punct de lucru la ANAF", "/ghid/declarare-punct-de-lucru-anaf/", "sediu secundar 060 061", true),
-  g("taxe", "g", "OPME: ordin plată multiplu electronic (F1129)", "/ghid/opme-ordin-de-plata-multiplu-electronic/", "opme trezorerie ordin plata", true),
+  g("taxe", "g", "OPME: ordin de plată multiplu electronic (F1129)", "/ghid/opme-ordin-de-plata-multiplu-electronic/", "opme trezorerie ordin plata", true),
   g("taxe", "g", "Firmă inactivă fără cont bancar", "/ghid/firma-inactiva-fara-cont-bancar/", "inactiv art 92 cont plati"),
   g("taxe", "g", "Casă de marcat obligatorie", "/ghid/casa-de-marcat-obligatorie/", "amef targ craciun obligatorie", true),
   g("taxe", "g", "Declarația F4109 (AMEF neutilizat)", "/ghid/declaratia-f4109/", "f4109 f4105 amef", true),

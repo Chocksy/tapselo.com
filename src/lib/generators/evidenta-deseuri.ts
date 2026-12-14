@@ -1,6 +1,7 @@
 import type { DraftRecord } from "./types.ts";
 import type { EvidentaDeseuriPayload, EvidentaDeseuriRow } from "../unelte/evidenta-deseuri-types.ts";
 import { stockRemaining } from "../unelte/evidenta-deseuri-validate.ts";
+import { trackedUrl } from "../mcp/links.ts";
 import { escapeHtml, fmtQty, renderShell } from "./page.ts";
 
 const MONTH_NAMES = [
@@ -21,18 +22,25 @@ const MONTH_NAMES = [
 const EXTRA_CSS = `
 .doc-title-main{font-size:13pt;text-align:center;letter-spacing:0.02em;margin:0 0 4mm}
 .doc-subtitle{font-size:11pt;text-align:center;font-weight:700;margin:0 0 3mm}
-.cap-title{font-size:9pt;font-weight:700;margin:2.5mm 0 1mm;text-transform:uppercase}
-table.doc-evidenta{font-size:7pt}
-table.doc-evidenta th,table.doc-evidenta td{padding:0.7mm 0.6mm;border:1px solid #000;vertical-align:middle}
+.cap-title{font-size:8.5pt;font-weight:700;margin:1.5mm 0 0.75mm;text-transform:uppercase}
+table.doc-evidenta{font-size:6.5pt}
+table.doc-evidenta th,table.doc-evidenta td{padding:0.5mm 0.45mm;border:1px solid #000;vertical-align:middle}
 table.doc-evidenta th{font-weight:600;text-align:center}
 table.doc-evidenta thead{break-inside:avoid;break-after:avoid}
 table.doc-evidenta td.num{text-align:right;white-space:nowrap}
 .waste-block{margin-bottom:3mm}
 .waste-block+.waste-block{break-before:page}
+.waste-block:last-of-type{break-after:avoid-page}
 .waste-block-head{break-inside:avoid;break-after:avoid}
+.doc-print-made{display:none;font-size:7pt;text-align:center;color:#64748b;margin-top:3mm;break-inside:avoid;break-before:avoid}
+.doc-print-made a{color:#0f172a;font-weight:700;text-decoration:none}
+@media print{
+main.sheet>.g-footer{display:none!important}
+.doc-print-made{display:block}
+}
 .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:1mm 4mm;font-size:8.5pt;margin-bottom:2mm}
 .meta-grid b{font-weight:600}
-.note-leg{font-size:6.5pt;line-height:1.3;margin-top:1.5mm}
+.note-leg{font-size:6pt;line-height:1.25;margin-top:1mm}
 `;
 
 export interface RenderOptions {
@@ -96,7 +104,12 @@ function capitol4Rows(p: EvidentaDeseuriPayload, row: EvidentaDeseuriRow, blank:
   }).join("\n");
 }
 
-function renderWasteBlock(p: EvidentaDeseuriPayload, row: EvidentaDeseuriRow, blank: boolean): string {
+function renderWasteBlock(
+  p: EvidentaDeseuriPayload,
+  row: EvidentaDeseuriRow,
+  blank: boolean,
+  printMadeLine = "",
+): string {
   const code = blank ? "" : escapeHtml(row.code);
   const name = blank ? "" : escapeHtml(row.name);
   const state = blank ? "" : escapeHtml(row.physical_state ?? "");
@@ -192,6 +205,7 @@ ${capitol4Rows(p, row, blank)}
 </tbody>
 </table>
 <p class="note-leg">Capitolul 2 (stocare provizorie, tratare și transport) din modelul oficial se completează când este cazul; pentru deșeuri predate direct către operatori autorizați, cantitățile se reflectă la capitolele 3 și 4.</p>
+${printMadeLine}
 </div>`;
 }
 
@@ -206,7 +220,11 @@ export function renderEvidentaDeseuri(
     : p.rows.length
       ? p.rows
       : [{ code: "", name: "" }];
-  const body = rows.map((r) => renderWasteBlock(p, r, blank)).join("\n");
+  const madeHref = trackedUrl("/", "g_evidenta_deseuri");
+  const printMade = `<p class="doc-print-made">Generat cu <a href="${escapeHtml(madeHref)}">tapselo.com</a></p>`;
+  const body = rows
+    .map((r, i) => renderWasteBlock(p, r, blank, i === rows.length - 1 ? printMade : ""))
+    .join("\n");
   const monthLabel = MONTH_NAMES[p.month - 1] ?? String(p.month);
   return renderShell({
     kind: "evidenta_deseuri",

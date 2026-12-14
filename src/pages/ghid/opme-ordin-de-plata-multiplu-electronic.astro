@@ -84,7 +84,7 @@ OPME depuse **până la ora-limită** se procesează, dacă nu există erori de 
 
 **OPT** este formularul pentru plăți **către și de la** Trezoreria Statului. Îl completați și îl depuneți la **instituția inițiatoare**: **instituție de credit** (OPT pe hârtie sau electronic, inclusiv prin internet banking și OPFV) **sau** **unitate a Trezoreriei Statului** la ghișeu, conform art. 4 alin. (1). Pentru plățile fiscale de la bancă, aceasta este calea obișnuită — distinctă de OPME, care dispune plăți din contul de la Trezorerie.
 
-Câmpurile esențiale sunt aceleași familii ca la OPME: beneficiar, cod fiscal, IBAN, sumă, reprezentând. Dacă entitatea dumneavoastră efectuează plăți cu **semnătura 1 și semnătura 2**, normele prevăd că **nu poate utiliza OPME**, ci **OPT**; puteți trece la OPME doar după ce optați pentru **o singură semnătură** și depuneți un **nou fișier cu specimenele de semnături** la Trezorerie (art. 6^1 alin. (8) și (9)).
+Câmpurile esențiale sunt aceleași familii ca la OPME: beneficiar, cod fiscal, IBAN, sumă, reprezentând. Dacă entitatea dumneavoastră efectuează plăți cu **semnătura 1 și semnătura 2**, normele prevăd că **nu poate utiliza OPME**, ci **OPT**; puteți trece la OPME doar după ce optați pentru **o singură semnătură** și depuneți **un fișier nou cu specimenele de semnături** la Trezorerie (art. 6^1 alin. (8) și (9)).
 
 > **Sursă:** [Norme OMFP 246/2005](${normeUrl}), art. 1, art. 4 alin. (1), art. 2^1, art. 5, art. 6^1 alin. (8)–(9).
 
@@ -113,7 +113,8 @@ La virament, în beneficiar completați **CIF/CNP-ul** pentru care se efectueaz�
 
 - **OPT / virament / internet banking** către IBAN-ul din decizie sau din [pagina ANAF de coduri IBAN](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Iban2014.htm), cu CIF/CNP corect la beneficiar (OPT completat la bancă, conform art. 4 alin. (1)).
 - Aplicația **OPFV** din zona „Programe utile” ANAF, pentru completarea unui OPT tipărit sau transmis la bancă.
-- **Numerar la Trezorerie** cu chitanța 14.20.09/TS (secțiunea despre încasări în numerar).
+
+Pentru **numerar la ghișeul Trezoreriei**, vedeți [Numerar la Trezorerie](#numerar-la-trezorerie) (chitanța 14.20.09/TS).
 
 > **Sursă:** [Norme OMFP 246/2005](${normeUrl}), art. 4 alin. (1); [broșura ANAF privind plăți](https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/brosura_plati/files/basic-html/page4.html).
 
@@ -244,7 +245,7 @@ const sources = [
     url: anafFormulare,
   },
   {
-    title: "F1129 — Ordin plată multiplu electronic V.2.0.49 (PDF)",
+    title: "F1129 — Ordin de plată multiplu electronic V.2.0.49 (PDF)",
     url: f1129Pdf,
   },
   {
@@ -270,7 +271,7 @@ const sources = [
   title="OPME (F1129): ordin de plată multiplu electronic | Tapselo"
   description={description}
   heading={heading}
-  lead="OPME (formularul F1129) este folosit pentru plăți din conturi la Trezoreria Statului — nu din banca comercială. Îl depuneți online (e-guvernare sau Forexebug), apoi urmăriți recipisa în SPV."
+  lead="OPME (formularul F1129) este folosit pentru plăți din conturi la Trezoreria Statului — nu din banca comercială. Operatorii economici îl depun prin e-guvernare; instituțiile publice folosesc Forexebug. Recipisa pentru operatorii economici apare în SPV (Mesaje)."
   sources={sources}
   verifiedOn={verifiedOn}
   campaign="opme-ordin-plata-multiplu-electronic"
@@ -289,7 +290,7 @@ const sources = [
       <li>Completați rubricile în PDF (plătitor, beneficiar, IBAN, sume).</li>
       <li>Rulați <strong>validarea</strong> din formular și generați fișierul pentru depunere.</li>
       <li>Semnați cu <strong>certificat digital calificat</strong>.</li>
-      <li>Depuneți prin <strong>„Depunere declarații”</strong> pe e-guvernare → verificați <strong>recipisa în SPV (Mesaje)</strong>.</li>
+      <li>Depuneți prin <strong>„Depunere declarații”</strong> pe e-guvernare → verificați <strong>recipisa în SPV (Mesaje), pentru operatori economici</strong>.</li>
     </ol>
   </div>
 
@@ -297,34 +298,34 @@ const sources = [
 
   <section>
     <h2 class="font-display text-3xl italic text-primary">Comparație rapidă</h2>
-    <div class="mt-6 overflow-x-auto">
-      <table class="kb-table">
+    <div class="table-scroll">
+      <table class="kb-table opme-compare-table">
         <thead>
           <tr>
-            <th>Instrument</th>
-            <th>Cont sursă</th>
-            <th>Canal</th>
-            <th>Dovadă / urmărire</th>
+            <th scope="col">Instrument</th>
+            <th scope="col">Cont sursă</th>
+            <th scope="col">Canal</th>
+            <th scope="col">Dovadă / urmărire</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>OPME (F1129)</strong></td>
-            <td>Trezoreria Statului</td>
-            <td>Online (operatori economici / PF: e-guvernare, Forexebug, SPV Tezaur)</td>
-            <td>Recipisă în SPV (Mesaje)</td>
+            <th scope="row">OPME (F1129)</th>
+            <td data-label="Cont sursă">Trezoreria Statului</td>
+            <td data-label="Canal">Operatori economici: e-guvernare; instituții publice: Forexebug; PF (Tezaur): SPV sau Tezaur Online</td>
+            <td data-label="Dovadă / urmărire">Recipisă în SPV (Mesaje), pentru operatori economici</td>
           </tr>
           <tr>
-            <td><strong>OPT</strong></td>
-            <td>Bancă sau Trezorerie</td>
-            <td>La instituția inițiatoare: OPT pe hârtie/electronic, OPFV sau internet banking la bancă, sau ghișeu Trezorerie (art. 4 alin. (1))</td>
-            <td>Extras de cont la bancă sau confirmare la Trezorerie</td>
+            <th scope="row">OPT</th>
+            <td data-label="Cont sursă">Bancă sau Trezorerie</td>
+            <td data-label="Canal">La instituția inițiatoare: OPT pe hârtie/electronic, OPFV sau internet banking la bancă, sau ghișeu Trezorerie (art. 4 alin. (1))</td>
+            <td data-label="Dovadă / urmărire">Extras de cont la bancă sau confirmare la Trezorerie</td>
           </tr>
           <tr>
-            <td><strong>Chitanță 14.20.09/TS</strong></td>
-            <td>Numerar</td>
-            <td>Ghișeu Trezorerie</td>
-            <td>Chitanța emisă la ghișeu</td>
+            <th scope="row">Chitanță 14.20.09/TS</th>
+            <td data-label="Cont sursă">Numerar</td>
+            <td data-label="Canal">Ghișeu Trezorerie</td>
+            <td data-label="Dovadă / urmărire">Chitanța emisă la ghișeu</td>
           </tr>
         </tbody>
       </table>
@@ -345,3 +346,56 @@ const sources = [
     </div>
   </section>
 </GuideShell>
+
+<style>
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    border: 1px solid var(--color-border-light);
+    border-radius: 0.75rem;
+    background: var(--color-surface-white);
+  }
+  @media (max-width: 639px) {
+  .table-scroll {
+    overflow-x: visible;
+  }
+  .opme-compare-table {
+    display: block;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .opme-compare-table thead {
+    display: none;
+  }
+  .opme-compare-table tbody,
+  .opme-compare-table tr,
+  .opme-compare-table th,
+  .opme-compare-table td {
+    display: block;
+    width: 100%;
+  }
+  .opme-compare-table tr {
+    border-bottom: 1px solid var(--color-border-light);
+    padding: 0.75rem 0.6rem;
+  }
+  .opme-compare-table tr:last-child {
+    border-bottom: none;
+  }
+  .opme-compare-table th[scope="row"] {
+    font-weight: 600;
+    color: var(--color-primary);
+    padding-bottom: 0.35rem;
+    border-bottom: none;
+  }
+  .opme-compare-table td {
+    border-bottom: none;
+    padding: 0.35rem 0 0.35rem 0;
+  }
+  .opme-compare-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+}
+</style>

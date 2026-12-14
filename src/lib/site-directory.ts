@@ -56,7 +56,7 @@ export const ruleGuideLinks: SiteLink[] = [
   { href: internalPath("/ghid/registru-unic-de-control"), label: "Registrul unic de control (RUC)" },
   { href: internalPath("/ghid/certificat-de-atestare-fiscala"), label: "Certificat de atestare fiscală (SPV)" },
   { href: internalPath("/ghid/declarare-punct-de-lucru-anaf"), label: "Declarare punct de lucru la ANAF (2026)" },
-  { href: internalPath("/ghid/opme-ordin-de-plata-multiplu-electronic"), label: "OPME: ordin plată multiplu electronic (F1129)" },
+  { href: internalPath("/ghid/opme-ordin-de-plata-multiplu-electronic"), label: "OPME: ordin de plată multiplu electronic (F1129)" },
   { href: internalPath("/ghid/firma-inactiva-fara-cont-bancar"), label: "Firmă inactivă fără cont bancar (art. 92 CPF)" },
   { href: internalPath("/ghid/casa-de-marcat-obligatorie"), label: "Casă de marcat obligatorie (2026)" },
   { href: internalPath("/ghid/declaratia-f4109"), label: "Declarația F4109 (AMEF neutilizat)" },

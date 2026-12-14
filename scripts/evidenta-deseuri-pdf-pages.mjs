@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { evidentaDeseuriHtml } from "../src/lib/unelte/document-export.ts";
 
@@ -31,7 +32,11 @@ const rows5 = [0, 1, 2, 3, 4].map((i) => ({
   name: `Tip deșeu ${i + 1}`,
 }));
 
-const browser = await chromium.launch({ headless: true });
+const chrome = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
+const browser = await chromium.launch({
+  headless: true,
+  ...(existsSync(chrome) ? { executablePath: chrome } : {}),
+});
 const page = await browser.newPage();
 for (const [label, rows] of [
   ["1", [baseRow]],
