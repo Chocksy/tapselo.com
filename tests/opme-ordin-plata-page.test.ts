@@ -41,7 +41,7 @@ test("hero lead: recipisă SPV fără citare în antet", async () => {
   const lead = text(leadHtml);
   assert.match(
     lead,
-    /Recipisă în SPV \(Mesaje\), pentru operatori economici, alte entități și persoane fizice \(Tezaur\)\./,
+    /Recipisa apare în SPV \(Mesaje\) pentru operatorii economici, alte entități și persoanele fizice \(Tezaur\)\./,
   );
   assert.doesNotMatch(lead, /art\. 6/);
 });
@@ -71,7 +71,10 @@ test("tabel comparativ: canale și recipisă corect scoase", async () => {
   const t = text(main);
   assert.match(t, /Operatori economici și alte entități: e-guvernare/);
   assert.match(t, /Recipisă în SPV \(Mesaje\), pentru operatori economici, alte entități și persoane fizice \(Tezaur\)/);
-  assert.match(t, /art\. 6¹ alin\. \(4¹\)/);
+  assert.match(
+    t,
+    /Recipisa de validare sau respingere apare în SPV \(Mesaje\) pentru operatorii economici, alte entități și persoanele fizice \(Tezaur\), conform art\. 6¹ alin\. \(4¹\)/,
+  );
   assert.doesNotMatch(t, /Forexebug, SPV Tezaur/);
   assert.doesNotMatch(t, /6\^1/);
   assert.match(main, /class="mt-6 table-scroll"/);
@@ -86,9 +89,16 @@ test("FAQ depunere societate: recipisă și JSON-LD aliniat", async () => {
     faqBlock?.mainEntity?.find((e: { name: string }) => e.name === "Cum depun OPME ca societate?")?.acceptedAnswer
       ?.text ?? "";
   const expected =
-    "Depuneți OPME prin serviciul „Depunere declarații” de pe e-guvernare.ro. Instituțiile publice folosesc Forexebug. Persoanele fizice (Tezaur) depun prin SPV / Tezaur Online sau prin e-guvernare, cu certificat digital calificat. Recipisa apare în SPV → Mesaje, pentru operatori economici, alte entități și persoane fizice (Tezaur).";
+    "Operatorii economici și alte entități depun OPME prin serviciul „Depunere declarații” de pe e-guvernare.ro. Instituțiile publice folosesc Forexebug. Persoanele fizice (Tezaur) depun prin SPV / Tezaur Online sau prin e-guvernare, cu certificat digital calificat. Recipisa apare în SPV (Mesaje) pentru operatorii economici, alte entități și persoanele fizice (Tezaur).";
   assert.equal(faqAnswer, expected);
   assert.ok(t.includes(expected));
+});
+
+test("PF Tezaur: SPV pe anaf.ro, Tezaur Online separat", async () => {
+  const { main } = await page();
+  const t = text(main);
+  assert.match(t, /SPV pe anaf\.ro sau prin Tezaur Online, cu utilizator și parolă/);
+  assert.doesNotMatch(t, /Tezaur Online \(anaf\.ro/);
 });
 
 test("copy: nouă fișă a specimenelor (art. 6¹ alin. (8))", async () => {
