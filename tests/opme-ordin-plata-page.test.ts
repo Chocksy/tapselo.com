@@ -128,14 +128,21 @@ test("copy: semnături OPME, surse legale și nomenclatură Tezaur (round 4)", a
   );
   assert.match(decMain, /Semnătura[\s\u00a0]1/);
   assert.match(decMain, /Semnătura[\s\u00a0]2/);
-  assert.match(t, /„Semnătura 2” numai instituțiilor publice/);
-  assert.match(t, /semnatari înrolați în Forexebug, conform fișei specimenelor la Trezorerie/);
-  assert.match(t, /reprezentant legal, desemnat sau împuternicit în SPV/);
-  assert.match(t, /în SPV în nume propriu cu certificat calificat/);
+  assert.match(t, /„Semnătura 2” se aplică numai la instituțiile publice/);
   assert.match(
     t,
-    /Dacă semnatarii nu îndeplinesc aceste condiții, inclusiv corespondența cu fișa specimenelor de semnături depusă la Trezorerie \(pentru instituțiile publice, operatorii economici și alte entități\), OPME este respins, iar sistemul emite o recipisă cu erorile identificate \(art\. 6¹ alin\. \(12\)\)\./,
+    /La instituțiile publice, semnatarii trebuie să fie înrolați în Forexebug și să corespundă fișei specimenelor de semnături depuse la Trezorerie/,
   );
+  assert.match(
+    t,
+    /La operatorii economici și alte entități, semnatarii trebuie să fie înregistrați în SPV ca reprezentant legal, reprezentant desemnat sau împuternicit/,
+  );
+  assert.match(t, /înregistrate în SPV în nume propriu, cu certificat digital calificat/);
+  assert.match(
+    t,
+    /Dacă nu sunt îndeplinite condițiile de la art\. 6¹ alin\. \(6\) sau art\. 6¹ alin\. \(7\), inclusiv corespondența cu fișa specimenelor de semnături, OPME este respins, iar sistemul emite o recipisă cu erorile identificate \(art\. 6¹ alin\. \(12\)\)\./,
+  );
+  assert.doesNotMatch(t, /pentru instituțiile publice, operatorii economici și alte entități\), OPME este respins/);
   assert.doesNotMatch(t, /Nerespectarea regulilor de semnătură duce la respingere/);
   assert.doesNotMatch(t, /autorizată în SPV/);
 
