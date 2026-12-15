@@ -89,7 +89,7 @@ test("FAQ depunere societate: recipisă și JSON-LD aliniat", async () => {
     faqBlock?.mainEntity?.find((e: { name: string }) => e.name === "Cum depun OPME ca societate?")?.acceptedAnswer
       ?.text ?? "";
   const expected =
-    "Operatorii economici și alte entități depun OPME prin serviciul „Depunere declarații” de pe e-guvernare.ro. Instituțiile publice folosesc Forexebug. Persoanele fizice (Tezaur) depun prin SPV / Tezaur Online sau prin e-guvernare, cu certificat digital calificat. Recipisa apare în SPV (Mesaje) pentru operatorii economici, alte entități și persoanele fizice (Tezaur).";
+    "Operatorii economici și alte entități depun OPME prin serviciul „Depunere declarații” de pe e-guvernare.ro. Instituțiile publice folosesc Forexebug. Persoanele fizice din Programul Tezaur depun prin SPV / Tezaur Online sau prin e-guvernare, cu certificat digital calificat. Recipisa apare în SPV (Mesaje) pentru operatorii economici, alte entități și persoanele fizice (Tezaur).";
   assert.equal(faqAnswer, expected);
   assert.ok(t.includes(expected));
 });
@@ -97,7 +97,12 @@ test("FAQ depunere societate: recipisă și JSON-LD aliniat", async () => {
 test("PF Tezaur: SPV pe anaf.ro, Tezaur Online separat", async () => {
   const { main } = await page();
   const t = text(main);
-  assert.match(t, /SPV pe anaf\.ro sau prin Tezaur Online, cu utilizator și parolă/);
+  assert.match(t, /Persoanele fizice din Programul Tezaur.*depun formularul/);
+  assert.match(
+    t,
+    /prin SPV pe anaf\.ro.*sau prin Tezaur Online.*cu utilizator și parolă/s,
+  );
+  assert.match(main, /href="https:\/\/mfinante\.gov\.ro\/web\/trezor\/tezaur-online"/);
   assert.doesNotMatch(t, /Tezaur Online \(anaf\.ro/);
 });
 
@@ -106,6 +111,29 @@ test("copy: nouă fișă a specimenelor (art. 6¹ alin. (8))", async () => {
   const t = text(main);
   assert.match(t, /o nouă fișă a specimenelor de semnături/);
   assert.doesNotMatch(t, /un fișier nou cu specimenele/);
+});
+
+test("copy: semnături OPME — certificat vs. user/parolă și înrolare (art. 6¹ alin. (5) r/s/t)", async () => {
+  const { main, blocks } = await page();
+  const t = text(main);
+  assert.match(
+    t,
+    /Semnați formularul cu certificatul digital calificat: operatorii economici, alte entități și instituțiile publice semnează la „Semnătura 1”/,
+  );
+  assert.match(t, /Persoanele fizice din Programul Tezaur care depun cu utilizator și parolă nu semnează/);
+  assert.match(t, /sistemul completează rubrica „Semnătura 1” cu datele lor din SPV/);
+  assert.match(t, /persoanele fizice din Programul Tezaur care depun cu certificat digital calificat/);
+  assert.match(t, /„Semnătura 2” se aplică numai la instituțiile publice/);
+  assert.match(t, /înrolate în Forexebug/);
+  assert.match(t, /reprezentant legal, reprezentant desemnat sau împuternicit/);
+  assert.match(t, /înregistrate în SPV în nume propriu cu certificat digital calificat/);
+  assert.doesNotMatch(t, /autorizată în SPV/);
+  const howTo = blocks.find((b) => b["@type"] === "HowTo");
+  const step5 = howTo?.step?.find((s: { position: number }) => s.position === 5);
+  assert.match(
+    step5?.text ?? "",
+    /Recipisa apare în SPV \(Mesaje\) pentru operatorii economici, alte entități și persoanele fizice \(Tezaur\)\./,
+  );
 });
 
 test("plată din bancă fără numerar la ghișeu", async () => {

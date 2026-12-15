@@ -68,7 +68,7 @@ export function localDocumentHref(kind: string): string {
 }
 
 /** Documents generated in the visitor's browser (/unelte) instead of a stored /g/{id} draft. */
-function shellHref(kind: string, local: boolean): string {
+export function shellHref(kind: string, local: boolean): string {
   return local ? localDocumentHref(kind) : trackedUrl("/", `g_${kind}`);
 }
 
