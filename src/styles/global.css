@@ -381,7 +381,7 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
   .pg-main [data-guide-toc-root][data-guide-sidebar="false"] :where(p, ul, ol, dd, blockquote):where(:not([class*="grid"])):where(:not([class*="flex"])):where(:not(.site-prose)):where(:not([class*="border"])):where(:not([class*="rounded"])) {
     max-width: 50rem;
   }
-  .pg-main [data-guide-toc-root][data-guide-sidebar="false"] :where(.ut-card, .pg-box, table) :where(p, ul, ol, dd, blockquote) {
+  .pg-main [data-guide-toc-root][data-guide-sidebar="false"] :where(.ut-card, .pg-box, table, [class*="border"][class*="rounded"]) :where(p, ul, ol, dd, blockquote) {
     max-width: none;
   }
   .pg-main [data-guide-toc-root] .ut-dropzone :is(p, ul, ol, dd, blockquote) {

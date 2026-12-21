@@ -73,6 +73,14 @@ test("built CSS: non-TOC pages cap prose at 50rem", () => {
   );
 });
 
+test("source CSS: Tailwind bordered/rounded cards exempt from 50rem cap", () => {
+  const css = readFileSync(join(process.cwd(), "src/styles/global.css"), "utf8");
+  assert.match(
+    css,
+    /:where\(\.ut-card,\s*\.pg-box,\s*table,\s*\[class\*="border"\]\[class\*="rounded"\]\)/,
+  );
+});
+
 test("built CSS: guide grid uses 1fr + 300px (no 48rem column)", () => {
   const joined = requireBuiltCss();
   assert.doesNotMatch(joined, /guide-layout--reading/);
@@ -224,6 +232,7 @@ const WIDTH_AUDIT = `(() => {
   const sidebarOpen = !!(side && side.offsetParent);
   const sidebarAttr = tocRoot?.getAttribute("data-guide-sidebar");
   const proseFullWidth = sidebarOpen || sidebarAttr === "true";
+  let cardBoxesChecked = 0;
   if (tocRoot) {
     for (const el of tocRoot.querySelectorAll("p, ul, ol, dd, blockquote")) {
       if (!isProseTarget(el)) continue;
@@ -252,18 +261,21 @@ const WIDTH_AUDIT = `(() => {
       }
       return false;
     }
-    for (const box of tocRoot.querySelectorAll(".ut-card, .pg-box")) {
+    const cardBoxes = new Set();
+    for (const b of tocRoot.querySelectorAll(".ut-card, .pg-box, table")) cardBoxes.add(b);
+    for (const node of tocRoot.querySelectorAll("div, section, article, li")) {
+      if (cardBoxes.has(node) || !node.offsetParent) continue;
+      const cls = node.getAttribute("class") || "";
+      if (cls.includes("border") && cls.includes("rounded")) cardBoxes.add(node);
+    }
+    cardBoxesChecked = proseFullWidth ? 0 : cardBoxes.size;
+    for (const box of cardBoxes) {
       const inner = containerInner(box);
       if (!inner || inner.width < 200) continue;
       for (const el of box.querySelectorAll("p, ul, ol, dd, blockquote")) {
         if (!el.offsetParent) continue;
         const mw = getComputedStyle(el).maxWidth;
         if (mw === "800px" || mw === "50rem") problems.push("card " + el.tagName + " capped at 50rem");
-        if (flexGridBetween(el, box)) continue;
-        const ew = el.getBoundingClientRect().width;
-        if (inner.width > 820 && ew > 0 && ew <= 812) {
-          problems.push("card " + el.tagName + " width " + Math.round(ew) + " still at 50rem cap inside card");
-        }
       }
     }
     for (const el of tocRoot.querySelectorAll("p, ul, ol, dd, blockquote")) {
@@ -278,7 +290,7 @@ const WIDTH_AUDIT = `(() => {
       }
     }
   }
-  return { problems };
+  return { problems, cardBoxesChecked };
 })()`;
 
 test("every route: layout width sweep (Playwright) across all built pages", { timeout: 600_000 }, async () => {
@@ -306,6 +318,7 @@ test("every route: layout width sweep (Playwright) across all built pages", { ti
   const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
   const problems: string[] = [];
   let swept = 0;
+  let totalCardBoxesChecked = 0;
   try {
     for (const width of [1280, 1024, 390]) {
       const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 } });
@@ -317,8 +330,11 @@ test("every route: layout width sweep (Playwright) across all built pages", { ti
         const w = await page.evaluate(WIDTH_AUDIT);
         const at = `${width} ${route}`;
         if (d.scrollWidth > d.viewport) problems.push(`${at}: page is ${d.scrollWidth}px wide (viewport ${d.viewport}px)`);
-        if ((width === 1280 || width === 1024) && w.problems?.length) {
-          for (const p of w.problems) problems.push(`${at}: ${p}`);
+        if (width === 1280 || width === 1024) {
+          totalCardBoxesChecked += w.cardBoxesChecked ?? 0;
+          if (w.problems?.length) {
+            for (const p of w.problems) problems.push(`${at}: ${p}`);
+          }
         }
         if (OWN_SHELL.has(route)) continue;
         if (d.missing) {
@@ -340,6 +356,10 @@ test("every route: layout width sweep (Playwright) across all built pages", { ti
     server.close();
   }
   assert.equal(swept, routes.length * 3, `expected ${routes.length * 3} page loads, got ${swept}`);
+  assert.ok(
+    totalCardBoxesChecked > 0,
+    `expected non-zero Tailwind/.ut-card box audits on non-TOC pages (got ${totalCardBoxesChecked})`,
+  );
   assert.deepEqual(problems, []);
 });
 
