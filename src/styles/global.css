@@ -350,7 +350,7 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
 
 /* H2/I1 page top for the guide and tool shells: light paper, torn bottom edge, ink title. */
 .pg-top { --tear: var(--color-paper-white); z-index: 1; background: var(--color-paper-white); color: var(--color-ink-2); padding-bottom: 3rem; }
-.pg-h1 { margin-top: 0.875rem; color: var(--color-ink); text-wrap: balance; }
+.pg-h1 { margin-top: 0.875rem; color: var(--color-ink); }
 .pg-lead { margin-top: 1rem; max-width: none; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
 /* Tool pages: same full-width lead as guides (class kept for targeted tests). */
 .pg-lead--tool { max-width: none; }

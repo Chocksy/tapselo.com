@@ -51,6 +51,13 @@ test("built CSS: .pg-lead has no 44rem max-width cap", () => {
   assert.doesNotMatch(joined, /\.pg-lead\s*\{[^}]*max-width:\s*44rem/, ".pg-lead must not cap at 44rem");
 });
 
+test("built CSS: .pg-h1 does not use text-wrap balance", () => {
+  const joined = astroCssFiles()
+    .map((f) => readFileSync(f, "utf8"))
+    .join("\n");
+  assert.doesNotMatch(joined, /\.pg-h1\s*\{[^}]*text-wrap:\s*balance/, ".pg-h1 must not use text-wrap: balance");
+});
+
 test("built CSS: .guide-layout--reading uses 1fr grid without 48rem + space-between", () => {
   const joined = astroCssFiles()
     .map((f) => readFileSync(f, "utf8"))
@@ -78,6 +85,16 @@ test("no site-hero wraps hero content in .site-reading", () => {
     if (!html.includes('class="site-hero') && !html.includes("site-hero ")) continue;
     const heroChunk = html.match(/<header[^>]*site-hero[\s\S]*?<\/header>/i)?.[0] ?? html;
     assert.doesNotMatch(heroChunk, /\bsite-reading\b/, relative(DIST, f));
+  }
+});
+
+test("no site-hero h1.pg-h1 uses text-balance utility", () => {
+  for (const f of htmlFiles(DIST)) {
+    const html = readFileSync(f, "utf8");
+    if (!html.includes("site-hero")) continue;
+    const heroChunk = html.match(/<header[^>]*site-hero[\s\S]*?<\/header>/i)?.[0] ?? "";
+    if (!heroChunk) continue;
+    assert.doesNotMatch(heroChunk, /<h1[^>]*\btext-balance\b[^>]*\bpg-h1\b|<h1[^>]*\bpg-h1\b[^>]*\btext-balance\b/, relative(DIST, f));
   }
 });
 
@@ -138,6 +155,8 @@ const WIDTH_AUDIT = `(() => {
   if (hero && heroContainer && containerW != null) {
     const h1 = hero.querySelector("h1.pg-h1");
     if (h1) {
+      const tw = getComputedStyle(h1).textWrap;
+      if (tw === "balance") problems.push("hero h1 textWrap=balance");
       const mw = getComputedStyle(h1).maxWidth;
       if (mw !== "none") problems.push("hero h1 maxWidth=" + mw);
       const wrap = h1.parentElement;
