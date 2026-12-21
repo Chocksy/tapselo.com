@@ -89,7 +89,6 @@ const hasHeadings = /<h[23][\s>]/i.test(body);
 const wantsToc = pageTocProp ?? defaultGhidPageToc(Astro.url.pathname);
 const pageToc = wantsToc && hasHeadings;
 const width = wantsToc && !hasHeadings ? "full" : contentWidth;
-const contentInnerClass = width === "reading" ? "site-reading" : "w-full";
 const guideLayoutClass =
   pageToc
     ? width === "reading"
@@ -129,7 +128,7 @@ const ctaLocation = `ghid-${campaign}`;
 
   <header class="site-hero pg-top tear-bottom">
     <div class="site-container">
-      <div class={contentInnerClass}>
+      <div class="w-full">
         {trail ? (
           <Breadcrumbs items={trail} />
         ) : (
@@ -155,7 +154,7 @@ const ctaLocation = `ghid-${campaign}`;
   <main class="pg-main py-14">
     <div class="site-container">
       <div class:list={[guideLayoutClass]}>
-        <div class:list={["guide-layout__main", contentInnerClass, "min-w-0 space-y-12"]}>
+        <div class:list={["guide-layout__main", "w-full", "min-w-0 space-y-12"]}>
           <div class="guide-page-content space-y-12" data-guide-toc-root>
             <Fragment set:html={body} />
           </div>

@@ -212,11 +212,11 @@ test("thumbnail row side-by-side at 1280px", { skip: !existsSync(CHROME) && "no 
   });
 });
 
-test("source: reading-measure exceptions beat prose cap", () => {
+test("source: full-width guide/tool layout utilities in global.css", () => {
   const css = readFileSync(join(process.cwd(), "src/styles/global.css"), "utf8");
-  assert.match(css, /:where\(\.pg-main\).*36em/s);
-  assert.match(css, /\.ut-card.*max-width: none/s);
-  assert.match(css, /\.ut-dropzone/s);
+  assert.doesNotMatch(css, /\[data-guide-toc-root\][\s\S]{0,400}max-width:\s*36em/);
+  assert.doesNotMatch(css, /\.pg-lead\s*\{[^}]*max-width:\s*44rem/);
+  assert.match(css, /\.ut-dropzone[\s\S]*text-align:\s*center/s);
   assert.match(css, /\.ut-blank-preview/s);
   assert.match(css, /\.pg-lead--tool/);
   assert.match(css, /\.a4200-checker/);

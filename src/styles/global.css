@@ -159,11 +159,6 @@
       column-gap: 3.5rem;
       align-items: start;
     }
-
-    .guide-layout--reading {
-      grid-template-columns: minmax(0, 48rem) 300px;
-      justify-content: space-between;
-    }
   }
 
   @media (min-width: 1200px) {
@@ -356,8 +351,8 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
 /* H2/I1 page top for the guide and tool shells: light paper, torn bottom edge, ink title. */
 .pg-top { --tear: var(--color-paper-white); z-index: 1; background: var(--color-paper-white); color: var(--color-ink-2); padding-bottom: 3rem; }
 .pg-h1 { margin-top: 0.875rem; color: var(--color-ink); text-wrap: balance; }
-.pg-lead { margin-top: 1rem; max-width: 44rem; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
-/* Tool pages use the full site-container width in the hero (no .site-reading column). */
+.pg-lead { margin-top: 1rem; max-width: none; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
+/* Tool pages: same full-width lead as guides (class kept for targeted tests). */
 .pg-lead--tool { max-width: none; }
 .a4200-checker { width: 100%; max-width: 36rem; margin-inline: auto; }
 .ut-dropzone { width: 100%; max-width: 100%; box-sizing: border-box; }
@@ -389,18 +384,8 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
    dark CTA boxes). Inside the paper page shells it now resolves to the warm ink of the redesign. */
 .pg-top, .pg-main { --color-primary: var(--color-ink); }
 
-/* A7: reading measure. Paragraphs and lists in page bodies stop at ~75 characters a line (36em; Geist averages
-   about 0.45em a character, so 68ch would still give ~95); tables, cards and grids keep the full width.
-   In a layer, so a max-w-* utility on an element still wins. */
+/* Centered file-upload panels (flex layout); paragraphs stay full width and centered in the dropzone. */
 @layer components {
-  /* :where() keeps specificity below the card/center exceptions (the :not() list was winning over .ut-card). */
-  :where(.pg-main) :where([data-guide-toc-root]) :is(p, ul, ol, dd, blockquote):not([class*="grid"]):not([class*="flex"]):not(.site-prose) {
-    max-width: 36em;
-  }
-  .pg-main [data-guide-toc-root] :is(.ut-card, .pg-box, table) :is(p, ul, ol, dd, blockquote) {
-    max-width: none;
-  }
-  /* Centered file-upload panels (flex layout); prose cap must not shrink these paragraphs. */
   .pg-main [data-guide-toc-root] .ut-dropzone :is(p, ul, ol, dd, blockquote) {
     max-width: none;
     width: 100%;
