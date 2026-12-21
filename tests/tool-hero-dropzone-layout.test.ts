@@ -4,9 +4,10 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
+import { resolveChromeExecutable } from "../scripts/playwright-chrome.mjs";
 
 const DIST = join(process.cwd(), "dist");
-const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
+const CHROME = resolveChromeExecutable();
 
 const BOX_FN = `function box(el) {
   if (!el) return null;
@@ -128,7 +129,7 @@ async function withServer(run: (port: number) => Promise<void>) {
   }
 }
 
-test("tool hero and dropzone layout on transformare XML în PDF", { skip: !existsSync(CHROME) && "no Chrome" }, async () => {
+test("tool hero and dropzone layout on transformare XML în PDF", { skip: CHROME ? false : "no Chrome" }, async () => {
   const { chromium } = await import("playwright-core");
   await withServer(async (port) => {
     const browser = await chromium.launch({ executablePath: CHROME, headless: true });
@@ -158,7 +159,7 @@ test("tool hero and dropzone layout on transformare XML în PDF", { skip: !exist
   });
 });
 
-test("A4200 dropzone centering on /ghid/verificare-a4200/", { skip: !existsSync(CHROME) && "no Chrome" }, async () => {
+test("A4200 dropzone centering on /ghid/verificare-a4200/", { skip: CHROME ? false : "no Chrome" }, async () => {
   const { chromium } = await import("playwright-core");
   await withServer(async (port) => {
     const browser = await chromium.launch({ executablePath: CHROME, headless: true });
@@ -187,7 +188,7 @@ const THUMB_PAGES = [
   { path: "/unelte/proces-verbal-predare-primire/", blankId: "pvpp-blank" },
 ] as const;
 
-test("thumbnail row side-by-side at 1280px", { skip: !existsSync(CHROME) && "no Chrome" }, async () => {
+test("thumbnail row side-by-side at 1280px", { skip: CHROME ? false : "no Chrome" }, async () => {
   const { chromium } = await import("playwright-core");
   await withServer(async (port) => {
     const browser = await chromium.launch({ executablePath: CHROME, headless: true });
@@ -212,12 +213,16 @@ test("thumbnail row side-by-side at 1280px", { skip: !existsSync(CHROME) && "no 
   });
 });
 
-test("source: reading-measure exceptions beat prose cap", () => {
+test("source: full-width guide/tool layout utilities in global.css", () => {
   const css = readFileSync(join(process.cwd(), "src/styles/global.css"), "utf8");
-  assert.match(css, /:where\(\.pg-main\).*36em/s);
-  assert.match(css, /\.ut-card.*max-width: none/s);
-  assert.match(css, /\.ut-dropzone/s);
+  assert.doesNotMatch(css, /\[data-guide-toc-root\][\s\S]{0,400}max-width:\s*36em/);
+  assert.doesNotMatch(css, /\.pg-lead\s*\{[^}]*max-width:\s*44rem/);
+  assert.doesNotMatch(css, /\.site-reading\s*\{/);
+  assert.match(
+    css,
+    /data-guide-sidebar=(?:"false"|false)[\s\S]{0,600}max-width:\s*50rem/,
+  );
+  assert.match(css, /\.ut-dropzone[\s\S]*text-align:\s*center/s);
   assert.match(css, /\.ut-blank-preview/s);
-  assert.match(css, /\.pg-lead--tool/);
   assert.match(css, /\.a4200-checker/);
 });

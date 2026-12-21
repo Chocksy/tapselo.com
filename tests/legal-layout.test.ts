@@ -7,7 +7,7 @@ for (const page of ["privacy", "terms", "dpa", "data-deletion"]) {
   test(`/${page} uses GuideShell (shared container + TOC), not its own narrow column`, () => {
     const src = readFileSync(`src/pages/${page}.astro`, "utf8");
     assert.match(src, /<GuideShell[\s\S]*pageToc[\s\S]*adviceNote=\{false\}/);
-    assert.doesNotMatch(src, /site-container site-reading/);
+    assert.doesNotMatch(src, /contentWidth=/);
     assert.doesNotMatch(src, /<Layout\b/);
   });
 }

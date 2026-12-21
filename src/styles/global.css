@@ -134,12 +134,6 @@
     padding-inline: var(--site-container-pad);
   }
 
-  .site-reading {
-    width: 100%;
-    max-width: 48rem;
-    margin-inline: 0;
-  }
-
   .site-prose {
     width: 100%;
     max-width: 56rem;
@@ -150,19 +144,13 @@
     display: block;
   }
 
-  /* Body grid with the 300px right column (TOC + hand-off). Tools wait for 1200px so wide forms keep room. */
+  /* Body grid with the 300px right column (TOC + hand-off). Tool pages skip this until 1200px when the side rail appears. */
   @media (min-width: 1024px) {
-    .guide-layout--reading,
-    .guide-layout--full {
+    .guide-layout:not(.guide-layout--tool) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 300px;
       column-gap: 3.5rem;
       align-items: start;
-    }
-
-    .guide-layout--reading {
-      grid-template-columns: minmax(0, 48rem) 300px;
-      justify-content: space-between;
     }
   }
 
@@ -355,10 +343,8 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
 
 /* H2/I1 page top for the guide and tool shells: light paper, torn bottom edge, ink title. */
 .pg-top { --tear: var(--color-paper-white); z-index: 1; background: var(--color-paper-white); color: var(--color-ink-2); padding-bottom: 3rem; }
-.pg-h1 { margin-top: 0.875rem; color: var(--color-ink); text-wrap: balance; }
-.pg-lead { margin-top: 1rem; max-width: 44rem; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
-/* Tool pages use the full site-container width in the hero (no .site-reading column). */
-.pg-lead--tool { max-width: none; }
+.pg-h1 { margin-top: 0.875rem; color: var(--color-ink); }
+.pg-lead { margin-top: 1rem; max-width: none; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
 .a4200-checker { width: 100%; max-width: 36rem; margin-inline: auto; }
 .ut-dropzone { width: 100%; max-width: 100%; box-sizing: border-box; }
 /* Thumbnail rows: drop width/height attributes on preview PNGs; size with this class. */
@@ -389,18 +375,15 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
    dark CTA boxes). Inside the paper page shells it now resolves to the warm ink of the redesign. */
 .pg-top, .pg-main { --color-primary: var(--color-ink); }
 
-/* A7: reading measure. Paragraphs and lists in page bodies stop at ~75 characters a line (36em; Geist averages
-   about 0.45em a character, so 68ch would still give ~95); tables, cards and grids keep the full width.
-   In a layer, so a max-w-* utility on an element still wins. */
+/* Guide/tool body measure: full width when a TOC sidebar shares the row (~844px main); ~50rem on
+   full 1200px pages without a sidebar. Cards, boxes, tables and flex/grid children stay full width. */
 @layer components {
-  /* :where() keeps specificity below the card/center exceptions (the :not() list was winning over .ut-card). */
-  :where(.pg-main) :where([data-guide-toc-root]) :is(p, ul, ol, dd, blockquote):not([class*="grid"]):not([class*="flex"]):not(.site-prose) {
-    max-width: 36em;
+  .pg-main [data-guide-toc-root][data-guide-sidebar="false"] :where(p, ul, ol, dd, blockquote):where(:not([class*="grid"])):where(:not([class*="flex"])):where(:not(.site-prose)):where(:not([class*="border"])):where(:not([class*="rounded"])) {
+    max-width: 50rem;
   }
-  .pg-main [data-guide-toc-root] :is(.ut-card, .pg-box, table) :is(p, ul, ol, dd, blockquote) {
+  .pg-main [data-guide-toc-root][data-guide-sidebar="false"] :where(.ut-card, .pg-box, table, [class*="border"][class*="rounded"]) :where(p, ul, ol, dd, blockquote) {
     max-width: none;
   }
-  /* Centered file-upload panels (flex layout); prose cap must not shrink these paragraphs. */
   .pg-main [data-guide-toc-root] .ut-dropzone :is(p, ul, ol, dd, blockquote) {
     max-width: none;
     width: 100%;
