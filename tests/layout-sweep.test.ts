@@ -252,15 +252,6 @@ const WIDTH_AUDIT = `(() => {
         }
       }
     }
-    function flexGridBetween(el, stop) {
-      let n = el.parentElement;
-      while (n && n !== stop) {
-        const d = getComputedStyle(n).display;
-        if (d === "flex" || d === "grid" || d === "inline-flex" || d === "inline-grid") return true;
-        n = n.parentElement;
-      }
-      return false;
-    }
     const cardBoxes = new Set();
     for (const b of tocRoot.querySelectorAll(".ut-card, .pg-box, table")) cardBoxes.add(b);
     for (const node of tocRoot.querySelectorAll("div, section, article, li")) {
