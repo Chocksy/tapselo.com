@@ -81,6 +81,11 @@ test("built CSS: guide grid uses 1fr + 300px (no 48rem column)", () => {
     /\.guide-layout[\s\S]{0,300}minmax\(0,\s*48rem\)/,
     "guide layout must not pin main at 48rem",
   );
+  assert.match(
+    joined,
+    /\.guide-layout:not\(\.guide-layout--tool\)[\s\S]{0,200}grid-template-columns:\s*minmax\(0,\s*1fr\)\s*300px/,
+    "1024px grid must not apply to tool layout (sidebar hidden until 1200px)",
+  );
 });
 
 test("no site-hero h1.pg-h1 uses text-balance utility", () => {
@@ -132,12 +137,15 @@ const WIDTH_AUDIT = `(() => {
     const pcs = getComputedStyle(p);
     return pcs.display === "flex" || pcs.display === "grid" || pcs.display === "inline-flex" || pcs.display === "inline-grid";
   }
+  function isBorderedBox(el) {
+    const cls = el.getAttribute("class") || "";
+    return cls.includes("border") && (cls.includes("rounded-lg") || cls.includes("rounded-xl") || cls.includes("rounded"));
+  }
   function isInCallout(el) {
-    if (el.closest(".ut-card, .pg-box, table")) return true;
+    if (isBorderedBox(el)) return true;
     let n = el.parentElement;
     while (n && n !== document.body) {
-      const cls = n.getAttribute("class") || "";
-      if (cls.includes("border") && (cls.includes("rounded-lg") || cls.includes("rounded-xl"))) return true;
+      if (isBorderedBox(n)) return true;
       n = n.parentElement;
     }
     return false;
@@ -192,13 +200,20 @@ const WIDTH_AUDIT = `(() => {
   const layout = document.querySelector(".guide-layout");
   const mainCol = document.querySelector(".guide-layout__main");
   const side = document.querySelector("aside.guide-side");
-  if (layout && mainCol && side && side.offsetParent && mainContainerW != null) {
+  if (layout && mainCol && mainContainerW != null) {
     const mb = mainCol.getBoundingClientRect();
-    const sb = side.getBoundingClientRect();
-    const gap = sb.left - mb.right;
-    if (gap > 64) problems.push("guide grid gap " + Math.round(gap) + "px (aside.left - main.right)");
-    if (mb.width < mainContainerW - 300 - 64) {
-      problems.push("guide main width " + Math.round(mb.width) + " < expected " + Math.round(mainContainerW - 300 - 64));
+    const sideVisible = !!(side && side.offsetParent);
+    const isTool = layout.classList.contains("guide-layout--tool");
+    if (isTool && !sideVisible && mb.width < mainContainerW - 2) {
+      problems.push("tool main width " + Math.round(mb.width) + " < container inner " + Math.round(mainContainerW) + " (hidden sidebar must not reserve column)");
+    }
+    if (side && sideVisible && mainCol) {
+      const sb = side.getBoundingClientRect();
+      const gap = sb.left - mb.right;
+      if (gap > 64) problems.push("guide grid gap " + Math.round(gap) + "px (aside.left - main.right)");
+      if (mb.width < mainContainerW - 300 - 64) {
+        problems.push("guide main width " + Math.round(mb.width) + " < expected " + Math.round(mainContainerW - 300 - 64));
+      }
     }
   }
   const tocRoot = document.querySelector("[data-guide-toc-root]");
@@ -226,6 +241,40 @@ const WIDTH_AUDIT = `(() => {
         if (ew > 810) {
           problems.push("toc " + el.tagName + " width " + Math.round(ew) + " exceeds 50rem cap");
         }
+      }
+    }
+    function flexGridBetween(el, stop) {
+      let n = el.parentElement;
+      while (n && n !== stop) {
+        const d = getComputedStyle(n).display;
+        if (d === "flex" || d === "grid" || d === "inline-flex" || d === "inline-grid") return true;
+        n = n.parentElement;
+      }
+      return false;
+    }
+    for (const box of tocRoot.querySelectorAll(".ut-card, .pg-box")) {
+      const inner = containerInner(box);
+      if (!inner || inner.width < 200) continue;
+      for (const el of box.querySelectorAll("p, ul, ol, dd, blockquote")) {
+        if (!el.offsetParent) continue;
+        const mw = getComputedStyle(el).maxWidth;
+        if (mw === "800px" || mw === "50rem") problems.push("card " + el.tagName + " capped at 50rem");
+        if (flexGridBetween(el, box)) continue;
+        const ew = el.getBoundingClientRect().width;
+        if (inner.width > 820 && ew > 0 && ew <= 812) {
+          problems.push("card " + el.tagName + " width " + Math.round(ew) + " still at 50rem cap inside card");
+        }
+      }
+    }
+    for (const el of tocRoot.querySelectorAll("p, ul, ol, dd, blockquote")) {
+      if (!el.offsetParent || !isBorderedBox(el)) continue;
+      const mw = getComputedStyle(el).maxWidth;
+      if (mw !== "none" && mw !== "100%") problems.push("callout " + el.tagName + " maxWidth=" + mw);
+      const parent = el.parentElement;
+      const parentW = parent ? containerInner(parent)?.width ?? parent.getBoundingClientRect().width : 0;
+      const ew = el.getBoundingClientRect().width;
+      if (parentW > 0 && ew < parentW - 6) {
+        problems.push("callout " + el.tagName + " width " + Math.round(ew) + " < parent " + Math.round(parentW));
       }
     }
   }
@@ -258,7 +307,7 @@ test("every route: layout width sweep (Playwright) across all built pages", { ti
   const problems: string[] = [];
   let swept = 0;
   try {
-    for (const width of [1280, 390]) {
+    for (const width of [1280, 1024, 390]) {
       const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 } });
       await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
       for (const route of routes) {
@@ -268,7 +317,7 @@ test("every route: layout width sweep (Playwright) across all built pages", { ti
         const w = await page.evaluate(WIDTH_AUDIT);
         const at = `${width} ${route}`;
         if (d.scrollWidth > d.viewport) problems.push(`${at}: page is ${d.scrollWidth}px wide (viewport ${d.viewport}px)`);
-        if (width === 1280 && w.problems?.length) {
+        if ((width === 1280 || width === 1024) && w.problems?.length) {
           for (const p of w.problems) problems.push(`${at}: ${p}`);
         }
         if (OWN_SHELL.has(route)) continue;
@@ -290,7 +339,7 @@ test("every route: layout width sweep (Playwright) across all built pages", { ti
     await browser.close();
     server.close();
   }
-  assert.equal(swept, routes.length * 2, `expected ${routes.length * 2} page loads, got ${swept}`);
+  assert.equal(swept, routes.length * 3, `expected ${routes.length * 3} page loads, got ${swept}`);
   assert.deepEqual(problems, []);
 });
 
