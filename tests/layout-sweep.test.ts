@@ -1,8 +1,5 @@
-// Layout regression across every built route: content aligns with the header's 72rem container,
-// heading scale h1 > h2 > h3, prose paragraphs/lists are spaced, no narrow-column "cutout" caps on
-// guide/tool heroes or [data-guide-toc-root] bodies, and no page combines .site-container with
-// .site-reading on one element (the narrow-column bug from #80).
-// Playwright part requires Chrome (CHROME_PATH or common install paths); fails loudly if missing.
+// Layout regression across every built route: header alignment, heading scale, prose spacing,
+// hero full width, TOC grid geometry, and conditional body measure (50rem without sidebar, full width with sidebar).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -29,14 +26,22 @@ function astroCssFiles(): string[] {
     .map((n) => join(dir, n));
 }
 
+function requireBuiltCss(): string {
+  const files = astroCssFiles();
+  assert.ok(files.length > 0, "dist/_astro/*.css missing — run npm run build first");
+  assert.ok(
+    files.some((f) => statSync(f).size > 100),
+    "dist/_astro/*.css is empty or too small — run npm run build first",
+  );
+  return files.map((f) => readFileSync(f, "utf8")).join("\n");
+}
+
 function routesFromDist(): string[] {
   return htmlFiles(DIST).map((f) => "/" + relative(DIST, f).replace(/index\.html$/, ""));
 }
 
-test("built CSS: no A7 36em cap on [data-guide-toc-root] prose", () => {
-  const files = astroCssFiles();
-  assert.ok(files.length > 0, "dist/_astro/*.css missing — run npm run build first");
-  const joined = files.map((f) => readFileSync(f, "utf8")).join("\n");
+test("built CSS: no legacy 36em cap on [data-guide-toc-root] prose", () => {
+  const joined = requireBuiltCss();
   assert.doesNotMatch(
     joined,
     /\[data-guide-toc-root\][\s\S]{0,400}max-width:\s*36em/,
@@ -45,50 +50,41 @@ test("built CSS: no A7 36em cap on [data-guide-toc-root] prose", () => {
 });
 
 test("built CSS: .pg-lead has no 44rem max-width cap", () => {
-  const joined = astroCssFiles()
-    .map((f) => readFileSync(f, "utf8"))
-    .join("\n");
+  const joined = requireBuiltCss();
   assert.doesNotMatch(joined, /\.pg-lead\s*\{[^}]*max-width:\s*44rem/, ".pg-lead must not cap at 44rem");
 });
 
 test("built CSS: .pg-h1 does not use text-wrap balance", () => {
-  const joined = astroCssFiles()
-    .map((f) => readFileSync(f, "utf8"))
-    .join("\n");
+  const joined = requireBuiltCss();
   assert.doesNotMatch(joined, /\.pg-h1\s*\{[^}]*text-wrap:\s*balance/, ".pg-h1 must not use text-wrap: balance");
 });
 
-test("built CSS: .guide-layout--reading uses 1fr grid without 48rem + space-between", () => {
-  const joined = astroCssFiles()
-    .map((f) => readFileSync(f, "utf8"))
-    .join("\n");
-  assert.doesNotMatch(
+test("built CSS: no .site-reading class (removed)", () => {
+  const joined = requireBuiltCss();
+  assert.doesNotMatch(joined, /\.site-reading\s*\{/, "built CSS must not define .site-reading");
+});
+
+test("built CSS: non-TOC pages cap prose at 50rem", () => {
+  const joined = requireBuiltCss();
+  assert.match(
     joined,
-    /\.guide-layout--reading[\s\S]{0,500}48rem[\s\S]{0,500}justify-content:\s*space-between/,
-    "reading layout must not pin main at 48rem with space-between",
+    /data-guide-sidebar=(?:"false"|false)[\s\S]{0,400}max-width:\s*50rem/,
+    "expected 50rem cap when data-guide-sidebar=false",
   );
 });
 
-test("no element combines site-container with site-reading", () => {
-  for (const f of htmlFiles(DIST)) {
-    assert.doesNotMatch(
-      readFileSync(f, "utf8"),
-      /class="[^"]*\bsite-container\b[^"]*\bsite-reading\b|class="[^"]*\bsite-reading\b[^"]*\bsite-container\b/,
-      relative(DIST, f),
-    );
-  }
-});
-
-test("no site-hero wraps hero content in .site-reading", () => {
-  for (const f of htmlFiles(DIST)) {
-    const html = readFileSync(f, "utf8");
-    if (!html.includes('class="site-hero') && !html.includes("site-hero ")) continue;
-    const heroChunk = html.match(/<header[^>]*site-hero[\s\S]*?<\/header>/i)?.[0] ?? html;
-    assert.doesNotMatch(heroChunk, /\bsite-reading\b/, relative(DIST, f));
-  }
+test("built CSS: guide grid uses 1fr + 300px (no 48rem column)", () => {
+  const joined = requireBuiltCss();
+  assert.doesNotMatch(joined, /guide-layout--reading/);
+  assert.doesNotMatch(
+    joined,
+    /\.guide-layout[\s\S]{0,300}minmax\(0,\s*48rem\)/,
+    "guide layout must not pin main at 48rem",
+  );
 });
 
 test("no site-hero h1.pg-h1 uses text-balance utility", () => {
+  assert.ok(existsSync(DIST), "dist/ missing — run npm run build first");
   for (const f of htmlFiles(DIST)) {
     const html = readFileSync(f, "utf8");
     if (!html.includes("site-hero")) continue;
@@ -136,16 +132,36 @@ const WIDTH_AUDIT = `(() => {
     const pcs = getComputedStyle(p);
     return pcs.display === "flex" || pcs.display === "grid" || pcs.display === "inline-flex" || pcs.display === "inline-grid";
   }
+  function isInCallout(el) {
+    if (el.closest(".ut-card, .pg-box, table")) return true;
+    let n = el.parentElement;
+    while (n && n !== document.body) {
+      const cls = n.getAttribute("class") || "";
+      if (cls.includes("border") && (cls.includes("rounded-lg") || cls.includes("rounded-xl"))) return true;
+      n = n.parentElement;
+    }
+    return false;
+  }
+  function isNarrowUiWidget(el) {
+    const cls = el.getAttribute("class") || "";
+    if (cls.includes("text-xs") && cls.includes("max-w-")) return true;
+    if (cls.includes("rounded-full") || cls.includes("badge")) return true;
+    return false;
+  }
   function isProseTarget(el) {
     if (!el.offsetParent) return false;
     const tag = el.tagName;
     if (!/^(P|UL|OL|DD|BLOCKQUOTE)$/.test(tag)) return false;
+    const cls = el.getAttribute("class") || "";
+    if (cls.includes("grid") || cls.includes("flex")) return false;
     if (el.closest("table, nav, aside, .site-prose")) return false;
     if (isFlexGridItem(el)) return false;
-    const cls = el.getAttribute("class") || "";
-    if (cls.includes("max-w-") || cls.includes("rounded-full") || cls.includes("rounded-md") || cls.includes("badge")) return false;
-    if (cls.includes("text-xs")) return false;
-    if (el.closest("a[class*='px-'], button")) return false;
+    if (isInCallout(el)) return false;
+    if (isNarrowUiWidget(el)) return false;
+    if (el.closest("button")) return false;
+    for (let n = el.parentElement; n; n = n.parentElement) {
+      if (n.tagName === "A" && (n.getAttribute("class") || "").includes("px-")) return false;
+    }
     return true;
   }
   const problems = [];
@@ -186,16 +202,30 @@ const WIDTH_AUDIT = `(() => {
     }
   }
   const tocRoot = document.querySelector("[data-guide-toc-root]");
+  if (mainCol && tocRoot) {
+    const delta = Math.abs(mainCol.getBoundingClientRect().width - tocRoot.getBoundingClientRect().width);
+    if (delta > 2) problems.push("toc-root vs main width delta " + Math.round(delta) + "px");
+  }
+  const sidebarOpen = !!(side && side.offsetParent);
+  const sidebarAttr = tocRoot?.getAttribute("data-guide-sidebar");
+  const proseFullWidth = sidebarOpen || sidebarAttr === "true";
   if (tocRoot) {
     for (const el of tocRoot.querySelectorAll("p, ul, ol, dd, blockquote")) {
       if (!isProseTarget(el)) continue;
       const mw = getComputedStyle(el).maxWidth;
-      if (mw !== "none" && mw !== "100%") problems.push("toc " + el.tagName + " maxWidth=" + mw);
       const parent = el.parentElement;
       const parentW = parent ? containerInner(parent)?.width ?? parent.getBoundingClientRect().width : 0;
       const ew = el.getBoundingClientRect().width;
-      if (parentW > 0 && ew < parentW - 4) {
-        problems.push("toc " + el.tagName + " width " + Math.round(ew) + " < parent " + Math.round(parentW));
+      if (proseFullWidth) {
+        if (mw !== "none" && mw !== "100%") problems.push("toc " + el.tagName + " maxWidth=" + mw);
+        if (parentW > 0 && ew < parentW - 4) {
+          problems.push("toc " + el.tagName + " width " + Math.round(ew) + " < parent " + Math.round(parentW));
+        }
+      } else if (parentW > 820) {
+        if (mw !== "800px" && mw !== "50rem") problems.push("toc " + el.tagName + " expected 50rem cap, maxWidth=" + mw);
+        if (ew > 810) {
+          problems.push("toc " + el.tagName + " width " + Math.round(ew) + " exceeds 50rem cap");
+        }
       }
     }
   }
@@ -217,7 +247,8 @@ test("every route: layout width sweep (Playwright) across all built pages", { ti
     ".woff2": "font/woff2",
   };
   const server = createServer((req, res) => {
-    let p = join(DIST, decodeURIComponent((req.url ?? "/").split("?")[0]));
+    const pathOnly = decodeURIComponent((req.url ?? "/").split("?").at(0) ?? "/");
+    let p = join(DIST, pathOnly);
     if (existsSync(p) && statSync(p).isDirectory()) p = join(p, "index.html");
     if (!existsSync(p)) return void res.writeHead(404).end();
     res.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }).end(readFileSync(p));
@@ -261,4 +292,41 @@ test("every route: layout width sweep (Playwright) across all built pages", { ti
   }
   assert.equal(swept, routes.length * 2, `expected ${routes.length * 2} page loads, got ${swept}`);
   assert.deepEqual(problems, []);
+});
+
+test("/unelte/verificare-cui/ hero-actions copy is full width at 1280px", { timeout: 60_000 }, async () => {
+  assert.ok(CHROME, "Chrome not found");
+  const { chromium } = await import("playwright-core");
+  const types: Record<string, string> = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript" };
+  const server = createServer((req, res) => {
+    const pathOnly = decodeURIComponent((req.url ?? "/").split("?").at(0) ?? "/");
+    let p = join(DIST, pathOnly);
+    if (existsSync(p) && statSync(p).isDirectory()) p = join(p, "index.html");
+    res.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }).end(readFileSync(p));
+  }).listen(0);
+  const port = (server.address() as { port: number }).port;
+  const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+    await page.goto(`http://127.0.0.1:${port}/unelte/verificare-cui/`, { waitUntil: "load" });
+    const d = await page.evaluate(() => {
+      const hero = document.querySelector("header.site-hero");
+      const container = hero?.querySelector(".site-container");
+      const p = hero?.querySelector(".mt-6 p.text-sm");
+      if (!container || !p) return { ok: false, reason: "missing hero container or actions p" };
+      const mw = getComputedStyle(p).maxWidth;
+      const cls = p.getAttribute("class") || "";
+      const pw = p.getBoundingClientRect().width;
+      return { ok: true, maxWidth: mw, className: cls, pWidth: pw };
+    });
+    assert.equal(d.ok, true, d.reason);
+    assert.doesNotMatch(d.className, /max-w-md/, "hero-actions must not use max-w-md");
+    assert.equal(d.maxWidth, "none");
+    assert.ok(d.pWidth >= 280, "hero-actions paragraph should use available flex width (got " + d.pWidth + "px)");
+    await page.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
 });

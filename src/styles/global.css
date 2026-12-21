@@ -134,12 +134,6 @@
     padding-inline: var(--site-container-pad);
   }
 
-  .site-reading {
-    width: 100%;
-    max-width: 48rem;
-    margin-inline: 0;
-  }
-
   .site-prose {
     width: 100%;
     max-width: 56rem;
@@ -152,8 +146,7 @@
 
   /* Body grid with the 300px right column (TOC + hand-off). Tools wait for 1200px so wide forms keep room. */
   @media (min-width: 1024px) {
-    .guide-layout--reading,
-    .guide-layout--full {
+    .guide-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 300px;
       column-gap: 3.5rem;
@@ -352,8 +345,6 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
 .pg-top { --tear: var(--color-paper-white); z-index: 1; background: var(--color-paper-white); color: var(--color-ink-2); padding-bottom: 3rem; }
 .pg-h1 { margin-top: 0.875rem; color: var(--color-ink); }
 .pg-lead { margin-top: 1rem; max-width: none; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
-/* Tool pages: same full-width lead as guides (class kept for targeted tests). */
-.pg-lead--tool { max-width: none; }
 .a4200-checker { width: 100%; max-width: 36rem; margin-inline: auto; }
 .ut-dropzone { width: 100%; max-width: 100%; box-sizing: border-box; }
 /* Thumbnail rows: drop width/height attributes on preview PNGs; size with this class. */
@@ -384,8 +375,15 @@ html[data-bar-hidden] :is(.follows-bar, [data-psn]) { top: 0; }
    dark CTA boxes). Inside the paper page shells it now resolves to the warm ink of the redesign. */
 .pg-top, .pg-main { --color-primary: var(--color-ink); }
 
-/* Centered file-upload panels (flex layout); paragraphs stay full width and centered in the dropzone. */
+/* Guide/tool body measure: full width when a TOC sidebar shares the row (~844px main); ~50rem on
+   full 1200px pages without a sidebar. Cards, boxes, tables and flex/grid children stay full width. */
 @layer components {
+  .pg-main [data-guide-toc-root][data-guide-sidebar="false"] :where(p, ul, ol, dd, blockquote):not([class*="grid"]):not([class*="flex"]):not(.site-prose) {
+    max-width: 50rem;
+  }
+  .pg-main [data-guide-toc-root] :is(.ut-card, .pg-box, table, [class*="border"][class*="rounded-lg"], [class*="border"][class*="rounded-xl"]) :is(p, ul, ol, dd, blockquote) {
+    max-width: none;
+  }
   .pg-main [data-guide-toc-root] .ut-dropzone :is(p, ul, ol, dd, blockquote) {
     max-width: none;
     width: 100%;

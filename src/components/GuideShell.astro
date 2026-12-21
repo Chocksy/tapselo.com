@@ -41,8 +41,6 @@ interface Props {
   /** Secondary CTA above the main Tapselo block (A4200 checker). */
   articleCta?: "a4200" | "default";
   jsonLd?: Record<string, unknown>[];
-  /** Narrow column for long-form prose; hub pages use full container width. */
-  contentWidth?: "reading" | "full";
   /** Sticky “Pe pagină” TOC from article headings (desktop). Default: /ghid/ articles except hubs. */
   pageToc?: boolean;
   /** Passed to Layout; false drops the site-wide SoftwareApplication JSON-LD. */
@@ -73,7 +71,6 @@ const {
   ctaHref = internalPath("/#how-it-works"),
   articleCta = "default",
   jsonLd = [],
-  contentWidth = "full",
   pageToc: pageTocProp,
   appJsonLd = true,
   showCta = true,
@@ -82,19 +79,12 @@ const {
 } = Astro.props;
 const hasByline = Astro.slots.has("byline");
 
-// Render the body once so the TOC column is only reserved when there are headings to list;
-// otherwise the page uses the full container instead of a 48rem column next to an empty gap.
+// Render the body once so the TOC column is only reserved when there are headings to list.
 const body = await Astro.slots.render("default");
 const hasHeadings = /<h[23][\s>]/i.test(body);
 const wantsToc = pageTocProp ?? defaultGhidPageToc(Astro.url.pathname);
 const pageToc = wantsToc && hasHeadings;
-const width = wantsToc && !hasHeadings ? "full" : contentWidth;
-const guideLayoutClass =
-  pageToc
-    ? width === "reading"
-      ? "guide-layout guide-layout--reading"
-      : "guide-layout guide-layout--full"
-    : "";
+const guideLayoutClass = pageToc ? "guide-layout" : "";
 const ctaUrl = ctaHref;
 // Pages without their own trail get one from resources.ts (visual only; no BreadcrumbList JSON-LD is added).
 const res = findResource(Astro.url.pathname);
@@ -155,7 +145,11 @@ const ctaLocation = `ghid-${campaign}`;
     <div class="site-container">
       <div class:list={[guideLayoutClass]}>
         <div class:list={["guide-layout__main", "w-full", "min-w-0 space-y-12"]}>
-          <div class="guide-page-content space-y-12" data-guide-toc-root>
+          <div
+            class="guide-page-content space-y-12"
+            data-guide-toc-root
+            data-guide-sidebar={pageToc ? "true" : "false"}
+          >
             <Fragment set:html={body} />
           </div>
 
