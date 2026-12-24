@@ -21,6 +21,7 @@ import {
   totalRealUndatedNotes,
   realUndatedNotesForAct,
   consolidationDateRangeLabel,
+  formatRoDate,
 } from "../../lib/legislatie/data.ts";
 
 const title = "Legislație fiscală: analiză a 8 acte consolidate";
@@ -118,7 +119,7 @@ const noteTotal = totalAmendmentNoteCount();
             <dl>
               <dt>Consolidare</dt>
               <dd>
-                <time datetime={act.consolidation_date}>{act.consolidation_date}</time>
+                <time datetime={act.consolidation_date}>{formatRoDate(act.consolidation_date)}</time>
               </dd>
               <dt>Unități</dt>
               <dd>
