@@ -1,0 +1,260 @@
+---
+import "../../styles/legislatie.css";
+import GuideShell from "../../components/GuideShell.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+import {
+  acts,
+  summary,
+  DISCLAIMER_RO,
+  findings,
+  anafFormIssues,
+  graphNodes,
+  graphEdges,
+  amendmentTimeline,
+  LEGISLATIE_SLUGS,
+  CATEGORY_LABELS_RO,
+  getUnits,
+  totalAmendmentNoteCount,
+} from "../../lib/legislatie/data.ts";
+
+const title = "Legislație fiscală: analiză a 8 acte consolidate";
+const description =
+  "Explorator pentru Codul fiscal, Normele HG 1/2016, OUG 28/1999, e-Factura și ordine ANAF: graf trimiteri, timeline modificări și constatări verificate.";
+
+const domByActUnit: Record<string, Record<string, string>> = {};
+for (const slug of LEGISLATIE_SLUGS) {
+  domByActUnit[slug] = Object.fromEntries(getUnits(slug).map((u) => [u.unit_id, u.dom_id]));
+}
+
+const actLabels = Object.fromEntries(acts.map((a) => [a.slug, a.short_name]));
+const slugToPath = Object.fromEntries(LEGISLATIE_SLUGS.map((s) => [s, internalPath(`/legislatie/${s}/`)]));
+
+const graphPayload = JSON.stringify({ nodes: graphNodes, edges: graphEdges });
+const timelinePayload = JSON.stringify({
+  total_by_year: amendmentTimeline.total_by_year,
+  undated_notes_total: amendmentTimeline.undated_notes_total,
+  by_act: amendmentTimeline.by_act,
+  actLabels,
+});
+const findingsPayload = JSON.stringify({
+  findings,
+  anaf: anafFormIssues,
+  actLabels,
+  categoryLabels: CATEGORY_LABELS_RO,
+  slugToPath,
+  domByActUnit,
+});
+
+const t = summary.totals;
+const noteTotal = totalAmendmentNoteCount();
+---
+
+<GuideShell
+  title={title}
+  description={description}
+  heading="Legislație fiscală: analiză și vizualizare"
+  lead="Parcurgeți cele opt acte consolidate din pachetul verificat, trimiterile dintre ele și constatările de coerență extrase automat din textele publicate pe Portalul Legislativ."
+  campaign="legislatie-index"
+  breadcrumb={false}
+  pageToc={false}
+  fullWidthContent={true}
+  showCta={false}
+  adviceNote={false}
+  verifiedOn={summary.generated_on}
+  sources={[{ title: "Portal Legislativ (legislatie.just.ro)", url: "https://legislatie.just.ro/" }]}
+  sourcesVerifiedNote={`Date consolidate la ${summary.generated_on}. ${DISCLAIMER_RO}`}
+>
+  <section class="legislatie-disclaimer pg-box p-5 md:p-6" aria-label="Notă importantă">
+    <p class="text-sm leading-relaxed text-text-secondary">{DISCLAIMER_RO}</p>
+  </section>
+
+  <section aria-labelledby="leg-kpi-heading">
+    <h2 id="leg-kpi-heading" class="font-display text-3xl italic text-primary">Privire de ansamblu</h2>
+    <div class="legislatie-kpi-strip mt-4">
+      <div class="legislatie-kpi">
+        <strong>{t.acts}</strong>
+        <span>acte normative în pachet</span>
+      </div>
+      <div class="legislatie-kpi">
+        <strong>{t.units_active.toLocaleString("ro-RO")}</strong>
+        <span>unități active ({t.units_repealed} abrogate)</span>
+      </div>
+      <div class="legislatie-kpi">
+        <strong>{t.alineate.toLocaleString("ro-RO")}</strong>
+        <span>alineate în total</span>
+      </div>
+      <div class="legislatie-kpi">
+        <strong>{noteTotal.toLocaleString("ro-RO")}</strong>
+        <span>note reale de modificare (<code class="text-xs">amendment_note_count</code>)</span>
+      </div>
+      <div class="legislatie-kpi">
+        <strong>{t.hygiene_findings_non_historical}</strong>
+        <span>constatări active (din {t.hygiene_findings} totale)</span>
+      </div>
+      <div class="legislatie-kpi">
+        <strong>{summary.anaf_form_issues_count}</strong>
+        <span>neconcordanțe formulare ANAF</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="leg-acts-heading">
+    <h2 id="leg-acts-heading" class="font-display text-3xl italic text-primary">Cele 8 acte din pachet</h2>
+    <div class="legislatie-act-grid mt-4">
+      {
+        acts.map((act) => (
+          <article class="legislatie-act-card">
+            <h3>{act.short_name}</h3>
+            <dl>
+              <dt>Consolidare</dt>
+              <dd>
+                <time datetime={act.consolidation_date}>{act.consolidation_date}</time>
+              </dd>
+              <dt>Unități</dt>
+              <dd>
+                {act.units_active} active / {act.units_repealed} abrogate
+              </dd>
+              <dt>Note modificare</dt>
+              <dd data-amendment-note-count={act.amendment_note_count}>
+                {act.amendment_note_count.toLocaleString("ro-RO")}
+              </dd>
+              <dt>Constatări verificate</dt>
+              <dd>{act.hygiene_findings_count}</dd>
+            </dl>
+            <p class="text-sm text-text-muted mt-1 flex-1">{act.mo_ref}</p>
+            <div class="flex flex-wrap gap-3 pt-2 text-sm font-semibold">
+              <a href={act.source_url} rel="noopener noreferrer" target="_blank" class="text-accent hover:text-accent-hover">
+                legislatie.just.ro
+              </a>
+              <a href={internalPath(`/legislatie/${act.slug}/`)} class="text-accent hover:text-accent-hover">
+                Detalii act →
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="leg-graph" aria-labelledby="leg-graph-heading">
+    <h2 id="leg-graph-heading" class="font-display text-3xl italic text-primary">Graf de trimiteri</h2>
+    <p class="mt-2 text-text-secondary leading-relaxed">
+      Vizualizare interactivă a legăturilor declarative între actele din pachet. Implicit se afișează trimiterile marcate ca problematice (inclusiv către acte externe abrogate).
+    </p>
+    <div class="legislatie-panel mt-4" data-legislatie-graph data-graph-payload={graphPayload}>
+      <div class="legislatie-chip-row" role="group" aria-label="Filtru graf">
+        <button type="button" class="legislatie-chip" data-leg-graph-mode="broken" aria-pressed="true">
+          Trimiteri problematice
+        </button>
+        <button type="button" class="legislatie-chip" data-leg-graph-mode="cluster-all" aria-pressed="false">
+          Toate legăturile între cele 8 acte
+        </button>
+        <button type="button" class="legislatie-chip" data-leg-graph-mode="cluster-repealed" aria-pressed="false">
+          Include acte externe abrogate
+        </button>
+      </div>
+      <div class="legislatie-graph-wrap mt-3">
+        <svg class="legislatie-graph-svg text-primary" role="img" aria-label="Graf interactiv trimiteri legislative" />
+      </div>
+      <div class="legislatie-detail" data-leg-graph-detail />
+    </div>
+  </section>
+
+  <section id="leg-timeline" aria-labelledby="leg-timeline-heading">
+    <h2 id="leg-timeline-heading" class="font-display text-3xl italic text-primary">Activitate de modificare</h2>
+    <p class="mt-2 text-text-secondary leading-relaxed">
+      Note de modificare cu an explicit (conform datei din marcajul „la …”). Valorile nedatate nu intră în seria anuală.
+    </p>
+    <div class="legislatie-panel mt-4" data-legislatie-timeline data-timeline-payload={timelinePayload}>
+      <div class="legislatie-toolbar">
+        <label>
+          Act
+          <select data-leg-timeline-act class="ml-2">
+            <option value="all">Toate actele</option>
+            {LEGISLATIE_SLUGS.map((slug) => (
+              <option value={slug}>{actLabels[slug]}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div class="legislatie-timeline-wrap">
+        <svg data-leg-timeline-svg class="legislatie-graph-svg text-primary" role="img" aria-label="Diagramă activitate modificări pe ani" />
+      </div>
+      <p class="legislatie-undated-callout">
+        <strong>În afara graficului:</strong>
+        <span data-leg-timeline-undated />
+      </p>
+    </div>
+  </section>
+
+  <section id="leg-findings" aria-labelledby="leg-findings-heading">
+    <h2 id="leg-findings-heading" class="font-display text-3xl italic text-primary">Constatări și formulare ANAF</h2>
+    <div class="legislatie-panel mt-4" data-legislatie-findings data-findings-payload={findingsPayload}>
+      <div class="legislatie-tabs" role="tablist">
+        <button type="button" class="legislatie-tab" role="tab" data-leg-tab="findings" aria-selected="true">
+          Constatare igienă text
+        </button>
+        <button type="button" class="legislatie-tab" role="tab" data-leg-tab="anaf" aria-selected="false">
+          Neconcordanțe formulare ANAF ({anafFormIssues.length})
+        </button>
+      </div>
+
+      <div data-leg-panel="findings">
+        <div class="legislatie-toolbar">
+          <label>
+            Act sursă
+            <select data-leg-find-act class="ml-2">
+              <option value="all">Toate</option>
+              {LEGISLATIE_SLUGS.map((slug) => (
+                <option value={slug}>{actLabels[slug]}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Categorie
+            <select data-leg-find-cat class="ml-2">
+              <option value="all">Toate</option>
+              {Object.entries(CATEGORY_LABELS_RO).map(([id, label]) => (
+                <option value={id}>{label}</option>
+              ))}
+            </select>
+          </label>
+          <label class="flex-1 min-w-[12rem]">
+            Căutare
+            <input type="search" data-leg-find-search class="ml-2 w-full max-w-md" placeholder="Fragment, unitate, categorie…" />
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" data-leg-find-historical />
+            Include constatări istorice/tranzitorii
+          </label>
+        </div>
+        <p class="text-sm text-text-muted mb-2" data-leg-findings-count />
+        <div class="legislatie-findings-list" data-leg-findings-list />
+      </div>
+
+      <div data-leg-panel="anaf" hidden>
+        <ul class="space-y-4">
+          {
+            anafFormIssues.map((issue) => (
+              <li class="legislatie-finding">
+                <p class="font-semibold text-primary">
+                  Formularul {issue.form} — {issue.kind === "date_mismatch" ? "dată în pagină vs. fișier" : issue.kind}
+                </p>
+                <p class="mt-1 text-text-muted">
+                  {issue.field}: pagina indică {issue.stated_date}, fișierul {issue.filename} ({issue.filename_date})
+                </p>
+                <a href={issue.url} class="mt-2 inline-block text-sm font-semibold text-accent hover:text-accent-hover" rel="noopener noreferrer" target="_blank">
+                  Pagina oficială ANAF ({issue.form})
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</GuideShell>
+
+<script type="module" src="../../scripts/legislatie/graph.ts"></script>
+<script type="module" src="../../scripts/legislatie/timeline.ts"></script>
+<script type="module" src="../../scripts/legislatie/findings.ts"></script>
