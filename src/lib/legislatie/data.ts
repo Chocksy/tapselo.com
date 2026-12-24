@@ -109,6 +109,99 @@ export function totalAmendmentNoteCount(): number {
   return acts.reduce((s, a) => s + a.amendment_note_count, 0);
 }
 
+export function realUndatedNotesForAct(act: ActRow): number {
+  return Math.max(0, act.amendment_note_count - act.dated_amendment_notes_count);
+}
+
+export function totalRealUndatedNotes(): number {
+  return acts.reduce((s, a) => s + realUndatedNotesForAct(a), 0);
+}
+
+export function formatRoDate(iso: string): string {
+  const [y, m, d] = iso.split("-");
+  return d && m && y ? `${d}.${m}.${y}` : iso;
+}
+
+export function consolidationDateRangeLabel(): string {
+  const sorted = [...acts].map((a) => a.consolidation_date).sort();
+  const min = sorted[0]!;
+  const max = sorted[sorted.length - 1]!;
+  if (min === max) return formatRoDate(min);
+  return `${formatRoDate(min)} – ${formatRoDate(max)}`;
+}
+
+export type FindingClient = {
+  id: string;
+  source_act: string;
+  source_unit: string;
+  source_unit_id: string | null;
+  category: string;
+  severity: string;
+  is_historical_or_transitional: boolean;
+  excerpt: string;
+  target_unit: string | null;
+};
+
+export function findingForClient(f: FindingRow): FindingClient {
+  return {
+    id: f.id,
+    source_act: f.source_act,
+    source_unit: f.source_unit,
+    source_unit_id: f.source_unit_id,
+    category: f.category,
+    severity: f.severity,
+    is_historical_or_transitional: f.is_historical_or_transitional,
+    excerpt: f.excerpt,
+    target_unit: f.target_unit ?? null,
+  };
+}
+
+export type UnitClient = {
+  unit_id: string;
+  label: string;
+  order: number;
+  status: UnitRow["status"];
+  alineate_count: number;
+  amendment_note_count: number;
+  title_or_snippet: string;
+  dom_id: string;
+};
+
+export function unitForClient(u: UnitRow): UnitClient {
+  return {
+    unit_id: u.unit_id,
+    label: u.label,
+    order: u.order,
+    status: u.status,
+    alineate_count: u.alineate_count,
+    amendment_note_count: u.amendment_note_count,
+    title_or_snippet: u.title_or_snippet,
+    dom_id: u.dom_id,
+  };
+}
+
+export const ACT_PAGE_SEO: Partial<
+  Record<LegislatieSlug, { title: string; description: string }>
+> = {
+  "hg-1-2016": {
+    title: "Norme Cod fiscal (HG 1/2016) — unități și constatări",
+    description:
+      "Normele metodologice HG 1/2016: unități consolidate, note de modificare și constatări automate din analiza textului oficial.",
+  },
+  "legea-207-2015": {
+    title: "Codul de procedură fiscală — unități și constatări",
+    description:
+      "Legea nr. 207/2015 (Codul de procedură fiscală): unități, note de modificare și constatări automate la data consolidării.",
+  },
+  "oug-28-1999": {
+    title: "OUG nr. 28/1999 (case de marcat) — unități și constatări",
+    description:
+      "OUG nr. 28/1999 privind casele de marcat: unități, note de modificare și constatări automate din textul consolidat.",
+  },
+};
+
+export { trimGraphForClient } from "./graph-trim.ts";
+
 export const CLUSTER_ACT_IDS = new Set(
   graphNodes.filter((n) => n.kind === "cluster_act").map((n) => n.id),
 );

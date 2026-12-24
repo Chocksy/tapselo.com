@@ -1,9 +1,12 @@
 type TimelinePayload = {
   total_by_year: Record<string, number>;
   undated_notes_total: number;
-  by_act: Record<string, { by_year: Record<string, number>; undated_notes: number }>;
+  undated_by_act: Record<string, number>;
+  by_act_years: Record<string, Record<string, number>>;
   actLabels: Record<string, string>;
 };
+
+const NS = "http://www.w3.org/2000/svg";
 
 function yearsFrom(data: Record<string, number>): number[] {
   return Object.keys(data)
@@ -12,9 +15,10 @@ function yearsFrom(data: Record<string, number>): number[] {
     .sort((a, b) => a - b);
 }
 
-function seriesFor(payload: TimelinePayload, act: string): Record<string, number> {
-  if (act === "all") return payload.total_by_year;
-  return payload.by_act[act]?.by_year ?? {};
+function undatedPhrase(count: number): string {
+  if (count === 0) return "nicio notă fără an explicit (în afara graficului anual)";
+  if (count === 1) return "1 notă fără an explicit (în afara graficului anual)";
+  return `${count.toLocaleString("ro-RO")} note fără an explicit (în afara graficului anual)`;
 }
 
 function bindTimeline(root: HTMLElement, payload: TimelinePayload) {
@@ -24,55 +28,97 @@ function bindTimeline(root: HTMLElement, payload: TimelinePayload) {
   if (!svg || !select || !undatedEl) return;
 
   const width = 720;
-  const height = 220;
-  const pad = { l: 40, r: 12, t: 12, b: 36 };
+  const height = 240;
+  const pad = { l: 40, r: 12, t: 28, b: 36 };
+
+  function seriesFor(act: string): Record<string, number> {
+    if (act === "all") return payload.total_by_year;
+    return payload.by_act_years[act] ?? {};
+  }
 
   function draw() {
     const act = select.value;
-    const series = seriesFor(payload, act);
+    const series = seriesFor(act);
     const years = yearsFrom(series);
     const undated =
-      act === "all" ? payload.undated_notes_total : (payload.by_act[act]?.undated_notes ?? 0);
-    undatedEl.textContent = `${undated.toLocaleString("ro-RO")} note fără an explicit (în afara graficului anual)`;
+      act === "all" ? payload.undated_notes_total : (payload.undated_by_act[act] ?? 0);
+    undatedEl.textContent = undatedPhrase(undated);
+
+    svg.replaceChildren();
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
     if (years.length === 0) {
-      svg.innerHTML = `<text x="${width / 2}" y="${height / 2}" text-anchor="middle" font-size="14" fill="currentColor">Nu există note datate pentru filtrul selectat.</text>`;
+      const text = document.createElementNS(NS, "text");
+      text.setAttribute("x", String(width / 2));
+      text.setAttribute("y", String(height / 2));
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("font-size", "14");
+      text.setAttribute("fill", "currentColor");
+      text.textContent = "Nu există note datate pentru filtrul selectat.";
+      svg.append(text);
       return;
     }
 
     const maxVal = Math.max(...years.map((y) => series[String(y)] ?? 0), 1);
     const innerW = width - pad.l - pad.r;
     const innerH = height - pad.t - pad.b;
-    const barW = innerW / years.length - 4;
+    const barW = Math.max(4, innerW / years.length - 4);
 
-    const parts: string[] = [];
+    const points: string[] = [];
+
     years.forEach((y, i) => {
       const v = series[String(y)] ?? 0;
       const h = (v / maxVal) * innerH;
       const x = pad.l + i * (innerW / years.length) + 2;
       const y0 = pad.t + innerH - h;
-      parts.push(`<rect x="${x}" y="${y0}" width="${barW}" height="${h}" rx="2" fill="var(--color-accent)" opacity="0.85"><title>${y}: ${v}</title></rect>`);
-      if (years.length <= 16 || i % 2 === 0) {
-        parts.push(
-          `<text x="${x + barW / 2}" y="${height - 8}" text-anchor="middle" font-size="10" fill="currentColor">${y}</text>`,
-        );
+
+      const rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("x", String(x));
+      rect.setAttribute("y", String(y0));
+      rect.setAttribute("width", String(barW));
+      rect.setAttribute("height", String(h));
+      rect.setAttribute("rx", "2");
+      rect.setAttribute("fill", "var(--color-accent)");
+      rect.setAttribute("opacity", "0.85");
+      const title = document.createElementNS(NS, "title");
+      title.textContent = `${y}: ${v}`;
+      rect.append(title);
+      svg.append(rect);
+
+      if (v > 0) {
+        const valLabel = document.createElementNS(NS, "text");
+        valLabel.setAttribute("x", String(x + barW / 2));
+        valLabel.setAttribute("y", String(y0 - 4));
+        valLabel.setAttribute("text-anchor", "middle");
+        valLabel.setAttribute("font-size", "9");
+        valLabel.setAttribute("fill", "currentColor");
+        valLabel.textContent = String(v);
+        svg.append(valLabel);
       }
+
+      if (years.length <= 16 || i % 2 === 0) {
+        const yearLabel = document.createElementNS(NS, "text");
+        yearLabel.setAttribute("x", String(x + barW / 2));
+        yearLabel.setAttribute("y", String(height - 8));
+        yearLabel.setAttribute("text-anchor", "middle");
+        yearLabel.setAttribute("font-size", "10");
+        yearLabel.setAttribute("fill", "currentColor");
+        yearLabel.textContent = String(y);
+        svg.append(yearLabel);
+      }
+
+      points.push(`${x + barW / 2},${y0}`);
     });
 
-    parts.push(
-      `<polyline fill="none" stroke="var(--color-accent)" stroke-width="2" opacity="0.5" points="${years
-        .map((y, i) => {
-          const v = series[String(y)] ?? 0;
-          const h = (v / maxVal) * innerH;
-          const x = pad.l + i * (innerW / years.length) + 2 + barW / 2;
-          const y0 = pad.t + innerH - h;
-          return `${x},${y0}`;
-        })
-        .join(" ")}" />`,
-    );
-
-    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    svg.innerHTML = parts.join("");
+    if (points.length > 1) {
+      const poly = document.createElementNS(NS, "polyline");
+      poly.setAttribute("fill", "none");
+      poly.setAttribute("stroke", "var(--color-accent)");
+      poly.setAttribute("stroke-width", "2");
+      poly.setAttribute("opacity", "0.45");
+      poly.setAttribute("points", points.join(" "));
+      svg.insertBefore(poly, svg.firstChild);
+    }
   }
 
   select.addEventListener("change", draw);

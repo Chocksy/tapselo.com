@@ -11,6 +11,9 @@ import {
   DISCLAIMER_RO,
   CATEGORY_LABELS_RO,
   domIdByUnitId,
+  ACT_PAGE_SEO,
+  unitForClient,
+  formatRoDate,
 } from "../../lib/legislatie/data.ts";
 
 export function getStaticPaths() {
@@ -28,12 +31,13 @@ const actFindings = findingsForAct(slug);
 const headlineFindings = actFindings.filter((f) => !f.is_historical_or_transitional);
 const domMap = domIdByUnitId(slug);
 
-const titleBase = act.short_name.length > 42 ? act.slug : act.short_name;
-const title = `${titleBase} — unități și constatări`;
-const descLabel = act.short_name.length > 48 ? act.slug : act.short_name;
-const description = `${descLabel}: ${act.units_total} unități la ${act.consolidation_date}, note de modificare și constatări verificate.`;
+const seo = ACT_PAGE_SEO[slug];
+const title = seo?.title ?? `${act.short_name} — unități și constatări`;
+const description =
+  seo?.description ??
+  `${act.short_name}: ${act.units_total} unități consolidate la ${formatRoDate(act.consolidation_date)}, note și constatări automate.`;
 
-const unitsJson = JSON.stringify(units);
+const unitsJson = JSON.stringify(units.map(unitForClient));
 ---
 
 <GuideShell
@@ -76,11 +80,11 @@ const unitsJson = JSON.stringify(units);
       </div>
       <div class="legislatie-kpi">
         <strong>{headlineFindings.length}</strong>
-        <span>constatări verificate (non-istorice)</span>
+        <span>constatări automate (non-istorice)</span>
       </div>
     </div>
     <p class="mt-3 text-sm text-text-secondary">
-      Consolidare la <time datetime={act.consolidation_date}>{act.consolidation_date}</time>.
+      Consolidat la <time datetime={act.consolidation_date}>{formatRoDate(act.consolidation_date)}</time>.
       <a href={act.source_url} class="text-accent hover:text-accent-hover" rel="noopener noreferrer" target="_blank">Deschideți textul oficial</a>.
     </p>
   </section>
@@ -119,7 +123,7 @@ const unitsJson = JSON.stringify(units);
   {
     headlineFindings.length > 0 && (
       <section aria-labelledby="act-findings-heading">
-        <h2 id="act-findings-heading" class="font-display text-3xl italic text-primary">Constatări verificate (non-istorice)</h2>
+        <h2 id="act-findings-heading" class="font-display text-3xl italic text-primary">Constatări automate (non-istorice)</h2>
         <ul class="mt-4 space-y-3">
           {headlineFindings.map((f) => (
             <li class={`legislatie-finding${f.severity === "warning" ? " legislatie-finding--warning" : ""}`}>
@@ -132,6 +136,12 @@ const unitsJson = JSON.stringify(units);
                 ) : (
                   <span>{f.source_unit}</span>
                 )}
+                {f.target_unit ? (
+                  <>
+                    {" · Trimitere vizată: "}
+                    <span class="font-semibold text-primary">{f.target_unit}</span>
+                  </>
+                ) : null}
               </p>
               <p class="mt-2 text-sm leading-relaxed">{f.excerpt}</p>
             </li>
@@ -147,7 +157,7 @@ const unitsJson = JSON.stringify(units);
       <div class="legislatie-toolbar">
         <label class="flex-1 min-w-[14rem]">
           Căutare articol/punct
-          <input type="search" data-leg-units-search class="ml-2 w-full" placeholder="Etichetă, identificator, fragment…" />
+          <input type="search" data-leg-units-search class="legislatie-toolbar-field" placeholder="Etichetă, identificator, fragment…" />
         </label>
         <label>
           Stare
@@ -167,16 +177,17 @@ const unitsJson = JSON.stringify(units);
         </label>
       </div>
       <p class="text-sm text-text-muted mb-2" data-leg-units-meta />
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto" tabindex="0">
         <table class="legislatie-units-table">
+          <caption class="text-left text-text-muted mb-2">Unitățile actului, cu căutare și sortare</caption>
           <thead>
             <tr>
-              <th>#</th>
-              <th>Unitate</th>
-              <th>Stare</th>
-              <th>Alineate</th>
-              <th>Note mod.</th>
-              <th>Fragment</th>
+              <th scope="col">#</th>
+              <th scope="col">Unitate</th>
+              <th scope="col">Stare</th>
+              <th scope="col">Alineate</th>
+              <th scope="col">Note mod.</th>
+              <th scope="col">Fragment</th>
             </tr>
           </thead>
           <tbody data-leg-units-body />

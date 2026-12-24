@@ -1,3 +1,5 @@
+import { visibleGraph, type GraphViewMode } from "../../lib/legislatie/graph-trim.ts";
+
 type GraphNode = {
   id: string;
   label: string;
@@ -21,53 +23,23 @@ type GraphPayload = {
   edges: GraphEdge[];
 };
 
-type Mode = "broken" | "cluster-all" | "cluster-repealed";
+const KIND_RO: Record<string, string> = {
+  cluster_act: "Act din pachet",
+  external_repealed_act: "Act extern abrogat",
+  external_act: "Act extern",
+};
 
-const CLUSTER = new Set([
-  "legea-227-2015",
-  "legea-207-2015",
-  "hg-1-2016",
-  "oug-28-1999",
-  "oug-120-2021",
-  "opanaf-146-2018",
-  "opanaf-627-2018",
-  "opanaf-4156-2017",
-]);
-
-function nodeKind(id: string, nodes: GraphNode[]): string | undefined {
-  return nodes.find((n) => n.id === id)?.kind;
+function shorten(label: string, max = 28): string {
+  const t = label.replace(/\s+/g, " ").trim();
+  return t.length <= max ? t : `${t.slice(0, max - 1)}…`;
 }
 
-function visibleGraph(mode: Mode, payload: GraphPayload): { nodeIds: Set<string>; edges: GraphEdge[] } {
-  const nodeById = new Map(payload.nodes.map((n) => [n.id, n]));
-  let edges: GraphEdge[] = [];
+function labelFor(id: string, nodes: GraphNode[]): string {
+  return nodes.find((n) => n.id === id)?.label ?? id;
+}
 
-  if (mode === "broken") {
-    edges = payload.edges.filter((e) => e.broken_reference_count > 0);
-    const nodeIds = new Set<string>();
-    for (const id of CLUSTER) nodeIds.add(id);
-    for (const e of edges) {
-      nodeIds.add(e.source);
-      nodeIds.add(e.target);
-    }
-    return { nodeIds, edges };
-  }
-
-  if (mode === "cluster-all") {
-    edges = payload.edges.filter((e) => CLUSTER.has(e.source) && CLUSTER.has(e.target));
-    return { nodeIds: new Set(CLUSTER), edges };
-  }
-
-  edges = payload.edges.filter((e) => {
-    if (!CLUSTER.has(e.source)) return false;
-    const kind = nodeKind(e.target, payload.nodes);
-    return CLUSTER.has(e.target) || kind === "external_repealed_act";
-  });
-  const nodeIds = new Set<string>(CLUSTER);
-  for (const e of edges) {
-    nodeIds.add(e.target);
-  }
-  return { nodeIds, edges };
+function kindLabel(kind: string): string {
+  return KIND_RO[kind] ?? kind;
 }
 
 function layoutNodes(nodeIds: Set<string>, nodes: GraphNode[], w: number, h: number) {
@@ -76,8 +48,8 @@ function layoutNodes(nodeIds: Set<string>, nodes: GraphNode[], w: number, h: num
   const outer = list.filter((n) => n.kind !== "cluster_act");
   const cx = w / 2;
   const cy = h / 2;
-  const rCluster = Math.min(w, h) * 0.28;
-  const rOuter = Math.min(w, h) * 0.42;
+  const rCluster = Math.min(w, h) * 0.26;
+  const rOuter = Math.min(w, h) * 0.4;
   const pos = new Map<string, { x: number; y: number }>();
 
   cluster.forEach((n, i) => {
@@ -91,123 +63,221 @@ function layoutNodes(nodeIds: Set<string>, nodes: GraphNode[], w: number, h: num
   return { pos, list };
 }
 
-function shorten(label: string, max = 28): string {
-  const t = label.replace(/\s+/g, " ").trim();
-  return t.length <= max ? t : `${t.slice(0, max - 1)}…`;
+function appendDl(root: HTMLElement, rows: [string, string][]) {
+  const dl = document.createElement("dl");
+  for (const [dt, dd] of rows) {
+    const dEl = document.createElement("dt");
+    dEl.textContent = dt;
+    const vEl = document.createElement("dd");
+    vEl.textContent = dd;
+    dl.append(dEl, vEl);
+  }
+  root.append(dl);
 }
 
-function renderDetail(root: HTMLElement, edge: GraphEdge | null, node: GraphNode | null) {
+function renderDetail(root: HTMLElement, edge: GraphEdge | null, node: GraphNode | null, nodes: GraphNode[]) {
+  root.replaceChildren();
   if (edge) {
-    root.innerHTML = `
-      <p><strong>Legătură:</strong> ${edge.source} → ${edge.target}</p>
-      <dl>
-        <dt>Trimiteri totale</dt><dd>${edge.reference_count}</dd>
-        <dt>Explicite</dt><dd>${edge.explicit_reference_count}</dd>
-        <dt>Prin denumire</dt><dd>${edge.name_reference_count}</dd>
-        <dt>Problematic</dt><dd>${edge.broken_reference_count}</dd>
-        <dt>Problematic (non-istoric)</dt><dd>${edge.broken_non_historical_count}</dd>
-      </dl>`;
+    const title = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = "Legătură: ";
+    title.append(strong, document.createTextNode(`${labelFor(edge.source, nodes)} → ${labelFor(edge.target, nodes)}`));
+    root.append(title);
+    appendDl(root, [
+      ["Trimiteri totale", String(edge.reference_count)],
+      ["Explicite", String(edge.explicit_reference_count)],
+      ["Prin denumire", String(edge.name_reference_count)],
+      ["Problematic (total)", String(edge.broken_reference_count)],
+      ["Problematic (non-istoric)", String(edge.broken_non_historical_count)],
+    ]);
     return;
   }
   if (node) {
-    const extra =
-      node.kind === "cluster_act"
-        ? `<dt>Unități</dt><dd>${node.units_total ?? "—"} (${node.units_repealed ?? 0} abrogate)</dd>`
-        : "";
-    root.innerHTML = `<p><strong>${node.label}</strong></p><dl><dt>Tip</dt><dd>${node.kind}</dd>${extra}</dl>`;
+    const title = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = node.label;
+    title.append(strong);
+    root.append(title);
+    const rows: [string, string][] = [["Tip", kindLabel(node.kind)]];
+    if (node.kind === "cluster_act") {
+      rows.push(["Unități", `${node.units_total ?? "—"} (${node.units_repealed ?? 0} abrogate)`]);
+    }
+    appendDl(root, rows);
     return;
   }
-  root.textContent = "Selectați un act sau o legătură din graf.";
+  root.textContent = "Selectați un act sau o legătură din graf sau din tabelul de mai jos.";
+}
+
+function edgePath(
+  e: GraphEdge,
+  pos: Map<string, { x: number; y: number }>,
+): string | null {
+  const s = pos.get(e.source);
+  const t = pos.get(e.target);
+  if (!s || !t) return null;
+
+  if (e.source === e.target) {
+    const loopR = 20;
+    const cx = s.x;
+    const cy = s.y - 36;
+    return `M ${cx - loopR} ${cy} A ${loopR} ${loopR} 0 1 1 ${cx + loopR} ${cy} A ${loopR} ${loopR} 0 1 1 ${cx - loopR} ${cy}`;
+  }
+
+  const mx = (s.x + t.x) / 2;
+  const my = (s.y + t.y) / 2;
+  return `M ${s.x} ${s.y} Q ${mx} ${my - 24} ${t.x} ${t.y}`;
 }
 
 function bindGraph(root: HTMLElement, payload: GraphPayload) {
   const svg = root.querySelector<SVGSVGElement>(".legislatie-graph-svg");
   const detail = root.querySelector<HTMLElement>("[data-leg-graph-detail]");
+  const edgeBody = root.querySelector<HTMLTableSectionElement>("[data-leg-graph-edges-body]");
   const chips = root.querySelectorAll<HTMLButtonElement>("[data-leg-graph-mode]");
   if (!svg || !detail) return;
 
-  let mode: Mode = "broken";
+  let mode: GraphViewMode = "broken";
   let selected: { edge?: GraphEdge; node?: GraphNode } = {};
 
   const width = 720;
-  const height = 420;
+  const height = 460;
+
+  function selectEdge(e: GraphEdge) {
+    selected = { edge: e };
+    renderDetail(detail, e, null, payload.nodes);
+    draw();
+  }
+
+  function selectNode(n: GraphNode) {
+    selected = { node: n };
+    renderDetail(detail, null, n, payload.nodes);
+    draw();
+  }
+
+  function renderEdgeTable(edges: GraphEdge[]) {
+    if (!edgeBody) return;
+    edgeBody.replaceChildren();
+    const sorted = [...edges].sort((a, b) => labelFor(a.source, payload.nodes).localeCompare(labelFor(b.source, payload.nodes)));
+    for (const e of sorted) {
+      const tr = document.createElement("tr");
+      tr.tabIndex = 0;
+      if (selected.edge === e) tr.classList.add("is-selected");
+
+      const cells = [
+        labelFor(e.source, payload.nodes),
+        labelFor(e.target, payload.nodes),
+        String(e.reference_count),
+        String(e.broken_non_historical_count),
+      ];
+      for (const text of cells) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        tr.append(td);
+      }
+
+      tr.addEventListener("click", () => selectEdge(e));
+      tr.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          selectEdge(e);
+        }
+      });
+      edgeBody.append(tr);
+    }
+  }
 
   function draw() {
-    const { nodeIds, edges } = visibleGraph(mode, payload);
+    const { nodeIds, edges } = visibleGraph(mode, payload.nodes, payload.edges);
     const { pos, list } = layoutNodes(nodeIds, payload.nodes, width, height);
 
+    svg.replaceChildren();
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    svg.innerHTML = "";
 
     const gEdges = document.createElementNS("http://www.w3.org/2000/svg", "g");
     for (const e of edges) {
-      const s = pos.get(e.source);
-      const t = pos.get(e.target);
-      if (!s || !t) continue;
+      const d = edgePath(e, pos);
+      if (!d) continue;
       const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      const mx = (s.x + t.x) / 2;
-      const my = (s.y + t.y) / 2;
-      const d = `M ${s.x} ${s.y} Q ${mx} ${my - 20} ${t.x} ${t.y}`;
       line.setAttribute("d", d);
-      line.setAttribute("class", `legislatie-graph-edge${e.broken_reference_count > 0 ? " is-broken" : ""}`);
-      line.addEventListener("click", () => {
-        selected = { edge: e };
-        renderDetail(detail, e, null);
-        draw();
+      const broken = e.broken_non_historical_count > 0;
+      line.setAttribute(
+        "class",
+        ["legislatie-graph-edge", broken ? "is-broken" : "", selected.edge === e ? "is-selected" : ""]
+          .filter(Boolean)
+          .join(" "),
+      );
+      line.setAttribute("tabindex", "0");
+      line.setAttribute("role", "button");
+      const select = () => selectEdge(e);
+      line.addEventListener("click", select);
+      line.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          select();
+        }
       });
-      if (selected.edge === e) line.setAttribute("stroke-width", "4");
-      gEdges.appendChild(line);
+      gEdges.append(line);
     }
-    svg.appendChild(gEdges);
+    svg.append(gEdges);
 
     const gNodes = document.createElementNS("http://www.w3.org/2000/svg", "g");
     for (const n of list) {
       const p = pos.get(n.id);
       if (!p) continue;
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      g.setAttribute("class", [
-        "legislatie-graph-node",
-        n.kind !== "cluster_act" ? "is-external" : "",
-        n.kind === "external_repealed_act" ? "is-repealed" : "",
-        selected.node?.id === n.id ? "is-selected" : "",
-      ]
-        .filter(Boolean)
-        .join(" "));
+      g.setAttribute(
+        "class",
+        [
+          "legislatie-graph-node",
+          n.kind !== "cluster_act" ? "is-external" : "",
+          n.kind === "external_repealed_act" ? "is-repealed" : "",
+          selected.node?.id === n.id ? "is-selected" : "",
+        ]
+          .filter(Boolean)
+          .join(" "),
+      );
       g.setAttribute("transform", `translate(${p.x}, ${p.y})`);
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
 
       const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      circle.setAttribute("r", n.kind === "cluster_act" ? "22" : "14");
-      g.appendChild(circle);
+      circle.setAttribute("r", n.kind === "cluster_act" ? "20" : "12");
+      g.append(circle);
 
       const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
       text.setAttribute("text-anchor", "middle");
-      text.setAttribute("y", n.kind === "cluster_act" ? 36 : 28);
-      text.setAttribute("font-size", "10");
+      text.setAttribute("y", n.kind === "cluster_act" ? 40 : 32);
+      text.setAttribute("font-size", "9");
       text.setAttribute("fill", "currentColor");
-      text.textContent = shorten(n.label, n.kind === "cluster_act" ? 24 : 20);
-      g.appendChild(text);
+      text.setAttribute("pointer-events", "none");
+      text.textContent = shorten(n.label, n.kind === "cluster_act" ? 22 : 18);
+      g.append(text);
 
-      g.addEventListener("click", () => {
-        selected = { node: n };
-        renderDetail(detail, null, n);
-        draw();
+      const activate = () => selectNode(n);
+      g.addEventListener("click", activate);
+      g.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          activate();
+        }
       });
-      gNodes.appendChild(g);
+      gNodes.append(g);
     }
-    svg.appendChild(gNodes);
+    svg.append(gNodes);
+
+    renderEdgeTable(edges);
   }
 
   chips.forEach((btn) => {
     btn.addEventListener("click", () => {
-      mode = btn.dataset.legGraphMode as Mode;
+      mode = btn.dataset.legGraphMode as GraphViewMode;
       chips.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       selected = {};
-      renderDetail(detail, null, null);
+      renderDetail(detail, null, null, payload.nodes);
       draw();
     });
   });
 
-  renderDetail(detail, null, null);
+  renderDetail(detail, null, null, payload.nodes);
   draw();
 }
 

@@ -137,3 +137,24 @@ test("legislatie: fără șiruri interzise (Datecs, PFA) în main", () => {
     assert.doesNotMatch(main, FORBIDDEN, `forbidden string on ${route}`);
   }
 });
+
+test("legislatie dist: fără note interne sau câmpuri amendment_count în HTML", () => {
+  for (const route of ROUTES) {
+    const html = readPage(route);
+    assert.doesNotMatch(html, /Phase 0 report/, route);
+    assert.doesNotMatch(html, /Generic per-act check/, route);
+    assert.doesNotMatch(html, /"amendment_count"/, route);
+  }
+});
+
+test("legislatie act pages: titluri SEO fără slug brut", () => {
+  for (const slug of ["hg-1-2016", "legea-207-2015", "oug-28-1999"] as const) {
+    const html = readPage(`/legislatie/${slug}/`);
+    const title = titleText(html);
+    const desc = meta(html, "description");
+    assert.ok(title.length <= 60, title);
+    assert.ok(desc && desc.length <= 155, desc);
+    assert.doesNotMatch(title, new RegExp(`^${slug}`));
+    assert.doesNotMatch(desc ?? "", new RegExp(`^${slug}`));
+  }
+});
