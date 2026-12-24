@@ -1,0 +1,366 @@
+.legislatie-disclaimer {
+  border-left: 4px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--color-paper-white));
+}
+
+.legislatie-kpi-strip {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .legislatie-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.legislatie-kpi {
+  border-radius: 0.75rem;
+  background: var(--color-paper-white);
+  box-shadow: 0 0 0 1px var(--color-rule);
+  padding: 0.875rem 1rem;
+}
+
+.legislatie-kpi strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.legislatie-kpi span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.legislatie-act-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .legislatie-act-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.legislatie-act-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--color-paper-white);
+  box-shadow: 0 0 0 1px var(--color-rule);
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.legislatie-act-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--color-primary);
+  line-height: 1.35;
+}
+
+.legislatie-act-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.legislatie-act-card dt {
+  color: var(--color-text-muted);
+}
+
+.legislatie-act-card dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.legislatie-panel {
+  border-radius: 0.75rem;
+  background: var(--color-paper-white);
+  box-shadow: 0 0 0 1px var(--color-rule);
+  padding: 1rem;
+}
+
+.legislatie-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .legislatie-toolbar label {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .legislatie-toolbar select,
+  .legislatie-toolbar input[type="search"] {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0 !important;
+    margin-top: 0.25rem;
+    display: block;
+  }
+}
+
+.legislatie-toolbar label {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.legislatie-toolbar select,
+.legislatie-toolbar input[type="search"] {
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-rule);
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  background: var(--color-paper-white);
+  min-width: 10rem;
+}
+
+.legislatie-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.legislatie-chip {
+  border-radius: 9999px;
+  border: 1px solid var(--color-rule);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+  background: var(--color-paper-white);
+  cursor: pointer;
+}
+
+.legislatie-chip[aria-pressed="true"] {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.legislatie-toolbar-grow {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.legislatie-toolbar-field {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0.25rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-rule);
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  background: var(--color-paper-white);
+  box-sizing: border-box;
+}
+
+.legislatie-graph-wrap,
+.legislatie-timeline-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.legislatie-panel,
+.legislatie-act-grid,
+.legislatie-kpi-strip {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.legislatie-graph-svg {
+  width: 100%;
+  min-width: 320px;
+  height: auto;
+  display: block;
+}
+
+.legislatie-graph-node {
+  cursor: pointer;
+}
+
+.legislatie-graph-node circle {
+  fill: var(--color-paper-white);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.legislatie-graph-node.is-selected circle {
+  fill: color-mix(in srgb, var(--color-accent) 18%, white);
+}
+
+.legislatie-graph-node.is-external circle {
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 4 3;
+}
+
+.legislatie-graph-node.is-repealed circle {
+  stroke: #c45c3e;
+}
+
+.legislatie-graph-edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text-muted) 55%, transparent);
+  stroke-width: 1.5;
+}
+
+.legislatie-graph-edge.is-broken {
+  stroke: #c45c3e;
+  stroke-width: 2.5;
+}
+
+.legislatie-graph-edge.is-selected {
+  stroke-width: 4px;
+}
+
+.legislatie-graph-node:focus-visible,
+.legislatie-graph-edge:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.legislatie-graph-edges {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.legislatie-graph-edges th,
+.legislatie-graph-edges td {
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.legislatie-graph-edges tr.is-selected {
+  background: color-mix(in srgb, var(--color-accent) 10%, white);
+}
+
+.legislatie-graph-edges tr:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: -2px;
+}
+
+.legislatie-units-table tr.legislatie-row-target {
+  background: color-mix(in srgb, var(--color-accent) 12%, white);
+}
+
+.legislatie-detail {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.legislatie-detail dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+}
+
+.legislatie-detail dt {
+  color: var(--color-text-muted);
+}
+
+.legislatie-findings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 28rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.legislatie-finding {
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-rule);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.legislatie-finding--warning {
+  border-color: color-mix(in srgb, #c45c3e 40%, var(--color-rule));
+}
+
+.legislatie-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.legislatie-tab {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.legislatie-tab[aria-selected="true"] {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.legislatie-units-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.legislatie-units-table th,
+.legislatie-units-table td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-rule);
+  vertical-align: top;
+}
+
+.legislatie-units-table th {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  position: sticky;
+  top: 0;
+  background: var(--color-paper-white);
+}
+
+.legislatie-units-table tr:target {
+  background: color-mix(in srgb, var(--color-accent) 10%, white);
+}
+
+.legislatie-status--repealed {
+  color: #a33;
+  font-weight: 600;
+}
+
+.legislatie-undated-callout {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--color-text-muted) 8%, var(--color-paper-white));
+}
