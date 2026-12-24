@@ -121,6 +121,15 @@ test("legislatie index: toate cele 3 anaf_form_issues în payload și tab ANAF",
   }
 });
 
+test("legislatie index: tab copy și scripturi client împachetate de Vite", () => {
+  const html = readPage("/legislatie/");
+  assert.match(html, /Constatări de coerență \(49\)/);
+  assert.doesNotMatch(html, /Constatare igienă text/);
+  assert.doesNotMatch(html, /scripts\/legislatie\/[^"']+\.ts/);
+  assert.match(html, /\/_astro\/[^"']+\.js/);
+  assert.doesNotMatch(html, /\(amendment_note_count\)/);
+});
+
 test("legislatie: fără șiruri interzise (Datecs, PFA) în main", () => {
   for (const route of ROUTES) {
     const html = readPage(route);

@@ -192,7 +192,7 @@ const noteTotal = totalAmendmentNoteCount();
     <div class="legislatie-panel mt-4" data-legislatie-findings data-findings-payload={findingsPayload}>
       <div class="legislatie-tabs" role="tablist">
         <button type="button" class="legislatie-tab" role="tab" data-leg-tab="findings" aria-selected="true">
-          Constatare igienă text
+          Constatări de coerență ({summary.totals.hygiene_findings_non_historical})
         </button>
         <button type="button" class="legislatie-tab" role="tab" data-leg-tab="anaf" aria-selected="false">
           Neconcordanțe formulare ANAF ({anafFormIssues.length})
@@ -255,6 +255,8 @@ const noteTotal = totalAmendmentNoteCount();
   </section>
 </GuideShell>
 
-<script type="module" src="../../scripts/legislatie/graph.ts"></script>
-<script type="module" src="../../scripts/legislatie/timeline.ts"></script>
-<script type="module" src="../../scripts/legislatie/findings.ts"></script>
+<script>
+  import "../../scripts/legislatie/graph.ts";
+  import "../../scripts/legislatie/timeline.ts";
+  import "../../scripts/legislatie/findings.ts";
+</script>
