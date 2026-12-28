@@ -1,0 +1,227 @@
+---
+import GuideShell from "../../components/GuideShell.astro";
+import { OPERATOR_LEGAL_NAME } from "../../data/site.ts";
+import { internalPath } from "../../lib/internal-url.ts";
+import {
+  breadcrumbJsonLd,
+  breadcrumbLinks,
+  canonicalUrl,
+  faqPageJsonLd,
+  type FaqItem,
+} from "../../lib/unelte/jsonld.ts";
+
+const path = "/ghid/stare-declaratii-anaf-recipisa";
+const heading = "Stare declarații ANAF și verificare recipisă";
+const description =
+  "Cum verifici starea declarațiilor ANAF și descarci recipisa pe stare.anaf.ro: index de încărcare, CIF, limita de 3 luni și ultimele 200 de declarații.";
+const verifiedOn = "2026-12-24";
+
+const faq: FaqItem[] = [
+  {
+    q: "Cât timp pot verifica starea declarațiilor și descărca recipisa pe stare.anaf.ro?",
+    a: "Serviciul stare.anaf.ro/StareD112 cere indexul/numărul de înregistrare și CIF-ul unui document depus în ultimele trei luni, iar verificarea recipiselor este disponibilă doar pentru ultimele 200 de declarații depuse.",
+  },
+  {
+    q: "Ce date am nevoie pentru verificarea recipisei ANAF?",
+    a: "Modul de depunere (Internet sau ghișeu), indexul de încărcare (sau numărul de înregistrare de la ghișeu) și CIF-ul contribuabilului.",
+  },
+  {
+    q: "Pot verifica pe stare.anaf.ro și declarația A4200 a casei de marcat?",
+    a: "Da, orice declarație depusă electronic la ANAF cu index de încărcare (inclusiv A4200, D112, D300 sau D100) din ultimele 3 luni și din ultimele 200 de declarații depuse poate fi verificată folosind indexul de încărcare și CIF-ul.",
+  },
+  {
+    q: "Depune Tapselo declarațiile ANAF în locul meu?",
+    a: "Nu. Tapselo este o aplicație de vânzare (POS) și gestiune pentru magazine; declarațiile fiscale și verificarea recipiselor se fac direct prin serviciile oficiale ANAF (stare.anaf.ro, SPV / e-guvernare).",
+  },
+];
+
+const crumbs = [
+  { name: "Acasă", path: "/" },
+  { name: "Ghid pentru magazine", path: "/ghid/" },
+  { name: heading, path },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: heading,
+    description,
+    dateModified: verifiedOn,
+    inLanguage: "ro-RO",
+    url: canonicalUrl(path),
+    mainEntityOfPage: canonicalUrl(path),
+    author: {
+      "@type": "Organization",
+      name: "Tapselo",
+      legalName: OPERATOR_LEGAL_NAME,
+      url: "https://tapselo.com",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Tapselo",
+      legalName: OPERATOR_LEGAL_NAME,
+      url: "https://tapselo.com",
+    },
+  },
+  faqPageJsonLd(faq),
+  breadcrumbJsonLd(crumbs),
+];
+
+const sources = [
+  {
+    title: "Serviciul oficial ANAF „Vizualizare documente” (stare.anaf.ro/StareD112)",
+    url: "https://stare.anaf.ro/StareD112/",
+  },
+];
+---
+
+<GuideShell
+  title="Stare declarații ANAF și recipisă: cum verifici | Tapselo"
+  description={description}
+  heading={heading}
+  sources={sources}
+  sourcesVerifiedNote="accesat la 24.12.2026"
+  verifiedOn={verifiedOn}
+  updatedOn={verifiedOn}
+  campaign="stare-declaratii-anaf-recipisa"
+  breadcrumbs={breadcrumbLinks(crumbs)}
+  ctaTitle="Export lunar A4200 din casă, fără stick la fiecare lună"
+  ctaBody="Tapselo păstrează fișierele lunare ordonate pentru contabil — gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
+  ctaHref={internalPath("/ghid/verificare-a4200/")}
+  jsonLd={jsonLd}
+>
+  <div class="rounded-xl border border-ticket bg-ticket-light p-5 text-sm leading-relaxed text-primary">
+    <p>
+      <strong>Pe scurt:</strong> Pentru a verifica starea unei declarații depuse la ANAF și a descărca recipisa, accesați
+      serviciul oficial
+      <a href="https://stare.anaf.ro/StareD112/" class="text-accent hover:text-accent-hover">stare.anaf.ro/StareD112</a>,
+      selectați modul de depunere (<strong>Internet</strong> sau <strong>ghișeu</strong>), introduceți
+      <strong>indexul de încărcare</strong> (respectiv <strong>numărul de înregistrare</strong> pentru depunerea la ghișeu)
+      și <strong>CIF-ul contribuabilului</strong> pentru un document depus în <strong>ultimele trei luni</strong>, apoi apăsați
+      <strong>„Verifică”</strong>. Serviciul permite verificarea recipiselor doar pentru
+      <strong>ultimele 200 de declarații depuse</strong>.
+    </p>
+  </div>
+
+  <section class="mt-8">
+    <h2 class="font-display text-3xl italic text-primary">Cum verifici starea unei declarații pe stare.anaf.ro</h2>
+    <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
+      <li>
+        Deschideți
+        <a href="https://stare.anaf.ro/StareD112/" class="text-accent hover:text-accent-hover"
+          >https://stare.anaf.ro/StareD112/</a
+        >
+        („Vizualizare documente”).
+      </li>
+      <li>Alegeți modul de depunere: <strong>Internet</strong> (selectat implicit) sau <strong>ghișeu</strong>.</li>
+      <li>
+        Introduceți <strong>indexul de încărcare</strong> (pentru depunere online) sau
+        <strong>numărul de înregistrare</strong> (pentru ghișeu).
+      </li>
+      <li>Introduceți <strong>CIF-ul contribuabilului</strong> (codul de identificare fiscală al firmei).</li>
+      <li>
+        Apăsați <strong>„Verifică”</strong>. Dacă datele sunt corecte pentru un document depus în ultimele trei luni, ANAF
+        afișează lista documentelor depuse în această perioadă și permite descărcarea recipiselor.
+      </li>
+    </ol>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="font-display text-3xl italic text-primary">Unde găsești indexul de încărcare și CIF-ul</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      <strong>Indexul de încărcare</strong> este generat de portalul ANAF / e-guvernare imediat după transmiterea declarației
+      (A4200, D112, D300, D100, F4109 etc.). Păstrați ecranul de confirmare sau mesajul din SPV care conține indexul. La
+      <a href={internalPath("/ghid/articole/depunere-a4200/")} class="text-accent hover:text-accent-hover"
+        >depunerea declarației A4200</a
+      >, notați indexul afișat după încărcarea PDF-ului semnat.
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      <strong>CIF-ul</strong> este codul de identificare fiscală al contribuabilului (aceeași valoare folosită în declarație).
+      <strong>Numărul de înregistrare</strong> de la ghișeu apare pe dovada de depunere primită de la registratura organului
+      fiscal.
+    </p>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="font-display text-3xl italic text-primary">Limitele oficiale ale serviciului stare.anaf.ro</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Conform informărilor afișate pe serviciul oficial
+      <a href="https://stare.anaf.ro/StareD112/" class="text-accent hover:text-accent-hover">stare.anaf.ro/StareD112</a>:
+    </p>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-text-secondary">
+      <li>Verificarea recipiselor se poate face <strong>doar pentru ultimele 200 de declarații depuse</strong>.</li>
+      <li>
+        ANAF recomandă ca <strong>după fiecare grup de 200 de declarații depuse să așteptați prelucrarea acestora și să
+        descărcați recipisele</strong>.
+      </li>
+      <li>
+        Documentul folosit la autentificarea interogării trebuie să fi fost depus <strong>în ultimele trei luni</strong>.
+      </li>
+    </ul>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="font-display text-3xl italic text-primary">Ce verifici în recipisă (validată vs. cu erori)</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Recipisa PDF confirmă dacă declarația a fost prelucrată fără erori de validare sau dacă au fost identificate erori
+      care impun corectarea și retransmiterea declarației. Verificați în document dacă declarația este acceptată sau dacă
+      sunt menționate erori de prelucrare — fără a inventa coduri de eroare ANAF în afara textului recipisei.
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Pentru declarațiile pregătite cu DUKIntegrator (inclusiv A4200), corectați fișierul în DUKIntegrator și redepuneți;
+      vedeți
+      <a href={internalPath("/ghid/articole/erori-dukintegrator/")} class="text-accent hover:text-accent-hover"
+        >erori frecvente DUKIntegrator</a
+      >. Dacă aveți nevoie de fișiere .p7b înainte de depunere, urmați
+      <a href={internalPath("/ghid/articole/export-p7b-anaf/")} class="text-accent hover:text-accent-hover"
+        >exportul .p7b pentru ANAF</a
+      >.
+    </p>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="font-display text-3xl italic text-primary">Ghiduri utile pentru declarațiile magazinului</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-text-secondary">
+      <li>
+        <a href={internalPath("/ghid/articole/depunere-a4200/")} class="text-accent hover:text-accent-hover"
+          >Cum depui declarația A4200 la ANAF</a
+        >
+      </li>
+      <li>
+        <a href={internalPath("/ghid/articole/export-p7b-anaf/")} class="text-accent hover:text-accent-hover"
+          >Export fișier .p7b pentru ANAF</a
+        >
+      </li>
+      <li>
+        <a href={internalPath("/ghid/articole/erori-dukintegrator/")} class="text-accent hover:text-accent-hover"
+          >Erori frecvente DUKIntegrator</a
+        >
+      </li>
+      <li>
+        <a href={internalPath("/ghid/articole/dukintegrator-descarcare-instalare/")} class="text-accent hover:text-accent-hover"
+          >Descărcare și instalare DUKIntegrator</a
+        >
+      </li>
+      <li>
+        <a href={internalPath("/ghid/declaratia-f4109/")} class="text-accent hover:text-accent-hover"
+          >Declarația F4109 / F4105 (AMEF neutilizat)</a
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="font-display text-3xl italic text-primary">Întrebări frecvente</h2>
+    <div class="mt-6 space-y-6">
+      {
+        faq.map((item) => (
+          <div class="rounded-xl border border-border-light p-5">
+            <h3 class="text-lg font-semibold text-primary">{item.q}</h3>
+            <p class="mt-2 leading-relaxed text-text-secondary">{item.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</GuideShell>
