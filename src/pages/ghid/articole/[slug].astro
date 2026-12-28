@@ -23,11 +23,12 @@ const related = article.related
 const jsonLd = buildArticleJsonLd(article, supportArticles);
 const author = article.author ? AUTHORS[article.author] : null;
 const card = "block rounded-xl border border-border-light p-4 transition-colors hover:border-accent";
+const metaDescription = article.seoDescription ?? article.description;
 ---
 
 <GuideShell
   title={articlePageTitle(article)}
-  description={article.description}
+  description={metaDescription}
   heading={article.title}
   lead={article.description}
   sources={article.sources}

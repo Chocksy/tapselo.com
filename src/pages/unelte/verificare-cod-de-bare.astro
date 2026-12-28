@@ -72,19 +72,19 @@ const jsonLd = toolJsonLd({
 >
   <BarcodeLookupTool barcodeApi={barcodeApi} />
 
-  <section class="site-prose">
+  <section class="site-prose kb-prose">
     <h2 class="font-display text-2xl italic text-primary">Verificare cod EAN-13 și EAN-8: prefix 594, cifră de control și coduri interne de magazin</h2>
     <p>
-      Un <strong>cod EAN</strong> (European Article Number) identifică unic produsele comercializate cu amănuntul. Când faci o <strong>verificare cod EAN</strong> în unealta de mai sus, verificăm automat structura prefixului GS1 și cifra de control (ultima cifră), apoi căutăm produsul în nomenclatorul Tapselo și în Open Food Facts.
+      Un <strong>cod EAN</strong> (European Article Number) identifică unic produsele comercializate cu amănuntul. Unealta de mai sus verifică <strong>coduri EAN-13 de 13 cifre</strong>: validează prefixul GS1 și cifra de control (ultima cifră); pentru codurile GS1 standard caută produsul în nomenclatorul Tapselo și în Open Food Facts. Codurile interne <strong>20–29</strong> sunt acceptate pentru verificarea structurii și a cifrei de control, fără căutare în baze de date externe (EAN-8 nu se introduc în această unealtă — vezi tabelul de referință mai jos).
     </p>
-    <div class="table-scroll mt-6">
+    <div class="mt-6 overflow-x-auto">
       <table class="kb-table">
         <thead>
           <tr>
-            <th>Tip cod EAN</th>
-            <th>Lungime</th>
-            <th>Structură</th>
-            <th>Unde îl întâlnești</th>
+            <th scope="col">Tip cod EAN</th>
+            <th scope="col">Lungime</th>
+            <th scope="col">Structură</th>
+            <th scope="col">Unde îl întâlnești</th>
           </tr>
         </thead>
         <tbody>

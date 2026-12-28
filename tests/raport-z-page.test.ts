@@ -27,16 +27,26 @@ async function page() {
   return { html, blocks, main };
 }
 
-test("seoTitle in title/og, H1 unchanged, meta description per W52 brief", async () => {
-  const { html } = await page();
+const ORIGINAL_LEAD =
+  "Închiderea zilei fiscale pe imprimanta Datecs FP-70 / seria FP: raport Z din mod autonom sau din DUDE, fără bon deschis, și ce faci dacă apare eroare.";
+const SEO_META =
+  "Scoți raportul Z pe Datecs FP-70 în 3 taste: ▼, BACK (DA), FEED/ENTER, fără bon deschis. Pași din mod autonom sau DUDE și rezolvarea erorilor frecvente.";
+
+test("seoTitle + seoDescription in meta/og/twitter; H1 and pg-lead unchanged", async () => {
+  const { html, blocks } = await page();
   const pageTitle = "Raport Z Datecs FP-70: taste și pași rapizi | Tapselo";
   assert.equal(decode(/<title>([^<]*)<\/title>/.exec(html)![1]), pageTitle);
-  assert.match(html, new RegExp(`property="og:title" content="${pageTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+  const esc = pageTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  assert.match(html, new RegExp(`property="og:title" content="${esc}"`));
+  assert.match(html, new RegExp(`name="twitter:title" content="${esc}"`));
   assert.equal(text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)![1]), "Cum scoți raportul Z pe Datecs FP-70");
-  assert.match(
-    decode(html),
-    /<meta name="description" content="Scoți raportul Z pe Datecs FP-70 în 3 taste: ▼, BACK \(DA\), FEED\/ENTER, fără bon deschis\. Pași din mod autonom sau DUDE și rezolvarea erorilor frecvente\."/,
-  );
+  const metaEsc = SEO_META.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  assert.match(decode(html), new RegExp(`<meta name="description" content="${metaEsc}"`));
+  assert.match(html, new RegExp(`property="og:description" content="${metaEsc}"`));
+  assert.match(html, new RegExp(`name="twitter:description" content="${metaEsc}"`));
+  assert.match(html, new RegExp(`<p class="pg-lead">${ORIGINAL_LEAD.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</p>`));
+  const articleLd = blocks.find((b) => b["@type"] === "Article");
+  assert.equal(articleLd.description, ORIGINAL_LEAD);
 });
 
 test("no H3 before the first H2", async () => {
