@@ -13,7 +13,7 @@ import {
 const path = "/ghid/stare-declaratii-anaf-recipisa";
 const heading = "Stare declarații ANAF și verificare recipisă";
 const description =
-  "Cum verifici starea declarațiilor ANAF și descarci recipisa pe stare.anaf.ro: index de încărcare, CIF, limita de 3 luni și ultimele 200 de declarații.";
+  "Cum verificați starea declarațiilor ANAF și descărcați recipisa pe stare.anaf.ro: index de încărcare, CIF, limita de 3 luni și ultimele 200 de declarații.";
 const verifiedOn = "2026-12-24";
 
 const faq: FaqItem[] = [
@@ -30,7 +30,7 @@ const faq: FaqItem[] = [
     a: "Da, orice declarație depusă electronic la ANAF cu index de încărcare (inclusiv A4200, D112, D300 sau D100) din ultimele 3 luni și din ultimele 200 de declarații depuse poate fi verificată folosind indexul de încărcare și CIF-ul.",
   },
   {
-    q: "Depune Tapselo declarațiile ANAF în locul meu?",
+    q: "Depune Tapselo declarațiile ANAF în locul firmei?",
     a: "Nu. Tapselo este o aplicație de vânzare (POS) și gestiune pentru magazine; declarațiile fiscale și verificarea recipiselor se fac direct prin serviciile oficiale ANAF (stare.anaf.ro, SPV / e-guvernare).",
   },
 ];
@@ -77,7 +77,7 @@ const sources = [
 ---
 
 <GuideShell
-  title="Stare declarații ANAF și recipisă: cum verifici | Tapselo"
+  title="Stare declarații ANAF și recipisă: cum verificați | Tapselo"
   description={description}
   heading={heading}
   sources={sources}
@@ -97,15 +97,15 @@ const sources = [
       serviciul oficial
       <a href="https://stare.anaf.ro/StareD112/" class="text-accent hover:text-accent-hover">stare.anaf.ro/StareD112</a>,
       selectați modul de depunere (<strong>Internet</strong> sau <strong>ghișeu</strong>), introduceți
-      <strong>indexul de încărcare</strong> (respectiv <strong>numărul de înregistrare</strong> pentru depunerea la ghișeu)
-      și <strong>CIF-ul contribuabilului</strong> pentru un document depus în <strong>ultimele trei luni</strong>, apoi apăsați
+      <strong>indexul de încărcare</strong> (respectiv <strong>numărul de înregistrare</strong>{" "}
+      pentru depunerea la ghișeu) și <strong>CIF-ul contribuabilului</strong> pentru un document depus în <strong>ultimele trei luni</strong>, apoi apăsați
       <strong>„Verifică”</strong>. Serviciul permite verificarea recipiselor doar pentru
       <strong>ultimele 200 de declarații depuse</strong>.
     </p>
   </div>
 
   <section class="mt-8">
-    <h2 class="font-display text-3xl italic text-primary">Cum verifici starea unei declarații pe stare.anaf.ro</h2>
+    <h2 class="font-display text-3xl italic text-primary">Cum verificați starea unei declarații pe stare.anaf.ro</h2>
     <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
       <li>
         Deschideți
@@ -128,7 +128,7 @@ const sources = [
   </section>
 
   <section class="mt-10">
-    <h2 class="font-display text-3xl italic text-primary">Unde găsești indexul de încărcare și CIF-ul</h2>
+    <h2 class="font-display text-3xl italic text-primary">Unde găsiți indexul de încărcare și CIF-ul</h2>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       <strong>Indexul de încărcare</strong> este generat de portalul ANAF / e-guvernare imediat după transmiterea declarației
       (A4200, D112, D300, D100, F4109 etc.). Păstrați ecranul de confirmare sau mesajul din SPV care conține indexul. La
@@ -162,11 +162,11 @@ const sources = [
   </section>
 
   <section class="mt-10">
-    <h2 class="font-display text-3xl italic text-primary">Ce verifici în recipisă (validată vs. cu erori)</h2>
+    <h2 class="font-display text-3xl italic text-primary">Ce verificați în recipisă (validată vs. cu erori)</h2>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Recipisa PDF confirmă dacă declarația a fost prelucrată fără erori de validare sau dacă au fost identificate erori
       care impun corectarea și retransmiterea declarației. Verificați în document dacă declarația este acceptată sau dacă
-      sunt menționate erori de prelucrare — fără a inventa coduri de eroare ANAF în afara textului recipisei.
+      sunt menționate erori de prelucrare, conform textului exact din recipisă.
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Pentru declarațiile pregătite cu DUKIntegrator (inclusiv A4200), corectați fișierul în DUKIntegrator și redepuneți;
@@ -185,7 +185,7 @@ const sources = [
     <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-text-secondary">
       <li>
         <a href={internalPath("/ghid/articole/depunere-a4200/")} class="text-accent hover:text-accent-hover"
-          >Cum depui declarația A4200 la ANAF</a
+          >Cum depuneți declarația A4200 la ANAF</a
         >
       </li>
       <li>
