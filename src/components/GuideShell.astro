@@ -43,6 +43,8 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** Sticky “Pe pagină” TOC from article headings (desktop). Default: /ghid/ articles except hubs. */
   pageToc?: boolean;
+  /** Full main-column width (no 50rem prose cap) without reserving the TOC sidebar — e.g. /legislatie/ charts. */
+  fullWidthContent?: boolean;
   /** Passed to Layout; false drops the site-wide SoftwareApplication JSON-LD. */
   appJsonLd?: boolean;
   /** Built-in closing CTA box; pages with their own final CTA pass false. */
@@ -72,6 +74,7 @@ const {
   articleCta = "default",
   jsonLd = [],
   pageToc: pageTocProp,
+  fullWidthContent = false,
   appJsonLd = true,
   showCta = true,
   ogImage,
@@ -84,6 +87,7 @@ const body = await Astro.slots.render("default");
 const hasHeadings = /<h[23][\s>]/i.test(body);
 const wantsToc = pageTocProp ?? defaultGhidPageToc(Astro.url.pathname);
 const pageToc = wantsToc && hasHeadings;
+const proseFullWidth = fullWidthContent || pageToc;
 const guideLayoutClass = pageToc ? "guide-layout" : "";
 const ctaUrl = ctaHref;
 // Pages without their own trail get one from resources.ts (visual only; no BreadcrumbList JSON-LD is added).
@@ -148,7 +152,7 @@ const ctaLocation = `ghid-${campaign}`;
           <div
             class="guide-page-content space-y-12"
             data-guide-toc-root
-            data-guide-sidebar={pageToc ? "true" : "false"}
+            data-guide-sidebar={proseFullWidth ? "true" : "false"}
           >
             <Fragment set:html={body} />
           </div>
