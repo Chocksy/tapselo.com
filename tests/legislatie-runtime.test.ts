@@ -89,6 +89,42 @@ async function assertHashTarget(
   assert.equal(found, domId, `missing #${domId} on ${path}`);
 }
 
+test("legislatie index: intro copy and graph keeps keyboard focus on Enter", { timeout: 120_000 }, async () => {
+  assert.ok(CHROME, "Chrome not found");
+  const { chromium } = await import("playwright-core");
+  const { base, close } = await listenDist();
+  const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+
+  try {
+    await page.goto(`${base}/legislatie/`, { waitUntil: "networkidle" });
+    await page.waitForSelector(".legislatie-graph-svg circle", { timeout: 15_000 });
+
+    const lead = await page.locator(".pg-lead").innerText();
+    assert.match(lead, /constatările de coerență/);
+    assert.doesNotMatch(lead, /\bconstările de coerență\b/);
+
+    const node = page.locator(".legislatie-graph-node").first();
+    await node.focus();
+    await page.keyboard.press("Enter");
+    const nodeFocused = await page.evaluate(() => {
+      const el = document.activeElement;
+      return el instanceof SVGElement && el.classList.contains("legislatie-graph-node");
+    });
+    assert.ok(nodeFocused, "activeElement should remain on graph node after Enter");
+
+    const row = page.locator("[data-leg-graph-edges-body] tr").first();
+    await row.focus();
+    await page.keyboard.press("Enter");
+    const rowFocused = await page.evaluate(() => document.activeElement?.tagName === "TR");
+    assert.ok(rowFocused, "activeElement should remain on edge table row after Enter");
+  } finally {
+    await browser.close();
+    close();
+  }
+});
+
 test("legislatie index: interactive widgets hydrate without JS errors", { timeout: 120_000 }, async () => {
   assert.ok(existsSync(DIST), "dist/ missing — run npm run build first");
   assert.ok(CHROME, "Chrome not found; set CHROME_PATH for legislatie runtime checks");
@@ -113,7 +149,12 @@ test("legislatie index: interactive widgets hydrate without JS errors", { timeou
     assert.ok(timelineBars > 0, `expected > 0 timeline bars, got ${timelineBars}`);
 
     const undatedText = await page.locator("[data-leg-timeline-undated]").innerText();
-    assert.match(undatedText, /4 note fără an explicit|nicio notă/, `unexpected undated callout: ${undatedText}`);
+    assert.match(
+      undatedText,
+      /4 note fără an explicit|nicio notă fără an explicit/,
+      `unexpected undated callout: ${undatedText}`,
+    );
+    assert.doesNotMatch(undatedText, /în afara graficului anual.*în afara/, undatedText);
 
     const findingsCount = await page.locator("[data-leg-findings-list] .legislatie-finding").count();
     assert.equal(findingsCount, 49, `expected 49 default findings, got ${findingsCount}`);

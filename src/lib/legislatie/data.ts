@@ -201,7 +201,3 @@ export const ACT_PAGE_SEO: Partial<
 };
 
 export { trimGraphForClient } from "./graph-trim.ts";
-
-export const CLUSTER_ACT_IDS = new Set(
-  graphNodes.filter((n) => n.kind === "cluster_act").map((n) => n.id),
-);

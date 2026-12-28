@@ -16,9 +16,9 @@ function yearsFrom(data: Record<string, number>): number[] {
 }
 
 function undatedPhrase(count: number): string {
-  if (count === 0) return "nicio notă fără an explicit (în afara graficului anual)";
-  if (count === 1) return "1 notă fără an explicit (în afara graficului anual)";
-  return `${count.toLocaleString("ro-RO")} note fără an explicit (în afara graficului anual)`;
+  if (count === 0) return "nicio notă fără an explicit";
+  if (count === 1) return "1 notă fără an explicit";
+  return `${count.toLocaleString("ro-RO")} note fără an explicit`;
 }
 
 function bindTimeline(root: HTMLElement, payload: TimelinePayload) {

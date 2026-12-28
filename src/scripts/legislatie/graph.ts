@@ -42,6 +42,10 @@ function kindLabel(kind: string): string {
   return KIND_RO[kind] ?? kind;
 }
 
+function edgeKey(e: GraphEdge): string {
+  return `${e.source}\0${e.target}`;
+}
+
 function layoutNodes(nodeIds: Set<string>, nodes: GraphNode[], w: number, h: number) {
   const list = [...nodeIds].map((id) => nodes.find((n) => n.id === id)).filter(Boolean) as GraphNode[];
   const cluster = list.filter((n) => n.kind === "cluster_act");
@@ -87,7 +91,7 @@ function renderDetail(root: HTMLElement, edge: GraphEdge | null, node: GraphNode
       ["Trimiteri totale", String(edge.reference_count)],
       ["Explicite", String(edge.explicit_reference_count)],
       ["Prin denumire", String(edge.name_reference_count)],
-      ["Problematic (total)", String(edge.broken_reference_count)],
+      ["Problematice", String(edge.broken_reference_count)],
       ["Problematic (non-istoric)", String(edge.broken_non_historical_count)],
     ]);
     return;
@@ -141,26 +145,52 @@ function bindGraph(root: HTMLElement, payload: GraphPayload) {
   const width = 720;
   const height = 460;
 
-  function selectEdge(e: GraphEdge) {
-    selected = { edge: e };
-    renderDetail(detail, e, null, payload.nodes);
-    draw();
+  function syncSelection(): void {
+    const selEdge = selected.edge ? edgeKey(selected.edge) : null;
+    const selNode = selected.node?.id ?? null;
+
+    for (const line of svg.querySelectorAll<SVGPathElement>(".legislatie-graph-edge")) {
+      const key = line.getAttribute("data-leg-edge");
+      line.classList.toggle("is-selected", key === selEdge);
+    }
+    for (const g of svg.querySelectorAll<SVGGElement>(".legislatie-graph-node")) {
+      const id = g.getAttribute("data-leg-node");
+      g.classList.toggle("is-selected", id === selNode);
+    }
+    if (edgeBody) {
+      for (const tr of edgeBody.querySelectorAll("tr")) {
+        const key = tr.getAttribute("data-leg-edge");
+        tr.classList.toggle("is-selected", key === selEdge);
+      }
+    }
   }
 
-  function selectNode(n: GraphNode) {
+  function selectEdge(e: GraphEdge, focusTarget?: HTMLElement) {
+    selected = { edge: e };
+    renderDetail(detail, e, null, payload.nodes);
+    syncSelection();
+    focusTarget?.focus();
+  }
+
+  function selectNode(n: GraphNode, focusTarget?: HTMLElement) {
     selected = { node: n };
     renderDetail(detail, null, n, payload.nodes);
-    draw();
+    syncSelection();
+    focusTarget?.focus();
   }
 
   function renderEdgeTable(edges: GraphEdge[]) {
     if (!edgeBody) return;
     edgeBody.replaceChildren();
-    const sorted = [...edges].sort((a, b) => labelFor(a.source, payload.nodes).localeCompare(labelFor(b.source, payload.nodes)));
+    const sorted = [...edges].sort((a, b) =>
+      labelFor(a.source, payload.nodes).localeCompare(labelFor(b.source, payload.nodes)),
+    );
     for (const e of sorted) {
       const tr = document.createElement("tr");
+      const key = edgeKey(e);
+      tr.setAttribute("data-leg-edge", key);
       tr.tabIndex = 0;
-      if (selected.edge === e) tr.classList.add("is-selected");
+      if (selected.edge && edgeKey(selected.edge) === key) tr.classList.add("is-selected");
 
       const cells = [
         labelFor(e.source, payload.nodes),
@@ -174,11 +204,11 @@ function bindGraph(root: HTMLElement, payload: GraphPayload) {
         tr.append(td);
       }
 
-      tr.addEventListener("click", () => selectEdge(e));
+      tr.addEventListener("click", () => selectEdge(e, tr));
       tr.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
-          selectEdge(e);
+          selectEdge(e, tr);
         }
       });
       edgeBody.append(tr);
@@ -198,23 +228,20 @@ function bindGraph(root: HTMLElement, payload: GraphPayload) {
       if (!d) continue;
       const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
       line.setAttribute("d", d);
+      const key = edgeKey(e);
+      line.setAttribute("data-leg-edge", key);
       const broken = e.broken_non_historical_count > 0;
       line.setAttribute(
         "class",
-        ["legislatie-graph-edge", broken ? "is-broken" : "", selected.edge === e ? "is-selected" : ""]
+        [
+          "legislatie-graph-edge",
+          broken ? "is-broken" : "",
+          selected.edge && edgeKey(selected.edge) === key ? "is-selected" : "",
+        ]
           .filter(Boolean)
           .join(" "),
       );
-      line.setAttribute("tabindex", "0");
-      line.setAttribute("role", "button");
-      const select = () => selectEdge(e);
-      line.addEventListener("click", select);
-      line.addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter" || ev.key === " ") {
-          ev.preventDefault();
-          select();
-        }
-      });
+      line.addEventListener("click", () => selectEdge(e));
       gEdges.append(line);
     }
     svg.append(gEdges);
@@ -224,6 +251,7 @@ function bindGraph(root: HTMLElement, payload: GraphPayload) {
       const p = pos.get(n.id);
       if (!p) continue;
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("data-leg-node", n.id);
       g.setAttribute(
         "class",
         [
@@ -238,6 +266,7 @@ function bindGraph(root: HTMLElement, payload: GraphPayload) {
       g.setAttribute("transform", `translate(${p.x}, ${p.y})`);
       g.setAttribute("tabindex", "0");
       g.setAttribute("role", "button");
+      g.setAttribute("aria-label", n.label);
 
       const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
       circle.setAttribute("r", n.kind === "cluster_act" ? "20" : "12");
@@ -252,12 +281,11 @@ function bindGraph(root: HTMLElement, payload: GraphPayload) {
       text.textContent = shorten(n.label, n.kind === "cluster_act" ? 22 : 18);
       g.append(text);
 
-      const activate = () => selectNode(n);
-      g.addEventListener("click", activate);
+      g.addEventListener("click", () => selectNode(n, g));
       g.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
-          activate();
+          selectNode(n, g);
         }
       });
       gNodes.append(g);

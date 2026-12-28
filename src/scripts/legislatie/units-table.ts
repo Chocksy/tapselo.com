@@ -156,6 +156,9 @@ function bindTable(root: HTMLElement) {
   });
 
   const onHashLinkClick = (ev: Event) => {
+    if (ev instanceof MouseEvent) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+    }
     const anchor = (ev.target as Element).closest('a[href^="#id_"]');
     if (!anchor) return;
     const href = anchor.getAttribute("href");
