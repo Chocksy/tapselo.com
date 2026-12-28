@@ -94,6 +94,13 @@ test("pagina construită: title, H1, canonical, JSON-LD, linkuri, beta pricing",
   assert.doesNotMatch(text, FORBIDDEN);
 });
 
+test("PDF A4: Link rel=canonical în _headers (public și dist)", () => {
+  const rule =
+    /\/unelte\/formulare\/proces-verbal-predare-primire-a4\.pdf\n\s+Link: <https:\/\/tapselo\.com\/unelte\/proces-verbal-predare-primire\/>; rel="canonical"/;
+  assert.match(readFileSync(join(process.cwd(), "public/_headers"), "utf8"), rule);
+  assert.match(readFileSync(join(process.cwd(), "dist/_headers"), "utf8"), rule);
+});
+
 test("index /unelte/ și sitemap listeză pagina", () => {
   const index = readFileSync(join(process.cwd(), "dist/unelte/index.html"), "utf8");
   assert.match(index, /href="\/unelte\/proces-verbal-predare-primire\/?"/);
