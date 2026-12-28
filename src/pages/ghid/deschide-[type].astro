@@ -15,10 +15,14 @@ export function getStaticPaths() {
 
 const { c } = Astro.props as { c: Checklist };
 const isMinimarketAlimentara = Astro.params.type === "minimarket-alimentara";
+const isBrutariePatiserie = c.id === "deschide-brutarie-patiserie";
+const pageTitle = isBrutariePatiserie
+  ? "Cum deschizi o brutărie sau patiserie: pași, CAEN | Tapselo"
+  : `${c.title}: autorizații și pași | Ghid Tapselo`;
 ---
 
 <GuideShell
-  title={`${c.title}: autorizații și pași | Ghid Tapselo`}
+  title={pageTitle}
   description={c.summary}
   heading={c.title}
   lead={c.summary}
@@ -26,8 +30,38 @@ const isMinimarketAlimentara = Astro.params.type === "minimarket-alimentara";
   verifiedOn={c.verified_on}
   campaign={c.id}
 >
+  {
+    isBrutariePatiserie && (
+      <section>
+        <h2 class="font-display text-3xl italic text-primary">Pe scurt: cum deschizi o brutărie sau patiserie în România</h2>
+        <ol class="kb-prose mt-4 list-decimal space-y-3 pl-5">
+          <li>
+            <strong>Înregistrează firma la ONRC (SRL, PFA sau II)</strong> cu codurile <strong>CAEN Rev.3 1071</strong> (producție pâine și patiserie proaspătă) și <strong>4724</strong> (vânzare cu amănuntul); adaugă <strong>1072</strong> doar pentru produse uscate/conservate.
+          </li>
+          <li>
+            <strong>Înregistrează unitatea la DSVSA județeană</strong> (Ordin ANSVSA 111/2008; depunere fizic sau online prin PCUe, Ordin 6/2024) — se emite în cel mult 30 de zile de la dosarul complet.
+          </li>
+          <li>
+            <strong>Aplică proceduri de igienă bazate pe HACCP</strong> (Reg. (CE) 852/2004, art. 5) și păstrează evidențele de temperatură, curățenie și recepție marfă.
+          </li>
+          <li>
+            <strong>Pregătește personalul:</strong> curs de igienă/calificare (OG 99/2000, art. 5) și fișă de aptitudine de medicina muncii (HG 355/2007).
+          </li>
+          <li>
+            <strong>Obține acordul de funcționare de la primărie</strong> (OG 99/2000, art. 6) și verifică pragurile ISU (HG 571/2016: ≥600 mp sau ≥200 mp în bloc) și APM (peste 1 tonă/zi).
+          </li>
+          <li>
+            <strong>Fiscalizează casa de marcat</strong> (OUG 28/1999) și configurează gestiunea de stocuri și rețete înainte de prima vânzare.
+          </li>
+        </ol>
+      </section>
+    )
+  }
+
   <section>
-    <h2 class="font-display text-3xl italic text-primary">Coduri CAEN</h2>
+    <h2 class="font-display text-3xl italic text-primary">
+      {isBrutariePatiserie ? "Ce coduri CAEN Rev.3 îți trebuie pentru o brutărie sau patiserie?" : "Coduri CAEN"}
+    </h2>
     <ul class="mt-4 space-y-2 pl-5 text-text-secondary">
       {c.caen.map((x) => (
         <li class="list-disc leading-relaxed"><strong class="text-primary">{x.code}</strong> {x.label}</li>
@@ -36,7 +70,9 @@ const isMinimarketAlimentara = Astro.params.type === "minimarket-alimentara";
   </section>
 
   <section>
-    <h2 class="font-display text-3xl italic text-primary">Pași</h2>
+    <h2 class="font-display text-3xl italic text-primary">
+      {isBrutariePatiserie ? "Care sunt pașii pentru deschiderea unei brutării sau patiserii?" : "Pași"}
+    </h2>
     <ol class="mt-6 space-y-8">
       {c.steps.map((s, i) => (
         <li class="flex gap-4">
@@ -68,6 +104,21 @@ const isMinimarketAlimentara = Astro.params.type === "minimarket-alimentara";
       {c.fiscal.map((x) => <li set:html={inlineMd(x)} />)}
     </ul>
   </section>
+
+  {
+    isBrutariePatiserie && (
+      <section>
+        <h2 class="font-display text-3xl italic text-primary">Ce program de casă de marcat și gestiune folosești într-o brutărie?</h2>
+        <p class="kb-prose mt-4 leading-relaxed text-text-secondary">
+          Pe lângă casa de marcat fiscalizată (OUG 28/1999), o brutărie sau patiserie are nevoie de o evidență simplă a materiilor prime, rețetelor, vânzărilor zilnice și a garanției SGR de 0,50 lei pentru băuturile ambalate. Un{" "}
+          <a href={internalPath("/program-gestiune-magazin/")} class="font-semibold text-accent underline-offset-2 hover:underline">
+            program de gestiune magazin
+          </a>{" "}
+          conectat la casa de marcat îți scade automat stocurile, emite bonul fiscal și pregătește raportul Z la final de zi, inclusiv când cade internetul. Tapselo este gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA.
+        </p>
+      </section>
+    )
+  }
 
   <section>
     <h2 class="font-display text-3xl italic text-primary">Documente de păstrat</h2>
