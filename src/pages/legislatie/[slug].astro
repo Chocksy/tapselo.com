@@ -1,0 +1,205 @@
+---
+import "../../styles/legislatie.css";
+import GuideShell from "../../components/GuideShell.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+import {
+  LEGISLATIE_SLUGS,
+  type LegislatieSlug,
+  getAct,
+  getUnits,
+  findingsForAct,
+  DISCLAIMER_RO,
+  CATEGORY_LABELS_RO,
+  domIdByUnitId,
+  ACT_PAGE_SEO,
+  unitForClient,
+  formatRoDate,
+} from "../../lib/legislatie/data.ts";
+
+export function getStaticPaths() {
+  return LEGISLATIE_SLUGS.map((slug) => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug as LegislatieSlug;
+if (!LEGISLATIE_SLUGS.includes(slug)) {
+  throw new Error(`Invalid legislatie slug: ${slug}`);
+}
+
+const act = getAct(slug);
+const units = getUnits(slug);
+const actFindings = findingsForAct(slug);
+const headlineFindings = actFindings.filter((f) => !f.is_historical_or_transitional);
+const domMap = domIdByUnitId(slug);
+
+const seo = ACT_PAGE_SEO[slug];
+const title = seo?.title ?? `${act.short_name} — unități și constatări`;
+const description =
+  seo?.description ??
+  `${act.short_name}: ${act.units_total} unități consolidate la ${formatRoDate(act.consolidation_date)}, note și constatări automate.`;
+
+const unitsJson = JSON.stringify(units.map(unitForClient));
+---
+
+<GuideShell
+  title={title}
+  description={description}
+  heading={act.short_name}
+  lead={act.official_name}
+  campaign={`legislatie-${slug}`}
+  breadcrumb={false}
+  pageToc={false}
+  fullWidthContent={true}
+  showCta={false}
+  adviceNote={false}
+  verifiedOn={act.consolidation_date}
+  sources={[{ title: "Text consolidat pe Portalul Legislativ", url: act.source_url }]}
+  sourcesVerifiedNote={DISCLAIMER_RO}
+>
+  <p class="text-sm">
+    <a href={internalPath("/legislatie/")} class="text-accent hover:text-accent-hover">← Înapoi la privirea de ansamblu</a>
+  </p>
+
+  <section class="legislatie-disclaimer pg-box p-5 md:p-6" aria-label="Notă importantă">
+    <p class="text-sm leading-relaxed text-text-secondary">{DISCLAIMER_RO}</p>
+  </section>
+
+  <section aria-labelledby="act-stats-heading">
+    <h2 id="act-stats-heading" class="font-display text-3xl italic text-primary">Statistici act</h2>
+    <div class="legislatie-kpi-strip mt-4">
+      <div class="legislatie-kpi">
+        <strong>{act.units_total}</strong>
+        <span>unități ({act.units_active} active, {act.units_repealed} abrogate)</span>
+      </div>
+      <div class="legislatie-kpi">
+        <strong>{act.alineate_count.toLocaleString("ro-RO")}</strong>
+        <span>alineate</span>
+      </div>
+      <div class="legislatie-kpi">
+        <strong data-amendment-note-count={act.amendment_note_count}>{act.amendment_note_count.toLocaleString("ro-RO")}</strong>
+        <span>note reale de modificare</span>
+      </div>
+      <div class="legislatie-kpi">
+        <strong>{headlineFindings.length}</strong>
+        <span>constatări automate (non-istorice)</span>
+      </div>
+    </div>
+    <p class="mt-3 text-sm text-text-secondary">
+      Consolidat la <time datetime={act.consolidation_date}>{formatRoDate(act.consolidation_date)}</time>.
+      <a href={act.source_url} class="text-accent hover:text-accent-hover" rel="noopener noreferrer" target="_blank">Deschideți textul oficial</a>.
+    </p>
+  </section>
+
+  {
+    act.top_amended_units.length > 0 && (
+      <section aria-labelledby="act-amended-heading">
+        <h2 id="act-amended-heading" class="font-display text-3xl italic text-primary">
+          Unități cu cele mai multe modificări
+        </h2>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+          {act.top_amended_units.slice(0, 10).map((u) => {
+            const dom = domMap.get(u.unit_id);
+            return (
+              <li class="legislatie-panel py-3 px-4 text-sm">
+                {dom ? (
+                  <a href={`#${dom}`} class="font-semibold text-accent hover:text-accent-hover">
+                    {u.label}
+                  </a>
+                ) : (
+                  <span class="font-semibold">{u.label}</span>
+                )}
+                <span class="text-text-muted"> · </span>
+                <span data-amendment-note-count={u.amendment_note_count}>
+                  {u.amendment_note_count} note
+                </span>
+                <span class="text-text-muted"> ({u.status === "repealed" ? "abrogat" : "activ"})</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    headlineFindings.length > 0 && (
+      <section aria-labelledby="act-findings-heading">
+        <h2 id="act-findings-heading" class="font-display text-3xl italic text-primary">Constatări automate (non-istorice)</h2>
+        <ul class="mt-4 space-y-3">
+          {headlineFindings.map((f) => (
+            <li class={`legislatie-finding${f.severity === "warning" ? " legislatie-finding--warning" : ""}`}>
+              <p class="font-semibold text-primary">{CATEGORY_LABELS_RO[f.category] ?? f.category}</p>
+              <p class="mt-1 text-text-muted">
+                {f.source_unit_id && domMap.has(f.source_unit_id) ? (
+                  <a href={`#${domMap.get(f.source_unit_id)}`} class="text-accent hover:text-accent-hover">
+                    {f.source_unit}
+                  </a>
+                ) : (
+                  <span>{f.source_unit}</span>
+                )}
+                {f.target_unit ? (
+                  <>
+                    {" · Trimitere vizată: "}
+                    <span class="font-semibold text-primary">{f.target_unit}</span>
+                  </>
+                ) : null}
+              </p>
+              <p class="mt-2 text-sm leading-relaxed">{f.excerpt}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="act-units-heading">
+    <h2 id="act-units-heading" class="font-display text-3xl italic text-primary">Toate unitățile actului</h2>
+    <div class="legislatie-panel mt-4" data-legislatie-units data-units={unitsJson}>
+      <div class="legislatie-toolbar">
+        <label class="flex-1 min-w-[14rem]">
+          Căutare articol/punct
+          <input type="search" data-leg-units-search class="legislatie-toolbar-field" placeholder="Etichetă, identificator, fragment…" />
+        </label>
+        <label>
+          Stare
+          <select data-leg-units-status class="ml-2">
+            <option value="all">Toate</option>
+            <option value="active">Active</option>
+            <option value="repealed">Abrogate</option>
+          </select>
+        </label>
+        <label>
+          Sortare
+          <select data-leg-units-sort class="ml-2">
+            <option value="order">Ordine</option>
+            <option value="amendments">Modificări desc.</option>
+            <option value="alineate">Alineate desc.</option>
+          </select>
+        </label>
+      </div>
+      <p class="text-sm text-text-muted mb-2" data-leg-units-meta />
+      <div class="overflow-x-auto" tabindex="0">
+        <table class="legislatie-units-table">
+          <caption class="text-left text-text-muted mb-2">Unitățile actului, cu căutare și sortare</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Unitate</th>
+              <th scope="col">Stare</th>
+              <th scope="col">Alineate</th>
+              <th scope="col">Note mod.</th>
+              <th scope="col">Fragment</th>
+            </tr>
+          </thead>
+          <tbody data-leg-units-body />
+        </table>
+      </div>
+      <button type="button" class="mt-4 rounded-md border border-accent px-4 py-2 text-sm font-bold text-accent hover:bg-accent hover:text-white" data-leg-units-more>
+        Afișează mai multe
+      </button>
+    </div>
+  </section>
+</GuideShell>
+
+<script>
+  import "../../scripts/legislatie/units-table.ts";
+</script>
