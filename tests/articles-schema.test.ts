@@ -94,6 +94,10 @@ test("optional seoTitle and summaryBox parse when set", () => {
   assert.ok(dep);
   assert.equal(dep.seoTitle, undefined);
   assert.equal(dep.summaryBox, undefined);
+  const rz = articles.find((a) => a.slug === "raport-z-datecs-fp-70");
+  assert.ok(rz);
+  assert.match(rz.seoDescription ?? "", /3 taste/);
+  assert.match(rz.description, /Închiderea zilei fiscale/);
 });
 
 test("articles.json rejects empty seoTitle or summaryBox", () => {
@@ -105,6 +109,11 @@ test("articles.json rejects empty seoTitle or summaryBox", () => {
   assert.throws(
     () => parseArticlesFile({ articles: [{ ...qr, summaryBox: "" }] }),
     (e: unknown) => e instanceof ArticleSchemaError && e.field.includes("summaryBox"),
+  );
+  const rz = articlesJson.articles.find((a: { slug: string }) => a.slug === "raport-z-datecs-fp-70");
+  assert.throws(
+    () => parseArticlesFile({ articles: [{ ...rz, seoDescription: "   " }] }),
+    (e: unknown) => e instanceof ArticleSchemaError && e.field.includes("seoDescription"),
   );
 });
 

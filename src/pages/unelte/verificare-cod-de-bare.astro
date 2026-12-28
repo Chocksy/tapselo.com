@@ -71,4 +71,49 @@ const jsonLd = toolJsonLd({
   faq={faq}
 >
   <BarcodeLookupTool barcodeApi={barcodeApi} />
+
+  <section class="site-prose kb-prose">
+    <h2 class="font-display text-2xl italic text-primary">Verificare cod EAN-13 și EAN-8: prefix 594, cifră de control și coduri interne de magazin</h2>
+    <p>
+      Un <strong>cod EAN</strong> (European Article Number) identifică unic produsele comercializate cu amănuntul. Unealta de mai sus verifică <strong>coduri EAN-13 de 13 cifre</strong>: validează prefixul GS1 și cifra de control (ultima cifră); pentru codurile GS1 standard caută produsul în nomenclatorul Tapselo și în Open Food Facts. Codurile interne <strong>20–29</strong> sunt acceptate pentru verificarea structurii și a cifrei de control, fără căutare în baze de date externe (EAN-8 nu se introduc în această unealtă — vezi tabelul de referință mai jos).
+    </p>
+    <div class="mt-6 overflow-x-auto">
+      <table class="kb-table">
+        <thead>
+          <tr>
+            <th scope="col">Tip cod EAN</th>
+            <th scope="col">Lungime</th>
+            <th scope="col">Structură</th>
+            <th scope="col">Unde îl întâlnești</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EAN-13</strong></td>
+            <td>13 cifre</td>
+            <td>Prefix GS1 (3 cifre, ex. <strong>594</strong> = România) + cod companie + cod produs + 1 cifră de control</td>
+            <td>Majoritatea produselor de raft din magazine alimentare și retail</td>
+          </tr>
+          <tr>
+            <td><strong>EAN-8</strong></td>
+            <td>8 cifre</td>
+            <td>Prefix GS1 + cod scurt produs + 1 cifră de control</td>
+            <td>Ambalaje foarte mici (gumă, cosmetice mici, accesorii)</td>
+          </tr>
+          <tr>
+            <td><strong>Coduri interne (20–29)</strong></td>
+            <td>13 cifre</td>
+            <td>Încep cu <code>20</code>–<code>29</code> + cod intern produs + greutate/preț + cifră de control</td>
+            <td>Etichete de cântar, produse vrac sau marfă reambalată în magazin</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6">
+      <strong>Cum verifici rapid cifra de control EAN-13:</strong> înmulțești primele 12 cifre (de la stânga la dreapta) alternativ cu 1 și cu 3, aduni rezultatele și iei diferența până la următorul multiplu de 10. Exemplu: dacă suma ponderată este 83, cifra de control validă este <code>7</code> (până la 90); orice altă cifră indică un cod tastat sau scanat greșit.
+    </p>
+    <p>
+      <strong>Pentru magazine care scanează zilnic coduri EAN:</strong> într-un <a href="/program-gestiune-magazin/">program de gestiune magazin</a> precum Tapselo, scanarea codului de bare preia automat denumirea, cota TVA și scade stocul la vânzare (inclusiv pentru etichetele de cântar cu prefix 20–29). Tapselo este gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA.
+    </p>
+  </section>
 </ToolShell>

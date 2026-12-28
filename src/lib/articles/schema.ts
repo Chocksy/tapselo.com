@@ -27,6 +27,8 @@ export type SupportArticle = {
   title: string;
   /** Optional document &lt;title&gt; / og:title (full string if it contains „|”, else „… | Ghid Tapselo”). H1 stays `title`. */
   seoTitle?: string;
+  /** Optional meta description only; does not change `lead`, JSON-LD, or hub cards. */
+  seoDescription?: string;
   description: string;
   /** “Pe scurt” callout (markdown), rendered above the article body. */
   summaryBox?: string;
@@ -151,6 +153,8 @@ function validateArticle(raw: unknown, index: number): SupportArticle {
   }
 
   const seoTitle = o.seoTitle === undefined ? undefined : isNonEmptyString(o.seoTitle, `${field}.seoTitle`);
+  const seoDescription =
+    o.seoDescription === undefined ? undefined : isNonEmptyString(o.seoDescription, `${field}.seoDescription`);
   const summaryBox = o.summaryBox === undefined ? undefined : isNonEmptyString(o.summaryBox, `${field}.summaryBox`);
 
   let showCta: boolean | undefined;
@@ -168,6 +172,7 @@ function validateArticle(raw: unknown, index: number): SupportArticle {
     slug,
     title: isNonEmptyString(o.title, `${field}.title`),
     ...(seoTitle !== undefined ? { seoTitle } : {}),
+    ...(seoDescription !== undefined ? { seoDescription } : {}),
     description: isNonEmptyString(o.description, `${field}.description`),
     ...(summaryBox !== undefined ? { summaryBox } : {}),
     type: type as ArticleType,
