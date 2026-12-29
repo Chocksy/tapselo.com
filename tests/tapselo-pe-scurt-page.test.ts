@@ -77,6 +77,14 @@ test("binding copy: no e-Factura row, Stripe, device brands, em dash, cedilla", 
   assert.ok(t.includes("în curând"), "bakery/bar layouts marked în curând");
 });
 
+test("Pornire row: formal dumneavoastră, no tu-form verbs", async () => {
+  const { html } = await page();
+  const body = text(html);
+  for (const informal of ["Pornești", "activezi", "începi să vinzi"]) {
+    assert.ok(!body.includes(informal), `informal copy found: ${informal}`);
+  }
+});
+
 test("equipment links to homepage #echipamente", async () => {
   const { article } = await page();
   assert.match(article, /href="\/#echipamente"/);
