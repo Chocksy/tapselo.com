@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { TAPS_PRICE_CANON } from "../src/data/tapselo-product-copy.ts";
 
-const PATH = "/ghid/stare-declaratii-anaf-recipisa/";
+const H1 = "Stare declarații ANAF și verificare recipisă";
 const file = join(process.cwd(), "dist/ghid/stare-declaratii-anaf-recipisa/index.html");
 
 const decode = (s: string) =>
@@ -38,21 +38,26 @@ test("title, canonical, meta description și H1", () => {
   assert.ok(title.length <= 60, `title length ${title.length}`);
   assert.match(title, /cum verificați/);
   assert.match(html, /rel="canonical" href="https:\/\/tapselo\.com\/ghid\/stare-declaratii-anaf-recipisa\/"/);
+  assert.doesNotMatch(html, /noindex/i);
   const desc = decode(html).match(/name="description" content="([^"]*)"/)?.[1] ?? "";
   assert.ok(desc.length <= 155, `meta length ${desc.length}`);
-  assert.match(text(html), /Stare declarații ANAF și verificare recipisă/);
+  assert.match(desc, /recipisa/i);
+  const h1s = html.match(/<h1\b[\s\S]*?<\/h1>/gi) ?? [];
+  assert.equal(h1s.length, 1, `expected one H1, got ${h1s.length}`);
+  assert.equal(text(h1s[0]!), H1);
 });
 
 test("FAQ vizibil = FAQPage JSON-LD", () => {
-  const { html, blocks, main } = page();
+  const { blocks, main } = page();
+  const t = text(main);
   const faqLd = blocks.find((b) => b["@type"] === "FAQPage");
   assert.ok(faqLd);
   const entities = faqLd.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
   assert.equal(entities.length, 4);
   for (const e of entities) {
-    assert.match(main, new RegExp(e.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.ok(t.includes(e.name), `FAQ q not visible: ${e.name}`);
     const plain = text(e.acceptedAnswer.text);
-    assert.ok(text(main).includes(plain.slice(0, 40)), `FAQ answer missing: ${e.name}`);
+    assert.ok(t.includes(plain), `FAQ a not visible: ${e.name}`);
   }
   assert.match(main, /De ce date am nevoie pentru verificarea recipisei ANAF/);
 });
@@ -62,9 +67,11 @@ test("preț canon beta, cedile și sfat DUKIntegrator corect", () => {
   const t = text(html);
   assert.match(t, new RegExp(TAPS_PRICE_CANON.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.ok(!/[şţŞŢ]/.test(t), "cedilla ş/ţ");
+  assert.match(t, /dacă l-ați folosit la pregătire/);
   assert.match(t, /reexportați fișierele din casa de marcat/);
   assert.match(t, /nu modificați manual fișierele semnate/);
   assert.doesNotMatch(t, /corectați fișierul în DUKIntegrator/i);
+  assert.doesNotMatch(t, /validați din nou în DUKIntegrator și redepuneți/i);
 });
 
 test("sitemap și hub", () => {

@@ -19,7 +19,7 @@ const verifiedOn = "2026-12-24";
 const faq: FaqItem[] = [
   {
     q: "Cât timp pot verifica starea declarațiilor și descărca recipisa pe stare.anaf.ro?",
-    a: "Interogarea pe stare.anaf.ro/StareD112 folosește indexul sau numărul de înregistrare și CIF-ul unui document depus în ultimele trei luni și afișează declarațiile din această perioadă. Verificarea recipiselor este disponibilă doar pentru ultimele 200 de declarații depuse. Descărcați recipisa cât timp este disponibilă pe serviciu; pagina ANAF nu anunță o perioadă maximă pentru linkul de descărcare.",
+    a: "Interogarea pe stare.anaf.ro/StareD112 folosește indexul sau numărul de înregistrare și CIF-ul unui document depus în ultimele trei luni și afișează documentele depuse din această perioadă. Verificarea recipiselor este disponibilă doar pentru ultimele 200 de declarații depuse. Descărcați recipisa cât timp este disponibilă pe serviciu; pagina ANAF nu precizează o perioadă maximă pentru linkul de descărcare.",
   },
   {
     q: "De ce date am nevoie pentru verificarea recipisei ANAF?",
@@ -87,7 +87,7 @@ const sources = [
   campaign="stare-declaratii-anaf-recipisa"
   breadcrumbs={breadcrumbLinks(crumbs)}
   ctaTitle="Export lunar A4200 din casă, fără stick la fiecare lună"
-  ctaBody="Tapselo păstrează fișierele lunare ordonate pentru contabil — gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
+  ctaBody="Tapselo păstrează fișierele lunare ordonate pentru contabil; gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
   ctaHref={internalPath("/ghid/verificare-a4200/")}
   jsonLd={jsonLd}
 >
@@ -122,7 +122,7 @@ const sources = [
       <li>Introduceți <strong>CIF-ul contribuabilului</strong> (codul de identificare fiscală al firmei).</li>
       <li>
         Apăsați <strong>„Verifică”</strong>. Dacă datele sunt corecte și documentul introdus a fost depus în ultimele trei luni,
-        ANAF afișează lista declarațiilor din această perioadă; descărcați recipisa cât timp este disponibilă pe serviciu.
+        ANAF afișează lista documentelor depuse din această perioadă; descărcați recipisa cât timp este disponibilă pe serviciu.
       </li>
     </ol>
   </section>
@@ -138,7 +138,7 @@ const sources = [
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       <strong>CIF-ul</strong> este codul de identificare fiscală al contribuabilului (aceeași valoare folosită în declarație).
-      <strong>Numărul de înregistrare</strong> de la ghișeu apare pe dovada de depunere de la ghișeu.
+      <strong>Numărul de înregistrare</strong> apare pe dovada de depunere primită la ghișeu.
     </p>
   </section>
 
@@ -164,11 +164,12 @@ const sources = [
     <h2 class="font-display text-3xl italic text-primary">Ce verificați în recipisă (validată vs. cu erori)</h2>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Recipisa PDF arată dacă declarația a fost prelucrată fără erori de validare sau dacă sunt menționate erori care impun
-      corectarea și retransmiterea declarației. Dacă documentul încă este în prelucrare, reveniți după ce ANAF finalizează
-      procesarea — serviciul recomandă să așteptați prelucrarea declarațiilor și să descărcați recipisele la timp.
+      corectarea și retransmiterea declarației. Dacă documentul este încă în prelucrare, reveniți după ce ANAF finalizează
+      procesarea.
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      Dacă recipisa arată erori, corectați datele la sursă, validați din nou în DUKIntegrator și redepuneți. Pentru A4200,
+      Dacă recipisa arată erori, corectați datele la sursă, validați din nou declarația (în DUKIntegrator, dacă l-ați folosit
+      la pregătire) și redepuneți. Pentru A4200,
       reexportați fișierele din casa de marcat; nu modificați manual fișierele semnate. Vedeți
       <a href={internalPath("/ghid/articole/erori-dukintegrator/")} class="text-accent hover:text-accent-hover"
         >erori frecvente DUKIntegrator</a
