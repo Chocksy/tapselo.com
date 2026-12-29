@@ -181,6 +181,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Adminul Tapselo",
     desc: "Adminul în browser: prețuri, NIR din poza facturii, rețete cu cost, clienți, oferte și export SAGA sau Conta.",
   },
+  "/tapselo-pe-scurt/": {
+    title: "Tapselo pe scurt",
+    desc: "Rezumatul produsului Tapselo: ce este, pentru cine este, platforme, echipamente, integrări și cum porniți.",
+  },
   "/ai/": {
     title: "Tapselo în Claude și ChatGPT",
     desc: "Conectorul MCP Tapselo pentru asistenții AI: reguli fiscale, calcule și documente printabile; aplicația este publicată în ChatGPT.",
@@ -199,7 +203,20 @@ export function llmsSections(): { heading: string; links: SiteLink[] }[] {
     { heading: "Unelte gratuite", links: [abs("/unelte"), ...toolLinks] },
     { heading: "Ghiduri", links: [...hubs("/ghid"), ...datecsErrorPageLinks, ...ruleGuideLinks, ...shopGuideLinks, ...articleLinks] },
     { heading: "Comparații", links: hubs("/comparatie") },
-    { heading: "Despre Tapselo", links: ["/", "/demo", "/program-casa-de-marcat-magazin-alimentar", "/program-gestiune-magazin", "/program-casa-de-marcat-pe-calculator", "/casa-de-marcat-pe-telefon", "/admin", "/ai"].map(abs) },
+    {
+      heading: "Despre Tapselo",
+      links: [
+        "/",
+        "/demo",
+        "/tapselo-pe-scurt",
+        "/program-casa-de-marcat-magazin-alimentar",
+        "/program-gestiune-magazin",
+        "/program-casa-de-marcat-pe-calculator",
+        "/casa-de-marcat-pe-telefon",
+        "/admin",
+        "/ai",
+      ].map(abs),
+    },
   ];
 }
 

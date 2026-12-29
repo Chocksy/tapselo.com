@@ -1,0 +1,151 @@
+---
+import GuideShell from "../components/GuideShell.astro";
+import { TAPS_PRICE_CANON } from "../data/tapselo-product-copy.ts";
+import { breadcrumbJsonLd, webApplicationJsonLd, type Crumb } from "../lib/unelte/jsonld.ts";
+import { internalPath } from "../lib/internal-url.ts";
+
+const PATH = "/tapselo-pe-scurt/";
+const TITLE = "Tapselo pe scurt: ce este și cum funcționează";
+const DESC =
+  "Ce este Tapselo, pentru cine este, pe ce dispozitive și cu ce echipamente funcționează, ce integrări are și cât costă.";
+const UPDATED = "2026-12-29";
+
+type FactRow = { label: string; html: string };
+
+const rows: FactRow[] = [
+  {
+    label: "Ce este",
+    html: "Tapselo este un program de casă de marcat (POS) pentru vânzare, stocuri și administrarea magazinului. Folosește același catalog și aceleași date la casă, pe telefon și în admin.",
+  },
+  {
+    label: "Pentru cine",
+    html: "Pentru magazine alimentare și minimarketuri din România. Ecranul de vânzare disponibil acum este pentru scanarea produselor; ecranele pentru vitrină (brutărie, patiserie, cofetărie) și pentru bar sunt în curând.",
+  },
+  {
+    label: "Platforme",
+    html: "Casa de marcat rulează pe Windows, macOS și Linux sau pornește de pe stickul Tapselo. Adminul se deschide în browser. Pe telefon, aplicația Tapselo POS este pentru iPhone și este în test. Nu există încă aplicație pentru Android.",
+  },
+  {
+    label: "Echipamente",
+    html: `Casă de marcat fiscală, cântar și cititor de coduri de bare USB. Lista completă a echipamentelor este pe <a href="${internalPath("/#echipamente")}" class="font-semibold text-accent hover:underline">pagina principală</a>. Camera iPhone-ului poate citi coduri de bare.`,
+  },
+  {
+    label: "Fără internet",
+    html: "Casa de pe calculator vinde și tipărește bonul fiscal fără internet, iar vânzările se salvează pe dispozitiv și ajung în admin când revine internetul. Plata cu cardul pe telefon are nevoie de internet.",
+  },
+  {
+    label: "Alte integrări",
+    html: "Plata cu cardul pe iPhone XS sau mai nou prin Tap to Pay. Export CSV pentru contabil, pentru SAGA sau Conta. Import de produse din CSV sau Excel (SmartBill, SAGA, Oblio, Facturis, MicroERP sau șablonul Tapselo).",
+  },
+  {
+    label: "Preț",
+    html: TAPS_PRICE_CANON,
+  },
+  {
+    label: "Pornire",
+    html: `Pornești calculatorul de pe stickul Tapselo, activezi casa cu codul de 6 caractere din admin și începi să vinzi, în aproximativ 20 de minute. Puteți încerca <a href="${internalPath("/demo/")}" class="font-semibold text-accent hover:underline">demo-ul Tapselo</a>.`,
+  },
+  {
+    label: "Suport",
+    html: '<a href="mailto:contact@tapselo.com" class="font-semibold text-accent hover:underline">contact@tapselo.com</a>, cu răspuns în 24 de ore.',
+  },
+  {
+    label: "Actualizat",
+    html: "29 decembrie 2026",
+  },
+];
+
+const crumbs: Crumb[] = [
+  { name: "Acasă", path: "/" },
+  { name: "Tapselo pe scurt", path: PATH },
+];
+
+const jsonLd = [
+  webApplicationJsonLd({
+    name: "Tapselo",
+    path: PATH,
+    description: DESC,
+    operatingSystem: "Windows, macOS, Linux, iOS",
+    tapseloProductPricing: true,
+  }),
+  breadcrumbJsonLd(crumbs),
+];
+---
+
+<GuideShell
+  title={TITLE}
+  description={DESC}
+  heading="Tapselo pe scurt"
+  lead="Tabel cu ce face Tapselo, pentru cine este, pe ce dispozitive rulează și ce integrări oferă."
+  campaign="tapselo-pe-scurt"
+  updatedOn={UPDATED}
+  breadcrumb={true}
+  breadcrumbs={[
+    { label: "Acasă", href: "/" },
+    { label: "Tapselo pe scurt" },
+  ]}
+  showCta={false}
+  adviceNote={false}
+  appJsonLd={false}
+  jsonLd={jsonLd}
+>
+  <article class="kb-prose" data-tapselo-pe-scurt>
+    <div class="table-scroll">
+      <table class="kb-table pe-scurt-table">
+        <caption class="sr-only">Tapselo pe scurt: fapte despre produs</caption>
+        <thead class="sr-only">
+          <tr>
+            <th scope="col">Subiect</th>
+            <th scope="col">Detalii</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td data-label="Detalii" set:html={row.html} />
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+</GuideShell>
+
+<style>
+  .pe-scurt-table {
+    margin-top: 0;
+  }
+  @media (max-width: 639.98px) {
+    .pe-scurt-table thead.sr-only {
+      display: none;
+    }
+    .pe-scurt-table tbody,
+    .pe-scurt-table tr,
+    .pe-scurt-table th,
+    .pe-scurt-table td {
+      display: block;
+      width: 100%;
+    }
+    .pe-scurt-table tr {
+      border-bottom: 1px solid var(--color-border-light);
+      padding: 0.75rem 0.6rem;
+    }
+    .pe-scurt-table tr:last-child {
+      border-bottom: none;
+    }
+    .pe-scurt-table th[scope="row"] {
+      border-bottom: none;
+      padding-bottom: 0.35rem;
+    }
+    .pe-scurt-table td {
+      border-bottom: none;
+      padding: 0.35rem 0 0;
+    }
+    .pe-scurt-table td[data-label]::before {
+      content: none;
+    }
+  }
+</style>
