@@ -75,7 +75,7 @@ test("evaluateVerdict FAIL when after check failed", () => {
   assert.equal(r.verdict, "FAIL");
 });
 
-test("evaluateVerdict PASS when only before phase checks fail", () => {
+test("evaluateVerdict FAIL when before phase checks fail", () => {
   const now = Date.now();
   const outDir = mkdtempSync(join(tmpdir(), "prove-v-"));
   for (const f of ["before-phone.mp4", "before-desktop.mp4", "after-phone.mp4", "after-desktop.mp4"]) {
@@ -108,7 +108,7 @@ test("evaluateVerdict PASS when only before phase checks fail", () => {
     runStartedMs: now,
     outDir,
   });
-  assert.equal(r.verdict, "PASS");
+  assert.equal(r.verdict, "FAIL");
 });
 
 test("validateFlow rejects unknown step field", () => {

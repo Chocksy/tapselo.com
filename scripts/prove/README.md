@@ -55,7 +55,7 @@ Produces `before-*.mp4` and `after-*.mp4` with separate checklists. The **before
 - Allowlist: **base URL origin**, optional `allowedHosts` in the flow, plus loopback names for resolver rules.
 - Other hosts are blocked; blocked hosts appear under **Blocked network requests** in `proof.md`.
 - Blocked **navigation** fails the run.
-- Redirect targets are validated hop-by-hop.
+- Non-allowlisted hosts are blocked via Chromium host-resolver rules; after each navigation/action all frame origins must stay allowlisted.
 
 ## Flow files (JSON only)
 

@@ -29,7 +29,7 @@ export function siblingLockPath(outDir) {
 function lockIsStale(lockPath) {
   try {
     const raw = readFileSync(lockPath, "utf8");
-    const [pidStr, started] = raw.split(/\s+/);
+    const [pidStr] = raw.split(/\s+/);
     const pid = Number(pidStr);
     if (!Number.isFinite(pid)) return true;
     try {
@@ -48,14 +48,31 @@ function lockIsStale(lockPath) {
  */
 export function acquireRunLock(outDir) {
   const lockPath = siblingLockPath(outDir);
+  mkdirSync(dirname(lockPath), { recursive: true });
+
   if (existsSync(lockPath) && !lockIsStale(lockPath)) {
     const err = new Error(`another prove run holds lock: ${lockPath}`);
     // @ts-expect-error code
     err.code = "ELOCKED";
     throw err;
   }
-  if (existsSync(lockPath)) unlinkSync(lockPath);
-  const fd = openSync(lockPath, "wx");
+  if (existsSync(lockPath)) {
+    renameSync(lockPath, `${lockPath}.stale-${process.pid}-${Date.now()}`);
+  }
+
+  let fd;
+  try {
+    fd = openSync(lockPath, "wx");
+  } catch (e) {
+  // @ts-expect-error code
+    if (e?.code === "EEXIST") {
+      const err = new Error(`another prove run holds lock: ${lockPath}`);
+      // @ts-expect-error code
+      err.code = "ELOCKED";
+      throw err;
+    }
+    throw e;
+  }
   writeFileSync(fd, `${process.pid} ${Date.now()}\n`);
   return {
     lockPath,

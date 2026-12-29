@@ -2,6 +2,18 @@
   "doneWhen": "Ghidul despre erorile DUKIntegrator are noul tabel cu erorile A4200, cu mesajele ANAF citate exact, iar tabelul se poate citi pe telefon fără ca pagina să iasă din ecran.",
   "notChecked": ["the content of the ANAF source files themselves"],
   "notRepresentative": [],
+  "beforeExpectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "H2 A4200 section absent on prod",
+      "A4200 table absent on prod"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "H2 A4200 section absent on prod",
+      "A4200 table absent on prod"
+    ]
+  },
   "expectedChecks": {
     "phone": [
       "HTTP status 200",
@@ -31,55 +43,66 @@
       "path": "/ghid/articole/erori-dukintegrator/",
       "steps": [
         { "type": "status", "expected": 200, "label": "HTTP status 200" },
-        { "type": "gotoHash", "hash": "erori-a4200" },
+        { "type": "gotoHash", "hash": "erori-a4200", "before": "skip" },
         {
           "type": "anchorInViewport",
           "selector": "#erori-a4200",
-          "label": "Anchor #erori-a4200 scrolls H2 into view"
+          "label": "Anchor #erori-a4200 scrolls H2 into view",
+          "before": "skip"
         },
         {
           "type": "visible",
           "selector": "#erori-a4200",
           "textContains": "Erori DUKIntegrator la A4200: ce înseamnă și cum le rezolvați",
           "holdMs": 1500,
-          "label": "H2 „Erori DUKIntegrator la A4200…” visible"
+          "label": "H2 „Erori DUKIntegrator la A4200…” visible",
+          "before": "absent",
+          "beforeLabel": "H2 A4200 section absent on prod"
         },
         {
           "type": "tableBodyRows",
           "selector": "table.kb-table-erori-a4200",
           "expected": 3,
           "holdMs": 1500,
-          "label": "A4200 error table has 3 data rows"
+          "label": "A4200 error table has 3 data rows",
+          "before": "absent",
+          "beforeLabel": "A4200 table absent on prod"
         },
         {
           "type": "bodyContains",
           "expected": "Numarul de zile fiscale declarate (@0@) este diferit de numarul de fisiere de tip zi fiscala gasite (@1@)",
-          "label": "Table quotes ANAF message (zile fiscale)"
+          "label": "Table quotes ANAF message (zile fiscale)",
+          "before": "skip"
         },
         {
           "type": "bodyContains",
           "expected": "eroare regula: R_MULTI_A4200: Exista deja o declaratie A4200 in curs de prelucrare pentru aceasta perioada si cu acelasi nume de fisier (Perioada_raportare.p7b-semnat.pdf)",
-          "label": "Table quotes ANAF message (R_MULTI_A4200)"
+          "label": "Table quotes ANAF message (R_MULTI_A4200)",
+          "before": "skip"
         },
         {
           "type": "bodyContains",
           "expected": "Eroare extragere XML din fisierul:",
-          "label": "Table quotes ANAF message (extragere XML)"
+          "label": "Table quotes ANAF message (extragere XML)",
+          "before": "skip"
         },
         {
           "type": "bodyContains",
           "expected": "În mesajul real, @0@ și @1@ sunt înlocuite cu numere",
-          "label": "Placeholder sentence about @0@ and @1@"
+          "label": "Placeholder sentence about @0@ and @1@",
+          "before": "skip"
         },
         {
           "type": "scrollHorizontal",
           "selector": "table.kb-table-erori-a4200 >> xpath=ancestor::div[contains(@class,'overflow-x-auto')][1]",
           "delta": 200,
-          "onlyProfile": "phone"
+          "onlyProfile": "phone",
+          "before": "skip"
         },
         {
           "type": "noHorizontalOverflow",
-          "label": "No horizontal PAGE overflow (table may scroll inside wrapper)"
+          "label": "No horizontal PAGE overflow (table may scroll inside wrapper)",
+          "before": "skip"
         }
       ]
     }

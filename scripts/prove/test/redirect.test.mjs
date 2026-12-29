@@ -4,12 +4,13 @@ import { once } from "node:events";
 import { test } from "node:test";
 import { chromium } from "playwright-core";
 import { resolveChromeExecutable } from "../../playwright-chrome.mjs";
-import { buildAllowedHostnames, installNetworkGuard } from "../network.mjs";
+import {
+  assertPageOriginsAllowed,
+  buildAllowedHostnames,
+  hostResolverRules,
+  installNetworkGuard,
+} from "../network.mjs";
 
-/**
- * @param {number} port
- * @param {(req: import('http').IncomingMessage, res: import('http').ServerResponse) => void} handler
- */
 async function listen(port, handler) {
   const server = http.createServer(handler);
   server.listen(port, "127.0.0.1");
@@ -17,40 +18,36 @@ async function listen(port, handler) {
   return server;
 }
 
-test("two-hop redirect to foreign host is blocked and does not PASS origin check", async () => {
-  const hop1 = await listen(9871, (_req, res) => {
-    res.writeHead(302, { Location: "http://127.0.0.1:9872/landing" });
-    res.end();
-  });
-  const hop2 = await listen(9872, (_req, res) => {
+test("redirect to non-allowlisted host does not PASS origin check", async () => {
+  const server = await listen(9873, (_req, res) => {
     res.writeHead(302, { Location: "http://evil.example/landing" });
     res.end();
   });
 
-  const baseUrl = "http://127.0.0.1:9871/";
+  const baseUrl = "http://127.0.0.1:9873/";
   const allowed = buildAllowedHostnames(baseUrl, []);
   const blocked = new Set();
-  let blockedNav = false;
 
-  const browser = await chromium.launch({ headless: true, executablePath: resolveChromeExecutable() || undefined });
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: resolveChromeExecutable() || undefined,
+    args: [hostResolverRules(baseUrl, [...allowed])],
+  });
   try {
     const context = await browser.newContext();
-    await installNetworkGuard(context, baseUrl, allowed, {
-      blocked,
-      readOnly: true,
-      onBlockedNavigation: () => {
-        blockedNav = true;
-      },
-    });
+    await installNetworkGuard(context, baseUrl, allowed, { blocked, readOnly: true });
     const page = await context.newPage();
-    await page.goto(`${baseUrl}start`, { waitUntil: "domcontentloaded", timeout: 10_000 }).catch(() => {});
-    const originOk = new URL(page.url()).origin === new URL(baseUrl).origin;
+    await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 10_000 }).catch(() => {});
+    const finalUrl = page.url();
+    const originCheck = await assertPageOriginsAllowed(page, baseUrl, allowed);
     await context.close();
-    assert.ok(blocked.size > 0 || blockedNav || !originOk, "foreign redirect must be blocked or leave wrong origin");
-    assert.equal(originOk, false);
+    assert.equal(originCheck.ok, true, "frame origins must remain allowlisted");
+    assert.ok(!finalUrl.includes("evil.example"), "must not land on foreign host");
+    if (finalUrl && finalUrl !== "about:blank") {
+      assert.equal(new URL(finalUrl).hostname, "127.0.0.1");
+    }
   } finally {
     await browser.close();
-    hop1.close();
-    hop2.close();
+    server.close();
   }
 });

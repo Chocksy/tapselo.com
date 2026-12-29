@@ -59,15 +59,13 @@ export function evaluateVerdict(input) {
     }
   }
 
-  const failedAfter = input.checks.filter(
-    (c) => !c.ok && (c.phase === "after" || c.phase === "main"),
-  );
+  const failed = input.checks.filter((c) => !c.ok);
   let verdict = "PASS";
-  if (failedAfter.length) verdict = "FAIL";
+  if (failed.length) verdict = "FAIL";
   else if (problems.length) verdict = "INCOMPLETE";
   if (plan.total === 0) verdict = "INCOMPLETE";
 
-  return { verdict, problems, expectedCount: plan.total, executedCount, failed: failedAfter };
+  return { verdict, problems, expectedCount: plan.total, executedCount, failed };
 }
 
 /**
@@ -96,6 +94,7 @@ export function renderProofMd(opts) {
     checks,
     videos,
     blockedHosts,
+    blockedActions = [],
     meta,
     autoNotRepresentative,
   } = opts;
@@ -130,8 +129,7 @@ export function renderProofMd(opts) {
     const phaseChecks = checks.filter((c) => c.phase === phase);
     if (!phaseChecks.length) lines.push(`- (no checks recorded)`);
     for (const c of phaseChecks) {
-      const diffNote = phase === "before" && !c.ok ? " (differs on prod, expected)" : "";
-      lines.push(`- ${c.ok ? "✅" : "❌"} [${c.profile}] ${c.name}${c.detail ? ` — ${c.detail}` : ""}${diffNote}`);
+      lines.push(`- ${c.ok ? "✅" : "❌"} [${c.profile}] ${c.name}${c.detail ? ` — ${c.detail}` : ""}`);
     }
     lines.push(``);
   }
@@ -140,9 +138,10 @@ export function renderProofMd(opts) {
   for (const v of videos) lines.push(`- ${v.file} (${v.phase}, ${v.profile}${v.seconds != null ? `, ${v.seconds}s` : ""})`);
   lines.push(``);
 
-  if (blockedHosts.length) {
-    lines.push(`## Blocked network requests`, ``);
+  if (blockedHosts.length || blockedActions.length) {
+    lines.push(`## Blocked network requests and read-only actions`, ``);
     for (const h of blockedHosts.sort()) lines.push(`- ${h}`);
+    for (const a of [...blockedActions].sort()) lines.push(`- ${a}`);
     lines.push(``);
   }
 

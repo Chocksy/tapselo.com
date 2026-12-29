@@ -27,6 +27,15 @@ test("trailing-slash out archives previous PASS output", () => {
   assert.equal(readFileSync(join(archived, "proof.md"), "utf8"), "PASS\n");
 });
 
+test("acquireRunLock creates parent directory for fresh default out", () => {
+  const base = mkdtempSync(join(tmpdir(), "prove-parent-"));
+  const out = join(base, "proof", "tapselo-fresh");
+  const lock = acquireRunLock(out);
+  assert.ok(existsSync(join(base, "proof")));
+  assert.ok(existsSync(siblingLockPath(out)));
+  lock.release();
+});
+
 test("stale lock removed when pid is dead", () => {
   const base = mkdtempSync(join(tmpdir(), "prove-lock-"));
   const out = join(base, "out");

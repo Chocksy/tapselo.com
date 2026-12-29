@@ -48,6 +48,42 @@ const STEP_KEYS = {
 
 const BEFORE_MODES = new Set(["absent", "same", "skip"]);
 
+/** @param {string | undefined} v */
+function nonEmpty(v) {
+  return typeof v === "string" && v.trim().length > 0;
+}
+
+/**
+ * @param {Record<string, unknown>} st
+ * @param {string} type
+ * @param {string[]} errors
+ */
+function validateStepRequiredFields(st, type, errors) {
+  const needsSelector = new Set([
+    "visible",
+    "absent",
+    "linkPresent",
+    "fieldAcceptsInput",
+    "tableBodyRows",
+    "anchorInViewport",
+    "click",
+    "scrollHorizontal",
+  ]);
+  if (needsSelector.has(type) && !nonEmpty(String(st.selector ?? ""))) {
+    errors.push(`step ${type} requires non-empty selector`);
+  }
+  const needsExpected = new Set(["titleEquals", "metaDescriptionEquals", "bodyContains"]);
+  if (needsExpected.has(type) && !nonEmpty(String(st.expected ?? ""))) {
+    errors.push(`step ${type} requires non-empty expected`);
+  }
+  if (type === "gotoHash" && !nonEmpty(String(st.hash ?? st.anchor ?? ""))) {
+    errors.push("gotoHash requires hash or anchor");
+  }
+  if (st.before === "absent" && needsSelector.has(type) && !nonEmpty(String(st.selector ?? ""))) {
+    errors.push(`step ${type} with before: absent requires non-empty selector`);
+  }
+}
+
 /**
  * @param {unknown} flow
  * @param {{ withBefore: boolean }} ctx
@@ -89,7 +125,7 @@ export function validateFlow(flow, ctx) {
       errors.push("each page entry must be an object");
       continue;
     }
-    if (typeof page.path !== "string") errors.push("each page needs path");
+    if (typeof page.path !== "string" || !String(page.path).trim()) errors.push("each page needs non-empty path");
     if (!Array.isArray(page.steps)) {
       errors.push("each page needs steps array");
       continue;
@@ -122,6 +158,7 @@ export function validateFlow(flow, ctx) {
       if (ctx.withBefore && type === "click") {
         errors.push("click steps are not allowed when using --before (read-only prod run)");
       }
+      validateStepRequiredFields(st, type, errors);
     }
   }
 

@@ -19,7 +19,7 @@ import {
 import { evaluateVerdict, renderProofMd } from "./report.mjs";
 import { preflightTools } from "./preflight.mjs";
 import { urlHost } from "./network.mjs";
-import { createResultsStore } from "./results-store.mjs";
+import { createResultsStore, loadChecksFromJsonl } from "./results-store.mjs";
 
 function usage() {
   console.error(
@@ -46,6 +46,10 @@ function parseArgs(argv) {
         process.exit(2);
       }
       before = argv[++i];
+      if (!before?.trim()) {
+        console.error("error: --before requires a non-empty URL");
+        process.exit(2);
+      }
     } else if (argv[i] === "--sha") sha = argv[++i];
     else if (argv[i] === "--app-dir") appDir = argv[++i];
     else usage();
@@ -70,8 +74,9 @@ function resolvePrHeadSha(opts) {
   if (opts.appDir) {
     const r = spawnSync("git", ["rev-parse", "HEAD"], { cwd: opts.appDir, encoding: "utf8" });
     const dirty = spawnSync("git", ["status", "--porcelain"], { cwd: opts.appDir, encoding: "utf8" });
+    notes.push("SHA from --app-dir (claimed, not verified against served build)");
     if (dirty.stdout?.trim()) notes.push("app-dir worktree has uncommitted changes");
-    if (r.status === 0) return { sha: r.stdout.trim(), note: notes.join("; ") || undefined };
+    if (r.status === 0) return { sha: r.stdout.trim(), note: notes.join("; ") };
   }
   return { sha: "unknown (pass --sha or --app-dir)", note: undefined };
 }
@@ -106,16 +111,18 @@ function renderIncomplete(flow, meta, extraProblems = ["run did not finish"]) {
 
 function defaultNotRep(baseUrl) {
   const auto = [
-    "Local `astro preview` static build — not Cloudflare Pages (no Functions, edge headers, or branch deploy URL).",
     "Phone viewport is emulated in headless Chromium, not a physical device.",
     "Analytics and third-party hosts outside the allowlist are blocked during recording.",
   ];
   if (isLocalhostBase(baseUrl)) {
     auto.push(
+      "Local `astro preview` static build — not Cloudflare Pages (no Functions, edge headers, or branch deploy URL).",
       "Preview may proxy ANAF/VIES lookups for CUI tools if those pages are exercised (existing site dev-proxy behaviour).",
     );
   } else {
-    auto.push("Recording targets a remote origin; Cloudflare edge behaviour and production-only assets may differ from branch preview.");
+    auto.push(
+      "Recording targets a remote origin; Cloudflare edge behaviour and production-only assets may differ from branch preview.",
+    );
   }
   return auto;
 }
@@ -134,6 +141,7 @@ async function recordPhase(params) {
     runStartedMs,
     problems,
     allBlocked,
+    allBlockedActions,
     resultsStore,
   } = params;
 
@@ -165,6 +173,7 @@ async function recordPhase(params) {
     });
     checks.push(...result.checks);
     for (const h of result.blocked) allBlocked.add(h);
+    for (const a of result.blockedActions ?? []) allBlockedActions.add(a);
     if (result.deadlineHit) deadlineHit = true;
     if (!result.completed) completed = false;
     if (result.blockedNavigation) completed = false;
@@ -188,6 +197,46 @@ function beginRunOutput(outDir, flow, meta, problems = []) {
     renderIncomplete(flow, meta, problems.length ? problems : ["run did not finish"]),
   );
   return { proofPath, resultsStore: createResultsStore(outDir) };
+}
+
+const STUB_FLOW = { doneWhen: "—", notChecked: [] };
+
+/**
+ * @param {object} p
+ */
+function writeFailProofAndExit(p) {
+  const { outDir, args, meta, flow, problems, exitCode = 2 } = p;
+  /** @type {ReturnType<typeof acquireRunLock> | null} */
+  let lock = null;
+  try {
+    lock = acquireRunLock(outDir);
+    const archived = archivePreviousOutSafe(outDir);
+    if (archived) console.error(`[prove] archived previous output → ${archived}`);
+    mkdirSync(outDir, { recursive: true });
+    const proofPath = join(outDir, "proof.md");
+    writeAtomic(
+      proofPath,
+      renderProofMd({
+        verdict: "FAIL",
+        expectedCount: 0,
+        executedCount: 0,
+        problems,
+        flow: flow ?? STUB_FLOW,
+        checks: [],
+        videos: [],
+        blockedHosts: [],
+        blockedActions: [],
+        phases: [],
+        meta,
+        autoNotRepresentative: defaultNotRep(args.baseUrl),
+      }),
+    );
+  } catch (e) {
+    console.error(String(e?.message ?? e));
+  } finally {
+    lock?.release();
+  }
+  process.exit(exitCode);
 }
 
 async function main() {
@@ -218,7 +267,14 @@ async function main() {
     flow = await loadFlow(args.flowName);
   } catch (err) {
     console.error(String(err?.message ?? err));
-    process.exit(2);
+    writeFailProofAndExit({
+      outDir,
+      args,
+      meta,
+      flow: STUB_FLOW,
+      problems: [`flow not found: ${args.flowName}`, String(err?.message ?? err)],
+    });
+    return;
   }
 
   const validationErrors = validateFlow(flow, { withBefore: Boolean(args.before) });
@@ -245,6 +301,7 @@ async function main() {
           checks: [],
           videos: [],
           blockedHosts: [],
+          blockedActions: [],
           phases: [],
           meta,
           autoNotRepresentative: defaultNotRep(args.baseUrl),
@@ -296,6 +353,7 @@ async function main() {
   /** @type {string[]} */
   const problems = [];
   const allBlocked = new Set();
+  const allBlockedActions = new Set();
   /** @type {import('./report.mjs').ExecutedCheck[]} */
   let allChecks = [];
   /** @type {import('./report.mjs').VideoEntry[]} */
@@ -320,6 +378,7 @@ async function main() {
         runStartedMs,
         problems,
         allBlocked,
+        allBlockedActions,
         resultsStore,
       });
       allChecks = allChecks.concat(checks);
@@ -332,6 +391,9 @@ async function main() {
     recorderCompleted = false;
     resultsStore.append({ kind: "error", t: Date.now(), message: String(err?.message ?? err) });
   }
+
+  const fromJsonl = loadChecksFromJsonl(resultsStore.path);
+  if (fromJsonl.length > allChecks.length) allChecks = fromJsonl;
 
   const evalResult = evaluateVerdict({
     flow,
@@ -355,6 +417,7 @@ async function main() {
     checks: allChecks,
     videos: allVideos,
     blockedHosts: [...allBlocked],
+    blockedActions: [...allBlockedActions],
     phases: args.before ? ["before", "after"] : ["main"],
     meta,
     autoNotRepresentative: defaultNotRep(args.baseUrl),

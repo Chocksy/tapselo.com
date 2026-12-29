@@ -10,7 +10,13 @@ import {
   resolveAssertionStep,
   stepRunsInPhase,
 } from "./flow-schema.mjs";
-import { buildAllowedHostnames, hostResolverRules, installNetworkGuard, urlHost } from "./network.mjs";
+import {
+  assertPageOriginsAllowed,
+  buildAllowedHostnames,
+  hostResolverRules,
+  installNetworkGuard,
+  urlHost,
+} from "./network.mjs";
 import { READ_ONLY_INIT_SCRIPT } from "./read-only-init.mjs";
 import { remainingMs, smoothScrollSelectorIntoView } from "./scroll-into-view.mjs";
 
@@ -77,6 +83,8 @@ export async function runRecording(opts) {
   /** @type {{ phase: string; profile: string; name: string; ok: boolean; detail?: string; expectedDiff?: boolean }[]} */
   const checks = [];
   const blocked = new Set();
+  /** @type {Set<string>} */
+  const blockedActions = new Set();
   let deadlineHit = false;
   let blockedNavigation = false;
   let completed = false;
@@ -131,26 +139,23 @@ export async function runRecording(opts) {
     page.setDefaultTimeout(8_000);
     const deadline = runStarted + WALL_CLOCK_MS;
     let shotIndex = 1;
-    const baseOrigin = new URL(baseUrl).origin;
+
+    const originsOk = async () => {
+      const r = await assertPageOriginsAllowed(page, baseUrl, allowedHosts);
+      if (!r.ok) {
+        blockedNavigation = true;
+        onBlockedNavigation?.(page.url());
+        return false;
+      }
+      return true;
+    };
 
     outer: for (const { path, steps } of flow.pages) {
       const url = new URL(path, baseUrl).href;
       const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30_000 });
       lastStatusByPage.set(page, response?.status() ?? 0);
       if (deadlineHit) break;
-      if (new URL(page.url()).origin !== baseOrigin) {
-        blockedNavigation = true;
-        const entry = {
-          phase: recordPhase,
-          profile: profile.name,
-          name: "page origin matches base URL",
-          ok: false,
-          detail: `landed on ${page.url()}`,
-        };
-        checks.push(entry);
-        onCheck?.(entry);
-        break;
-      }
+      if (!(await originsOk())) break;
 
       for (const rawStep of steps) {
         if (Date.now() >= deadline || deadlineHit) {
@@ -180,10 +185,7 @@ export async function runRecording(opts) {
             continue;
           }
           await runAction(step, page, deadline, profileName, flow);
-          if (new URL(page.url()).origin !== baseOrigin) {
-            blockedNavigation = true;
-            break outer;
-          }
+          if (!(await originsOk())) break outer;
           continue;
         }
 
@@ -197,7 +199,6 @@ export async function runRecording(opts) {
             name: label,
             ok: result.ok,
             detail: result.detail,
-            expectedDiff: recordPhase === "before" && !result.ok,
           };
           checks.push(entry);
           onCheck?.(entry);
@@ -211,6 +212,10 @@ export async function runRecording(opts) {
 
     if (!deadlineHit) {
       await page.waitForTimeout(Math.min(300, remainingMs(deadline)));
+    }
+    if (readOnly) {
+      const actions = await page.evaluate(() => window.__proveBlockedActions ?? []);
+      for (const a of actions) blockedActions.add(String(a));
     }
     const video = page.video();
     const webmPath = video ? await video.path() : null;
@@ -247,7 +252,16 @@ export async function runRecording(opts) {
   );
   if (probe.status === 0) seconds = Number(probe.stdout.trim());
 
-  return { checks, blocked: [...blocked], deadlineHit, completed, blockedNavigation, seconds, videoFile: videoPath };
+  return {
+    checks,
+    blocked: [...blocked],
+    blockedActions: [...blockedActions],
+    deadlineHit,
+    completed,
+    blockedNavigation,
+    seconds,
+    videoFile: videoPath,
+  };
 }
 
 /**

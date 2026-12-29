@@ -1,6 +1,16 @@
 /** Injected into every page in read-only (before / non-localhost) phases. */
 export const READ_ONLY_INIT_SCRIPT = () => {
+  const log = (msg) => {
+    try {
+      const w = window;
+      w.__proveBlockedActions = w.__proveBlockedActions || [];
+      w.__proveBlockedActions.push(msg);
+    } catch {
+      /* */
+    }
+  };
   const deny = (name) => {
+    log(`read-only: ${name}`);
     throw new Error(`prove read-only: ${name} blocked`);
   };
   // @ts-expect-error harden globals
@@ -20,13 +30,21 @@ export const READ_ONLY_INIT_SCRIPT = () => {
     deny("EventSource");
   };
   if (navigator.sendBeacon) {
-    navigator.sendBeacon = () => false;
+    navigator.sendBeacon = () => {
+      log("read-only: sendBeacon");
+      return false;
+    };
   }
-  HTMLFormElement.prototype.submit = function submitBlocked() {};
-  HTMLFormElement.prototype.requestSubmit = function requestSubmitBlocked() {};
+  HTMLFormElement.prototype.submit = function submitBlocked() {
+    log("read-only: form.submit()");
+  };
+  HTMLFormElement.prototype.requestSubmit = function requestSubmitBlocked() {
+    log("read-only: form.requestSubmit()");
+  };
   document.addEventListener(
     "submit",
     (e) => {
+      log("read-only: form submit event");
       e.preventDefault();
       e.stopImmediatePropagation();
     },

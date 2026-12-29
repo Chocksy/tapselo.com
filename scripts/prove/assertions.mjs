@@ -47,19 +47,25 @@ export async function runAssertion(page, step, ctx) {
       return { label, ok, detail: ok ? undefined : `got "${content ?? ""}"` };
     }
     case "absent": {
-      const sel = String(step.selector);
+      const sel = typeof step.selector === "string" ? step.selector.trim() : "";
+      if (!sel) return { label, ok: false, detail: "absent assertion requires non-empty selector" };
       const count = await page.locator(sel).count();
       if (count === 0) return { label, ok: true };
-      const loc = page.locator(sel).first();
-      const visible = await loc.isVisible();
-      if (!visible) return { label, ok: true };
-      if (step.textContains) {
-        const text = (await loc.innerText()).replace(/\s+/g, " ").trim();
-        const needle = String(step.textContains);
-        const ok = !text.includes(needle);
-        return { label, ok, detail: ok ? undefined : `still present: ${sel} with "${needle}"` };
+      const needle = step.textContains ? String(step.textContains) : null;
+      for (let i = 0; i < count; i++) {
+        const loc = page.locator(sel).nth(i);
+        const visible = await loc.isVisible();
+        if (!visible) continue;
+        if (needle) {
+          const text = (await loc.innerText()).replace(/\s+/g, " ").trim();
+          if (text.includes(needle)) {
+            return { label, ok: false, detail: `still present: ${sel} match ${i + 1} with "${needle}"` };
+          }
+        } else {
+          return { label, ok: false, detail: `still visible: ${sel} (match ${i + 1} of ${count})` };
+        }
       }
-      return { label, ok: false, detail: `still visible: ${sel}` };
+      return { label, ok: true };
     }
     case "visible": {
       const sel = String(step.selector);
