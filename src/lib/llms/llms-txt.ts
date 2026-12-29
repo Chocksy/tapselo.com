@@ -125,6 +125,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Declarația F4109 (AMEF neutilizat)",
     desc: "F4109 când casa de marcat nu a generat date toată luna, termenul de 20, F4105 și depunerea prin DUKIntegrator.",
   },
+  "/ghid/stare-declaratii-anaf-recipisa/": {
+    title: "Stare declarații ANAF și verificare recipisă",
+    desc: "Cum verificați pe stare.anaf.ro starea declarațiilor și descărcați recipisa: index de încărcare, CIF, ultimele 3 luni și 200 de declarații.",
+  },
   // Ghiduri: deschiderea unui magazin
   "/ghid/deschide-macelarie/": { title: "Deschiderea unei măcelării", desc: "Codul CAEN, înregistrarea DSVSA, acordul primăriei și casa de marcat." },
   "/ghid/deschide-brutarie-patiserie/": { title: "Deschiderea unei brutării sau patiserii", desc: "Codurile CAEN, DSVSA, acordul primăriei și casa de marcat." },
