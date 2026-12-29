@@ -54,6 +54,27 @@ export async function runAssertion(page, step) {
       });
       return { label, ok: !overflow, detail: overflow ? "document scrollWidth exceeds viewport" : undefined };
     }
+    case "bodyContains": {
+      const needle = String(step.expected);
+      const text = await page.locator("body").innerText();
+      const ok = text.includes(needle);
+      return { label, ok, detail: ok ? undefined : `missing exact text (${needle.slice(0, 60)}…)` };
+    }
+    case "tableBodyRows": {
+      const sel = String(step.selector);
+      const expected = Number(step.expected);
+      const count = await page.locator(`${sel} tbody tr`).count();
+      const ok = count === expected;
+      return { label, ok, detail: ok ? undefined : `expected ${expected} rows, got ${count}` };
+    }
+    case "anchorInViewport": {
+      const sel = String(step.selector);
+      const ok = await page.locator(sel).first().evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top >= 0 && r.top < window.innerHeight * 0.85;
+      });
+      return { label, ok, detail: ok ? undefined : `${sel} not in viewport after hash scroll` };
+    }
     case "fieldAcceptsInput": {
       const sel = String(step.selector);
       const value = String(step.value ?? "Test cofetărie");

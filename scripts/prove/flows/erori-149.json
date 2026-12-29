@@ -1,0 +1,66 @@
+{
+  "doneWhen": "Ghidul despre erorile DUKIntegrator are noul tabel cu erorile A4200, cu mesajele ANAF citate exact, iar tabelul se poate citi pe telefon fără ca pagina să iasă din ecran.",
+  "notChecked": ["the content of the ANAF source files themselves"],
+  "pages": [
+    {
+      "path": "/ghid/articole/erori-dukintegrator/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        { "type": "scroll", "selector": "#erori-a4200" },
+        {
+          "type": "visible",
+          "selector": "#erori-a4200",
+          "textContains": "Erori DUKIntegrator la A4200: ce înseamnă și cum le rezolvați",
+          "label": "H2 „Erori DUKIntegrator la A4200…” visible"
+        },
+        { "type": "gotoHash", "hash": "erori-a4200" },
+        {
+          "type": "anchorInViewport",
+          "selector": "#erori-a4200",
+          "label": "Anchor #erori-a4200 scrolls H2 into view"
+        },
+        {
+          "type": "tableBodyRows",
+          "selector": "table.kb-table-erori-a4200",
+          "expected": 3,
+          "label": "A4200 error table has 3 data rows"
+        },
+        {
+          "type": "bodyContains",
+          "expected": "Numarul de zile fiscale declarate (@0@) este diferit de numarul de fisiere de tip zi fiscala gasite (@1@)",
+          "label": "Table quotes ANAF message (zile fiscale)"
+        },
+        {
+          "type": "bodyContains",
+          "expected": "eroare regula: R_MULTI_A4200: Exista deja o declaratie A4200 in curs de prelucrare pentru aceasta perioada si cu acelasi nume de fisier (Perioada_raportare.p7b-semnat.pdf)",
+          "label": "Table quotes ANAF message (R_MULTI_A4200)"
+        },
+        {
+          "type": "bodyContains",
+          "expected": "Eroare extragere XML din fisierul:",
+          "label": "Table quotes ANAF message (extragere XML)"
+        },
+        {
+          "type": "bodyContains",
+          "expected": "În mesajul real, @0@ și @1@ sunt înlocuite cu numere",
+          "label": "Placeholder sentence about @0@ and @1@"
+        },
+        {
+          "type": "scroll",
+          "selector": "table.kb-table-erori-a4200"
+        },
+        {
+          "type": "scrollHorizontal",
+          "selector": "table.kb-table-erori-a4200 >> xpath=ancestor::div[contains(@class,'overflow-x-auto')][1]",
+          "delta": 200,
+          "onlyProfile": "phone",
+          "label": "Phone video: scroll table wrapper horizontally"
+        },
+        {
+          "type": "noHorizontalOverflow",
+          "label": "No horizontal PAGE overflow (table may scroll inside wrapper)"
+        }
+      ]
+    }
+  ]
+}

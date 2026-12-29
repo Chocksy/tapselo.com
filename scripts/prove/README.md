@@ -17,8 +17,10 @@ Records short H.264 screen videos (phone + desktop) of a declarative **flow** ag
 3. From any branch that contains this tooling, run:
 
 ```bash
-npm run prove -- http://localhost:4321 tort-148 --pr 148
+npm run prove -- http://localhost:4321 tort-148 --pr 148 --app-dir ../tapselo-w53
 ```
+
+Point `--app-dir` at the PR branch checkout so `proof.md` records that branch’s **PR head SHA** (or pass `--sha` explicitly). Without either, the SHA line reads `unknown (pass --sha or --app-dir)`.
 
 Output defaults to `./proof/tapselo-148/` (or `/workspace/proof/tapselo-148/` when `/workspace` exists): `phone.mp4`, `desktop.mp4`, `screenshots/`, and `proof.md`. Exit code is non-zero if any assertion fails (videos and `proof.md` are still written).
 

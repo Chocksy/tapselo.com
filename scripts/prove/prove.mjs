@@ -12,7 +12,9 @@ import { loadFlow } from "./load-flow.mjs";
 import { runRecording } from "./run-recording.mjs";
 
 function usage() {
-  console.error(`Usage: npm run prove -- <baseUrl> <flow> [--pr <n>] [--out <dir>] [--before <prodBaseUrl>]`);
+  console.error(
+    `Usage: npm run prove -- <baseUrl> <flow> [--pr <n>] [--out <dir>] [--before <prodBaseUrl>] [--sha <sha>] [--app-dir <path>]`,
+  );
   process.exit(2);
 }
 
@@ -23,13 +25,17 @@ function parseArgs(argv) {
   let pr;
   let out;
   let before;
+  let sha;
+  let appDir;
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--pr") pr = argv[++i];
     else if (argv[i] === "--out") out = argv[++i];
     else if (argv[i] === "--before") before = argv[++i];
+    else if (argv[i] === "--sha") sha = argv[++i];
+    else if (argv[i] === "--app-dir") appDir = argv[++i];
     else usage();
   }
-  return { baseUrl, flowName, pr, out, before };
+  return { baseUrl, flowName, pr, out, before, sha, appDir };
 }
 
 function defaultOutDir(pr) {
@@ -38,9 +44,14 @@ function defaultOutDir(pr) {
   return join(process.cwd(), "proof", suffix);
 }
 
-function gitSha() {
-  const r = spawnSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" });
-  return r.status === 0 ? r.stdout.trim() : undefined;
+/** @param {{ sha?: string; appDir?: string }} opts */
+function resolvePrHeadSha(opts) {
+  if (opts.sha) return opts.sha;
+  if (opts.appDir) {
+    const r = spawnSync("git", ["rev-parse", "HEAD"], { cwd: opts.appDir, encoding: "utf8" });
+    if (r.status === 0) return r.stdout.trim();
+  }
+  return "unknown (pass --sha or --app-dir)";
 }
 
 /**
@@ -55,7 +66,7 @@ function writeProofMd(results, meta) {
     `|---|---|`,
     `| PR | ${meta.pr ?? "—"} |`,
     `| Base URL | ${meta.baseUrl} |`,
-    `| Git SHA | ${meta.sha ?? "—"} |`,
+    `| PR head SHA | ${meta.prHeadSha} |`,
     `| Date | ${meta.date} |`,
     ``,
     `## Done when`,
@@ -117,7 +128,7 @@ async function main() {
   const outDir = args.out ?? defaultOutDir(args.pr);
   mkdirSync(outDir, { recursive: true });
 
-  const sha = gitSha();
+  const prHeadSha = resolvePrHeadSha({ sha: args.sha, appDir: args.appDir });
   const date = new Date().toISOString().slice(0, 10);
 
   /** @type {import('./load-flow.mjs').AssertionResult[]} */
@@ -138,7 +149,7 @@ async function main() {
   const md = writeProofMd(assertions, {
     pr: args.pr,
     baseUrl: args.baseUrl,
-    sha,
+    prHeadSha,
     date,
     doneWhen: flow.doneWhen,
     notChecked: flow.notChecked ?? [],
