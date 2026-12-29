@@ -144,7 +144,21 @@ export async function runRecording(opts) {
       const r = await assertPageOriginsAllowed(page, baseUrl, allowedHosts);
       if (!r.ok) {
         blockedNavigation = true;
-        onBlockedNavigation?.(page.url());
+        onBlockedNavigation?.(r.detail ?? page.url());
+        checks.push({
+          phase: recordPhase,
+          profile: profile.name,
+          name: "all frame origins allowlisted",
+          ok: false,
+          detail: r.detail,
+        });
+        onCheck?.({
+          phase: recordPhase,
+          profile: profile.name,
+          name: "all frame origins allowlisted",
+          ok: false,
+          detail: r.detail,
+        });
         return false;
       }
       return true;
@@ -205,6 +219,7 @@ export async function runRecording(opts) {
           const name = `assert-${String(shotIndex).padStart(2, "0")}-${assertStep.type}.png`;
           await page.screenshot({ path: join(screenshotDir, name), fullPage: false });
           shotIndex += 1;
+          if (!(await originsOk())) break outer;
         }
       }
       if (blockedNavigation) break;

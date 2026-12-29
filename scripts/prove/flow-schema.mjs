@@ -114,6 +114,8 @@ export function validateFlow(flow, ctx) {
       for (const profile of ["phone", "desktop"]) {
         if (!Array.isArray(bec[profile]) || bec[profile].length === 0) {
           errors.push(`beforeExpectedChecks.${profile} must be a non-empty array`);
+        } else if (!bec[profile].includes("HTTP status 200")) {
+          errors.push(`beforeExpectedChecks.${profile} must include HTTP status 200`);
         }
       }
     }

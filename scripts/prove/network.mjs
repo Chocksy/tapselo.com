@@ -85,6 +85,9 @@ export async function assertPageOriginsAllowed(page, baseUrl, allowedHosts) {
   for (const frame of frames) {
     const url = frame.url();
     if (!url || url === "about:blank") continue;
+    if (url.startsWith("chrome-error:")) {
+      return { ok: false, detail: "navigation failed or was blocked" };
+    }
     let origin;
     try {
       origin = new URL(url).origin;

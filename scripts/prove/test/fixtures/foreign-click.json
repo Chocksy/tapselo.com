@@ -1,0 +1,18 @@
+{
+  "doneWhen": "foreign click redirect must not PASS",
+  "notChecked": [],
+  "expectedChecks": {
+    "phone": ["HTTP status 200", "page stable"],
+    "desktop": ["HTTP status 200", "page stable"]
+  },
+  "pages": [
+    {
+      "path": "/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        { "type": "click", "selector": "#foreign-link" },
+        { "type": "noHorizontalOverflow", "label": "page stable" }
+      ]
+    }
+  ]
+}
