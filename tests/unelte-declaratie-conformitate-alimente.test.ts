@@ -60,13 +60,31 @@ test("aviz voluntary notice constant matches brief", () => {
 const dist = (p: string) => readFileSync(join(process.cwd(), "dist", p, "index.html"), "utf8");
 const PAGE = "unelte/declaratie-de-conformitate-produse-alimentare";
 
+const PAGE_TITLE = "Certificat de conformitate tort: model PDF | Tapselo";
+const PAGE_DESCRIPTION =
+  "Completează online declarația de conformitate pentru torturi, prăjituri și produse de cofetărie, apoi descarc-o în PDF. Model pentru cofetării mici.";
+const PAGE_H1 = "Declarație de conformitate pentru produse alimentare (model voluntar)";
+const TORT_H2 = "Certificat sau declarație de conformitate pentru tort?";
+
 test("pagina declarație: notice deasupra formularului, title, JSON-LD", () => {
   const html = dist(PAGE);
   const noticeIdx = html.indexOf("fcd-voluntary-notice");
   const toolIdx = html.indexOf("id=\"fcd-tool\"");
   assert.ok(noticeIdx > 0 && toolIdx > noticeIdx, "notice must appear above the form");
   assert.ok(html.includes(VOLUNTARY_NOTICE));
-  assert.match(html, /<title>Declarație de conformitate produse alimentare — model gratuit \(patiserie, prăjituri, torturi\) \| Tapselo<\/title>/);
+  assert.match(html, new RegExp(`<title>${PAGE_TITLE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</title>`));
+  assert.equal(PAGE_TITLE.length, 52);
+  assert.equal(PAGE_DESCRIPTION.length, 148);
+  const metaEsc = PAGE_DESCRIPTION.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  assert.match(html, new RegExp(`name="description" content="${metaEsc}"`));
+  assert.match(html, new RegExp(`property="og:description" content="${metaEsc}"`));
+  assert.match(html, new RegExp(`name="twitter:description" content="${metaEsc}"`));
+  assert.match(
+    html,
+  new RegExp(`<h1[^>]*>\\s*${PAGE_H1.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*</h1>`),
+  );
+  assert.equal((html.match(new RegExp(TORT_H2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) ?? []).length, 1);
+  assert.ok(html.includes('id="certificat-tort"'));
   assert.match(
     html,
     /<link rel="canonical" href="https:\/\/tapselo\.com\/unelte\/declaratie-de-conformitate-produse-alimentare\/">/,
