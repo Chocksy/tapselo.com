@@ -96,9 +96,32 @@ test("pagina construită: title, H1, canonical, JSON-LD, linkuri, beta pricing",
 
 test("PDF A4: Link rel=canonical în _headers (public și dist)", () => {
   const rule =
-    /\/unelte\/formulare\/proces-verbal-predare-primire-a4\.pdf\n\s+Link: <https:\/\/tapselo\.com\/unelte\/proces-verbal-predare-primire\/>; rel="canonical"/;
+    /^\/unelte\/formulare\/proces-verbal-predare-primire-a4\.pdf\n[ \t]+Link: <https:\/\/tapselo\.com\/unelte\/proces-verbal-predare-primire\/>; rel="canonical"/m;
   assert.match(readFileSync(join(process.cwd(), "public/_headers"), "utf8"), rule);
   assert.match(readFileSync(join(process.cwd(), "dist/_headers"), "utf8"), rule);
+});
+
+test("linkuri contextuale în corpul hosturilor cleared (nu doar related)", () => {
+  const mainHtml = (rel: string) =>
+    readFileSync(join(process.cwd(), "dist", rel, "index.html"), "utf8").match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  assert.match(
+    mainHtml("unelte/generator-nir"),
+    /<p class="text-sm text-text-secondary">[\s\S]*?predați gestiunea altui gestionar[\s\S]*?<a href="\/unelte\/proces-verbal-predare-primire\/"[^>]*>procesul-verbal de predare-primire<\/a>/,
+  );
+  assert.match(
+    mainHtml("unelte/generator-aviz-de-insotire"),
+    /schimbați gestionarul care răspunde de stoc[\s\S]*?<a href="\/unelte\/proces-verbal-predare-primire\/"[^>]*>procesul-verbal de predare-primire<\/a>/,
+  );
+  assert.match(
+    mainHtml("unelte/fisa-de-magazie"),
+    /Când predai gestiunea altui gestionar[\s\S]*?<a href="\/unelte\/proces-verbal-predare-primire\/"[^>]*>procesul-verbal de predare-primire<\/a>/,
+  );
+  const ghid = readFileSync(join(process.cwd(), "dist/ghid/nir-nota-receptie/index.html"), "utf8");
+  const article = ghid.match(/<article class="kb-prose"[\s\S]*?<\/article>/)?.[0] ?? "";
+  assert.match(
+    article,
+    /Predare-primire gestiune[\s\S]*?<a href="\/unelte\/proces-verbal-predare-primire\/"[^>]*>proces-verbal de predare-primire<\/a>/,
+  );
 });
 
 test("index /unelte/ și sitemap listeză pagina", () => {
