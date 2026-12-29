@@ -59,13 +59,15 @@ export function evaluateVerdict(input) {
     }
   }
 
-  const failed = input.checks.filter((c) => !c.ok);
+  const failedAfter = input.checks.filter(
+    (c) => !c.ok && (c.phase === "after" || c.phase === "main"),
+  );
   let verdict = "PASS";
-  if (failed.length) verdict = "FAIL";
+  if (failedAfter.length) verdict = "FAIL";
   else if (problems.length) verdict = "INCOMPLETE";
   if (plan.total === 0) verdict = "INCOMPLETE";
 
-  return { verdict, problems, expectedCount: plan.total, executedCount, failed };
+  return { verdict, problems, expectedCount: plan.total, executedCount, failed: failedAfter };
 }
 
 /**
@@ -128,7 +130,8 @@ export function renderProofMd(opts) {
     const phaseChecks = checks.filter((c) => c.phase === phase);
     if (!phaseChecks.length) lines.push(`- (no checks recorded)`);
     for (const c of phaseChecks) {
-      lines.push(`- ${c.ok ? "✅" : "❌"} [${c.profile}] ${c.name}${c.detail ? ` — ${c.detail}` : ""}`);
+      const diffNote = phase === "before" && !c.ok ? " (differs on prod, expected)" : "";
+      lines.push(`- ${c.ok ? "✅" : "❌"} [${c.profile}] ${c.name}${c.detail ? ` — ${c.detail}` : ""}${diffNote}`);
     }
     lines.push(``);
   }

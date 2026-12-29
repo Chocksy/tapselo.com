@@ -46,6 +46,21 @@ export async function runAssertion(page, step, ctx) {
       const ok = content === expected;
       return { label, ok, detail: ok ? undefined : `got "${content ?? ""}"` };
     }
+    case "absent": {
+      const sel = String(step.selector);
+      const count = await page.locator(sel).count();
+      if (count === 0) return { label, ok: true };
+      const loc = page.locator(sel).first();
+      const visible = await loc.isVisible();
+      if (!visible) return { label, ok: true };
+      if (step.textContains) {
+        const text = (await loc.innerText()).replace(/\s+/g, " ").trim();
+        const needle = String(step.textContains);
+        const ok = !text.includes(needle);
+        return { label, ok, detail: ok ? undefined : `still present: ${sel} with "${needle}"` };
+      }
+      return { label, ok: false, detail: `still visible: ${sel}` };
+    }
     case "visible": {
       const sel = String(step.selector);
       const loc = page.locator(sel).first();

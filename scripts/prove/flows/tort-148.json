@@ -5,6 +5,16 @@
     "PDF download contents"
   ],
   "notRepresentative": [],
+  "beforeExpectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "H2 tort section absent on prod"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "H2 tort section absent on prod"
+    ]
+  },
   "expectedChecks": {
     "phone": [
       "HTTP status 200",
@@ -35,38 +45,45 @@
         {
           "type": "titleEquals",
           "expected": "Certificat de conformitate tort: model PDF | Tapselo",
-          "label": "<title> equals expected"
+          "label": "<title> equals expected",
+          "before": "skip"
         },
         {
           "type": "metaDescriptionEquals",
           "expected": "Completați online declarația de conformitate pentru torturi, prăjituri și produse de cofetărie, apoi descărcați-o în PDF. Model pentru cofetării mici.",
-          "label": "meta description equals expected"
+          "label": "meta description equals expected",
+          "before": "skip"
         },
         {
           "type": "visible",
           "selector": "#certificat-tort h2",
           "textContains": "Certificat sau declarație de conformitate pentru tort?",
           "holdMs": 1500,
-          "label": "H2 „Certificat sau declarație de conformitate pentru tort?” visible"
+          "label": "H2 „Certificat sau declarație de conformitate pentru tort?” visible",
+          "before": "absent",
+          "beforeLabel": "H2 tort section absent on prod"
         },
         {
           "type": "linkPresent",
           "selector": "#certificat-tort a[href*=\"legislatie.just.ro\"]",
-          "label": "legislatie.just.ro link present in tort section"
+          "label": "legislatie.just.ro link present in tort section",
+          "before": "skip"
         },
         {
           "type": "visible",
           "selector": "#fcd-tool",
-          "label": "Tool form (#fcd-tool) visible"
+          "label": "Tool form (#fcd-tool) visible",
+          "before": "skip"
         },
         {
           "type": "fieldAcceptsInput",
           "selector": "#fcd-prod-name",
           "value": "Cofetăria Test",
           "holdMs": 400,
-          "label": "Producer name field accepts typing"
+          "label": "Producer name field accepts typing",
+          "before": "skip"
         },
-        { "type": "noHorizontalOverflow", "label": "No horizontal page overflow" }
+        { "type": "noHorizontalOverflow", "label": "No horizontal page overflow", "before": "skip" }
       ]
     }
   ]

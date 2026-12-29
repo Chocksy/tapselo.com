@@ -1,4 +1,6 @@
-// Browser network policy for proof recordings (adapted from EpicPxls proof tooling).
+// Browser network policy for proof recordings.
+
+const MAX_REDIRECT_HOPS = 15;
 
 /** @param {string} rawUrl */
 export function urlHost(rawUrl) {
@@ -28,16 +30,50 @@ export function isAllowedRequest(rawUrl, baseUrl, allowedHosts, opts = {}) {
   const method = (opts.method ?? "GET").toUpperCase();
   const hostname = u.hostname;
 
+  if (u.protocol === "ws:" || u.protocol === "wss:") return false;
+
   if (u.origin === base.origin) return true;
   if (allowedHosts.has(hostname)) {
     if (!["GET", "HEAD"].includes(method)) return false;
     return true;
   }
-  if (u.protocol === "ws:" || u.protocol === "wss:") {
-    const httpOrigin = `${u.protocol === "wss:" ? "https:" : "http:"}//${u.host}`;
-    return httpOrigin === base.origin;
-  }
   return false;
+}
+
+/**
+ * Manually follow redirects, validating every hop against the allowlist.
+ * @param {import('playwright-core').Route} route
+ * @param {string} baseUrl
+ * @param {Set<string>} allowedHosts
+ * @param {{ blocked: Set<string> }} hooks
+ */
+export async function fulfillFollowingRedirects(route, baseUrl, allowedHosts, hooks) {
+  const req = route.request();
+  let url = req.url();
+  const method = req.method();
+
+  for (let hop = 0; hop < MAX_REDIRECT_HOPS; hop++) {
+    if (
+      !isAllowedRequest(url, baseUrl, allowedHosts, {
+        method: hop === 0 ? method : "GET",
+        redirect: hop > 0,
+      })
+    ) {
+      hooks.blocked.add(urlHost(url));
+      return route.abort("blockedbyclient");
+    }
+    const response = await route.fetch({ url, maxRedirects: 0 });
+    const status = response.status();
+    if (status >= 300 && status < 400) {
+      const location = response.headers().location ?? response.headers().Location;
+      if (!location) return route.fulfill({ response });
+      url = new URL(location, url).href;
+      continue;
+    }
+    return route.fulfill({ response });
+  }
+  hooks.blocked.add("redirect chain exceeded hop limit");
+  return route.abort("blockedbyclient");
 }
 
 /**
@@ -74,16 +110,21 @@ export async function installNetworkGuard(context, baseUrl, allowedHosts, hooks)
     const req = route.request();
     const url = req.url();
     const method = req.method().toUpperCase();
+    const rt = req.resourceType();
+
+    if (url.startsWith("ws:") || url.startsWith("wss:")) {
+      hooks.blocked.add(`ws ${urlHost(url)}`);
+      return route.abort("blockedbyclient");
+    }
+    if (readOnly && (rt === "worker" || rt === "serviceworker" || rt === "sharedworker")) {
+      hooks.blocked.add(`worker ${urlHost(url)}`);
+      return route.abort("blockedbyclient");
+    }
     if (readOnly && !["GET", "HEAD"].includes(method)) {
       hooks.blocked.add(`${method} ${urlHost(url)}`);
       return route.abort("blockedbyclient");
     }
-    if (
-      !isAllowedRequest(url, baseUrl, allowedHosts, {
-        method,
-        resourceType: req.resourceType(),
-      })
-    ) {
+    if (!isAllowedRequest(url, baseUrl, allowedHosts, { method, resourceType: rt })) {
       hooks.blocked.add(urlHost(url));
       if (req.isNavigationRequest() && req.frame() === req.frame().page().mainFrame()) {
         hooks.onBlockedNavigation?.(url);
@@ -92,23 +133,12 @@ export async function installNetworkGuard(context, baseUrl, allowedHosts, hooks)
     }
     if (url.startsWith("data:") || url.startsWith("blob:")) return route.continue();
     try {
-      const response = await route.fetch({ maxRedirects: 0 });
-      const status = response.status();
-      const location = response.headers()["location"];
-      if (status >= 300 && status < 400 && location) {
-        const target = new URL(location, url).href;
-        if (!isAllowedRequest(target, baseUrl, allowedHosts, { redirect: true })) {
-          hooks.blocked.add(urlHost(target));
-          if (req.isNavigationRequest()) hooks.onBlockedNavigation?.(target);
-          return route.abort("blockedbyclient");
-        }
-      }
-      return route.fulfill({ response });
+      return await fulfillFollowingRedirects(route, baseUrl, allowedHosts, hooks);
     } catch {
       try {
         await route.abort("failed");
       } catch {
-        /* context closed */
+        /* */
       }
     }
   });

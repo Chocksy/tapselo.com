@@ -48,7 +48,7 @@ Anything else is **FAIL** or **INCOMPLETE**; exit code is non-zero unless the ve
 npm run prove -- http://localhost:4321 my-flow --pr 99 --before https://tapselo.com --app-dir ../pr-build
 ```
 
-Produces `before-*.mp4` and `after-*.mp4` with separate checklists. The **before** phase is **read-only** (GET/HEAD only; no clicks; form submit blocked).
+Produces `before-*.mp4` and `after-*.mp4` with separate checklists. The **before** phase is **read-only** (GET/HEAD only; no clicks; workers/WebSockets/EventSource/sendBeacon blocked; all form submits including `submit()` / `requestSubmit()` blocked). Use `beforeExpectedChecks` and per-step `before: "absent"|"skip"` so prod diffs do not fail the run.
 
 ### Network policy
 

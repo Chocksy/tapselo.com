@@ -5,11 +5,16 @@ import { spawnSync } from "node:child_process";
 import { chromium } from "playwright-core";
 import { resolveChromeExecutable } from "../playwright-chrome.mjs";
 import { lastStatusByPage, runAssertion } from "./assertions.mjs";
-import { ASSERTION_STEP_TYPES } from "./flow-schema.mjs";
+import {
+  ASSERTION_STEP_TYPES,
+  resolveAssertionStep,
+  stepRunsInPhase,
+} from "./flow-schema.mjs";
 import { buildAllowedHostnames, hostResolverRules, installNetworkGuard, urlHost } from "./network.mjs";
+import { READ_ONLY_INIT_SCRIPT } from "./read-only-init.mjs";
 import { remainingMs, smoothScrollSelectorIntoView } from "./scroll-into-view.mjs";
 
-const MAX_MS = 60_000;
+const WALL_CLOCK_MS = 60_000;
 
 const ACTION_STEP_TYPES = new Set(["wait", "scroll", "click", "gotoHash", "scrollHorizontal"]);
 
@@ -63,12 +68,13 @@ export async function runRecording(opts) {
     allowedExtraHosts,
     runStartedMs,
     onBlockedNavigation,
+    onCheck,
   } = opts;
 
   prepareVideoOutput(videoPath, runStartedMs);
   const videoDir = mkdtempSync(join(tmpdir(), "prove-vid-"));
 
-  /** @type {{ phase: string; profile: string; name: string; ok: boolean; detail?: string }[]} */
+  /** @type {{ phase: string; profile: string; name: string; ok: boolean; detail?: string; expectedDiff?: boolean }[]} */
   const checks = [];
   const blocked = new Set();
   let deadlineHit = false;
@@ -83,8 +89,23 @@ export async function runRecording(opts) {
     args: [hostResolverRules(baseUrl, [...allowedHosts])],
   });
 
+  /** @type {import('playwright-core').BrowserContext | null} */
+  let context = null;
+  /** @type {import('playwright-core').Page | null} */
+  let page = null;
+  const runStarted = Date.now();
+
+  const forceAbort = () => {
+    if (deadlineHit) return;
+    deadlineHit = true;
+    void context?.close().catch(() => {});
+  };
+  const wallTimer = setTimeout(forceAbort, WALL_CLOCK_MS);
+
+  const recordPhase = phase === "main" ? "main" : phase;
+
   try {
-    const context = await browser.newContext({
+    context = await browser.newContext({
       viewport: { width: profile.width, height: profile.height },
       isMobile: profile.isMobile,
       hasTouch: profile.hasTouch,
@@ -94,9 +115,7 @@ export async function runRecording(opts) {
     });
 
     if (readOnly) {
-      await context.addInitScript(() => {
-        document.addEventListener("submit", (e) => e.preventDefault(), true);
-      });
+      await context.addInitScript(READ_ONLY_INIT_SCRIPT);
     }
 
     await installNetworkGuard(context, baseUrl, allowedHosts, {
@@ -108,75 +127,117 @@ export async function runRecording(opts) {
       },
     });
 
-    const page = await context.newPage();
+    page = await context.newPage();
     page.setDefaultTimeout(8_000);
-    const deadline = Date.now() + MAX_MS;
+    const deadline = runStarted + WALL_CLOCK_MS;
     let shotIndex = 1;
-
     const baseOrigin = new URL(baseUrl).origin;
 
-    for (const { path, steps } of flow.pages) {
+    outer: for (const { path, steps } of flow.pages) {
       const url = new URL(path, baseUrl).href;
       const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30_000 });
       lastStatusByPage.set(page, response?.status() ?? 0);
+      if (deadlineHit) break;
       if (new URL(page.url()).origin !== baseOrigin) {
         blockedNavigation = true;
-        checks.push({
-          phase,
+        const entry = {
+          phase: recordPhase,
           profile: profile.name,
           name: "page origin matches base URL",
           ok: false,
           detail: `landed on ${page.url()}`,
-        });
+        };
+        checks.push(entry);
+        onCheck?.(entry);
         break;
       }
 
-      for (const step of steps) {
-        if (remainingMs(deadline) <= 0) {
+      for (const rawStep of steps) {
+        if (Date.now() >= deadline || deadlineHit) {
           deadlineHit = true;
-          break;
+          break outer;
         }
         const profileName = profile.name;
-        if (skipStepForProfile(step, profileName)) continue;
+        if (skipStepForProfile(rawStep, profileName)) continue;
+        if (!stepRunsInPhase(rawStep, recordPhase)) continue;
+
+        const step = /** @type {import('./load-flow.mjs').FlowStep} */ (rawStep);
         if (readOnly && step.type === "click") {
-          checks.push({
-            phase,
+          const entry = {
+            phase: recordPhase,
             profile: profileName,
             name: step.label ?? "click",
             ok: false,
             detail: "click blocked in read-only phase",
-          });
+          };
+          checks.push(entry);
+          onCheck?.(entry);
           continue;
         }
 
         if (ACTION_STEP_TYPES.has(step.type)) {
-          await runAction(step, page, deadline, profileName);
+          if (readOnly && (step.type === "fieldAcceptsInput" || step.type === "scrollHorizontal")) {
+            continue;
+          }
+          await runAction(step, page, deadline, profileName, flow);
+          if (new URL(page.url()).origin !== baseOrigin) {
+            blockedNavigation = true;
+            break outer;
+          }
           continue;
         }
 
         if (ASSERTION_STEP_TYPES.has(step.type)) {
-          const label = typeof step.label === "string" ? step.label : step.type;
-          const result = await runAssertion(page, step, { deadline });
-          checks.push({ phase, profile: profileName, name: label, ok: result.ok, detail: result.detail });
-          const name = `assert-${String(shotIndex).padStart(2, "0")}-${step.type}.png`;
+          const assertStep = resolveAssertionStep(/** @type {Record<string, unknown>} */ (step), recordPhase);
+          const label = typeof assertStep.label === "string" ? assertStep.label : assertStep.type;
+          const result = await runAssertion(page, assertStep, { deadline });
+          const entry = {
+            phase: recordPhase,
+            profile: profileName,
+            name: label,
+            ok: result.ok,
+            detail: result.detail,
+            expectedDiff: recordPhase === "before" && !result.ok,
+          };
+          checks.push(entry);
+          onCheck?.(entry);
+          const name = `assert-${String(shotIndex).padStart(2, "0")}-${assertStep.type}.png`;
           await page.screenshot({ path: join(screenshotDir, name), fullPage: false });
           shotIndex += 1;
         }
       }
-      if (deadlineHit || blockedNavigation) break;
+      if (blockedNavigation) break;
     }
 
-    await page.waitForTimeout(Math.min(300, remainingMs(deadline)));
+    if (!deadlineHit) {
+      await page.waitForTimeout(Math.min(300, remainingMs(deadline)));
+    }
+    const video = page.video();
+    const webmPath = video ? await video.path() : null;
     await context.close();
-    completed = !blockedNavigation;
-  } finally {
-    await browser.close();
-  }
+    context = null;
 
-  const webm = readdirSync(videoDir).find((f) => f.endsWith(".webm"));
-  if (!webm) throw new Error(`No webm recording in ${videoDir}`);
-  convertWebm(join(videoDir, webm), videoPath);
-  rmSync(videoDir, { recursive: true, force: true });
+    if (webmPath && existsSync(webmPath)) {
+      convertWebm(webmPath, videoPath);
+    } else {
+      const webm = readdirSync(videoDir).find((f) => f.endsWith(".webm"));
+      if (!webm) throw new Error(`No webm recording in ${videoDir}`);
+      convertWebm(join(videoDir, webm), videoPath);
+    }
+    completed = !blockedNavigation && !deadlineHit;
+  } catch (err) {
+    if (!deadlineHit) throw err;
+    completed = false;
+  } finally {
+    clearTimeout(wallTimer);
+    try {
+      await context?.close();
+    } catch {
+      /* */
+    }
+    await browser.close();
+    rmSync(videoDir, { recursive: true, force: true });
+  }
 
   let seconds;
   const probe = spawnSync(
@@ -194,8 +255,9 @@ export async function runRecording(opts) {
  * @param {import('playwright-core').Page} page
  * @param {number} deadline
  * @param {string} profileName
+ * @param {Record<string, unknown>} flow
  */
-async function runAction(step, page, deadline, profileName) {
+async function runAction(step, page, deadline, profileName, flow) {
   switch (step.type) {
     case "gotoHash": {
       const hash = String(step.hash ?? step.anchor).replace(/^#/, "");
@@ -205,8 +267,9 @@ async function runAction(step, page, deadline, profileName) {
       break;
     }
     case "scrollHorizontal": {
+      const tableSel = String(step.scrollSelector ?? "table.kb-table-erori-a4200");
       const sel = String(step.selector);
-      await smoothScrollSelectorIntoView(page, "table.kb-table-erori-a4200", deadline);
+      await smoothScrollSelectorIntoView(page, tableSel, deadline);
       await page
         .locator(sel)
         .first()

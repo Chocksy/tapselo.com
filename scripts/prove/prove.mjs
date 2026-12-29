@@ -3,18 +3,23 @@
  * Video proof runner for Tapselo PRs.
  */
 
-import { existsSync } from "node:fs";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { loadFlow } from "./load-flow.mjs";
 import { validateFlow, expectedCheckPlan } from "./flow-schema.mjs";
 import { runRecording } from "./run-recording.mjs";
-import { acquireOutLock, archivePreviousOutSafe, isOutLocked, writeAtomic } from "./output.mjs";
+import {
+  acquireRunLock,
+  archivePreviousOutSafe,
+  normalizeOutDir,
+  writeAtomic,
+} from "./output.mjs";
 import { evaluateVerdict, renderProofMd } from "./report.mjs";
 import { preflightTools } from "./preflight.mjs";
 import { urlHost } from "./network.mjs";
+import { createResultsStore } from "./results-store.mjs";
 
 function usage() {
   console.error(
@@ -35,8 +40,13 @@ function parseArgs(argv) {
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--pr") pr = argv[++i];
     else if (argv[i] === "--out") out = argv[++i];
-    else if (argv[i] === "--before") before = argv[++i];
-    else if (argv[i] === "--sha") sha = argv[++i];
+    else if (argv[i] === "--before") {
+      if (i + 1 >= argv.length || argv[i + 1].startsWith("--")) {
+        console.error("error: --before requires a URL argument");
+        process.exit(2);
+      }
+      before = argv[++i];
+    } else if (argv[i] === "--sha") sha = argv[++i];
     else if (argv[i] === "--app-dir") appDir = argv[++i];
     else usage();
   }
@@ -78,19 +88,19 @@ function isLocalhostBase(baseUrl) {
 const PHONE = { name: "phone", width: 390, height: 844, isMobile: true, hasTouch: true };
 const DESKTOP = { name: "desktop", width: 1440, height: 900, isMobile: false, hasTouch: false };
 
-function renderIncomplete(flow, meta) {
+function renderIncomplete(flow, meta, extraProblems = ["run did not finish"]) {
   return renderProofMd({
     verdict: "INCOMPLETE",
     expectedCount: 0,
     executedCount: 0,
-    problems: ["run did not finish"],
-    flow,
+    problems: extraProblems,
+    flow: flow ?? { doneWhen: "—", notChecked: [] },
     checks: [],
     videos: [],
     blockedHosts: [],
     phases: [],
     meta,
-    autoNotRepresentative: defaultNotRep(meta.baseUrl),
+    autoNotRepresentative: defaultNotRep(meta.baseUrl ?? ""),
   });
 }
 
@@ -104,6 +114,8 @@ function defaultNotRep(baseUrl) {
     auto.push(
       "Preview may proxy ANAF/VIES lookups for CUI tools if those pages are exercised (existing site dev-proxy behaviour).",
     );
+  } else {
+    auto.push("Recording targets a remote origin; Cloudflare edge behaviour and production-only assets may differ from branch preview.");
   }
   return auto;
 }
@@ -122,6 +134,7 @@ async function recordPhase(params) {
     runStartedMs,
     problems,
     allBlocked,
+    resultsStore,
   } = params;
 
   const screenshotPhase = phase === "main" ? "main" : phase;
@@ -148,6 +161,7 @@ async function recordPhase(params) {
       readOnly,
       runStartedMs,
       onBlockedNavigation: (url) => problems.push(`blocked navigation to ${urlHost(url)}`),
+      onCheck: (entry) => resultsStore.append({ kind: "check", t: Date.now(), ...entry }),
     });
     checks.push(...result.checks);
     for (const h of result.blocked) allBlocked.add(h);
@@ -165,6 +179,17 @@ async function recordPhase(params) {
   return { checks, videos, completed, deadlineHit };
 }
 
+/** @param {string} outDir */
+function beginRunOutput(outDir, flow, meta, problems = []) {
+  mkdirSync(outDir, { recursive: true });
+  const proofPath = join(outDir, "proof.md");
+  writeAtomic(
+    proofPath,
+    renderIncomplete(flow, meta, problems.length ? problems : ["run did not finish"]),
+  );
+  return { proofPath, resultsStore: createResultsStore(outDir) };
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const pre = preflightTools();
@@ -173,33 +198,68 @@ async function main() {
     process.exit(2);
   }
 
-  const flow = await loadFlow(args.flowName);
-  const outDir = args.out ?? defaultOutDir(args.pr);
+  const outDir = normalizeOutDir(args.out ?? defaultOutDir(args.pr));
+  const runId = randomUUID();
+  const date = new Date().toISOString().slice(0, 10);
+  const { sha: prHeadSha, note: shaNote } = resolvePrHeadSha({ sha: args.sha, appDir: args.appDir });
+  const meta = {
+    pr: args.pr,
+    baseUrl: args.baseUrl,
+    beforeUrl: args.before,
+    prHeadSha,
+    shaNote,
+    runId,
+    date,
+  };
+
+  /** @type {Awaited<ReturnType<typeof loadFlow>> | null} */
+  let flow = null;
+  try {
+    flow = await loadFlow(args.flowName);
+  } catch (err) {
+    console.error(String(err?.message ?? err));
+    process.exit(2);
+  }
+
   const validationErrors = validateFlow(flow, { withBefore: Boolean(args.before) });
   if (validationErrors.length) {
     console.error("Flow validation failed:\n" + validationErrors.map((e) => `- ${e}`).join("\n"));
+    /** @type {ReturnType<typeof acquireRunLock> | null} */
+    let lock = null;
+    try {
+      lock = acquireRunLock(outDir);
+      const archived = archivePreviousOutSafe(outDir);
+      if (archived) console.error(`[prove] archived previous output → ${archived}`);
+      const { proofPath } = beginRunOutput(outDir, flow, meta, [
+        "flow validation failed",
+        ...validationErrors,
+      ]);
+      writeAtomic(
+        proofPath,
+        renderProofMd({
+          verdict: "FAIL",
+          expectedCount: 0,
+          executedCount: 0,
+          problems: ["flow validation failed", ...validationErrors],
+          flow,
+          checks: [],
+          videos: [],
+          blockedHosts: [],
+          phases: [],
+          meta,
+          autoNotRepresentative: defaultNotRep(args.baseUrl),
+        }),
+      );
+    } catch (e) {
+      console.error(String(e?.message ?? e));
+    } finally {
+      lock?.release();
+    }
     process.exit(2);
   }
 
-  if (isOutLocked(outDir)) {
-    console.error(`Output directory is locked (another prove run?): ${outDir}`);
-    process.exit(2);
-  }
-  const archived = archivePreviousOutSafe(outDir);
-  if (archived) console.error(`[prove] archived previous output → ${archived}`);
-
-  /** @type {ReturnType<typeof acquireOutLock> | null} */
+  /** @type {ReturnType<typeof acquireRunLock> | null} */
   let lock = null;
-  try {
-    lock = acquireOutLock(outDir);
-  } catch {
-    console.error(`Could not lock output directory: ${outDir}`);
-    process.exit(2);
-  }
-
-  const runId = randomUUID();
-  const runStartedMs = Date.now();
-
   const releaseLock = () => {
     try {
       lock?.release();
@@ -207,11 +267,30 @@ async function main() {
       /* */
     }
   };
-  const { sha: prHeadSha, note: shaNote } = resolvePrHeadSha({ sha: args.sha, appDir: args.appDir });
-  const date = new Date().toISOString().slice(0, 10);
 
-  const proofPath = join(outDir, "proof.md");
-  writeAtomic(proofPath, renderIncomplete(flow, { pr: args.pr, baseUrl: args.baseUrl, prHeadSha, runId, date }));
+  process.on("SIGINT", () => {
+    console.error("\n[prove] interrupted");
+    releaseLock();
+    process.exit(130);
+  });
+  process.on("SIGTERM", () => {
+    console.error("\n[prove] terminated");
+    releaseLock();
+    process.exit(143);
+  });
+
+  try {
+    lock = acquireRunLock(outDir);
+  } catch (e) {
+    console.error(`Could not acquire run lock: ${e?.message ?? e}`);
+    process.exit(2);
+  }
+
+  const archived = archivePreviousOutSafe(outDir);
+  if (archived) console.error(`[prove] archived previous output → ${archived}`);
+
+  const runStartedMs = Date.now();
+  const { proofPath, resultsStore } = beginRunOutput(outDir, flow, meta);
 
   const plan = expectedCheckPlan(flow, { withBefore: Boolean(args.before) });
   /** @type {string[]} */
@@ -224,9 +303,8 @@ async function main() {
   let recorderCompleted = true;
   let deadlineHit = false;
 
-  const phases = plan.phases;
   try {
-    for (const phase of phases) {
+    for (const phase of plan.phases) {
       const isBefore = phase === "before";
       const baseUrl = isBefore ? args.before : args.baseUrl;
       const videoPrefix = args.before ? (isBefore ? "before" : "after") : "";
@@ -242,6 +320,7 @@ async function main() {
         runStartedMs,
         problems,
         allBlocked,
+        resultsStore,
       });
       allChecks = allChecks.concat(checks);
       allVideos = allVideos.concat(videos);
@@ -251,6 +330,7 @@ async function main() {
   } catch (err) {
     problems.push(String(err?.message ?? err));
     recorderCompleted = false;
+    resultsStore.append({ kind: "error", t: Date.now(), message: String(err?.message ?? err) });
   }
 
   const evalResult = evaluateVerdict({
@@ -276,19 +356,12 @@ async function main() {
     videos: allVideos,
     blockedHosts: [...allBlocked],
     phases: args.before ? ["before", "after"] : ["main"],
-    meta: {
-      pr: args.pr,
-      baseUrl: args.baseUrl,
-      beforeUrl: args.before,
-      prHeadSha,
-      shaNote,
-      runId,
-      date,
-    },
+    meta,
     autoNotRepresentative: defaultNotRep(args.baseUrl),
   });
 
   writeAtomic(proofPath, md);
+  resultsStore.append({ kind: "verdict", t: Date.now(), verdict: evalResult.verdict });
   releaseLock();
 
   if (evalResult.verdict === "PASS") {

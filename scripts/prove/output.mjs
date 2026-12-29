@@ -1,21 +1,62 @@
-import { closeSync, existsSync, mkdirSync, openSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import {
+  closeSync,
+  existsSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join, resolve } from "node:path";
+
+/** @param {string} out */
+export function normalizeOutDir(out) {
+  let p = resolve(out);
+  p = p.replace(/[/\\]+$/, "");
+  return p;
+}
+
+export function siblingLockPath(outDir) {
+  return `${normalizeOutDir(outDir)}.lock`;
+}
 
 /**
- * @param {string} outDir
+ * @param {string} lockPath
  */
-export function isOutLocked(outDir) {
-  return existsSync(join(outDir, ".prove.lock"));
+function lockIsStale(lockPath) {
+  try {
+    const raw = readFileSync(lockPath, "utf8");
+    const [pidStr, started] = raw.split(/\s+/);
+    const pid = Number(pidStr);
+    if (!Number.isFinite(pid)) return true;
+    try {
+      process.kill(pid, 0);
+      return false;
+    } catch {
+      return true;
+    }
+  } catch {
+    return true;
+  }
 }
 
 /**
  * @param {string} outDir
  */
-export function acquireOutLock(outDir) {
-  mkdirSync(outDir, { recursive: true });
-  const lockPath = join(outDir, ".prove.lock");
+export function acquireRunLock(outDir) {
+  const lockPath = siblingLockPath(outDir);
+  if (existsSync(lockPath) && !lockIsStale(lockPath)) {
+    const err = new Error(`another prove run holds lock: ${lockPath}`);
+    // @ts-expect-error code
+    err.code = "ELOCKED";
+    throw err;
+  }
+  if (existsSync(lockPath)) unlinkSync(lockPath);
   const fd = openSync(lockPath, "wx");
-  writeFileSync(fd, String(process.pid));
+  writeFileSync(fd, `${process.pid} ${Date.now()}\n`);
   return {
     lockPath,
     release() {
@@ -25,7 +66,7 @@ export function acquireOutLock(outDir) {
         /* */
       }
       try {
-        rmSync(lockPath);
+        unlinkSync(lockPath);
       } catch {
         /* */
       }
@@ -34,13 +75,15 @@ export function acquireOutLock(outDir) {
 }
 
 /**
- * @param {string} outDir
+ * @param {string} outDir normalized
  */
 export function archivePreviousOutSafe(outDir) {
   if (!existsSync(outDir)) return null;
-  const names = readdirSync(outDir).filter((n) => n !== ".prove.lock");
+  const names = readdirSync(outDir);
   if (names.length === 0) return null;
-  const archived = `${outDir}.prev-${Date.now()}`;
+  const parent = dirname(outDir);
+  const base = outDir.slice(parent.length + 1);
+  const archived = join(parent, `${base}.prev-${Date.now()}`);
   renameSync(outDir, archived);
   mkdirSync(outDir, { recursive: true });
   return archived;

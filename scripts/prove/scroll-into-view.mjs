@@ -74,6 +74,7 @@ export const ELEMENT_ASSERTION_TYPES = new Set([
 export function assertionTargetSelector(step) {
   switch (step.type) {
     case "visible":
+    case "absent":
     case "linkPresent":
     case "fieldAcceptsInput":
       return String(step.selector);

@@ -31,18 +31,18 @@
       "path": "/ghid/articole/erori-dukintegrator/",
       "steps": [
         { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        { "type": "gotoHash", "hash": "erori-a4200" },
+        {
+          "type": "anchorInViewport",
+          "selector": "#erori-a4200",
+          "label": "Anchor #erori-a4200 scrolls H2 into view"
+        },
         {
           "type": "visible",
           "selector": "#erori-a4200",
           "textContains": "Erori DUKIntegrator la A4200: ce înseamnă și cum le rezolvați",
           "holdMs": 1500,
           "label": "H2 „Erori DUKIntegrator la A4200…” visible"
-        },
-        { "type": "gotoHash", "hash": "erori-a4200" },
-        {
-          "type": "anchorInViewport",
-          "selector": "#erori-a4200",
-          "label": "Anchor #erori-a4200 scrolls H2 into view"
         },
         {
           "type": "tableBodyRows",
