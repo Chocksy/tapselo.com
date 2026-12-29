@@ -1,10 +1,10 @@
 // Run after `npm run build`. /tapselo-pe-scurt/ fact page (TAP-PE-SCURT).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, join } from "node:path";
+import { extname, join, relative } from "node:path";
 import { resolveChromeExecutable } from "../scripts/playwright-chrome.mjs";
 import { TAPS_PRICE_CANON } from "../src/data/tapselo-product-copy.ts";
 
@@ -77,23 +77,47 @@ test("binding copy: no e-Factura row, Stripe, device brands, em dash, cedilla", 
   assert.ok(t.includes("în curând"), "bakery/bar layouts marked în curând");
 });
 
-test("Pornire row: formal dumneavoastră, no tu-form verbs", async () => {
-  const { html } = await page();
-  const body = text(html);
-  for (const informal of ["Pornești", "activezi", "începi să vinzi"]) {
-    assert.ok(!body.includes(informal), `informal copy found: ${informal}`);
-  }
+test("Pornire row: consistent tu-form", async () => {
+  const { article } = await page();
+  const t = text(article);
+  assert.ok(t.includes("Pornești"));
+  assert.ok(t.includes("Poți încerca"));
+  for (const formal of ["Porniți", "Puteți"]) assert.ok(!t.includes(formal), `formal found: ${formal}`);
+  assert.doesNotMatch(t.replace(/Poți încerca/g, ""), /\b(puteți|porniți|activați|începeți)\b/i);
 });
 
-test("equipment links to homepage #echipamente", async () => {
+test("Integrări row label and equipment copy", async () => {
   const { article } = await page();
+  assert.match(article, /<th scope="row"[^>]*>Integrări<\/th>/);
+  assert.doesNotMatch(article, /Alte integrări/);
+  assert.ok(text(article).includes("Echipamentele compatibile sunt pe"));
   assert.match(article, /href="\/#echipamente"/);
 });
 
-test("exactly one inbound link from /admin/", async () => {
-  const admin = await readFile(adminFile, "utf8");
-  const links = [...admin.matchAll(/href="[^"]*tapselo-pe-scurt\/?"/g)];
-  assert.equal(links.length, 1);
+function htmlFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n);
+    return statSync(p).isDirectory() ? htmlFiles(p) : n.endsWith(".html") ? [p] : [];
+  });
+}
+
+const PE_SCURT_HREF = /href="(?:https:\/\/tapselo\.com)?\/tapselo-pe-scurt\/?"/g;
+
+test("only /admin/ links to /tapselo-pe-scurt/ site-wide (one href)", async () => {
+  const dist = join(process.cwd(), "dist");
+  const inbound: string[] = [];
+  for (const f of htmlFiles(dist)) {
+    const route = "/" + relative(dist, f).replace(/index\.html$/, "");
+    const html = readFileSync(f, "utf8");
+    const main = html.replace(/<link rel="canonical" href="[^"]*tapselo-pe-scurt[^"]*"/g, "");
+    const matches = [...main.matchAll(PE_SCURT_HREF)];
+    if (matches.length === 0) continue;
+    if (route.replace(/\/$/, "") === "/tapselo-pe-scurt") continue;
+    inbound.push(route);
+  }
+  assert.deepEqual(inbound.sort(), ["/admin/"]);
+  const admin = readFileSync(adminFile, "utf8");
+  assert.equal([...admin.matchAll(PE_SCURT_HREF)].length, 1);
 });
 
 test("JSON-LD: WebApplication with canon offer and BreadcrumbList", async () => {
