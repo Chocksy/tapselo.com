@@ -1,6 +1,32 @@
 {
   "doneWhen": "Pagina declarației de conformitate are noul titlu despre certificatul de conformitate pentru tort, noua secțiune explicativă și instrumentul funcționează ca înainte.",
-  "notChecked": ["PDF download contents"],
+  "notChecked": [
+    "PDF generation and download",
+    "PDF download contents"
+  ],
+  "notRepresentative": [],
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "<title> equals expected",
+      "meta description equals expected",
+      "H2 „Certificat sau declarație de conformitate pentru tort?” visible",
+      "legislatie.just.ro link present in tort section",
+      "Tool form (#fcd-tool) visible",
+      "Producer name field accepts typing",
+      "No horizontal page overflow"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "<title> equals expected",
+      "meta description equals expected",
+      "H2 „Certificat sau declarație de conformitate pentru tort?” visible",
+      "legislatie.just.ro link present in tort section",
+      "Tool form (#fcd-tool) visible",
+      "Producer name field accepts typing",
+      "No horizontal page overflow"
+    ]
+  },
   "pages": [
     {
       "path": "/unelte/declaratie-de-conformitate-produse-alimentare/",

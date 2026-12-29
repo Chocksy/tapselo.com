@@ -49,6 +49,7 @@ export async function runAssertion(page, step, ctx) {
     case "visible": {
       const sel = String(step.selector);
       const loc = page.locator(sel).first();
+      if ((await loc.count()) === 0) return { label, ok: false, detail: `missing: ${sel}` };
       const cssVisible = await loc.isVisible();
       const inView = cssVisible ? await locatorIntersectsViewport(loc) : false;
       let ok = cssVisible && inView;
@@ -99,6 +100,7 @@ export async function runAssertion(page, step, ctx) {
     case "anchorInViewport": {
       const sel = String(step.selector);
       const loc = page.locator(sel).first();
+      if ((await loc.count()) === 0) return { label, ok: false, detail: `missing: ${sel}` };
       const ok = await locatorIntersectsViewport(loc);
       return { label, ok, detail: ok ? undefined : `${sel} not in viewport after hash scroll` };
     }
@@ -106,9 +108,10 @@ export async function runAssertion(page, step, ctx) {
       const sel = String(step.selector);
       const value = String(step.value ?? "Test cofetărie");
       const loc = page.locator(sel).first();
+      if ((await loc.count()) === 0) return { label, ok: false, detail: `missing: ${sel}` };
       const inView = await locatorIntersectsViewport(loc);
       if (!inView) return { label, ok: false, detail: `field not in viewport: ${sel}` };
-      await loc.fill(value);
+      await loc.fill(value, { timeout: 5000 });
       const ok = (await loc.inputValue()) === value;
       return { label, ok, detail: ok ? undefined : `could not set ${sel}` };
     }

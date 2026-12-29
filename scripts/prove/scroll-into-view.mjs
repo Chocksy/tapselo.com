@@ -76,10 +76,11 @@ export function assertionTargetSelector(step) {
     case "visible":
     case "linkPresent":
     case "fieldAcceptsInput":
-    case "anchorInViewport":
       return String(step.selector);
     case "tableBodyRows":
       return String(step.selector);
+    case "anchorInViewport":
+      return null;
     default:
       return null;
   }

@@ -1,15 +1,20 @@
 #!/usr/bin/env node
 /**
  * Video proof runner for Tapselo PRs.
- * Usage: npm run prove -- <baseUrl> <flow> [--pr <n>] [--out <dir>] [--before <prodBaseUrl>]
  */
 
 import { existsSync } from "node:fs";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { loadFlow } from "./load-flow.mjs";
+import { validateFlow, expectedCheckPlan } from "./flow-schema.mjs";
 import { runRecording } from "./run-recording.mjs";
+import { acquireOutLock, archivePreviousOutSafe, isOutLocked, writeAtomic } from "./output.mjs";
+import { evaluateVerdict, renderProofMd } from "./report.mjs";
+import { preflightTools } from "./preflight.mjs";
+import { urlHost } from "./network.mjs";
 
 function usage() {
   console.error(
@@ -46,123 +51,252 @@ function defaultOutDir(pr) {
 
 /** @param {{ sha?: string; appDir?: string }} opts */
 function resolvePrHeadSha(opts) {
-  if (opts.sha) return opts.sha;
+  /** @type {string[]} */
+  const notes = [];
+  if (opts.sha) {
+    notes.push("SHA passed via --sha (claimed, not verified against served build)");
+    return { sha: opts.sha, note: notes.join("; ") };
+  }
   if (opts.appDir) {
     const r = spawnSync("git", ["rev-parse", "HEAD"], { cwd: opts.appDir, encoding: "utf8" });
-    if (r.status === 0) return r.stdout.trim();
+    const dirty = spawnSync("git", ["status", "--porcelain"], { cwd: opts.appDir, encoding: "utf8" });
+    if (dirty.stdout?.trim()) notes.push("app-dir worktree has uncommitted changes");
+    if (r.status === 0) return { sha: r.stdout.trim(), note: notes.join("; ") || undefined };
   }
-  return "unknown (pass --sha or --app-dir)";
+  return { sha: "unknown (pass --sha or --app-dir)", note: undefined };
 }
 
-/**
- * @param {import('./load-flow.mjs').AssertionResult[]} results
- * @param {object} meta
- */
-function writeProofMd(results, meta) {
-  const lines = [
-    `# Video proof`,
-    ``,
-    `| | |`,
-    `|---|---|`,
-    `| PR | ${meta.pr ?? "—"} |`,
-    `| Base URL | ${meta.baseUrl} |`,
-    `| PR head SHA | ${meta.prHeadSha} |`,
-    `| Date | ${meta.date} |`,
-    ``,
-    `## Done when`,
-    ``,
-    meta.doneWhen,
-    ``,
-    `## Checklist`,
-    ``,
-  ];
-  for (const r of results) {
-    lines.push(`- ${r.ok ? "✅" : "❌"} ${r.label}${r.detail ? ` — ${r.detail}` : ""}`);
+function isLocalhostBase(baseUrl) {
+  try {
+    const h = new URL(baseUrl).hostname;
+    return h === "localhost" || h === "127.0.0.1" || h === "::1";
+  } catch {
+    return false;
   }
-  lines.push(``, `## Not checked`, ``);
-  if (meta.notChecked.length === 0) lines.push(`nothing`);
-  else for (const item of meta.notChecked) lines.push(`- ${item}`);
-  lines.push(``);
-  if (meta.videos.length) {
-    lines.push(`## Videos`, ``);
-    for (const v of meta.videos) lines.push(`- ${v}`);
-    lines.push(``);
-  }
-  return lines.join("\n");
 }
 
 const PHONE = { name: "phone", width: 390, height: 844, isMobile: true, hasTouch: true };
 const DESKTOP = { name: "desktop", width: 1440, height: 900, isMobile: false, hasTouch: false };
 
+function renderIncomplete(flow, meta) {
+  return renderProofMd({
+    verdict: "INCOMPLETE",
+    expectedCount: 0,
+    executedCount: 0,
+    problems: ["run did not finish"],
+    flow,
+    checks: [],
+    videos: [],
+    blockedHosts: [],
+    phases: [],
+    meta,
+    autoNotRepresentative: defaultNotRep(meta.baseUrl),
+  });
+}
+
+function defaultNotRep(baseUrl) {
+  const auto = [
+    "Local `astro preview` static build — not Cloudflare Pages (no Functions, edge headers, or branch deploy URL).",
+    "Phone viewport is emulated in headless Chromium, not a physical device.",
+    "Analytics and third-party hosts outside the allowlist are blocked during recording.",
+  ];
+  if (isLocalhostBase(baseUrl)) {
+    auto.push(
+      "Preview may proxy ANAF/VIES lookups for CUI tools if those pages are exercised (existing site dev-proxy behaviour).",
+    );
+  }
+  return auto;
+}
+
 /**
- * @param {string} baseUrl
- * @param {import('./load-flow.mjs').FlowFile} flow
- * @param {string} outDir
- * @param {string} prefix "" | "after-" | "before-"
+ * @param {object} params
  */
-async function recordPair(baseUrl, flow, outDir, prefix) {
-  mkdirSync(outDir, { recursive: true });
-  const screenshotsDir = join(outDir, "screenshots", prefix.replace(/-$/, "") || "main");
-  /** @type {import('./load-flow.mjs').AssertionResult[]} */
-  const allAssertions = [];
+async function recordPhase(params) {
+  const {
+    baseUrl,
+    flow,
+    outDir,
+    phase,
+    videoPrefix,
+    readOnly,
+    runStartedMs,
+    problems,
+    allBlocked,
+  } = params;
+
+  const screenshotPhase = phase === "main" ? "main" : phase;
+  const screenshotBase = join(outDir, "screenshots", screenshotPhase);
+  mkdirSync(screenshotBase, { recursive: true });
+
+  /** @type {import('./report.mjs').VideoEntry[]} */
+  const videos = [];
+  /** @type {import('./report.mjs').ExecutedCheck[]} */
+  const checks = [];
+  let completed = true;
+  let deadlineHit = false;
 
   for (const profile of [PHONE, DESKTOP]) {
+    const prefix = videoPrefix ? `${videoPrefix}-` : "";
     const mp4 = join(outDir, `${prefix}${profile.name}.mp4`);
-    const { assertions } = await runRecording({
+    const result = await runRecording({
       baseUrl,
       flow,
       profile,
       videoPath: mp4,
-      screenshotDir: join(screenshotsDir, profile.name),
+      screenshotDir: join(screenshotBase, profile.name),
+      phase,
+      readOnly,
+      runStartedMs,
+      onBlockedNavigation: (url) => problems.push(`blocked navigation to ${urlHost(url)}`),
     });
-    for (const a of assertions) {
-      allAssertions.push({ ...a, label: `[${profile.name}] ${a.label}` });
-    }
+    checks.push(...result.checks);
+    for (const h of result.blocked) allBlocked.add(h);
+    if (result.deadlineHit) deadlineHit = true;
+    if (!result.completed) completed = false;
+    if (result.blockedNavigation) completed = false;
+    videos.push({
+      phase,
+      profile: profile.name,
+      file: `${prefix}${profile.name}.mp4`,
+      seconds: result.seconds,
+    });
   }
-  return allAssertions;
+
+  return { checks, videos, completed, deadlineHit };
 }
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  const pre = preflightTools();
+  if (pre.length) {
+    console.error(pre.join("\n"));
+    process.exit(2);
+  }
+
   const flow = await loadFlow(args.flowName);
   const outDir = args.out ?? defaultOutDir(args.pr);
-  mkdirSync(outDir, { recursive: true });
+  const validationErrors = validateFlow(flow, { withBefore: Boolean(args.before) });
+  if (validationErrors.length) {
+    console.error("Flow validation failed:\n" + validationErrors.map((e) => `- ${e}`).join("\n"));
+    process.exit(2);
+  }
 
-  const prHeadSha = resolvePrHeadSha({ sha: args.sha, appDir: args.appDir });
+  if (isOutLocked(outDir)) {
+    console.error(`Output directory is locked (another prove run?): ${outDir}`);
+    process.exit(2);
+  }
+  const archived = archivePreviousOutSafe(outDir);
+  if (archived) console.error(`[prove] archived previous output → ${archived}`);
+
+  /** @type {ReturnType<typeof acquireOutLock> | null} */
+  let lock = null;
+  try {
+    lock = acquireOutLock(outDir);
+  } catch {
+    console.error(`Could not lock output directory: ${outDir}`);
+    process.exit(2);
+  }
+
+  const runId = randomUUID();
+  const runStartedMs = Date.now();
+
+  const releaseLock = () => {
+    try {
+      lock?.release();
+    } catch {
+      /* */
+    }
+  };
+  const { sha: prHeadSha, note: shaNote } = resolvePrHeadSha({ sha: args.sha, appDir: args.appDir });
   const date = new Date().toISOString().slice(0, 10);
 
-  /** @type {import('./load-flow.mjs').AssertionResult[]} */
-  let assertions = await recordPair(args.baseUrl, flow, outDir, args.before ? "after-" : "");
-
-  if (args.before) {
-    await recordPair(args.before, flow, outDir, "before-");
-  }
-
-  const videos = [];
-  if (args.before) {
-    videos.push("before-phone.mp4", "before-desktop.mp4", "after-phone.mp4", "after-desktop.mp4");
-  } else {
-    videos.push("phone.mp4", "desktop.mp4");
-  }
-
   const proofPath = join(outDir, "proof.md");
-  const md = writeProofMd(assertions, {
-    pr: args.pr,
-    baseUrl: args.baseUrl,
-    prHeadSha,
-    date,
-    doneWhen: flow.doneWhen,
-    notChecked: flow.notChecked ?? [],
-    videos,
-  });
-  writeFileSync(proofPath, md, "utf8");
+  writeAtomic(proofPath, renderIncomplete(flow, { pr: args.pr, baseUrl: args.baseUrl, prHeadSha, runId, date }));
 
-  const failed = assertions.filter((a) => !a.ok);
-  if (failed.length) {
-    console.error(`Proof FAILED (${failed.length} assertion(s)). See ${proofPath}`);
-    process.exit(1);
+  const plan = expectedCheckPlan(flow, { withBefore: Boolean(args.before) });
+  /** @type {string[]} */
+  const problems = [];
+  const allBlocked = new Set();
+  /** @type {import('./report.mjs').ExecutedCheck[]} */
+  let allChecks = [];
+  /** @type {import('./report.mjs').VideoEntry[]} */
+  let allVideos = [];
+  let recorderCompleted = true;
+  let deadlineHit = false;
+
+  const phases = plan.phases;
+  try {
+    for (const phase of phases) {
+      const isBefore = phase === "before";
+      const baseUrl = isBefore ? args.before : args.baseUrl;
+      const videoPrefix = args.before ? (isBefore ? "before" : "after") : "";
+      const readOnly = isBefore || !isLocalhostBase(baseUrl);
+      const phaseName = args.before ? phase : "main";
+      const { checks, videos, completed, deadlineHit: dh } = await recordPhase({
+        baseUrl,
+        flow,
+        outDir,
+        phase: phaseName,
+        videoPrefix,
+        readOnly,
+        runStartedMs,
+        problems,
+        allBlocked,
+      });
+      allChecks = allChecks.concat(checks);
+      allVideos = allVideos.concat(videos);
+      if (!completed) recorderCompleted = false;
+      if (dh) deadlineHit = true;
+    }
+  } catch (err) {
+    problems.push(String(err?.message ?? err));
+    recorderCompleted = false;
   }
-  console.log(`Proof OK → ${proofPath}`);
+
+  const evalResult = evaluateVerdict({
+    flow,
+    checks: allChecks,
+    videos: allVideos,
+    withBefore: Boolean(args.before),
+    recorderCompleted,
+    deadlineHit,
+    problems,
+    blockedHosts: [...allBlocked],
+    runStartedMs,
+    outDir,
+  });
+
+  const md = renderProofMd({
+    verdict: evalResult.verdict,
+    expectedCount: evalResult.expectedCount,
+    executedCount: evalResult.executedCount,
+    problems: evalResult.problems,
+    flow,
+    checks: allChecks,
+    videos: allVideos,
+    blockedHosts: [...allBlocked],
+    phases: args.before ? ["before", "after"] : ["main"],
+    meta: {
+      pr: args.pr,
+      baseUrl: args.baseUrl,
+      beforeUrl: args.before,
+      prHeadSha,
+      shaNote,
+      runId,
+      date,
+    },
+    autoNotRepresentative: defaultNotRep(args.baseUrl),
+  });
+
+  writeAtomic(proofPath, md);
+  releaseLock();
+
+  if (evalResult.verdict === "PASS") {
+    console.log(`Proof PASS → ${proofPath}`);
+    process.exit(0);
+  }
+  console.error(`Proof ${evalResult.verdict} → ${proofPath}`);
+  process.exit(1);
 }
 
 main().catch((err) => {

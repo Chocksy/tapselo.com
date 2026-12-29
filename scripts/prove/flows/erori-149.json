@@ -1,6 +1,31 @@
 {
   "doneWhen": "Ghidul despre erorile DUKIntegrator are noul tabel cu erorile A4200, cu mesajele ANAF citate exact, iar tabelul se poate citi pe telefon fără ca pagina să iasă din ecran.",
   "notChecked": ["the content of the ANAF source files themselves"],
+  "notRepresentative": [],
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "H2 „Erori DUKIntegrator la A4200…” visible",
+      "Anchor #erori-a4200 scrolls H2 into view",
+      "A4200 error table has 3 data rows",
+      "Table quotes ANAF message (zile fiscale)",
+      "Table quotes ANAF message (R_MULTI_A4200)",
+      "Table quotes ANAF message (extragere XML)",
+      "Placeholder sentence about @0@ and @1@",
+      "No horizontal PAGE overflow (table may scroll inside wrapper)"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "H2 „Erori DUKIntegrator la A4200…” visible",
+      "Anchor #erori-a4200 scrolls H2 into view",
+      "A4200 error table has 3 data rows",
+      "Table quotes ANAF message (zile fiscale)",
+      "Table quotes ANAF message (R_MULTI_A4200)",
+      "Table quotes ANAF message (extragere XML)",
+      "Placeholder sentence about @0@ and @1@",
+      "No horizontal PAGE overflow (table may scroll inside wrapper)"
+    ]
+  },
   "pages": [
     {
       "path": "/ghid/articole/erori-dukintegrator/",
@@ -52,7 +77,10 @@
           "delta": 200,
           "onlyProfile": "phone"
         },
-        { "type": "noHorizontalOverflow", "label": "No horizontal PAGE overflow (table may scroll inside wrapper)" }
+        {
+          "type": "noHorizontalOverflow",
+          "label": "No horizontal PAGE overflow (table may scroll inside wrapper)"
+        }
       ]
     }
   ]

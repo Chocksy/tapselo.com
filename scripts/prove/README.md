@@ -1,45 +1,82 @@
 # PR video proof (`npm run prove`)
 
-Records short H.264 screen videos (phone + desktop) of a declarative **flow** against a running site build, plus assertion screenshots and a `proof.md` checklist. Intended for PRs where Cloudflare Pages does not deploy branch previews (only `main`).
+Records short H.264 screen videos (phone + desktop) of a declarative **flow** against a running site build, plus assertion screenshots and a `proof.md` checklist with a strict **PASS / FAIL / INCOMPLETE** verdict.
 
 ## Prerequisites
 
 - **Node** ≥ 22 (same as the repo).
-- **Chrome or Chromium** for Playwright: set `CHROME_PATH` if not at `/usr/bin/google-chrome` (Linux) or `/Applications/Google Chrome.app/...` (macOS).
-- **ffmpeg** on `PATH` (converts Playwright `.webm` to H.264 `.mp4` after recording).
-- **Playwright’s ffmpeg helper** for in-browser video capture (one-time):  
+- **Chrome or Chromium**: set `CHROME_PATH` if not on the default Linux/macOS paths (`scripts/playwright-chrome.mjs`).
+- **ffmpeg** on `PATH` (converts Playwright `.webm` to H.264 `.mp4`).
+- **Playwright ffmpeg helper** (one-time, for in-browser capture):  
   `node node_modules/playwright-core/cli.js install ffmpeg`
+
+Preflight checks **chrome** and **system ffmpeg** before recording.
 
 ## Typical workflow for a PR branch
 
-1. Check out and build the PR branch, e.g. `feat/w53-tort-snippet`.
-2. `npm ci && npm run build && npm run preview` (serves `dist/` at **http://localhost:4321** by default).
-3. From any branch that contains this tooling, run:
+1. Check out and build the PR branch (separate worktree is fine).
+2. `npm ci && npm run build && npm run preview` (default **http://localhost:4321**).
+3. From the branch that contains this tooling:
 
 ```bash
 npm run prove -- http://localhost:4321 tort-148 --pr 148 --app-dir ../tapselo-w53
 ```
 
-Point `--app-dir` at the PR branch checkout so `proof.md` records that branch’s **PR head SHA** (or pass `--sha` explicitly). Without either, the SHA line reads `unknown (pass --sha or --app-dir)`.
+Use `--app-dir` (or `--sha`) so **PR head SHA** in `proof.md` refers to the build under test, not the tooling checkout.
 
-Output defaults to `./proof/tapselo-148/` (or `/workspace/proof/tapselo-148/` when `/workspace` exists): `phone.mp4`, `desktop.mp4`, `screenshots/`, and `proof.md`. Exit code is non-zero if any assertion fails (videos and `proof.md` are still written).
+### Output directory
 
-Optional comparison against production (bug fixes):
+- Default: `./proof/tapselo-<pr>/` (or `/workspace/proof/...` when `/workspace` exists).
+- **Lock**: only one run per `--out` at a time (`.prove.lock`).
+- **Reruns**: existing output is moved to `<out>.prev-<timestamp>`; `proof.md` is written as **INCOMPLETE** immediately, then replaced with the final verdict.
+- Videos are recorded in a fresh temp dir; stale `.webm` folders and old `.mp4` files are removed before capture.
+
+### Verdict
+
+**PASS** only if:
+
+- Every expected check (declared in the flow’s `expectedChecks.phone` / `expectedChecks.desktop`, per phase) was executed exactly once per profile,
+- All checks passed,
+- The recorder completed,
+- Fresh videos exist for this run.
+
+Anything else is **FAIL** or **INCOMPLETE**; exit code is non-zero unless the verdict is **PASS**.
+
+### `--before` (prod comparison)
 
 ```bash
-npm run prove -- http://localhost:4321 my-flow --pr 99 --before https://tapselo.com
+npm run prove -- http://localhost:4321 my-flow --pr 99 --before https://tapselo.com --app-dir ../pr-build
 ```
 
-This adds `before-*.mp4` (prod) and `after-*.mp4` (your base URL).
+Produces `before-*.mp4` and `after-*.mp4` with separate checklists. The **before** phase is **read-only** (GET/HEAD only; no clicks; form submit blocked).
 
-Custom output directory: `--out /path/to/dir`.
+### Network policy
+
+- Allowlist: **base URL origin**, optional `allowedHosts` in the flow, plus loopback names for resolver rules.
+- Other hosts are blocked; blocked hosts appear under **Blocked network requests** in `proof.md`.
+- Blocked **navigation** fails the run.
+- Redirect targets are validated hop-by-hop.
+
+## Flow files (JSON only)
+
+`scripts/prove/flows/<name>.json` must include:
+
+| Field | Purpose |
+|--------|---------|
+| `doneWhen` | Plain-language success sentence |
+| `notChecked` | Required array (use `[]` if empty) |
+| `notRepresentative` | Optional; merged with automatic notes |
+| `expectedChecks.phone` / `.desktop` | Exact assertion `label` strings the flow will run on that profile |
+| `pages` | Paths and steps (`scroll`, `wait`, assertions, …) |
+
+Run `npm run test:prove` for verdict/schema unit tests.
 
 ## Timing (order of magnitude)
 
-On a Linux VM with local preview, one **prove** run (both viewports, ~10 assertions, ffmpeg) is usually **under 2 minutes** wall-clock, excluding `npm run build`. A full **`npm run build`** for this site is often **1–3 minutes** depending on CPU; add ~5 s for preview startup.
+One **prove** run (both viewports, ffmpeg): often **1.5–3 minutes**. **`npm run build`** for this site is often **1–3 minutes** on a VM.
 
-## Flow files
+## Caveats
 
-Flows live in `scripts/prove/flows/<name>.json` (or `.ts` exporting `default`). Each flow defines `doneWhen`, optional `notChecked`, and `pages` with `path` and `steps` (`scroll`, `click`, `wait`, and assertion steps). See `tort-148.json` for PR #148.
-
-`proof/` is gitignored — do not commit videos or screenshots.
+- Local preview is **not** Cloudflare Pages (see **Not representative** in every report).
+- Flows that hit **CUI / ANAF tools** may still trigger the site’s **dev proxy** to live ANAF/VIES when those pages are exercised — the browser guard does not disable that server-side proxy.
+- `proof/` is gitignored — do not commit videos or screenshots.

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "flows");
 
@@ -10,7 +10,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "flows");
 /**
  * @typedef {object} FlowFile
  * @property {string} doneWhen
- * @property {string[]} [notChecked]
+ * @property {string[]} notChecked
+ * @property {string[]} [notRepresentative]
+ * @property {string[]} [allowedHosts]
+ * @property {{ phone: string[]; desktop: string[] }} expectedChecks
  * @property {{ path: string; steps: FlowStep[] }[]} pages
  */
 
@@ -22,16 +25,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "flows");
  */
 export async function loadFlow(name) {
   const jsonPath = join(ROOT, `${name}.json`);
-  if (existsSync(jsonPath)) {
-    const raw = await readFile(jsonPath, "utf8");
-    return /** @type {FlowFile} */ (JSON.parse(raw));
+  if (!existsSync(jsonPath)) {
+    throw new Error(`Flow not found: ${jsonPath} (JSON flows only)`);
   }
-  const tsPath = join(ROOT, `${name}.ts`);
-  if (existsSync(tsPath)) {
-    const mod = await import(pathToFileURL(tsPath).href);
-    const flow = mod.default ?? mod.flow;
-    if (!flow) throw new Error(`Flow module ${tsPath} must export default or \`flow\``);
-    return flow;
-  }
-  throw new Error(`Flow not found: ${name} (looked for ${jsonPath} or ${tsPath})`);
+  const raw = await readFile(jsonPath, "utf8");
+  return /** @type {FlowFile} */ (JSON.parse(raw));
 }
