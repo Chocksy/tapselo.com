@@ -1,0 +1,60 @@
+{
+  "doneWhen": "Pagina declarației de conformitate are noul titlu despre certificatul de conformitate pentru tort, noua secțiune explicativă și instrumentul funcționează ca înainte.",
+  "notChecked": ["PDF download contents"],
+  "pages": [
+    {
+      "path": "/unelte/declaratie-de-conformitate-produse-alimentare/",
+      "steps": [
+        {
+          "type": "status",
+          "expected": 200,
+          "label": "HTTP status 200"
+        },
+        {
+          "type": "titleEquals",
+          "expected": "Certificat de conformitate tort: model PDF | Tapselo",
+          "label": "<title> equals expected"
+        },
+        {
+          "type": "metaDescriptionEquals",
+          "expected": "Completați online declarația de conformitate pentru torturi, prăjituri și produse de cofetărie, apoi descărcați-o în PDF. Model pentru cofetării mici.",
+          "label": "meta description equals expected"
+        },
+        {
+          "type": "scroll",
+          "selector": "#certificat-tort"
+        },
+        {
+          "type": "visible",
+          "selector": "#certificat-tort h2",
+          "textContains": "Certificat sau declarație de conformitate pentru tort?",
+          "label": "H2 „Certificat sau declarație de conformitate pentru tort?” visible"
+        },
+        {
+          "type": "linkPresent",
+          "selector": "#certificat-tort a[href*=\"legislatie.just.ro\"]",
+          "label": "legislatie.just.ro link present in tort section"
+        },
+        {
+          "type": "scroll",
+          "selector": "#fcd-tool"
+        },
+        {
+          "type": "visible",
+          "selector": "#fcd-tool",
+          "label": "Tool form (#fcd-tool) visible"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#fcd-prod-name",
+          "value": "Cofetăria Test",
+          "label": "Producer name field accepts typing"
+        },
+        {
+          "type": "noHorizontalOverflow",
+          "label": "No horizontal page overflow"
+        }
+      ]
+    }
+  ]
+}
