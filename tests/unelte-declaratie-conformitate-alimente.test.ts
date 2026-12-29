@@ -62,7 +62,7 @@ const PAGE = "unelte/declaratie-de-conformitate-produse-alimentare";
 
 const PAGE_TITLE = "Certificat de conformitate tort: model PDF | Tapselo";
 const PAGE_DESCRIPTION =
-  "Completează online declarația de conformitate pentru torturi, prăjituri și produse de cofetărie, apoi descarc-o în PDF. Model pentru cofetării mici.";
+  "Completăți online declarația de conformitate pentru torturi, prăjituri și produse de cofetărie, apoi descărcați-o în PDF. Model pentru cofetării mici.";
 const PAGE_H1 = "Declarație de conformitate pentru produse alimentare (model voluntar)";
 const TORT_H2 = "Certificat sau declarație de conformitate pentru tort?";
 
@@ -74,7 +74,7 @@ test("pagina declarație: notice deasupra formularului, title, JSON-LD", () => {
   assert.ok(html.includes(VOLUNTARY_NOTICE));
   assert.match(html, new RegExp(`<title>${PAGE_TITLE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</title>`));
   assert.equal(PAGE_TITLE.length, 52);
-  assert.equal(PAGE_DESCRIPTION.length, 148);
+  assert.equal(PAGE_DESCRIPTION.length, 150);
   const metaEsc = PAGE_DESCRIPTION.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   assert.match(html, new RegExp(`name="description" content="${metaEsc}"`));
   assert.match(html, new RegExp(`property="og:description" content="${metaEsc}"`));
