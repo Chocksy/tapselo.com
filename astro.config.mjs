@@ -34,6 +34,7 @@ articleLastmod.set('/program-casa-de-marcat-magazin-alimentar', '2026-11-16');
 articleLastmod.set('/comparatie/smartbill-vs-oblio-casa-de-marcat', '2026-12-08');
 articleLastmod.set('/ghid/declaratia-f4109', '2026-12-14');
 articleLastmod.set('/comparatie/cel-mai-bun-program-casa-de-marcat', '2026-12-09');
+articleLastmod.set('/tapselo-pe-scurt', '2026-12-29');
 
 // https://astro.build/config
 export default defineConfig({
