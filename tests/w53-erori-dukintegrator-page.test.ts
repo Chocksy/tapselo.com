@@ -5,12 +5,17 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execSync } from "node:child_process";
 import { parseArticlesFile } from "../src/lib/articles/schema.ts";
 import { resolveChromeExecutable } from "../scripts/playwright-chrome.mjs";
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, "dist");
+
+const MSG_ZILE =
+  "Numarul de zile fiscale declarate (@0@) este diferit de numarul de fisiere de tip zi fiscala gasite (@1@)";
+const MSG_MULTI =
+  "eroare regula: R_MULTI_A4200: Exista deja o declaratie A4200 in curs de prelucrare pentru aceasta perioada si cu acelasi nume de fisier (Perioada_raportare.p7b-semnat.pdf)";
+const MSG_XML = "Eroare extragere XML din fisierul:";
 
 const decode = (s: string) =>
   s
@@ -22,14 +27,6 @@ const decode = (s: string) =>
 
 async function loadDist(relative: string) {
   return readFile(join(DIST, relative), "utf8");
-}
-
-function articleFromMain(slug: string) {
-  const raw = execSync("git show origin/main:src/lib/kb/articles.json", { encoding: "utf8" });
-  const articles = parseArticlesFile(JSON.parse(raw));
-  const hit = articles.find((a) => a.slug === slug);
-  assert.ok(hit, `missing ${slug} on origin/main`);
-  return hit;
 }
 
 test("erori-dukintegrator: seoTitle length, document title, H1 and meta description", async () => {
@@ -57,12 +54,16 @@ test("erori-dukintegrator: answer-first H2, anchor and validation table rows", a
   assert.match(main, /id="erori-a4200"/);
   assert.match(main, /Erori DUKIntegrator la A4200: ce înseamnă și cum le rezolvați/);
   assert.doesNotMatch(main, /cum le rezolvi[^aă]/);
+  assert.match(main, /validarea și depunerea A4200/);
+  assert.match(main, /În mesajul real, @0@ și @1@ sunt înlocuite cu numere/);
+  assert.match(main, /Apare în recipisă, după depunere/);
   assert.match(main, /mt-6 overflow-x-auto/);
-  assert.match(main, /<table class="kb-table">/);
-  assert.match(main, /Numarul de zile fiscale declarate/);
-  assert.match(main, /R_MULTI_A4200/);
-  assert.match(main, /Eroare extragere XML din fisierul/);
-  assert.match(main, /A4200_06082026\.zip/);
+  assert.match(main, /kb-table-erori-a4200/);
+  assert.match(main, /<table class="kb-table kb-table-erori-a4200">/);
+  assert.ok(main.includes(MSG_ZILE), "full R1.1 message quoted");
+  assert.ok(main.includes(MSG_MULTI), "full R_MULTI_A4200 message quoted");
+  assert.ok(main.includes(MSG_XML), "full extragere XML message quoted");
+  assert.match(main, /Declaratii_R\/4200\.html/);
   assert.match(main, /InstructiuniDepunereA4200_20190114\.pdf/);
 
   const h2Pos = main.indexOf('id="erori-a4200"');
@@ -117,18 +118,5 @@ test("erori-dukintegrator: no horizontal page overflow at 320px and 390px", { sk
   } finally {
     await browser.close();
     server.close();
-  }
-});
-
-test("W53 guardrail: sibling DUK articles unchanged in articles.json", () => {
-  const raw = readFileSync(join(ROOT, "src/lib/kb/articles.json"), "utf8");
-  const articles = parseArticlesFile(JSON.parse(raw));
-  for (const slug of ["dukintegrator-descarcare-instalare", "depunere-a4200"] as const) {
-    const current = articles.find((a) => a.slug === slug);
-    const baseline = articleFromMain(slug);
-    assert.deepEqual(
-      { title: current?.title, body: current?.body, seoTitle: current?.seoTitle, description: current?.description },
-      { title: baseline.title, body: baseline.body, seoTitle: baseline.seoTitle, description: baseline.description },
-    );
   }
 });

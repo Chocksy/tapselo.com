@@ -12,7 +12,7 @@ import { inlineMd, markdownToHtml } from "../../../lib/markdown.ts";
 function wrapKbTablesForScroll(html: string): string {
   return html.replace(
     /<table class="kb-table">([\s\S]*?)<\/table>/g,
-    '<div class="mt-6 overflow-x-auto"><table class="kb-table">$1</table></div>',
+    '<div class="mt-6 overflow-x-auto"><table class="kb-table kb-table-erori-a4200">$1</table></div>',
   );
 }
 
@@ -67,6 +67,14 @@ const metaDescription = article.seoDescription ?? article.description;
     <div class="rounded-xl border border-border-light p-5 text-sm leading-relaxed text-text-secondary">
       <div class="kb-prose text-sm" set:html={markdownToHtml(article.summaryBox)} />
     </div>
+  )}
+  {article.slug === "erori-dukintegrator" && (
+    <style is:global>
+      .kb-prose .kb-table-erori-a4200 th:nth-child(2),
+      .kb-prose .kb-table-erori-a4200 td:nth-child(2) {
+        min-width: 12rem;
+      }
+    </style>
   )}
   <article class="kb-prose" set:html={articleBodyHtml} />
 
