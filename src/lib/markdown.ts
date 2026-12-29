@@ -102,7 +102,17 @@ function renderTable(rows: string[][]): string {
   const [head, ...body] = rows;
   const thead = `<thead><tr>${head.map((c) => `<th>${inlineMd(c)}</th>`).join("")}</tr></thead>`;
   const tbody = `<tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
-  return `<table class="kb-table">${thead}${tbody}</table>`;
+  return `<div class="mt-6 overflow-x-auto"><table class="kb-table">${thead}${tbody}</table></div>`;
+}
+
+const HEADING_CUSTOM_ID_RE = /\s+\{#([\w-]+)\}\s*$/;
+
+/** Strip optional `{#anchor}` suffix from markdown headings. */
+export function parseHeadingTitle(raw: string): { title: string; customId?: string } {
+  const trimmed = raw.trim();
+  const m = HEADING_CUSTOM_ID_RE.exec(trimmed);
+  if (!m) return { title: trimmed };
+  return { title: trimmed.slice(0, m.index).trim(), customId: m[1] };
 }
 
 /** H2 titles for in-page TOC (order preserved). */
@@ -112,7 +122,11 @@ export function markdownH2Toc(md: string): { id: string; title: string }[] {
   for (const line of String(md ?? "").split(/\r?\n/)) {
     const h2 = /^##\s+(.+)$/.exec(line.trim());
     if (!h2) continue;
-    const title = h2[1].trim();
+    const { title, customId } = parseHeadingTitle(h2[1]);
+    if (customId) {
+      toc.push({ id: customId, title });
+      continue;
+    }
     const base = slugifyHeading(title);
     const n = (slugCounts.get(base) ?? 0) + 1;
     slugCounts.set(base, n);
@@ -203,8 +217,8 @@ export function markdownToHtml(md: string): string {
     if (h2) {
       flushPara();
       flushList();
-      const title = h2[1].trim();
-      const id = headingId(title);
+      const { title, customId } = parseHeadingTitle(h2[1]);
+      const id = customId ?? headingId(title);
       html.push(`<h2 id="${escapeHtml(id)}" class="kb-h2">${inlineMd(title)}</h2>`);
       continue;
     }
