@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import http from "node:http";
 import { once } from "node:events";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FLOWS = join(ROOT, "flows");
+const FIXTURES = join(ROOT, "test", "fixtures");
 const PROVE = join(ROOT, "prove.mjs");
+const REPO_ROOT = join(ROOT, "..", "..");
 
 async function listen(port, handler) {
   const server = http.createServer(handler);
@@ -20,29 +21,87 @@ async function listen(port, handler) {
 }
 
 /**
- * @param {string} flowBaseName fixture json basename without .json
- * @param {number} port
+ * @param {string[]} proveArgs arguments after prove.mjs
+ */
+function runProveAsync(proveArgs) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [PROVE, ...proveArgs], {
+      cwd: REPO_ROOT,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.on("data", (d) => {
+      stdout += d;
+    });
+    child.stderr.on("data", (d) => {
+      stderr += d;
+    });
+    const timer = setTimeout(() => {
+      child.kill("SIGTERM");
+      reject(new Error(`prove timed out after 180s\n${stderr}`));
+    }, 180_000);
+    child.on("error", reject);
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      resolve({ status: code ?? 1, stdout, stderr });
+    });
+  });
+}
+
+/**
  * @param {string} outDir
  */
-function runProve(flowBaseName, port, outDir) {
-  const fixture = join(ROOT, "test", "fixtures", `${flowBaseName}.json`);
-  const flowFile = join(FLOWS, `${flowBaseName}.json`);
-  copyFileSync(fixture, flowFile);
+function assertOriginOrChromeFailure(outDir) {
+  const md = readFileSync(join(outDir, "proof.md"), "utf8");
+  const jsonl = existsMaybe(join(outDir, "results.jsonl"));
+  assert.notEqual(md.match(/\*\*Verdict:\*\* (\w+)/)?.[1], "PASS");
+  const mdHit =
+    md.includes("navigation failed or was blocked") ||
+    (md.includes("all frame origins allowlisted") && md.includes("❌"));
+  let jsonlHit = false;
+  if (jsonl) {
+    jsonlHit =
+      jsonl.includes("navigation failed or was blocked") ||
+      (jsonl.includes("all frame origins allowlisted") && jsonl.includes('"ok":false'));
+  }
+  assert.ok(
+    mdHit || jsonlHit,
+    `expected chrome-error or origin failure in proof.md or results.jsonl\n${md.slice(0, 800)}`,
+  );
+}
+
+/**
+ * @param {string} p
+ */
+function existsMaybe(p) {
   try {
-    return spawnSync(process.execPath, [PROVE, `http://127.0.0.1:${port}/`, flowBaseName, "--out", outDir], {
-      cwd: join(ROOT, "..", ".."),
-      encoding: "utf8",
-      timeout: 180_000,
-    });
-  } finally {
-    rmSync(flowFile, { force: true });
+    return readFileSync(p, "utf8");
+  } catch {
+    return null;
   }
 }
 
-function verdictFromOut(outDir) {
-  const md = readFileSync(join(outDir, "proof.md"), "utf8");
-  const m = md.match(/\*\*Verdict:\*\* (\w+)/);
-  return m?.[1] ?? "UNKNOWN";
+/**
+ * @param {string} flowName
+ * @param {number} port
+ */
+async function proveWithFixture(flowName, port) {
+  const outDir = mkdtempSync(join(tmpdir(), `prove-e2e-${flowName}-`));
+  try {
+    const r = await runProveAsync([
+      `http://127.0.0.1:${port}/`,
+      flowName,
+      "--out",
+      outDir,
+      "--flow-dir",
+      FIXTURES,
+    ]);
+    return { ...r, outDir };
+  } catch (e) {
+    rmSync(outDir, { recursive: true, force: true });
+    throw e;
+  }
 }
 
 test("prove CLI: click redirect to foreign host is not PASS", async () => {
@@ -56,36 +115,35 @@ test("prove CLI: click redirect to foreign host is not PASS", async () => {
     res.end('<html><body><a id="foreign-link" href="/hop">go</a></body></html>');
   });
 
-  const outDir = mkdtempSync(join(tmpdir(), "prove-e2e-foreign-"));
-  const r = runProve("foreign-click", 9888, outDir);
+  const { status, outDir } = await proveWithFixture("foreign-click", 9888);
   server.close();
-
-  assert.notEqual(r.status, 0, `exit code must be non-zero, got ${r.status}\n${r.stderr}`);
-  assert.notEqual(verdictFromOut(outDir), "PASS");
+  try {
+    assert.notEqual(status, 0, "exit must be non-zero");
+    assertOriginOrChromeFailure(outDir);
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
+  }
 });
 
 test("prove CLI: delayed redirect to another local port during assertion is not PASS", async () => {
   const base = await listen(9889, (req, res) => {
-    if (req.url?.startsWith("/other")) {
-      res.writeHead(200, { "Content-Type": "text/html" });
-      res.end("<html><body><h1>other server</h1></body></html>");
-      return;
-    }
     res.writeHead(200, { "Content-Type": "text/html" });
     res.end(`<html><body><div id="marker">here</div>
-<script>setTimeout(() => { location.href = "http://127.0.0.1:9890/other"; }, 300);</script>
+<script>setTimeout(() => { location.href = "http://127.0.0.1:9890/other"; }, 1300);</script>
 </body></html>`);
   });
   const other = await listen(9890, (_req, res) => {
     res.writeHead(200, { "Content-Type": "text/html" });
-    res.end("<html><body>other</body></html>");
+    res.end('<html><body><div id="marker">on other port</div></body></html>');
   });
 
-  const outDir = mkdtempSync(join(tmpdir(), "prove-e2e-delayed-"));
-  const r = runProve("delayed-local-redirect", 9889, outDir);
+  const { status, outDir } = await proveWithFixture("delayed-local-redirect", 9889);
   base.close();
   other.close();
-
-  assert.notEqual(r.status, 0, `exit code must be non-zero, got ${r.status}\n${r.stderr}`);
-  assert.notEqual(verdictFromOut(outDir), "PASS");
+  try {
+    assert.notEqual(status, 0, "exit must be non-zero");
+    assertOriginOrChromeFailure(outDir);
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
+  }
 });

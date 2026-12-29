@@ -21,10 +21,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "flows");
 
 /**
  * @param {string} name Flow name without extension (e.g. `tort-148`).
+ * @param {{ flowDir?: string }} [opts] Optional directory containing `<name>.json`.
  * @returns {Promise<FlowFile>}
  */
-export async function loadFlow(name) {
-  const jsonPath = join(ROOT, `${name}.json`);
+export async function loadFlow(name, opts = {}) {
+  const root = opts.flowDir ?? ROOT;
+  const jsonPath = join(root, `${name}.json`);
   if (!existsSync(jsonPath)) {
     throw new Error(`Flow not found: ${jsonPath} (JSON flows only)`);
   }

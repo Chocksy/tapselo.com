@@ -228,6 +228,9 @@ export async function runRecording(opts) {
     if (!deadlineHit) {
       await page.waitForTimeout(Math.min(300, remainingMs(deadline)));
     }
+    if (!blockedNavigation && !deadlineHit) {
+      await originsOk();
+    }
     if (readOnly) {
       const actions = await page.evaluate(() => window.__proveBlockedActions ?? []);
       for (const a of actions) blockedActions.add(String(a));

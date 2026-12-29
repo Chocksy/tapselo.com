@@ -23,7 +23,7 @@ import { createResultsStore, loadChecksFromJsonl } from "./results-store.mjs";
 
 function usage() {
   console.error(
-    `Usage: npm run prove -- <baseUrl> <flow> [--pr <n>] [--out <dir>] [--before <prodBaseUrl>] [--sha <sha>] [--app-dir <path>]`,
+    `Usage: npm run prove -- <baseUrl> <flow> [--pr <n>] [--out <dir>] [--before <prodBaseUrl>] [--sha <sha>] [--app-dir <path>] [--flow-dir <dir>]`,
   );
   process.exit(2);
 }
@@ -37,6 +37,7 @@ function parseArgs(argv) {
   let before;
   let sha;
   let appDir;
+  let flowDir;
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--pr") pr = argv[++i];
     else if (argv[i] === "--out") out = argv[++i];
@@ -50,11 +51,12 @@ function parseArgs(argv) {
         console.error("error: --before requires a non-empty URL");
         process.exit(2);
       }
-    } else if (argv[i] === "--sha") sha = argv[++i];
+    }     else if (argv[i] === "--sha") sha = argv[++i];
     else if (argv[i] === "--app-dir") appDir = argv[++i];
+    else if (argv[i] === "--flow-dir") flowDir = argv[++i];
     else usage();
   }
-  return { baseUrl, flowName, pr, out, before, sha, appDir };
+  return { baseUrl, flowName, pr, out, before, sha, appDir, flowDir };
 }
 
 function defaultOutDir(pr) {
@@ -264,7 +266,7 @@ async function main() {
   /** @type {Awaited<ReturnType<typeof loadFlow>> | null} */
   let flow = null;
   try {
-    flow = await loadFlow(args.flowName);
+    flow = await loadFlow(args.flowName, args.flowDir ? { flowDir: args.flowDir } : {});
   } catch (err) {
     console.error(String(err?.message ?? err));
     writeFailProofAndExit({
