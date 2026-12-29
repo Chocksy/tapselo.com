@@ -1,11 +1,13 @@
 // Run after `npm run build`. TAP-W53-M3: erori DUKIntegrator A4200 answer-first table.
-import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execSync } from "node:child_process";
 import { parseArticlesFile } from "../src/lib/articles/schema.ts";
+import { resolveChromeExecutable } from "../scripts/playwright-chrome.mjs";
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, "dist");
@@ -53,7 +55,8 @@ test("erori-dukintegrator: answer-first H2, anchor and validation table rows", a
   const html = await loadDist("ghid/articole/erori-dukintegrator/index.html");
   const main = /<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? "";
   assert.match(main, /id="erori-a4200"/);
-  assert.match(main, /Erori DUKIntegrator la A4200: ce înseamnă și cum le rezolvi/);
+  assert.match(main, /Erori DUKIntegrator la A4200: ce înseamnă și cum le rezolvați/);
+  assert.doesNotMatch(main, /cum le rezolvi[^aă]/);
   assert.match(main, /mt-6 overflow-x-auto/);
   assert.match(main, /<table class="kb-table">/);
   assert.match(main, /Numarul de zile fiscale declarate/);
@@ -80,6 +83,41 @@ test("erori-dukintegrator: no cedilla diacritics in new table section", async ()
   const end = main.indexOf("Înainte de DUKIntegrator");
   const section = start >= 0 && end > start ? main.slice(start, end) : main;
   assert.doesNotMatch(section, /[şţŞŢ]/);
+});
+
+test("erori-dukintegrator: no horizontal page overflow at 320px and 390px", { skip: resolveChromeExecutable() ? false : "no Chrome" }, async () => {
+  const { chromium } = await import("playwright-core");
+  const chrome = resolveChromeExecutable()!;
+  const types: Record<string, string> = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript" };
+  const server = createServer((req, res) => {
+    let p = join(DIST, decodeURIComponent((req.url ?? "/").split("?")[0]));
+    if (existsSync(p) && statSync(p).isDirectory()) p = join(p, "index.html");
+    if (!existsSync(p)) return void res.writeHead(404).end();
+    res.writeHead(200, { "content-type": types[join(p).slice(p.lastIndexOf("."))] ?? "application/octet-stream" }).end(
+      readFileSync(p),
+    );
+  }).listen(0);
+  const port = (server.address() as { port: number }).port;
+  const url = `http://127.0.0.1:${port}/ghid/articole/erori-dukintegrator/`;
+  const browser = await chromium.launch({ executablePath: chrome, headless: true });
+  try {
+    for (const width of [320, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: 844 } });
+      await page.goto(url, { waitUntil: "networkidle" });
+      const d = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        viewport: window.innerWidth,
+      }));
+      assert.ok(
+        d.scrollWidth <= d.viewport,
+        `horizontal overflow ${d.scrollWidth}px > ${d.viewport}px at ${width}px`,
+      );
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
 });
 
 test("W53 guardrail: sibling DUK articles unchanged in articles.json", () => {

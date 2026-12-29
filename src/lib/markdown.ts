@@ -102,7 +102,7 @@ function renderTable(rows: string[][]): string {
   const [head, ...body] = rows;
   const thead = `<thead><tr>${head.map((c) => `<th>${inlineMd(c)}</th>`).join("")}</tr></thead>`;
   const tbody = `<tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
-  return `<div class="mt-6 overflow-x-auto"><table class="kb-table">${thead}${tbody}</table></div>`;
+  return `<table class="kb-table">${thead}${tbody}</table>`;
 }
 
 const HEADING_CUSTOM_ID_RE = /\s+\{#([\w-]+)\}\s*$/;

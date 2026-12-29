@@ -21,7 +21,7 @@ test("markdown: h2/h3 headings with ids and tables", () => {
   const html = markdownToHtml(md);
   assert.match(html, /<h2 id="prima-sectiune" class="kb-h2">Prima secțiune<\/h2>/);
   assert.match(html, /<h3 id="sub" class="kb-h3">Sub<\/h3>/);
-  assert.match(html, /<div class="mt-6 overflow-x-auto"><table class="kb-table">/);
+  assert.match(html, /<table class="kb-table">/);
   assert.match(html, /<strong>doi<\/strong>/);
   assert.deepEqual(markdownH2Toc(md), [{ id: "prima-sectiune", title: "Prima secțiune" }]);
   assert.equal(slugifyHeading("Cine trebuie să țină registrul"), "cine-trebuie-sa-tina-registrul");
