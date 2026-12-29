@@ -1,13 +1,31 @@
+import {
+  assertionTargetSelector,
+  locatorIntersectsViewport,
+  remainingMs,
+  smoothScrollSelectorIntoView,
+} from "./scroll-into-view.mjs";
+
 /** @type {WeakMap<import('playwright-core').Page, number>} */
 export const lastStatusByPage = new WeakMap();
 
 /**
  * @param {import('playwright-core').Page} page
  * @param {import('./load-flow.mjs').FlowStep} step
+ * @param {{ deadline: number }} ctx
  * @returns {Promise<{ label: string; ok: boolean; detail?: string }>}
  */
-export async function runAssertion(page, step) {
+export async function runAssertion(page, step, ctx) {
+  const deadline = ctx.deadline;
   const label = typeof step.label === "string" ? step.label : step.type;
+  const targetSel = assertionTargetSelector(step);
+  if (targetSel) {
+    await smoothScrollSelectorIntoView(page, targetSel, deadline);
+    const hold = Number(step.holdMs ?? 0);
+    if (hold > 0) {
+      await page.waitForTimeout(Math.min(hold, remainingMs(deadline)));
+    }
+  }
+
   switch (step.type) {
     case "status": {
       const resp = page.mainFrame().url();
@@ -31,21 +49,27 @@ export async function runAssertion(page, step) {
     case "visible": {
       const sel = String(step.selector);
       const loc = page.locator(sel).first();
-      const ok = await loc.isVisible();
-      let detail;
+      const cssVisible = await loc.isVisible();
+      const inView = cssVisible ? await locatorIntersectsViewport(loc) : false;
+      let ok = cssVisible && inView;
+      let detail = !cssVisible ? `not visible: ${sel}` : !inView ? `not in viewport after scroll: ${sel}` : undefined;
       if (ok && step.textContains) {
         const text = (await loc.innerText()).replace(/\s+/g, " ").trim();
         const needle = String(step.textContains);
         if (!text.includes(needle)) {
-          return { label, ok: false, detail: `visible but text missing "${needle}" (have: "${text.slice(0, 120)}…")` };
+          ok = false;
+          detail = `visible but text missing "${needle}" (have: "${text.slice(0, 120)}…")`;
         }
       }
-      return { label, ok, detail: ok ? undefined : `not visible: ${sel}` };
+      return { label, ok, detail };
     }
     case "linkPresent": {
       const sel = String(step.selector);
-      const ok = (await page.locator(sel).count()) > 0;
-      return { label, ok, detail: ok ? undefined : `missing: ${sel}` };
+      const loc = page.locator(sel).first();
+      const count = await page.locator(sel).count();
+      if (count === 0) return { label, ok: false, detail: `missing: ${sel}` };
+      const inView = await locatorIntersectsViewport(loc);
+      return { label, ok: inView, detail: inView ? undefined : `link present but not in viewport: ${sel}` };
     }
     case "noHorizontalOverflow": {
       const overflow = await page.evaluate(() => {
@@ -64,21 +88,26 @@ export async function runAssertion(page, step) {
       const sel = String(step.selector);
       const expected = Number(step.expected);
       const count = await page.locator(`${sel} tbody tr`).count();
-      const ok = count === expected;
-      return { label, ok, detail: ok ? undefined : `expected ${expected} rows, got ${count}` };
+      const loc = page.locator(sel).first();
+      const inView = count > 0 ? await locatorIntersectsViewport(loc) : false;
+      const ok = count === expected && inView;
+      let detail;
+      if (count !== expected) detail = `expected ${expected} rows, got ${count}`;
+      else if (!inView) detail = `table not in viewport after scroll: ${sel}`;
+      return { label, ok, detail };
     }
     case "anchorInViewport": {
       const sel = String(step.selector);
-      const ok = await page.locator(sel).first().evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top >= 0 && r.top < window.innerHeight * 0.85;
-      });
+      const loc = page.locator(sel).first();
+      const ok = await locatorIntersectsViewport(loc);
       return { label, ok, detail: ok ? undefined : `${sel} not in viewport after hash scroll` };
     }
     case "fieldAcceptsInput": {
       const sel = String(step.selector);
       const value = String(step.value ?? "Test cofetărie");
-      const loc = page.locator(sel);
+      const loc = page.locator(sel).first();
+      const inView = await locatorIntersectsViewport(loc);
+      if (!inView) return { label, ok: false, detail: `field not in viewport: ${sel}` };
       await loc.fill(value);
       const ok = (await loc.inputValue()) === value;
       return { label, ok, detail: ok ? undefined : `could not set ${sel}` };

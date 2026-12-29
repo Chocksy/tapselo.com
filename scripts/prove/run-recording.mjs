@@ -1,59 +1,18 @@
-import { mkdirSync, readdirSync, rmdirSync, unlinkSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readdirSync, readFileSync, rmdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { chromium } from "playwright-core";
 import { resolveChromeExecutable } from "../playwright-chrome.mjs";
 import { lastStatusByPage, runAssertion } from "./assertions.mjs";
+import {
+  ELEMENT_ASSERTION_TYPES,
+  remainingMs,
+  smoothScrollSelectorIntoView,
+} from "./scroll-into-view.mjs";
 
 const MAX_MS = 60_000;
 
-/** @param {number} deadline */
-function remainingMs(deadline) {
-  return Math.max(0, deadline - Date.now());
-}
-
-/**
- * @param {import('playwright-core').Page} page
- * @param {string} selector
- * @param {number} deadline
- */
-async function smoothScrollTo(page, selector, deadline) {
-  const budget = remainingMs(deadline);
-  if (budget <= 0) return;
-  await page.evaluate(
-    async ({ sel, ms }) => {
-      const el = document.querySelector(sel);
-      if (!el) return;
-      const target = el.getBoundingClientRect().top + window.scrollY - 72;
-      const start = window.scrollY;
-      const dist = target - start;
-      if (Math.abs(dist) < 8) return;
-      const duration = Math.min(ms, Math.max(350, Math.abs(dist) * 0.4));
-      const t0 = performance.now();
-      await new Promise((resolve) => {
-        const tick = (now) => {
-          const p = Math.min(1, (now - t0) / duration);
-          const eased = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
-          window.scrollTo(0, start + dist * eased);
-          if (p < 1) requestAnimationFrame(tick);
-          else resolve();
-        };
-        requestAnimationFrame(tick);
-      });
-    },
-    { sel: selector, ms: Math.min(1400, budget) },
-  );
-}
-
-/**
- * @param {import('./load-flow.mjs').FlowStep} step
- * @param {import('playwright-core').Page} page
- * @param {number} deadline
- * @param {(r: import('./load-flow.mjs').AssertionResult) => void} onAssertion
- * @param {(path: string) => void} onScreenshot
- * @param {string} screenshotDir
- * @param {number} shotIndex
- */
 const ASSERTION_TYPES = [
   "status",
   "titleEquals",
@@ -68,6 +27,13 @@ const ASSERTION_TYPES = [
 ];
 
 /**
+ * @param {string} path
+ */
+function fileSha256(path) {
+  return createHash("sha256").update(readFileSync(path)).digest("hex");
+}
+
+/**
  * @param {import('./load-flow.mjs').FlowStep} step
  * @param {string} profileName
  */
@@ -76,7 +42,16 @@ function skipStepForProfile(step, profileName) {
   return false;
 }
 
-async function runStep(step, page, deadline, onAssertion, onScreenshot, screenshotDir, shotIndex, profileName) {
+async function runStep(
+  step,
+  page,
+  deadline,
+  onAssertion,
+  screenshotDir,
+  shotIndex,
+  profileName,
+  pageTopHash,
+) {
   if (remainingMs(deadline) <= 0) return shotIndex;
   if (skipStepForProfile(step, profileName)) return shotIndex;
 
@@ -85,15 +60,17 @@ async function runStep(step, page, deadline, onAssertion, onScreenshot, screensh
       const hash = String(step.hash ?? step.anchor).replace(/^#/, "");
       const base = page.url().split("#")[0];
       await page.goto(`${base}#${hash}`, { waitUntil: "domcontentloaded", timeout: 15_000 });
+      await smoothScrollSelectorIntoView(page, `#${hash}`, deadline);
       await page.waitForTimeout(Math.min(400, remainingMs(deadline)));
       break;
     }
     case "scrollHorizontal": {
       const sel = String(step.selector);
-      const delta = Number(step.delta ?? 160);
-      await page.locator(sel).first().evaluate((el, d) => {
+      const wrapper = page.locator(sel).first();
+      await smoothScrollSelectorIntoView(page, "table.kb-table-erori-a4200", deadline);
+      await wrapper.evaluate((el, d) => {
         el.scrollLeft += d;
-      }, delta);
+      }, Number(step.delta ?? 160));
       await page.waitForTimeout(Math.min(500, remainingMs(deadline)));
       break;
     }
@@ -106,7 +83,7 @@ async function runStep(step, page, deadline, onAssertion, onScreenshot, screensh
         : step.anchor
           ? `#${String(step.anchor).replace(/^#/, "")}`
           : null;
-      if (target) await smoothScrollTo(page, target, deadline);
+      if (target) await smoothScrollSelectorIntoView(page, target, deadline);
       break;
     }
     case "click":
@@ -114,12 +91,22 @@ async function runStep(step, page, deadline, onAssertion, onScreenshot, screensh
       break;
     default:
       if (step.type && ASSERTION_TYPES.includes(step.type)) {
-        const result = await runAssertion(page, step);
-        onAssertion(result);
+        let result = await runAssertion(page, step, { deadline });
         const name = `assert-${String(shotIndex).padStart(2, "0")}-${step.type}.png`;
         const path = join(screenshotDir, name);
         await page.screenshot({ path, fullPage: false });
-        onScreenshot(path);
+
+        if (ELEMENT_ASSERTION_TYPES.has(step.type) && pageTopHash) {
+          const shotHash = fileSha256(path);
+          if (shotHash === pageTopHash) {
+            result = {
+              ...result,
+              ok: false,
+              detail: [result.detail, "screenshot does not show target"].filter(Boolean).join("; "),
+            };
+          }
+        }
+        onAssertion(result);
         return shotIndex + 1;
       }
       break;
@@ -145,7 +132,6 @@ export async function runRecording({ baseUrl, flow, profile, videoPath, screensh
 
   /** @type {import('./load-flow.mjs').AssertionResult[]} */
   const assertions = [];
-  const screenshots = [];
 
   const browser = await chromium.launch(launchOpts);
   try {
@@ -164,19 +150,15 @@ export async function runRecording({ baseUrl, flow, profile, videoPath, screensh
       const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30_000 });
       lastStatusByPage.set(page, response?.status() ?? 0);
 
+      const topRef = join(screenshotDir, "_page-top-ref.png");
+      await page.screenshot({ path: topRef, fullPage: false });
+      const pageTopHash = fileSha256(topRef);
+      unlinkSync(topRef);
+
       let shotIndex = 1;
       for (const step of steps) {
         if (remainingMs(deadline) <= 0) break;
-        shotIndex = await runStep(
-          step,
-          page,
-          deadline,
-          (r) => assertions.push(r),
-          (p) => screenshots.push(p),
-          screenshotDir,
-          shotIndex,
-          profile.name,
-        );
+        shotIndex = await runStep(step, page, deadline, (r) => assertions.push(r), screenshotDir, shotIndex, profile.name, pageTopHash);
       }
       if (remainingMs(deadline) <= 0) break;
     }
@@ -206,5 +188,5 @@ export async function runRecording({ baseUrl, flow, profile, videoPath, screensh
     /* ignore */
   }
 
-  return { assertions, screenshots, profile: profile.name };
+  return { assertions, profile: profile.name };
 }
