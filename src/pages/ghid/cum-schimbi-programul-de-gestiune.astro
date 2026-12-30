@@ -34,7 +34,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Ce se întâmplă dacă import fișierul de două ori?",
-    a: "Produsele deja importate, care au cod de bare sau Cod/SKU, sunt recunoscute și actualizate, nu create din nou. Produsele fără cod de bare și fără Cod/SKU nu pot fi recunoscute și vor fi create din nou.",
+    a: "Produsele deja importate care au cod de bare sau Cod/SKU sunt recunoscute și actualizate, nu create din nou. Produsele fără cod de bare și fără Cod/SKU nu pot fi recunoscute și vor fi create din nou.",
   },
   {
     q: "Se mută și clienții, furnizorii sau istoricul vânzărilor?",
@@ -135,8 +135,8 @@ const jsonLd = [
       care se descarcă din fereastra de import. Șablonul are coloanele:
     </p>
     <div class="mt-3 overflow-x-auto rounded-lg border border-border-light bg-surface-muted px-4 py-3">
-      <p class="font-mono text-xs leading-relaxed break-all text-primary sm:text-sm" id="sablon-coloane">
-        Cod/SKU;Denumire;Cod de bare;UM;Categorie;Cotă TVA;Preț vânzare cu TVA;Preț achiziție;Stoc inițial
+      <p class="font-mono text-xs leading-relaxed text-primary sm:text-sm" id="sablon-coloane">
+        Cod/SKU;<wbr>Denumire;<wbr>Cod de bare;<wbr>UM;<wbr>Categorie;<wbr>Cotă TVA;<wbr>Preț vânzare cu TVA;<wbr>Preț achiziție;<wbr>Stoc inițial
       </p>
     </div>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
@@ -217,7 +217,7 @@ const jsonLd = [
       Rândurile cu erori sunt sărite, iar motivul apare în previzualizare și în raportul de erori:
     </p>
     <div class="mt-4 overflow-x-auto">
-      <table class="kb-table kb-table-erori-import min-w-[28rem]">
+      <table class="kb-table">
         <thead>
           <tr>
             <th scope="col">Mesaj</th>
@@ -253,13 +253,13 @@ const jsonLd = [
       </table>
     </div>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      Corectează rândurile în fișier și importă-l din nou: produsele deja importate, care au cod de bare sau Cod/SKU, vor fi
+      Corectează rândurile în fișier și importă-l din nou: produsele deja importate care au cod de bare sau Cod/SKU vor fi
       recunoscute și actualizate, nu dublate. Produsele fără cod de bare și fără Cod/SKU nu pot fi recunoscute și vor fi create
       din nou.
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Dacă imporți din nou același fișier, stocul produselor recunoscute devine valoarea din coloana de stoc inițial (când
-      este mai mare decât 0). Șterge din fișier rândurile deja importate sau lasă stocul nepotrivit pe „— nu importă —”.
+      este mai mare decât 0). Șterge din fișier rândurile deja importate sau alege „— nu importă —” la câmpul Stoc inițial.
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       De știut: la <strong>UM</strong>, doar „kg”, „kilogram” sau „kilograme” sunt preluate ca kg; orice altă unitate (sau o
@@ -278,9 +278,7 @@ const jsonLd = [
     <h2 class="font-display text-3xl italic text-primary">Pagini utile</h2>
     <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-text-secondary">
       <li>
-        <a href={internalPath("/admin/")} class="text-accent hover:text-accent-hover">Administrarea Tapselo</a> (<code
-          >/admin/</code
-        >)
+        <a href={internalPath("/admin/")} class="text-accent hover:text-accent-hover">Administrarea Tapselo</a>
       </li>
       <li>
         <a href={internalPath("/ghid/articole/export-saga/")} class="text-accent hover:text-accent-hover"

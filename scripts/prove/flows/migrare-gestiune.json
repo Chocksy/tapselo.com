@@ -69,7 +69,7 @@
         },
         {
           "type": "tableBodyRows",
-          "selector": "table.kb-table-erori-import",
+          "selector": "#erori-import table.kb-table",
           "expected": 6,
           "holdMs": 1200,
           "label": "Import error table has 6 data rows"
@@ -101,7 +101,7 @@
         },
         {
           "type": "scrollHorizontal",
-          "selector": "table.kb-table-erori-import >> xpath=ancestor::div[contains(@class,'overflow-x-auto')][1]",
+          "selector": "#erori-import table.kb-table >> xpath=ancestor::div[contains(@class,'overflow-x-auto')][1]",
           "delta": 200,
           "onlyProfile": "phone"
         },

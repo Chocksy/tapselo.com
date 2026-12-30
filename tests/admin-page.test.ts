@@ -15,6 +15,7 @@ const decode = (s: string) =>
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 const text = (html: string) =>
   decode(html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+const faqAnswerText = (html: string) => text(html).replace(/ ([.,!?;:])/g, "$1");
 
 async function page() {
   const html = await readFile(file, "utf8");
@@ -73,7 +74,7 @@ test("import FAQ: migrare guide link and JSON-LD text", async () => {
   assert.equal(imp.acceptedAnswer.text, IMPORT_FAQ_ANSWER);
   assert.match(
     main,
-    /Vezi <a href="\/ghid\/cum-schimbi-programul-de-gestiune\/">pașii pentru schimbarea programului de gestiune\.<\/a>/,
+    /Vezi <a href="\/ghid\/cum-schimbi-programul-de-gestiune\/">pașii pentru schimbarea programului de gestiune<\/a>\./,
   );
 });
 
@@ -82,7 +83,13 @@ test("JSON-LD: WebApplication, breadcrumb, FAQPage equals visible FAQ", async ()
   const types = blocks.map((b) => b["@type"]);
   for (const t of ["WebApplication", "FAQPage", "BreadcrumbList"]) assert.ok(types.includes(t), `missing ${t}`);
   const faq = blocks.find((b) => b["@type"] === "FAQPage").mainEntity;
-  const visible = [...main.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => [text(m[1]), text(m[2])]);
+  const visible = [...main.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => [
+    text(m[1]),
+    faqAnswerText(m[2]),
+  ]);
   assert.equal(visible.length, 6);
-  assert.deepEqual(visible, faq.map((q: { name: string; acceptedAnswer: { text: string } }) => [q.name, text(q.acceptedAnswer.text)]));
+  assert.deepEqual(
+    visible,
+    faq.map((q: { name: string; acceptedAnswer: { text: string } }) => [q.name, faqAnswerText(q.acceptedAnswer.text)]),
+  );
 });

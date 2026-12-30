@@ -80,8 +80,9 @@ test("price canon and no bare gratuit", () => {
 
 test("Pagini utile: only /admin/ and export-saga; no tapselo-pe-scurt", () => {
   const { content } = page();
-  assert.match(content, /href="\/admin\/"/);
+  assert.match(content, />Administrarea Tapselo<\/a>/);
   assert.match(content, /href="\/ghid\/articole\/export-saga\/"/);
+  assert.doesNotMatch(content, /<code>\s*\/admin\//);
   assert.doesNotMatch(content, /tapselo-pe-scurt/);
   assert.doesNotMatch(content, /program-gestiune-magazin/);
   assert.doesNotMatch(content, /tapselo-vs-smartbill/);
@@ -89,7 +90,7 @@ test("Pagini utile: only /admin/ and export-saga; no tapselo-pe-scurt", () => {
 
 test("error table and re-import copy (amendments 3–4)", () => {
   const { main } = page();
-  const rows = main.match(/<table[^>]*kb-table-erori-import[\s\S]*?<\/table>/)?.[0] ?? "";
+  const rows = main.match(/<section id="erori-import"[\s\S]*?<table class="kb-table"[\s\S]*?<\/table>/)?.[0] ?? "";
   assert.equal((rows.match(/<tbody>[\s\S]*?<\/tbody>/)?.[0].match(/<tr>/g) ?? []).length, 6);
   const t = text(main);
   assert.match(
@@ -97,7 +98,8 @@ test("error table and re-import copy (amendments 3–4)", () => {
     /Produsele fără cod de bare și fără Cod\/SKU nu pot fi recunoscute și vor fi create din nou/,
   );
   assert.match(t, /stocul produselor recunoscute devine valoarea din coloana de stoc inițial/);
-  assert.match(t, /lasă stocul nepotrivit pe „— nu importă —”/);
+  assert.match(t, /alege „— nu importă —” la câmpul Stoc inițial/);
+  assert.doesNotMatch(t, /deja importate, care au cod de bare/);
 });
 
 test("FAQ visible = FAQPage JSON-LD (6 items)", () => {
