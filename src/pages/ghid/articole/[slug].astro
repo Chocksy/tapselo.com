@@ -8,6 +8,14 @@ import { articlePageTitle, articlePath, buildArticleJsonLd } from "../../../lib/
 import { internalPath } from "../../../lib/internal-url.ts";
 import { inlineMd, markdownToHtml } from "../../../lib/markdown.ts";
 
+/** Horizontal scroll for wide KB tables on one article (W53); does not change markdown output globally. */
+function wrapKbTablesForScroll(html: string): string {
+  return html.replace(
+    /<table class="kb-table">([\s\S]*?)<\/table>/g,
+    '<div class="mt-6 overflow-x-auto"><table class="kb-table kb-table-erori-a4200">$1</table></div>',
+  );
+}
+
 export function getStaticPaths() {
   return supportArticles.map((article) => ({
     params: { slug: article.slug },
@@ -16,6 +24,10 @@ export function getStaticPaths() {
 }
 
 const { article } = Astro.props;
+const articleBodyHtml =
+  article.slug === "erori-dukintegrator"
+    ? wrapKbTablesForScroll(markdownToHtml(article.body))
+    : markdownToHtml(article.body);
 const related = article.related
   .map((slug) => supportArticles.find((a) => a.slug === slug))
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
@@ -56,7 +68,15 @@ const metaDescription = article.seoDescription ?? article.description;
       <div class="kb-prose text-sm" set:html={markdownToHtml(article.summaryBox)} />
     </div>
   )}
-  <article class="kb-prose" set:html={markdownToHtml(article.body)} />
+  {article.slug === "erori-dukintegrator" && (
+    <style is:global>
+      .kb-prose .kb-table-erori-a4200 th:nth-child(2),
+      .kb-prose .kb-table-erori-a4200 td:nth-child(2) {
+        min-width: 12rem;
+      }
+    </style>
+  )}
+  <article class="kb-prose" set:html={articleBodyHtml} />
 
   {article.steps && article.steps.length > 0 && (
     <section>

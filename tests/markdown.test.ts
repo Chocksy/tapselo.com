@@ -1,7 +1,7 @@
 // Run: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { markdownToHtml, inlineMd, markdownH2Toc, slugifyHeading } from "../src/lib/markdown.ts";
+import { markdownToHtml, inlineMd, markdownH2Toc, parseHeadingTitle, slugifyHeading } from "../src/lib/markdown.ts";
 
 test("markdown: paragraphs, bold, lists, links, code", () => {
   const html = markdownToHtml("Din **1 august**\nlinia 2\n\n- unu\n- **doi**\n\n1. a\n2. b [ANAF](https://anaf.ro/x?a=1&b=2)\n\n`28CCCCC`");
@@ -33,6 +33,13 @@ test("markdown: blockquote lines", () => {
   assert.match(html, /<p><strong>Legea<\/strong>, art\. 1: „text unu”<\/p>\s*<p>continuare linia 2<\/p>/);
   assert.doesNotMatch(html, /<p>&gt;/);
   assert.match(html, /<p>După\.<\/p>/);
+});
+
+test("markdown: optional {#id} on h2 headings", () => {
+  const html = markdownToHtml("## Secțiune fixă {#erori-a4200}\n\nText.");
+  assert.match(html, /<h2 id="erori-a4200" class="kb-h2">Secțiune fixă<\/h2>/);
+  assert.deepEqual(markdownH2Toc("## Secțiune fixă {#erori-a4200}"), [{ id: "erori-a4200", title: "Secțiune fixă" }]);
+  assert.deepEqual(parseHeadingTitle("Titlu {#x}"), { title: "Titlu", customId: "x" });
 });
 
 test("markdown: email_off passes through for Cloudflare", () => {
