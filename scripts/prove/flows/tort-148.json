@@ -1,0 +1,90 @@
+{
+  "doneWhen": "Pagina declarației de conformitate are noul titlu despre certificatul de conformitate pentru tort, noua secțiune explicativă și instrumentul funcționează ca înainte.",
+  "notChecked": [
+    "PDF generation and download",
+    "PDF download contents"
+  ],
+  "notRepresentative": [],
+  "beforeExpectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "H2 tort section absent on prod"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "H2 tort section absent on prod"
+    ]
+  },
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "<title> equals expected",
+      "meta description equals expected",
+      "H2 „Certificat sau declarație de conformitate pentru tort?” visible",
+      "legislatie.just.ro link present in tort section",
+      "Tool form (#fcd-tool) visible",
+      "Producer name field accepts typing",
+      "No horizontal page overflow"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "<title> equals expected",
+      "meta description equals expected",
+      "H2 „Certificat sau declarație de conformitate pentru tort?” visible",
+      "legislatie.just.ro link present in tort section",
+      "Tool form (#fcd-tool) visible",
+      "Producer name field accepts typing",
+      "No horizontal page overflow"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/unelte/declaratie-de-conformitate-produse-alimentare/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        {
+          "type": "titleEquals",
+          "expected": "Certificat de conformitate tort: model PDF | Tapselo",
+          "label": "<title> equals expected",
+          "before": "skip"
+        },
+        {
+          "type": "metaDescriptionEquals",
+          "expected": "Completați online declarația de conformitate pentru torturi, prăjituri și produse de cofetărie, apoi descărcați-o în PDF. Model pentru cofetării mici.",
+          "label": "meta description equals expected",
+          "before": "skip"
+        },
+        {
+          "type": "visible",
+          "selector": "#certificat-tort h2",
+          "textContains": "Certificat sau declarație de conformitate pentru tort?",
+          "holdMs": 1500,
+          "label": "H2 „Certificat sau declarație de conformitate pentru tort?” visible",
+          "before": "absent",
+          "beforeLabel": "H2 tort section absent on prod"
+        },
+        {
+          "type": "linkPresent",
+          "selector": "#certificat-tort a[href*=\"legislatie.just.ro\"]",
+          "label": "legislatie.just.ro link present in tort section",
+          "before": "skip"
+        },
+        {
+          "type": "visible",
+          "selector": "#fcd-tool",
+          "label": "Tool form (#fcd-tool) visible",
+          "before": "skip"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#fcd-prod-name",
+          "value": "Cofetăria Test",
+          "holdMs": 400,
+          "label": "Producer name field accepts typing",
+          "before": "skip"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal page overflow", "before": "skip" }
+      ]
+    }
+  ]
+}
