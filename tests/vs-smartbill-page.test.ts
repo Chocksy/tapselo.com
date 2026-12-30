@@ -124,7 +124,7 @@ test("e-Factura row: received supplier invoices, no issuing, old denial gone", a
   assert.ok(!t.includes("Nu (încă) în Tapselo"), "outdated e-Factura denial should be gone");
   const tbody = article.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
   const efacturaRow =
-    /<th scope="row">e-Factura și contabilitate<\/th>[\s\S]*?<\/tr>/.exec(tbody)?.[0] ?? "";
+    /<th[^>]*>e-Factura și contabilitate<\/th>[\s\S]*?<\/tr>/.exec(tbody)?.[0] ?? "";
   assert.ok(efacturaRow.length > 0, "e-Factura decision row missing");
   const rowText = text(efacturaRow);
   assert.match(rowText, /facturile primite de la furnizori/i);

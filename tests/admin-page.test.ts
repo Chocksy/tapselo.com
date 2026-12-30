@@ -32,7 +32,14 @@ test("title, h1, canonical", async () => {
 
 test("key facts are on the page", async () => {
   const t = text((await page()).main);
-  for (const s of ["Fără abonament", "iPhone XS sau mai nou", "SAGA", "NIR din poza facturii", "Gratuit cât ține beta", "Windows, macOS, Linux"]) {
+  for (const s of [
+    "Fără abonament",
+    "iPhone XS sau mai nou",
+    "SAGA",
+    "facturi de la furnizori prin e-Factura",
+    "Gratuit cât ține beta",
+    "Windows, macOS, Linux",
+  ]) {
     assert.ok(t.includes(s), `missing: ${s}`);
   }
   assert.ok(t.includes("/casa-de-marcat-pe-telefon/") || (await page()).main.includes('href="/casa-de-marcat-pe-telefon/"'));
