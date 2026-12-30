@@ -114,7 +114,7 @@ test("linkuri contextuale în corpul hosturilor cleared (nu doar related)", () =
   );
   assert.match(
     mainHtml("unelte/fisa-de-magazie"),
-    /Când predai gestiunea altui gestionar[\s\S]*?<a href="\/unelte\/proces-verbal-predare-primire\/"[^>]*>procesul-verbal de predare-primire<\/a>/,
+    /Când predați gestiunea altui gestionar[\s\S]*?<a href="\/unelte\/proces-verbal-predare-primire\/"[^>]*>procesul-verbal de predare-primire<\/a>/,
   );
   const ghid = readFileSync(join(process.cwd(), "dist/ghid/nir-nota-receptie/index.html"), "utf8");
   const article = ghid.match(/<article class="kb-prose"[\s\S]*?<\/article>/)?.[0] ?? "";
