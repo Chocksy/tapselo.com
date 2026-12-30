@@ -122,7 +122,7 @@ test("e-Factura row: received supplier invoices, no issuing, old denial gone", a
   const { html, article } = await page();
   const t = text(article);
   assert.ok(!t.includes("Nu (încă) în Tapselo"), "outdated e-Factura denial should be gone");
-  const tbody = article.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
+  const tbody = article.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
   const efacturaRow =
     /<th[^>]*>e-Factura și contabilitate<\/th>[\s\S]*?<\/tr>/.exec(tbody)?.[0] ?? "";
   assert.ok(efacturaRow.length > 0, "e-Factura decision row missing");
