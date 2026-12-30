@@ -1,0 +1,306 @@
+---
+import GuideShell from "../../components/GuideShell.astro";
+import { OPERATOR_LEGAL_NAME } from "../../data/site.ts";
+import { TAPS_PRICE_CANON } from "../../data/tapselo-product-copy.ts";
+import { internalPath } from "../../lib/internal-url.ts";
+import {
+  breadcrumbJsonLd,
+  breadcrumbLinks,
+  canonicalUrl,
+  faqPageJsonLd,
+  type FaqItem,
+} from "../../lib/unelte/jsonld.ts";
+
+const path = "/ghid/cum-schimbi-programul-de-gestiune";
+const heading = "Cum schimbi programul de gestiune al magazinului";
+const description =
+  "Schimbi programul de gestiune al magazinului? Exporți produsele din programul vechi în CSV sau Excel și le imporți în Tapselo, cu previzualizare.";
+const publishedOn = "2027-01-11";
+const updatedOn = "2027-01-11";
+const priceLine = `Tapselo este ${TAPS_PRICE_CANON}.`;
+
+const faq: FaqItem[] = [
+  {
+    q: "Pot importa produsele din programul vechi în Tapselo?",
+    a: "Da. Exporți lista de produse din programul vechi ca fișier CSV sau Excel (.xlsx) și o încarci în Tapselo din Setări → Import produse. Tapselo acceptă exporturi din SmartBill, Saga, Oblio, Facturis, MicroERP sau șablonul Tapselo.",
+  },
+  {
+    q: "Ce coloane trebuie să aibă fișierul?",
+    a: "Obligatorie este doar denumirea produsului. Poți importa și Cod/SKU, cod de bare, UM, categorie, cotă TVA, preț de vânzare cu TVA, preț de achiziție și stoc inițial. Coloanele se potrivesc automat după nume și le poți corecta înainte de import.",
+  },
+  {
+    q: "Se importă și stocul?",
+    a: "Da, din coloana de stoc inițial, dacă valoarea este mai mare decât 0. Pentru un produs existent, stocul devine cantitatea din fișier.",
+  },
+  {
+    q: "Ce se întâmplă dacă import fișierul de două ori?",
+    a: "Produsele deja importate, care au cod de bare sau Cod/SKU, sunt recunoscute și actualizate, nu create din nou. Produsele fără cod de bare și fără Cod/SKU nu pot fi recunoscute și vor fi create din nou.",
+  },
+  {
+    q: "Se mută și clienții, furnizorii sau istoricul vânzărilor?",
+    a: "Nu. Importul preia doar lista de produse. Păstrează exporturile și rapoartele din programul vechi pentru evidența ta.",
+  },
+  {
+    q: "Cât costă Tapselo?",
+    a: priceLine,
+  },
+];
+
+const crumbs = [
+  { name: "Acasă", path: "/" },
+  { name: "Ghid pentru magazine", path: "/ghid/" },
+  { name: heading, path },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: heading,
+    description,
+    datePublished: publishedOn,
+    dateModified: updatedOn,
+    inLanguage: "ro-RO",
+    url: canonicalUrl(path),
+    mainEntityOfPage: canonicalUrl(path),
+    author: {
+      "@type": "Organization",
+      name: "Tapselo",
+      legalName: OPERATOR_LEGAL_NAME,
+      url: "https://tapselo.com",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Tapselo",
+      legalName: OPERATOR_LEGAL_NAME,
+      url: "https://tapselo.com",
+    },
+  },
+  faqPageJsonLd(faq),
+  breadcrumbJsonLd(crumbs),
+];
+---
+
+<GuideShell
+  title="Cum schimbi programul de gestiune al magazinului | Tapselo"
+  {description}
+  {heading}
+  publishedOn={publishedOn}
+  updatedOn={updatedOn}
+  campaign="cum-schimbi-programul-de-gestiune"
+  breadcrumbs={breadcrumbLinks(crumbs)}
+  ctaTitle="Încearcă importul de produse în Tapselo"
+  ctaBody={`În admin imporți catalogul din CSV sau Excel, cu previzualizare înainte de salvare. Tapselo este ${TAPS_PRICE_CANON}.`}
+  ctaHref={internalPath("/admin/")}
+  jsonLd={jsonLd}
+  adviceNote={false}
+>
+  <div
+    id="pe-scurt"
+    class="rounded-xl border border-ticket bg-ticket-light p-5 text-sm leading-relaxed text-primary"
+  >
+    <p>
+      <strong>Pe scurt:</strong> Ca să schimbi programul de gestiune, exporți lista de produse din programul vechi ca fișier{" "}
+      <strong>CSV</strong> sau <strong>Excel (.xlsx)</strong>, apoi o imporți în Tapselo din{" "}
+      <strong>Setări → Import produse → „Importa fisier”</strong>. Tapselo propune automat potrivirea coloanelor (denumire,
+      cod de bare, Cod/SKU, UM, categorie, cotă TVA, preț de vânzare cu TVA, preț de achiziție, stoc inițial), îți arată o{" "}
+      <strong>previzualizare</strong> cu produsele de creat, de actualizat și sărite, iar după import poți descărca un{" "}
+      <strong>raport de erori</strong>. Se importă doar produsele: clienții, furnizorii și istoricul vânzărilor nu se preiau
+      din fișier.
+    </p>
+  </div>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Ce se mută și ce nu se mută când schimbi programul</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Importul din Tapselo preia <strong>lista de produse</strong>: denumire, cod de bare, cod intern (Cod/SKU), unitate de
+      măsură, categorie, cotă TVA, preț de vânzare cu TVA, preț de achiziție și stoc inițial.
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Nu se importă din fișier: clienții, furnizorii, documentele și istoricul vânzărilor din programul vechi. Păstrează o
+      copie a exporturilor și a rapoartelor din programul vechi pentru evidența ta și a contabilului.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Pasul 1: exportă produsele din programul vechi</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Din programul pe care îl folosești acum, exportă lista de produse (nomenclatorul) ca fișier <strong>CSV</strong> sau{" "}
+      <strong>Excel (.xlsx)</strong>. Tapselo acceptă fișiere CSV cu delimitator <strong>punct și virgulă (;)</strong>,{" "}
+      <strong>virgulă (,)</strong>, <strong>bară verticală (|)</strong> sau <strong>tab</strong>, salvate în{" "}
+      <strong>UTF-8</strong> sau <strong>Windows-1250</strong>, și fișiere <strong>.xlsx</strong> (se citește prima foaie).
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Dacă programul vechi nu poate exporta CSV sau Excel, poți completa chiar tu <strong>șablonul Tapselo (CSV)</strong>,
+      care se descarcă din fereastra de import. Șablonul are coloanele:
+    </p>
+    <div class="mt-3 overflow-x-auto rounded-lg border border-border-light bg-surface-muted px-4 py-3">
+      <p class="font-mono text-xs leading-relaxed break-all text-primary sm:text-sm" id="sablon-coloane">
+        Cod/SKU;Denumire;Cod de bare;UM;Categorie;Cotă TVA;Preț vânzare cu TVA;Preț achiziție;Stoc inițial
+      </p>
+    </div>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Primul rând al fișierului trebuie să conțină numele coloanelor.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Pasul 2: deschide importul în Tapselo</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      În administrarea Tapselo, intră în <strong>Setări</strong>. În secțiunea <strong>„Import produse”</strong> („Adauga
+      sau actualizeaza produse dintr-un fisier CSV sau Excel.”) apasă <strong>„Importa fisier”</strong>. Secțiunea este
+      disponibilă pentru proprietar și manager.
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Dacă magazinul nu are încă niciun produs, poți porni importul și din pagina <strong>Produse</strong>, cu opțiunea{" "}
+      <strong>„Am un fișier CSV/Excel”</strong> („Lista de produse din alt program”).
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Se deschide fereastra <strong>„Import produse din CSV/Excel”</strong>: „Încarcă un export din SmartBill, Saga, Oblio,
+      Facturis, MicroERP sau șablonul Tapselo.” Apasă <strong>„Alege fișier”</strong>.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Pasul 3: verifică potrivirea coloanelor</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Tapselo propune automat ce coloană din fișier corespunde fiecărui câmp: <strong>Cod / SKU</strong>,{" "}
+      <strong>Denumire</strong>, <strong>Cod de bare</strong>, <strong>UM</strong>, <strong>Categorie</strong>,{" "}
+      <strong>Cotă TVA</strong>, <strong>Preț vânzare cu TVA</strong>, <strong>Preț achiziție</strong>,{" "}
+      <strong>Stoc inițial</strong>. Verifică fiecare câmp și corectează unde e nevoie; o coloană pe care nu vrei să o
+      imporți se lasă pe <strong>„— nu importă —”</strong>. Singurul câmp obligatoriu este <strong>Denumire</strong>. Apoi
+      apasă <strong>„Previzualizare”</strong>.
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      La un import ulterior, Tapselo refolosește potrivirea de coloane salvată la importul anterior.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Pasul 4: verifică previzualizarea și importă</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Previzualizarea arată câte produse sunt <strong>de creat</strong>, <strong>de actualizat</strong> și{" "}
+      <strong>sărite</strong>, plus primele 15 rânduri cu acțiunea și eventualele erori. Potrivirea cu produsele existente se
+      face <strong>întâi după codul de bare, apoi după Cod/SKU</strong>: un rând care corespunde unui produs existent îl
+      actualizează, iar unul nou creează un produs.
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Apasă <strong>„Importă N produse”</strong>. La final apare <strong>„Importul s-a încheiat.”</strong> și, dacă au existat
+      rânduri cu probleme, <strong>„Descarcă raportul de erori (CSV)”</strong>.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Ce se întâmplă cu produsele care există deja și cu dublurile</h2>
+    <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
+      <li>
+        <strong>Produs existent</strong> (același cod de bare sau același Cod/SKU): se actualizează denumirea, unitatea de
+        măsură și, dacă sunt în fișier, codul de bare, categoria, Cod/SKU, prețul de achiziție și prețul de vânzare cu TVA.
+      </li>
+      <li>
+        <strong>Stoc inițial:</strong> se aplică doar dacă valoarea este mai mare decât 0. Pentru un produs existent, stocul
+        devine cantitatea din fișier (nu se adună la stocul actual). O valoare 0 sau goală nu modifică stocul.
+      </li>
+      <li>
+        <strong>Dubluri în fișier:</strong> dacă același cod de bare sau același Cod/SKU apare de două ori în fișier, al
+        doilea rând este sărit și apare în raportul de erori.
+      </li>
+      <li>
+        <strong>Categorii:</strong> o categorie din fișier care nu există încă în Tapselo este creată automat.
+      </li>
+    </ul>
+  </section>
+
+  <section id="erori-import">
+    <h2 class="font-display text-3xl italic text-primary">Erori frecvente la import și cum le corectezi</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Rândurile cu erori sunt sărite, iar motivul apare în previzualizare și în raportul de erori:
+    </p>
+    <div class="mt-4 overflow-x-auto">
+      <table class="kb-table kb-table-erori-import min-w-[28rem]">
+        <thead>
+          <tr>
+            <th scope="col">Mesaj</th>
+            <th scope="col">Ce înseamnă</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>„Lipsește denumirea produsului.”</td>
+            <td>Rândul nu are denumire sau coloana Denumire nu e potrivită.</td>
+          </tr>
+          <tr>
+            <td>„Cod de bare invalid.”</td>
+            <td>Codul de bare nu poate fi citit (de exemplu, are sub 4 caractere).</td>
+          </tr>
+          <tr>
+            <td>„Cotă TVA necunoscută (…).”</td>
+            <td>Cota din fișier nu corespunde niciunei cote TVA din magazin.</td>
+          </tr>
+          <tr>
+            <td>„Preț vânzare invalid.” / „Preț achiziție invalid.”</td>
+            <td>Prețul nu este un număr.</td>
+          </tr>
+          <tr>
+            <td>„Stoc inițial invalid.”</td>
+            <td>Stocul nu este un număr sau este negativ.</td>
+          </tr>
+          <tr>
+            <td>„Cod de bare duplicat în fișier (și la rândul N).” / „Cod/SKU duplicat în fișier (și la rândul N).”</td>
+            <td>Același cod apare de două ori în fișier.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Corectează rândurile în fișier și importă-l din nou: produsele deja importate, care au cod de bare sau Cod/SKU, vor fi
+      recunoscute și actualizate, nu dublate. Produsele fără cod de bare și fără Cod/SKU nu pot fi recunoscute și vor fi create
+      din nou.
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Dacă imporți din nou același fișier, stocul produselor recunoscute devine valoarea din coloana de stoc inițial (când
+      este mai mare decât 0). Șterge din fișier rândurile deja importate sau lasă stocul nepotrivit pe „— nu importă —”.
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      De știut: la <strong>UM</strong>, doar „kg”, „kilogram” sau „kilograme” sunt preluate ca kg; orice altă unitate (sau o
+      celulă goală) devine <strong>buc</strong>. Prețurile pot fi scrise cu virgulă sau cu punct (12,50 sau 12.50).
+    </p>
+  </section>
+
+  <section id="pret-tapselo">
+    <h2 class="font-display text-3xl italic text-primary">Cât costă Tapselo</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      <strong>{priceLine}</strong>
+    </p>
+  </section>
+
+  <section id="pagini-utile">
+    <h2 class="font-display text-3xl italic text-primary">Pagini utile</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-text-secondary">
+      <li>
+        <a href={internalPath("/admin/")} class="text-accent hover:text-accent-hover">Administrarea Tapselo</a> (<code
+          >/admin/</code
+        >)
+      </li>
+      <li>
+        <a href={internalPath("/ghid/articole/export-saga/")} class="text-accent hover:text-accent-hover"
+          >Export pentru Saga (direcția inversă, către contabil)</a
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Întrebări frecvente</h2>
+    <div class="mt-6 space-y-6">
+      {
+        faq.map((item) => (
+          <div class="rounded-xl border border-border-light p-5">
+            <h3 class="text-lg font-semibold text-primary">{item.q}</h3>
+            <p class="mt-2 leading-relaxed text-text-secondary">{item.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</GuideShell>

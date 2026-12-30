@@ -7,6 +7,8 @@ import { join } from "node:path";
 const file = join(process.cwd(), "dist/admin/index.html");
 const CONTABIL_FAQ_ANSWER =
   "Din Raport contabil exporți CSV pentru SAGA sau Conta: nomenclatorul de articole și liniile de vânzare pe interval. Ai și raportul de reduceri pe zi și pe cota TVA.";
+const IMPORT_FAQ_ANSWER =
+  "Da. Încarci un export CSV sau Excel din SmartBill, Saga, Oblio, Facturis, MicroERP sau șablonul Tapselo. Vezi pașii pentru schimbarea programului de gestiune.";
 const decode = (s: string) =>
   s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
@@ -61,6 +63,18 @@ test("contabil FAQ: original answer text and Saga guide link on CSV pentru SAGA"
   const visible = [...main.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>[\s\S]*?Cum ajung datele la contabil\?[\s\S]*?<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/g)];
   assert.equal(visible.length, 1);
   assert.equal(text(visible[0][1]), CONTABIL_FAQ_ANSWER);
+});
+
+test("import FAQ: migrare guide link and JSON-LD text", async () => {
+  const { blocks, main } = await page();
+  const faq = blocks.find((b) => b["@type"] === "FAQPage").mainEntity;
+  const imp = faq.find((q: { name: string }) => q.name === "Pot importa produsele pe care le am deja?");
+  assert.ok(imp);
+  assert.equal(imp.acceptedAnswer.text, IMPORT_FAQ_ANSWER);
+  assert.match(
+    main,
+    /Vezi <a href="\/ghid\/cum-schimbi-programul-de-gestiune\/">pașii pentru schimbarea programului de gestiune\.<\/a>/,
+  );
 });
 
 test("JSON-LD: WebApplication, breadcrumb, FAQPage equals visible FAQ", async () => {
