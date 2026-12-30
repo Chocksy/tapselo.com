@@ -117,3 +117,18 @@ test("fiscal printers: Daisy/Tremol supported, not în curând", async () => {
   assert.match(t, /driver în produs/i);
   assert.ok(!/aveți o casă de marcat Daisy/i.test(t));
 });
+
+test("e-Factura row: received supplier invoices, no issuing, old denial gone", async () => {
+  const { html, article } = await page();
+  const t = text(article);
+  assert.ok(!t.includes("Nu (încă) în Tapselo"), "outdated e-Factura denial should be gone");
+  const tbody = article.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
+  const efacturaRow =
+    /<th scope="row">e-Factura și contabilitate<\/th>[\s\S]*?<\/tr>/.exec(tbody)?.[0] ?? "";
+  assert.ok(efacturaRow.length > 0, "e-Factura decision row missing");
+  const rowText = text(efacturaRow);
+  assert.match(rowText, /facturile primite de la furnizori/i);
+  assert.match(rowText, /Tapselo nu emite facturi/i);
+  assert.match(rowText, /contabilul poate folosi alt program/i);
+  assert.ok(!html.includes("Nu (încă) în Tapselo"));
+});

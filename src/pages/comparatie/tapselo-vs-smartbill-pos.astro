@@ -119,7 +119,8 @@ const decisionRows: DecisionRow[] = [
   {
     criterion: "e-Factura și contabilitate",
     tapselo: {
-      answer: "Nu (încă) în Tapselo; contabilul poate folosi alt program",
+      answer:
+        "Facturile primite de la furnizori prin e-Factura (ANAF SPV) ajung automat în adminul Tapselo; Tapselo nu emite facturi. Modul de contabilitate lipsește: contabilul poate folosi alt program",
       href: SRC.tapselo,
     },
     smartbill: {
@@ -141,7 +142,8 @@ const decisionRows: DecisionRow[] = [
   {
     criterion: "Recepție marfă / NIR",
     tapselo: {
-      answer: "Din poza facturii (OCR), NIR și stoc în același program",
+      answer:
+        "Din factura furnizorului prin e-Factura (ciornă de recepție) sau din poza facturii (OCR); NIR și stoc în același program",
       href: SRC.tapseloGestiune,
     },
     smartbill: {
@@ -267,7 +269,7 @@ const VERIFIED_RO = "22.10.2026";
       <ul>
         <li>la tejghea aveți un calculator cu Windows, macOS sau Linux și o imprimantă fiscală compatibilă (Datecs FP-700 testată E2E pe USB; Daisy și Tremol cu driver în produs, validate la instalare cu suportul nostru);</li>
         <li>vindeți la kg cu un cântar Dibal în rețea și doriți ca prețurile să plece din program în cântar;</li>
-        <li>doriți recepție de marfă din poza facturii, inventar cu telefonul și rețete în același program cu vânzarea — detalii în <a href={internalPath("/program-gestiune-magazin/")}>programul de gestiune pentru magazin</a>;</li>
+        <li>doriți recepție de marfă din facturile de la furnizori prin e-Factura sau din poza facturii, inventar cu telefonul și rețete în același program cu vânzarea — detalii în <a href={internalPath("/program-gestiune-magazin/")}>programul de gestiune pentru magazin</a>;</li>
         <li>doriți să păstrați arhiva .p7b descărcată din casă;</li>
         <li>vă avantajează că Tapselo este {TAPS_PRICE_CANON}.</li>
       </ul>

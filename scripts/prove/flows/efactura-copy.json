@@ -1,0 +1,182 @@
+{
+  "doneWhen": "Paginile din scope menționează facturile primite de la furnizori prin e-Factura și că Tapselo nu emite facturi; textul vechi „Nu (încă) în Tapselo” a dispărut.",
+  "notChecked": ["/llms.txt rendering în browsere vechi"],
+  "notRepresentative": [],
+  "beforeExpectedChecks": {
+    "phone": [
+      "vs-smartbill HTTP 200",
+      "e-Factura copy absent on prod (vs-smartbill)",
+      "homepage HTTP 200",
+      "e-Factura copy absent on prod (homepage)",
+      "admin HTTP 200",
+      "e-Factura copy absent on prod (admin)",
+      "gestiune HTTP 200",
+      "e-Factura copy absent on prod (gestiune)",
+      "generator-nir HTTP 200",
+      "e-Factura copy absent on prod (generator-nir)",
+      "llms.txt HTTP 200",
+      "e-Factura copy absent on prod (llms.txt)"
+    ],
+    "desktop": [
+      "vs-smartbill HTTP 200",
+      "e-Factura copy absent on prod (vs-smartbill)",
+      "homepage HTTP 200",
+      "e-Factura copy absent on prod (homepage)",
+      "admin HTTP 200",
+      "e-Factura copy absent on prod (admin)",
+      "gestiune HTTP 200",
+      "e-Factura copy absent on prod (gestiune)",
+      "generator-nir HTTP 200",
+      "e-Factura copy absent on prod (generator-nir)",
+      "llms.txt HTTP 200",
+      "e-Factura copy absent on prod (llms.txt)"
+    ]
+  },
+  "expectedChecks": {
+    "phone": [
+      "vs-smartbill HTTP 200",
+      "Tapselo nu emite facturi (vs-smartbill)",
+      "Old Nu (încă) row absent (vs-smartbill)",
+      "No horizontal overflow (vs-smartbill)",
+      "homepage HTTP 200",
+      "e-Factura reception on homepage",
+      "No horizontal overflow (homepage)",
+      "admin HTTP 200",
+      "e-Factura on admin hero",
+      "No horizontal overflow (admin)",
+      "gestiune HTTP 200",
+      "e-Factura FAQ on gestiune",
+      "No horizontal overflow (gestiune)",
+      "generator-nir HTTP 200",
+      "e-Factura CTA on generator-nir",
+      "No horizontal overflow (generator-nir)",
+      "llms.txt HTTP 200",
+      "e-Factura in llms admin line"
+    ],
+    "desktop": [
+      "vs-smartbill HTTP 200",
+      "Tapselo nu emite facturi (vs-smartbill)",
+      "Old Nu (încă) row absent (vs-smartbill)",
+      "No horizontal overflow (vs-smartbill)",
+      "homepage HTTP 200",
+      "e-Factura reception on homepage",
+      "No horizontal overflow (homepage)",
+      "admin HTTP 200",
+      "e-Factura on admin hero",
+      "No horizontal overflow (admin)",
+      "gestiune HTTP 200",
+      "e-Factura FAQ on gestiune",
+      "No horizontal overflow (gestiune)",
+      "generator-nir HTTP 200",
+      "e-Factura CTA on generator-nir",
+      "No horizontal overflow (generator-nir)",
+      "llms.txt HTTP 200",
+      "e-Factura in llms admin line"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/comparatie/tapselo-vs-smartbill-pos/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "vs-smartbill HTTP 200" },
+        {
+          "type": "bodyContains",
+          "expected": "Tapselo nu emite facturi",
+          "label": "Tapselo nu emite facturi (vs-smartbill)",
+          "before": "absent",
+          "beforeLabel": "e-Factura copy absent on prod (vs-smartbill)",
+          "selector": "body",
+          "textContains": "Tapselo nu emite facturi"
+        },
+        {
+          "type": "absent",
+          "selector": "body",
+          "textContains": "Nu (încă) în Tapselo",
+          "label": "Old Nu (încă) row absent (vs-smartbill)",
+          "before": "skip"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal overflow (vs-smartbill)", "before": "skip" }
+      ]
+    },
+    {
+      "path": "/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "homepage HTTP 200" },
+        { "type": "gotoHash", "hash": "magazin", "before": "skip" },
+        {
+          "type": "bodyContains",
+          "expected": "Facturile de la furnizori din e-Factura vin în admin",
+          "label": "e-Factura reception on homepage",
+          "before": "absent",
+          "beforeLabel": "e-Factura copy absent on prod (homepage)",
+          "selector": "body",
+          "textContains": "Facturile de la furnizori din e-Factura vin în admin"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal overflow (homepage)", "before": "skip" }
+      ]
+    },
+    {
+      "path": "/admin/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "admin HTTP 200" },
+        {
+          "type": "bodyContains",
+          "expected": "facturi de la furnizori prin e-Factura",
+          "label": "e-Factura on admin hero",
+          "before": "absent",
+          "beforeLabel": "e-Factura copy absent on prod (admin)",
+          "selector": "body",
+          "textContains": "facturi de la furnizori prin e-Factura"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal overflow (admin)", "before": "skip" }
+      ]
+    },
+    {
+      "path": "/program-gestiune-magazin/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "gestiune HTTP 200" },
+        {
+          "type": "bodyContains",
+          "expected": "Facturile primite de la furnizori prin e-Factura ajung automat în admin",
+          "label": "e-Factura FAQ on gestiune",
+          "before": "absent",
+          "beforeLabel": "e-Factura copy absent on prod (gestiune)",
+          "selector": "body",
+          "textContains": "Facturile primite de la furnizori prin e-Factura ajung automat în admin"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal overflow (gestiune)", "before": "skip" }
+      ]
+    },
+    {
+      "path": "/unelte/generator-nir/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "generator-nir HTTP 200" },
+        {
+          "type": "bodyContains",
+          "expected": "NIR din e-Factura sau din poză",
+          "label": "e-Factura CTA on generator-nir",
+          "before": "absent",
+          "beforeLabel": "e-Factura copy absent on prod (generator-nir)",
+          "selector": "body",
+          "textContains": "NIR din e-Factura sau din poză"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal overflow (generator-nir)", "before": "skip" }
+      ]
+    },
+    {
+      "path": "/llms.txt",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "llms.txt HTTP 200" },
+        {
+          "type": "bodyContains",
+          "expected": "facturi primite de la furnizori prin e-Factura",
+          "label": "e-Factura in llms admin line",
+          "before": "absent",
+          "beforeLabel": "e-Factura copy absent on prod (llms.txt)",
+          "selector": "body",
+          "textContains": "facturi primite de la furnizori prin e-Factura"
+        }
+      ]
+    }
+  ]
+}

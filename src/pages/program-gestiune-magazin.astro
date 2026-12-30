@@ -19,7 +19,7 @@ const faq = [
   },
   {
     q: "Cum intră marfa în stoc?",
-    a: "Poți recepționa din poză de factură sau aviz în admin: OCR-ul propune liniile, tu confirmi, iar stocul și NIR-ul se actualizează. Alternativ, completezi manual recepția.",
+    a: "Facturile primite de la furnizori prin e-Factura ajung automat în admin; poți porni recepția din ele (ciornă, apoi confirmi). Poți recepționa și din poză de factură sau aviz: OCR-ul propune liniile, tu confirmi, iar stocul și NIR-ul se actualizează. Alternativ, completezi manual recepția.",
   },
   {
     q: "Există inventar cu telefonul?",
@@ -49,7 +49,7 @@ const jsonLd = toolJsonLd({
   campaign="program-gestiune-magazin"
   breadcrumb={false}
   ctaTitle="Vezi Tapselo la lucru în magazinul tău"
-  ctaBody="Programează un demo scurt: îți arătăm recepția din poză, inventarul pe telefon și rapoartele — pe datele tale, nu pe slide-uri."
+  ctaBody="Programează un demo scurt: îți arătăm recepția din e-Factura sau din poză, inventarul pe telefon și rapoartele — pe datele tale, nu pe slide-uri."
   ctaHref={internalPath("/demo/")}
   jsonLd={jsonLd}
 >
@@ -74,8 +74,9 @@ const jsonLd = toolJsonLd({
     <section>
       <h2 class="font-display text-3xl italic text-primary">Stocuri și recepție marfă</h2>
       <p>
-        Gestiunea începe la recepție. În Tapselo admin, fluxul de <strong>recepție marfă</strong> îți permite să creezi documente de recepție,
-        să asociezi furnizorul și factura și să confirmi cantitățile. Poți porni de la o <strong>poză de factură sau aviz</strong>: OCR-ul
+        Gestiunea începe la recepție. În Tapselo admin, <strong>facturile primite de la furnizori prin e-Factura</strong> ajung automat;
+        poți porni o recepție din ele (ciornă, apoi confirmi liniile). Fluxul de <strong>recepție marfă</strong> îți permite să creezi documente,
+        să asociezi furnizorul și factura și să confirmi cantitățile. Poți porni și de la o <strong>poză de factură sau aviz</strong>: OCR-ul
         propune liniile, tu le verifici, apoi stocul și nota de recepție se aliniază cu ce ai primit fizic.
       </p>
       <p>
