@@ -133,12 +133,12 @@
         { "type": "status", "expected": 200, "label": "HTTP 200 (generator-nir)" },
         {
           "type": "scroll",
-          "selector": "dt:text(\"Pot face NIR-ul dintr-o factură primită prin e-Factura?\")",
+          "selector": "h3:text(\"Pot face NIR-ul dintr-o factură primită prin e-Factura?\")",
           "before": "skip"
         },
         {
           "type": "visible",
-          "selector": "dl div:has(dt:text(\"Pot face NIR-ul dintr-o factură primită prin e-Factura?\")) dd",
+          "selector": "div:has(> h3:text(\"Pot face NIR-ul dintr-o factură primită prin e-Factura?\")) p",
           "textContains": "După ce conectezi contul ANAF",
           "holdMs": 800,
           "label": "generator e-Factura FAQ",
