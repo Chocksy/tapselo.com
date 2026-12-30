@@ -11,6 +11,11 @@ import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
 
 const path = "/unelte/declaratie-de-conformitate-produse-alimentare/";
 const heading = "Declarație de conformitate pentru produse alimentare (model voluntar)";
+const pageTitle = "Certificat de conformitate tort: model PDF | Tapselo";
+const pageDescription =
+  "Completați online declarația de conformitate pentru torturi, prăjituri și produse de cofetărie, apoi descărcați-o în PDF. Model pentru cofetării mici.";
+const COD_CONSUM_ANEXA16_QUOTE =
+  "declarația făcută de către un producător sau un prestator, prin care acesta informează, pe propria răspundere, despre faptul că un produs sau un serviciu este conform cu un document tehnic normativ";
 
 const faq = [
   {
@@ -53,8 +58,8 @@ const S = LEGAL_SOURCES;
 ---
 
 <ToolShell
-  title="Declarație de conformitate produse alimentare — model gratuit (patiserie, prăjituri, torturi) | Tapselo"
-  description="Model gratuit de declarație de conformitate voluntară pentru produse alimentare (patiserie, prăjituri, torturi): PDF și DOCX în browser, fără marcaj CE."
+  title={pageTitle}
+  description={pageDescription}
   heading={heading}
   path={path}
   lead="Magazinul vă cere o declarație de conformitate pentru prăjituri sau torturi? Completați modelul voluntar, pe propria răspundere — nu este cerut de lege pentru alimentul în sine."
@@ -96,6 +101,19 @@ const S = LEGAL_SOURCES;
         Ordinul ANSVSA nr. 111/2008 reglementează <strong class="text-primary">înregistrarea</strong> activității
         alimentare (art. 1–2), nu o declarație de conformitate pe produs
         (sursă: <a href={S.ordinAnsvsa.href} class={link}>{S.ordinAnsvsa.label}</a>).
+      </p>
+    </section>
+
+    <section id="certificat-tort">
+      <h2 class="font-display text-2xl italic text-primary">
+        Certificat sau declarație de conformitate pentru tort?
+      </h2>
+      <p>
+        Mulți cumpărători cer „certificat de conformitate” pentru tort. În lege, documentul se numește
+        <strong class="text-primary">declarație de conformitate</strong>: Codul consumului o definește ca „{COD_CONSUM_ANEXA16_QUOTE}”
+        (Legea nr. 296/2004, anexă pct. 16;
+        <a href={S.codConsum.href} class={link}>legislatie.just.ro</a>). Pentru torturi și prăjituri este un document
+        <strong class="text-primary">voluntar</strong>, la cererea cumpărătorului; completați formularul de mai sus și salvați-l în PDF.
       </p>
     </section>
 
