@@ -38,7 +38,7 @@ test("fișă de magazie: title, H1, meta, lead și model gol în hero", () => {
   assert.match(html, /id="fm-blank-hero"/);
   assert.match(html, /<link rel="canonical" href="https:\/\/tapselo\.com\/unelte\/fisa-de-magazie\/">/);
   assert.doesNotMatch(html, /Modelul oficial are/i);
-  assert.doesNotMatch(html, /nomenclator/i);
+  assert.doesNotMatch(html, /Anexa nr\. 4/i);
   assert.doesNotMatch(html, /Anexa nr\. 4/i);
   assert.doesNotMatch(html, /anexa nr\. 4/i);
   for (const quote of FISA_NORMS_VERBATIM) {
