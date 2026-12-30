@@ -1,0 +1,143 @@
+{
+  "doneWhen": "Ghidul de schimbare a programului de gestiune este live, cu copy verificat, tabel de erori lizibil pe telefon, preț canon, FAQ și legătura din FAQ-ul de pe /admin/.",
+  "notChecked": [
+    "Importul efectiv de produse în administrarea Tapselo (încărcare fișier, mapare coloane, previzualizare și salvare în magazin)"
+  ],
+  "notRepresentative": [],
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200 on guide",
+      "<title> equals expected",
+      "meta description equals expected",
+      "H1 matches brief",
+      "Pe scurt box visible",
+      "Import error table has 6 data rows",
+      "Price line uses beta canon",
+      "FAQ Q1 answer mentions CSV or Excel exports",
+      "Existing-product update rules visible",
+      "Pagini utile link to /admin/",
+      "Pagini utile link to export-saga",
+      "No /tapselo-pe-scurt/ link on guide",
+      "No horizontal page overflow on guide",
+      "Inbound migrare link on /admin/",
+      "Inbound link opens guide title"
+    ],
+    "desktop": [
+      "HTTP status 200 on guide",
+      "<title> equals expected",
+      "meta description equals expected",
+      "H1 matches brief",
+      "Pe scurt box visible",
+      "Import error table has 6 data rows",
+      "Price line uses beta canon",
+      "FAQ Q1 answer mentions CSV or Excel exports",
+      "Existing-product update rules visible",
+      "Pagini utile link to /admin/",
+      "Pagini utile link to export-saga",
+      "No /tapselo-pe-scurt/ link on guide",
+      "No horizontal page overflow on guide",
+      "Inbound migrare link on /admin/",
+      "Inbound link opens guide title"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/ghid/cum-schimbi-programul-de-gestiune/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200 on guide" },
+        {
+          "type": "titleEquals",
+          "expected": "Cum schimbi programul de gestiune al magazinului | Tapselo",
+          "label": "<title> equals expected"
+        },
+        {
+          "type": "metaDescriptionEquals",
+          "expected": "Schimbi programul de gestiune al magazinului? Exporți produsele din programul vechi în CSV sau Excel și le imporți în Tapselo, cu previzualizare.",
+          "label": "meta description equals expected"
+        },
+        {
+          "type": "visible",
+          "selector": "h1.pg-h1",
+          "textContains": "Cum schimbi programul de gestiune al magazinului",
+          "holdMs": 800,
+          "label": "H1 matches brief"
+        },
+        {
+          "type": "visible",
+          "selector": "#pe-scurt",
+          "textContains": "Tapselo propune automat potrivirea coloanelor",
+          "holdMs": 800,
+          "label": "Pe scurt box visible"
+        },
+        {
+          "type": "tableBodyRows",
+          "selector": "#erori-import table.kb-table",
+          "expected": 6,
+          "holdMs": 800,
+          "label": "Import error table has 6 data rows"
+        },
+        {
+          "type": "bodyContains",
+          "expected": "Tapselo este gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA",
+          "label": "Price line uses beta canon"
+        },
+        {
+          "type": "bodyContains",
+          "expected": "exportate din programe precum SmartBill",
+          "label": "FAQ Q1 answer mentions CSV or Excel exports"
+        },
+        {
+          "type": "bodyContains",
+          "expected": "denumirea se înlocuiește mereu cu cea din fișier",
+          "label": "Existing-product update rules visible"
+        },
+        {
+          "type": "linkPresent",
+          "selector": "#pagini-utile a[href*=\"/admin/\"]",
+          "label": "Pagini utile link to /admin/"
+        },
+        {
+          "type": "linkPresent",
+          "selector": "#pagini-utile a[href*=\"export-saga\"]",
+          "label": "Pagini utile link to export-saga"
+        },
+        {
+          "type": "absent",
+          "selector": ".guide-page-content a[href*=\"tapselo-pe-scurt\"]",
+          "label": "No /tapselo-pe-scurt/ link on guide"
+        },
+        {
+          "type": "scrollHorizontal",
+          "selector": "#erori-import table.kb-table >> xpath=ancestor::div[contains(@class,'overflow-x-auto')][1]",
+          "delta": 200,
+          "onlyProfile": "phone"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal page overflow on guide" }
+      ]
+    },
+    {
+      "path": "/admin/",
+      "steps": [
+        {
+          "type": "click",
+          "selector": "details:has(a[href*=\"cum-schimbi-programul-de-gestiune\"]) summary"
+        },
+        { "type": "wait", "ms": 400 },
+        {
+          "type": "linkPresent",
+          "selector": "a[href*=\"cum-schimbi-programul-de-gestiune\"]",
+          "label": "Inbound migrare link on /admin/"
+        },
+        {
+          "type": "click",
+          "selector": "a[href*=\"cum-schimbi-programul-de-gestiune\"]"
+        },
+        {
+          "type": "titleEquals",
+          "expected": "Cum schimbi programul de gestiune al magazinului | Tapselo",
+          "label": "Inbound link opens guide title"
+        }
+      ]
+    }
+  ]
+}

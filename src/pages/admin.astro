@@ -16,7 +16,7 @@ import { breadcrumbJsonLd, faqPageJsonLd, webApplicationJsonLd, type FaqItem } f
 import "../components/admin/product-page.css";
 
 const SAGA_EXPORT_GUIDE = internalPath("/ghid/articole/export-saga");
-
+const MIGRARE_GESTIUNE_GUIDE = internalPath("/ghid/cum-schimbi-programul-de-gestiune/");
 const PATH = "/admin/";
 const TITLE = "Adminul Tapselo: produse, NIR, rețete și rapoarte într-un loc";
 const DESC =
@@ -29,7 +29,11 @@ const faq: FaqItem[] = [
     a: "Din Raport contabil exporți CSV pentru SAGA sau Conta: nomenclatorul de articole și liniile de vânzare pe interval. Ai și raportul de reduceri pe zi și pe cota TVA.",
     aHtml: `Din Raport contabil exporți <a href="${SAGA_EXPORT_GUIDE}">CSV pentru SAGA</a> sau Conta: nomenclatorul de articole și liniile de vânzare pe interval. Ai și raportul de reduceri pe zi și pe cota TVA.`,
   },
-  { q: "Pot importa produsele pe care le am deja?", a: "Da. Încarci un export CSV sau Excel din SmartBill, Saga, Oblio, Facturis, MicroERP sau șablonul Tapselo." },
+  {
+    q: "Pot importa produsele pe care le am deja?",
+    a: "Da. Încarci un export CSV sau Excel din SmartBill, Saga, Oblio, Facturis, MicroERP sau șablonul Tapselo. Vezi pașii pentru schimbarea programului de gestiune.",
+    aHtml: `Da. Încarci un export CSV sau Excel din SmartBill, Saga, Oblio, Facturis, MicroERP sau șablonul Tapselo. Vezi <a href="${MIGRARE_GESTIUNE_GUIDE}">pașii pentru schimbarea programului de gestiune</a>.`,
+  },
   { q: "Ce văd angajații?", a: "Îi inviți din Membri. Casierii lucrează doar la casă. Cine face recepția vede Produse și Recepție, nu rapoartele." },
   { q: "Ce se întâmplă cu adminul când casa nu are internet?", a: "Casa vinde mai departe și tipărește bonul. Vânzările ajung în admin când revine netul, iar în Dispozitive vezi fiecare casă și starea ei." },
   { q: "Am mai multe magazine. Cum le țin separat?", a: "Fiecare magazin are modulele, casele și rapoartele lui. Schimbi magazinul din bara de sus. Plata cu cardul folosește un singur cont Stripe pe firmă." },
