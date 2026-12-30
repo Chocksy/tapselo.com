@@ -50,9 +50,11 @@ export function renderWarehouseCard(
   const blank = opts.blank ?? false;
   const c = blank ? { rows: [], closing_stock: 0 } : warehouseCardCalc(p);
   const rowHtml = blank
-    ? Array.from({ length: 12 }, () => "<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>").join(
-        "\n",
-      )
+    ? Array.from(
+        { length: 12 },
+        () =>
+          '<tr style="height:7mm"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>',
+      ).join("\n")
     : p.rows
         .map((r, i) => {
           const stock = c.rows[i]?.stock ?? 0;

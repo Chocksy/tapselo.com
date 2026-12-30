@@ -85,7 +85,9 @@ test("local fișă de magazie: model gol cu antet și rânduri goale", () => {
   assert.match(html, /14-3-8/);
   assert.match(html, /Fișă de magazie \(model gol\)/);
   assert.match(html, /<b>Unitatea:<\/b>\s*<\/span>/);
-  const emptyRows = html.match(/<tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr>/g);
+  const emptyRows = html.match(
+    /<tr style="height:7mm"><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr>/g,
+  );
   assert.ok(emptyRows && emptyRows.length >= 10);
   assert.doesNotMatch(html, /Stoc final/);
 });

@@ -1,8 +1,8 @@
 /** Verificat pe legislatie.just.ro la 2026-12-30. Folosit în pagină și teste. */
 
 export const OMFP_2634_HREF = "https://legislatie.just.ro/Public/DetaliiDocument/173682";
-export const OMFP_ANEXA_2_HREF = "https://legislatie.just.ro/Public/DetaliiDocument/267712";
-export const OMFP_ANEXA_3_HREF = "https://legislatie.just.ro/Public/DetaliiDocument/267713";
+export const OMFP_ANEXA_2_HREF = "https://legislatie.just.ro/Public/DetaliiDocument/173807";
+export const OMFP_ANEXA_3_HREF = "https://legislatie.just.ro/Public/DetaliiDocument/173808";
 export const LEGEA_82_HREF = "https://legislatie.just.ro/Public/DetaliiDocument/1576";
 
 /** Text consolidat activ pe legislatie.just.ro (document 1576, art. 25). */
