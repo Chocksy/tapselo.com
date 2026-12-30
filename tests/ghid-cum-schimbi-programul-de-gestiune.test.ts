@@ -94,18 +94,16 @@ test("import copy: r3 existing products, mapping, stock, errors, re-import", () 
   assert.match(t, /Cotă TVA: se aplică doar împreună cu un preț de vânzare mai mare decât 0/);
   assert.match(t, /Cod \/ SKU față de Cod de bare și Cotă TVA față de Preț vânzare cu TVA/);
   assert.match(t, /Tapselo propune potrivirea coloanelor după nume/);
-  assert.match(
-    t,
-    /Stoc materii prime.*coloana Stoc|coloana Stoc.*Stoc materii prime/s,
-  );
+  assert.match(t, /În lista de produse vezi coloana Stoc doar dacă modulul „Stoc materii prime” este activ/);
+  assert.match(t, /Cantitatea se salvează și când modulul este oprit/);
   assert.match(t, /separator de mii \(scrie 1234,50, nu 1\.234,50\)/);
-  assert.match(t, /fără separator de mii și fără «lei»/);
+  assert.match(t, /fără separator de mii și fără cuvântul „lei”/);
   assert.match(t, /primele 15 rânduri/);
   assert.match(t, /se ia în calcul primul rând/);
   assert.match(t, /exportate din programe precum SmartBill/);
   assert.match(t, /Dacă noul fișier are alte coloane, alege-le din nou/);
   assert.match(t, /Cota TVA se importă doar împreună cu un preț de vânzare mai mare decât 0/);
-  assert.match(t, /denumirile produselor se salvează cu majuscule/i);
+  assert.match(t, /Tapselo salvează denumirile produselor cu majuscule/);
 });
 
 test("error table and re-import copy (amendments 3–4)", () => {
@@ -119,7 +117,8 @@ test("error table and re-import copy (amendments 3–4)", () => {
   );
   assert.match(t, /stocul produselor recunoscute devine valoarea din coloana de stoc inițial/);
   assert.match(t, /ștergi din fișier rândurile deja importate/);
-  assert.match(t, /Alternativa „— nu importă —” la câmpul Stoc inițial se aplică întregului fișier/);
+  assert.match(t, /Poți alege și „— nu importă —” la câmpul Stoc inițial/);
+  assert.match(t, /Tapselo păstrează această alegere și la următorul import/);
   assert.doesNotMatch(t, /deja importate, care au cod de bare/);
 });
 

@@ -20,7 +20,7 @@ const updatedOn = "2027-01-11";
 const priceLine = `Tapselo este ${TAPS_PRICE_CANON}.`;
 
 const VENDOR_IMPORT_LINE =
-  "Tapselo acceptă fișiere CSV sau Excel (.xlsx) exportate din programe precum SmartBill, Saga, Oblio, Facturis, MicroERP sau șablonul Tapselo.";
+  "Tapselo acceptă fișiere CSV sau Excel (.xlsx) exportate din programe precum SmartBill, Saga, Oblio, Facturis sau MicroERP. Poți folosi și șablonul Tapselo.";
 
 const faq: FaqItem[] = [
   {
@@ -33,7 +33,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Se importă și stocul?",
-    a: "Da, din coloana de stoc inițial, dacă valoarea este mai mare decât 0. Pentru un produs existent, stocul devine cantitatea din fișier (nu se adună la stocul actual). În lista de produse, coloana Stoc apare doar când modulul „Stoc materii prime” este activ în magazin; importul salvează cantitatea indiferent de afișare.",
+    a: "Da, din coloana de stoc inițial, dacă valoarea este mai mare decât 0. Pentru un produs existent, stocul devine cantitatea din fișier (nu se adună la stocul actual). În lista de produse vezi coloana Stoc doar dacă modulul „Stoc materii prime” este activ. Cantitatea se salvează și când modulul este oprit.",
   },
   {
     q: "Ce se întâmplă dacă import fișierul de două ori?",
@@ -193,9 +193,9 @@ const jsonLd = [
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Apasă <strong>„Importă N produse”</strong>. La final apare <strong>„Importul s-a încheiat.”</strong> și, dacă au existat
-      rânduri cu probleme, <strong>„Descarcă raportul de erori (CSV)”</strong>. Denumirile produselor se salvează cu majuscule
-      în Tapselo. În lista de produse din administrare, coloana <strong>Stoc</strong> apare doar când modulul{" "}
-      <strong>„Stoc materii prime”</strong> este activ în magazin; importul salvează cantitatea de stoc indiferent de afișare.
+      rânduri cu probleme, <strong>„Descarcă raportul de erori (CSV)”</strong>. Tapselo salvează denumirile produselor cu
+      majuscule. În lista de produse vezi coloana <strong>Stoc</strong> doar dacă modulul <strong>„Stoc materii prime”</strong>{" "}
+      este activ. Cantitatea se salvează și când modulul este oprit.
     </p>
   </section>
 
@@ -281,15 +281,15 @@ const jsonLd = [
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Dacă imporți din nou același fișier, stocul produselor recunoscute devine valoarea din coloana de stoc inițial (când
       este mai mare decât 0). Cel mai sigur este să ștergi din fișier rândurile deja importate, ca să nu rescrii stocul din
-      greșeală. Alternativa „— nu importă —” la câmpul Stoc inițial se aplică întregului fișier și rămâne salvată pentru
-      următorul import, deci rândurile noi din același fișier pot rămâne fără stoc.
+      greșeală. Poți alege și „— nu importă —” la câmpul Stoc inițial, dar atunci niciun produs din fișier nu primește stoc,
+      iar Tapselo păstrează această alegere și la următorul import.
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       De știut: la <strong>UM</strong>, Tapselo folosește <strong>buc</strong> și <strong>kg</strong>. Sunt recunoscute ca
       buc: „buc”, „bucată”, „bucăți”, „pcs”, „st” și codurile „H87” și „C62”. Sunt recunoscute ca kg: „kg”, „kilogram”,
       „kilograme” și codul „KGM”. La un produs nou, orice altă unitate sau o celulă goală devine buc. La un produs existent,
       rămâne unitatea salvată. Prețurile pot fi scrise cu virgulă sau cu punct (12,50 sau 12.50), fără separator de mii și
-      fără «lei».
+      fără cuvântul „lei”.
     </p>
   </section>
 
