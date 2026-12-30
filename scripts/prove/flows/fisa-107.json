@@ -1,5 +1,5 @@
 {
-  "doneWhen": "Pagina fișei de magazie folosește registrul formal dumneavoastră, citează Anexele 2 și 3 ale OMFP 2.634/2015 și Legea 82/1991 art. 25 pentru păstrare, fără referințe la Anexa 4, iar generatorul acceptă input.",
+  "doneWhen": "Pagina fișei de magazie folosește registrul formal dumneavoastră, normele din Anexa 2 în listă cu citate, Legea 82/1991 art. 25 în corp (fără URL în FAQ), fără Anexa 4, generator funcțional.",
   "notChecked": ["PDF generation and download", "PDF download contents"],
   "notRepresentative": [],
   "beforeExpectedChecks": {
@@ -21,6 +21,7 @@
       "OMFP 173682 link present",
       "Legea 82 art. 25 citation present",
       "No Anexa nr. 4 in page text",
+      "Normele Anexa 2 list present",
       "Proces-verbal predare-primire link in body",
       "Tool form (#fisa-magazie-tool) visible",
       "Company field accepts typing",
@@ -32,6 +33,7 @@
       "OMFP 173682 link present",
       "Legea 82 art. 25 citation present",
       "No Anexa nr. 4 in page text",
+      "Normele Anexa 2 list present",
       "Proces-verbal predare-primire link in body",
       "Tool form (#fisa-magazie-tool) visible",
       "Company field accepts typing",
@@ -66,6 +68,14 @@
           "selector": "body",
           "textContains": "Anexa nr. 4",
           "label": "No Anexa nr. 4 in page text",
+          "before": "skip"
+        },
+        {
+          "type": "visible",
+          "selector": "article.site-prose",
+          "textContains": "Normele din Anexa nr. 2 prevăd:",
+          "holdMs": 400,
+          "label": "Normele Anexa 2 list present",
           "before": "skip"
         },
         {
