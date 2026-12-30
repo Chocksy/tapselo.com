@@ -85,6 +85,16 @@ test("Tapselo price canon and SmartBill price with source", async () => {
   assert.doesNotMatch(html, /SoftwareApplication|"Offer"/);
 });
 
+test("Surse section note: e-Factura and reception verified separately", async () => {
+  const { article } = await page();
+  const t = text(article);
+  assert.ok(!t.includes("Toate accesate la"), "old sources note should be gone");
+  assert.match(
+    t,
+    /Surse accesate la 22\.10\.2026, cu excepția informațiilor despre e-Factura și recepția mărfii în Tapselo, verificate la 30\.12\.2026\./,
+  );
+});
+
 test("required internal links", async () => {
   const { article } = await page();
   for (const path of [
@@ -116,4 +126,23 @@ test("fiscal printers: Daisy/Tremol supported, not în curând", async () => {
   assert.ok(!/în curând/i.test(t), "în curând should not appear for printers");
   assert.match(t, /driver în produs/i);
   assert.ok(!/aveți o casă de marcat Daisy/i.test(t));
+});
+
+test("e-Factura row: received supplier invoices, no issuing, old denial gone", async () => {
+  const { html, article } = await page();
+  const t = text(article);
+  assert.ok(!t.includes("Nu (încă) în Tapselo"), "outdated e-Factura denial should be gone");
+  const tbody = article.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
+  const efacturaRow =
+    /<th[^>]*>e-Factura și contabilitate<\/th>[\s\S]*?<\/tr>/.exec(tbody)?.[0] ?? "";
+  assert.ok(efacturaRow.length > 0, "e-Factura decision row missing");
+  const rowText = text(efacturaRow);
+  assert.match(rowText, /Preia automat facturile primite de la furnizori/i);
+  assert.match(rowText, /Nu emite facturi și nu are modul de contabilitate/i);
+  assert.match(rowText, /accesat la 30\.12\.2026/);
+  assert.ok(!html.includes("Nu (încă) în Tapselo"));
+
+  const receptionRow =
+    /<th[^>]*>Recepție marfă \/ NIR<\/th>[\s\S]*?<\/tr>/.exec(tbody)?.[0] ?? "";
+  assert.match(text(receptionRow), /accesat la 30\.12\.2026/);
 });

@@ -1,0 +1,75 @@
+{
+  "doneWhen": "Gestiune și generator NIR arată copy-ul e-Factura pe FAQ-urile vizate; pe prod lipsea textul nou.",
+  "notChecked": [],
+  "notRepresentative": [],
+  "beforeExpectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "HTTP 200 (generator-nir)",
+      "gestiune FAQ absent on prod",
+      "generator NIR FAQ absent on prod"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "HTTP 200 (generator-nir)",
+      "gestiune FAQ absent on prod",
+      "generator NIR FAQ absent on prod"
+    ]
+  },
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "HTTP 200 (generator-nir)",
+      "gestiune FAQ copy",
+      "generator e-Factura FAQ"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "HTTP 200 (generator-nir)",
+      "gestiune FAQ copy",
+      "generator e-Factura FAQ"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/program-gestiune-magazin/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        {
+          "type": "scroll",
+          "selector": "dt:text(\"Cum intră marfa în stoc?\")",
+          "before": "skip"
+        },
+        {
+          "type": "visible",
+          "selector": "dl div:has(dt:text(\"Cum intră marfa în stoc?\")) dd",
+          "textContains": "După ce conectezi contul ANAF",
+          "holdMs": 400,
+          "label": "gestiune FAQ copy",
+          "before": "absent",
+          "beforeLabel": "gestiune FAQ absent on prod"
+        }
+      ]
+    },
+    {
+      "path": "/unelte/generator-nir/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP 200 (generator-nir)" },
+        {
+          "type": "scroll",
+          "selector": "h3:text(\"Pot face NIR-ul dintr-o factură primită prin e-Factura?\")",
+          "before": "skip"
+        },
+        {
+          "type": "visible",
+          "selector": "div:has(> h3:text(\"Pot face NIR-ul dintr-o factură primită prin e-Factura?\")) p",
+          "textContains": "După ce conectezi contul ANAF",
+          "holdMs": 400,
+          "label": "generator e-Factura FAQ",
+          "before": "absent",
+          "beforeLabel": "generator NIR FAQ absent on prod"
+        }
+      ]
+    }
+  ]
+}

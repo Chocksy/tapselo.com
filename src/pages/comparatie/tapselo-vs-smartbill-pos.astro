@@ -29,6 +29,7 @@ const PUBLISHED = "2026-10-26";
 const UPDATED = "2026-10-26";
 const VERIFIED = "2026-10-22";
 const PRICES_ACCESSED = "22.10.2026";
+const EFACTURA_ACCESSED = "30.12.2026";
 
 const AUTHOR = AUTHORS["razvan-ciocanel"];
 const SITE_ORIGIN = new URL(PAGE_URL).origin;
@@ -47,7 +48,7 @@ const SRC = {
   sbImport: "https://ajutorpos.smartbill.ro/article/669-adaugarea-produselor-in-nomenclatorul-pos-ului-de-sine-statator",
 };
 
-type Cell = { answer: string; href: string; label?: string };
+type Cell = { answer: string; href: string; label?: string; accessed?: string };
 type DecisionRow = { criterion: string; tapselo: Cell; smartbill: Cell };
 
 const decisionRows: DecisionRow[] = [
@@ -119,8 +120,10 @@ const decisionRows: DecisionRow[] = [
   {
     criterion: "e-Factura și contabilitate",
     tapselo: {
-      answer: "Nu (încă) în Tapselo; contabilul poate folosi alt program",
+      answer:
+        "Preia automat facturile primite de la furnizori prin e-Factura (ANAF SPV). Nu emite facturi și nu are modul de contabilitate.",
       href: SRC.tapselo,
+      accessed: EFACTURA_ACCESSED,
     },
     smartbill: {
       answer: "Da, prin SmartBill Gestiune (e-Factura), Conta și magazine online",
@@ -141,8 +144,10 @@ const decisionRows: DecisionRow[] = [
   {
     criterion: "Recepție marfă / NIR",
     tapselo: {
-      answer: "Din poza facturii (OCR), NIR și stoc în același program",
+      answer:
+        "Din facturile primite prin e-Factura sau din poza facturii (OCR), NIR și stoc în același program",
       href: SRC.tapseloGestiune,
+      accessed: EFACTURA_ACCESSED,
     },
     smartbill: {
       answer: "Prin SmartBill Gestiune (modul separat de POS de bază)",
@@ -267,7 +272,7 @@ const VERIFIED_RO = "22.10.2026";
       <ul>
         <li>la tejghea aveți un calculator cu Windows, macOS sau Linux și o imprimantă fiscală compatibilă (Datecs FP-700 testată E2E pe USB; Daisy și Tremol cu driver în produs, validate la instalare cu suportul nostru);</li>
         <li>vindeți la kg cu un cântar Dibal în rețea și doriți ca prețurile să plece din program în cântar;</li>
-        <li>doriți recepție de marfă din poza facturii, inventar cu telefonul și rețete în același program cu vânzarea — detalii în <a href={internalPath("/program-gestiune-magazin/")}>programul de gestiune pentru magazin</a>;</li>
+        <li>doriți recepție de marfă din facturile primite prin e-Factura sau din poza facturii, inventar cu telefonul și rețete în același program cu vânzarea — detalii în <a href={internalPath("/program-gestiune-magazin/")}>programul de gestiune pentru magazin</a>;</li>
         <li>doriți să păstrați arhiva .p7b descărcată din casă;</li>
         <li>vă avantajează că Tapselo este {TAPS_PRICE_CANON}.</li>
       </ul>
@@ -301,7 +306,7 @@ const VERIFIED_RO = "22.10.2026";
                 <td>
                   {row.tapselo.answer}
                   <span class="bestof-note">
-                    (<a href={row.tapselo.href}>{row.tapselo.label ?? "sursă"}</a>, accesat la {PRICES_ACCESSED})
+                    (<a href={row.tapselo.href}>{row.tapselo.label ?? "sursă"}</a>, accesat la {row.tapselo.accessed ?? PRICES_ACCESSED})
                   </span>
                 </td>
                 <td>
@@ -402,7 +407,10 @@ const VERIFIED_RO = "22.10.2026";
 
     <section id="surse">
       <h2 class="kb-h2">Surse</h2>
-      <p>Toate accesate la {PRICES_ACCESSED}, exceptând verificarea generală la {VERIFIED_RO}.</p>
+      <p>
+        Surse accesate la {PRICES_ACCESSED}, cu excepția informațiilor despre e-Factura și recepția mărfii în Tapselo, verificate
+        la {EFACTURA_ACCESSED}.
+      </p>
       <ul>
         <li>Tapselo: <a href={SRC.tapselo}>tapselo.com</a>; <a href={SRC.tapseloGestiune}>program gestiune magazin</a>; <a href={SRC.tapseloP7b}>casa de marcat fără internet</a></li>
         <li>

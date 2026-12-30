@@ -1,0 +1,95 @@
+{
+  "doneWhen": "vs-smartbill și admin arată copy-ul e-Factura pe elementele vizate; pe prod lipsea textul nou; „Nu (încă) în Tapselo” a dispărut pe comparație.",
+  "notChecked": ["/llms.txt (acoperit de teste de build)", "/program-gestiune-magazin/", "/unelte/generator-nir/ (flow efactura-copy-2)"],
+  "notRepresentative": [],
+  "beforeExpectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "HTTP 200 (admin)",
+      "e-Factura row absent on prod (vs-smartbill)",
+      "Reception row absent on prod (vs-smartbill)",
+      "admin hero absent on prod"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "HTTP 200 (admin)",
+      "e-Factura row absent on prod (vs-smartbill)",
+      "Reception row absent on prod (vs-smartbill)",
+      "admin hero absent on prod"
+    ]
+  },
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "HTTP 200 (admin)",
+      "e-Factura row (vs-smartbill)",
+      "Reception row (vs-smartbill)",
+      "Old Nu (încă) absent (vs-smartbill)",
+      "No horizontal overflow (vs-smartbill)",
+      "admin hero copy"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "HTTP 200 (admin)",
+      "e-Factura row (vs-smartbill)",
+      "Reception row (vs-smartbill)",
+      "Old Nu (încă) absent (vs-smartbill)",
+      "No horizontal overflow (vs-smartbill)",
+      "admin hero copy"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/comparatie/tapselo-vs-smartbill-pos/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        {
+          "type": "scroll",
+          "selector": "article[data-vs-comparatie] table.bestof-table",
+          "before": "skip"
+        },
+        {
+          "type": "visible",
+          "selector": "article[data-vs-comparatie] tr:has(th:text(\"e-Factura și contabilitate\")) td",
+          "textContains": "Preia automat facturile primite de la furnizori",
+          "holdMs": 400,
+          "label": "e-Factura row (vs-smartbill)",
+          "before": "absent",
+          "beforeLabel": "e-Factura row absent on prod (vs-smartbill)"
+        },
+        {
+          "type": "visible",
+          "selector": "article[data-vs-comparatie] tr:has(th:text(\"Recepție marfă / NIR\")) td",
+          "textContains": "Din facturile primite prin e-Factura",
+          "holdMs": 400,
+          "label": "Reception row (vs-smartbill)",
+          "before": "absent",
+          "beforeLabel": "Reception row absent on prod (vs-smartbill)"
+        },
+        {
+          "type": "absent",
+          "selector": "article[data-vs-comparatie] tr:has(th:text(\"e-Factura și contabilitate\")) td",
+          "textContains": "Nu (încă) în Tapselo",
+          "label": "Old Nu (încă) absent (vs-smartbill)",
+          "before": "skip"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal overflow (vs-smartbill)", "before": "skip" }
+      ]
+    },
+    {
+      "path": "/admin/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP 200 (admin)" },
+        {
+          "type": "visible",
+          "selector": "#prezentare p.pp-lead",
+          "textContains": "NIR din e-Factura sau din poza facturii",
+          "holdMs": 400,
+          "label": "admin hero copy",
+          "before": "absent",
+          "beforeLabel": "admin hero absent on prod"
+        }
+      ]
+    }
+  ]
+}
