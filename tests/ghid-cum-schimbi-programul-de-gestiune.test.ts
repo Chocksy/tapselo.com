@@ -40,15 +40,6 @@ function page() {
   return { html, blocks, main, content };
 }
 
-/** Guide body without price section and CTA, for „gratuit” checks. */
-function guideBodyWithoutPriceCanon(html: string) {
-  const main = /<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? "";
-  const stripped = main
-    .replace(/<section id="pret-tapselo"[\s\S]*?<\/section>/i, "")
-    .replace(/class="[^"]*cta[^"]*"[\s\S]*?<\/div>\s*<\/div>/i, "");
-  return text(stripped);
-}
-
 test("title, canonical, meta, H1, indexability", () => {
   const { html } = page();
   const title = decode(/<title>([^<]*)<\/title>/.exec(html)![1]);
@@ -81,8 +72,8 @@ test("price canon and no bare gratuit", () => {
   const t = text(content);
   const canonPhrase = `Tapselo este ${TAPS_PRICE_CANON}`;
   assert.match(t, new RegExp(canonPhrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  const bodyNoPrice = guideBodyWithoutPriceCanon(html);
-  assert.doesNotMatch(bodyNoPrice, /\bgratuit\b/i);
+  const withoutCanon = text(content).split(canonPhrase).join(" ");
+  assert.doesNotMatch(withoutCanon, /\bgratuit\b/i);
   assert.doesNotMatch(html, />\s*gratuit\s*</i);
 });
 
