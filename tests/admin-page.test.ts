@@ -36,7 +36,7 @@ test("key facts are on the page", async () => {
     "Fără abonament",
     "iPhone XS sau mai nou",
     "SAGA",
-    "facturi de la furnizori prin e-Factura",
+    "NIR din e-Factura sau din poza facturii",
     "Gratuit cât ține beta",
     "Windows, macOS, Linux",
   ]) {

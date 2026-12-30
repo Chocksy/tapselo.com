@@ -20,8 +20,12 @@ const faq = [
     a: "În formular, prețul unitar este fără TVA (ca pe factura furnizorului). Prețul de vânzare se calculează cu adaos și TVA neexigibilă.",
   },
   {
-    q: "Există NIR din factura furnizorului prin e-Factura?",
-    a: "În Tapselo, facturile primite de la furnizori prin e-Factura ajung în admin; poți porni recepția din ele sau din fotografia facturii sau a avizului, apoi confirmi liniile și NIR-ul cu stocul se completează.",
+    q: "Există NIR din poză de factură?",
+    a: "În Tapselo poți recepționa marfa din fotografia facturii sau a avizului; NIR-ul și stocul se completează automat.",
+  },
+  {
+    q: "Pot face NIR-ul dintr-o factură primită prin e-Factura?",
+    a: "Da, în Tapselo. După ce conectezi contul ANAF, facturile primite de la furnizori prin e-Factura ajung automat în admin. Pornești recepția din factură, verifici liniile și confirmi, iar NIR-ul și stocul sunt gata.",
   },
 ];
 
@@ -43,7 +47,7 @@ const jsonLd = toolJsonLd({
   lead="Completează factura furnizorului și primești o notă de recepție și constatare de diferențe (NIR) printabilă (PDF), cu adaos comercial și TVA — același format folosit în documentele Tapselo."
   campaign="generator-nir"
   ctaTitle="NIR din e-Factura sau din poză, în Tapselo"
-  ctaBody="Facturile de la furnizori ajung în admin; pornești recepția din ele sau din fotografia facturii, confirmi liniile, iar stocul și NIR-ul sunt gata."
+  ctaBody="Facturile primite de la furnizori prin e-Factura ajung automat în admin. Pornești recepția din ele sau dintr-o poză a facturii, confirmi liniile, iar stocul și NIR-ul sunt gata."
   related={[
     { href: "/unelte/verificare-vies/", label: "Verificare VIES (furnizor UE)" },
     { href: "/ghid/nir-nota-receptie", label: "NIR: nota de recepție și constatare de diferențe" },

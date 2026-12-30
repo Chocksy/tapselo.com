@@ -127,8 +127,7 @@ test("e-Factura row: received supplier invoices, no issuing, old denial gone", a
     /<th[^>]*>e-Factura și contabilitate<\/th>[\s\S]*?<\/tr>/.exec(tbody)?.[0] ?? "";
   assert.ok(efacturaRow.length > 0, "e-Factura decision row missing");
   const rowText = text(efacturaRow);
-  assert.match(rowText, /facturile primite de la furnizori/i);
-  assert.match(rowText, /Tapselo nu emite facturi/i);
-  assert.match(rowText, /contabilul poate folosi alt program/i);
+  assert.match(rowText, /Preia automat facturile primite de la furnizori/i);
+  assert.match(rowText, /Nu emite facturi și nu are modul de contabilitate/i);
   assert.ok(!html.includes("Nu (încă) în Tapselo"));
 });

@@ -183,7 +183,7 @@ const ENTRIES: Record<string, Entry> = {
   },
   "/admin/": {
     title: "Adminul Tapselo",
-    desc: "Adminul în browser: prețuri, facturi primite de la furnizori prin e-Factura, NIR din factură sau din poză, rețete cu cost, clienți, oferte și export SAGA sau Conta.",
+    desc: "Adminul în browser: prețuri, facturi primite de la furnizori prin e-Factura, NIR din e-Factura sau din poza facturii, rețete cu cost, clienți, oferte și export SAGA sau Conta.",
   },
   "/tapselo-pe-scurt/": {
     title: "Tapselo pe scurt",

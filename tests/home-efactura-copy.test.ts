@@ -8,7 +8,8 @@ const file = join(process.cwd(), "dist/index.html");
 
 test("homepage mentions supplier e-Factura reception", async () => {
   const html = await readFile(file, "utf8");
-  assert.ok(html.includes("Facturile de la furnizori din e-Factura vin în admin"));
-  assert.ok(html.includes("Recepție: e-Factura sau poză"));
+  assert.ok(html.includes("Facturile furnizorilor vin din e-Factura. Faci recepția din ele sau din poză."));
+  assert.ok(html.includes("Recepție din e-Factura sau din poză"));
+  assert.ok(html.includes("Facturile furnizorilor vin din e-Factura în admin"));
   assert.ok(!html.includes("Pozezi factura, NIR-ul și stocul se fac singure."));
 });

@@ -1,0 +1,60 @@
+{
+  "doneWhen": "Homepage arată copy-ul de recepție din Chapters și Bento; pe prod lipsea textul nou.",
+  "notChecked": [],
+  "notRepresentative": [],
+  "beforeExpectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "Chapters reception absent on prod",
+      "Bento reception absent on prod"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "Chapters reception absent on prod",
+      "Bento reception absent on prod"
+    ]
+  },
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "Chapters reception copy",
+      "Bento reception copy",
+      "No horizontal overflow (homepage)"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "Chapters reception copy",
+      "Bento reception copy",
+      "No horizontal overflow (homepage)"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        { "type": "gotoHash", "hash": "magazin", "before": "skip" },
+        {
+          "type": "visible",
+          "selector": "#magazin .qt div:has(b:text(\"Recepție marfă\")) span",
+          "textContains": "Facturile furnizorilor vin din e-Factura",
+          "holdMs": 800,
+          "label": "Chapters reception copy",
+          "before": "absent",
+          "beforeLabel": "Chapters reception absent on prod"
+        },
+        { "type": "gotoHash", "hash": "features", "before": "skip" },
+        {
+          "type": "visible",
+          "selector": "#features article.rec .cap",
+          "textContains": "Recepție din e-Factura sau din poză",
+          "holdMs": 800,
+          "label": "Bento reception copy",
+          "before": "absent",
+          "beforeLabel": "Bento reception absent on prod"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal overflow (homepage)", "before": "skip" }
+      ]
+    }
+  ]
+}
