@@ -29,7 +29,7 @@ export function evaluateVerdict(input) {
     problems.push("recorder did not complete (interrupted or crashed)");
   }
   if (input.deadlineHit) {
-    problems.push("60s recording deadline reached before all steps ran");
+    problems.push("90s recording deadline reached before all steps ran");
   }
 
   for (const phase of plan.phases) {

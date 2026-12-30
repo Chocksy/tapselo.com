@@ -20,7 +20,8 @@ import {
 import { READ_ONLY_INIT_SCRIPT } from "./read-only-init.mjs";
 import { remainingMs, smoothScrollSelectorIntoView } from "./scroll-into-view.mjs";
 
-const WALL_CLOCK_MS = 60_000;
+/** Multi-page flows (e.g. efactura-copy) need headroom for 4× goto + screenshots + ffmpeg. */
+const WALL_CLOCK_MS = 90_000;
 
 const ACTION_STEP_TYPES = new Set(["wait", "scroll", "click", "gotoHash", "scrollHorizontal"]);
 

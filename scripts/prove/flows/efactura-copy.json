@@ -68,7 +68,7 @@
           "type": "visible",
           "selector": "article[data-vs-comparatie] tr:has(th:text(\"e-Factura și contabilitate\")) td",
           "textContains": "Preia automat facturile primite de la furnizori",
-          "holdMs": 800,
+          "holdMs": 400,
           "label": "e-Factura row (vs-smartbill)",
           "before": "absent",
           "beforeLabel": "e-Factura row absent on prod (vs-smartbill)"
@@ -77,7 +77,7 @@
           "type": "visible",
           "selector": "article[data-vs-comparatie] tr:has(th:text(\"Recepție marfă / NIR\")) td",
           "textContains": "Din facturile primite prin e-Factura",
-          "holdMs": 800,
+          "holdMs": 400,
           "label": "Reception row (vs-smartbill)",
           "before": "absent",
           "beforeLabel": "Reception row absent on prod (vs-smartbill)"
@@ -100,7 +100,7 @@
           "type": "visible",
           "selector": "#prezentare p.pp-lead",
           "textContains": "NIR din e-Factura sau din poza facturii",
-          "holdMs": 600,
+          "holdMs": 400,
           "label": "admin hero copy",
           "before": "absent",
           "beforeLabel": "admin hero absent on prod"
@@ -120,7 +120,7 @@
           "type": "visible",
           "selector": "dl div:has(dt:text(\"Cum intră marfa în stoc?\")) dd",
           "textContains": "După ce conectezi contul ANAF",
-          "holdMs": 800,
+          "holdMs": 400,
           "label": "gestiune FAQ copy",
           "before": "absent",
           "beforeLabel": "gestiune FAQ absent on prod"
@@ -140,7 +140,7 @@
           "type": "visible",
           "selector": "div:has(> h3:text(\"Pot face NIR-ul dintr-o factură primită prin e-Factura?\")) p",
           "textContains": "După ce conectezi contul ANAF",
-          "holdMs": 800,
+          "holdMs": 400,
           "label": "generator e-Factura FAQ",
           "before": "absent",
           "beforeLabel": "generator NIR FAQ absent on prod"
