@@ -129,5 +129,10 @@ test("e-Factura row: received supplier invoices, no issuing, old denial gone", a
   const rowText = text(efacturaRow);
   assert.match(rowText, /Preia automat facturile primite de la furnizori/i);
   assert.match(rowText, /Nu emite facturi și nu are modul de contabilitate/i);
+  assert.match(rowText, /accesat la 30\.12\.2026/);
   assert.ok(!html.includes("Nu (încă) în Tapselo"));
+
+  const receptionRow =
+    /<th[^>]*>Recepție marfă \/ NIR<\/th>[\s\S]*?<\/tr>/.exec(tbody)?.[0] ?? "";
+  assert.match(text(receptionRow), /accesat la 30\.12\.2026/);
 });

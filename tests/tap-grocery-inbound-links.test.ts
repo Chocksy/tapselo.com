@@ -22,6 +22,12 @@ test("program gestiune magazin links to grocery POS page in article body", () =>
   assert.match(articleBody(gestiune), new RegExp(`href="${TARGET.replace(/\//g, "\\/")}"`));
 });
 
+test("program gestiune stock section: reception from e-Factura invoices (ele)", () => {
+  const main = articleBody(gestiune);
+  assert.match(main, /iar din ele poți porni o recepție/);
+  assert.doesNotMatch(main, /iar din fiecare poți porni/);
+});
+
 test("homepage mega-menu Magazin alimentar points to grocery POS page", () => {
   assert.match(home, new RegExp(`<a[^>]+href="${TARGET.replace(/\//g, "\\/")}"[^>]*>[\\s\\S]*?Magazin alimentar`));
 });

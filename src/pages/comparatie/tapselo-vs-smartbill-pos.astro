@@ -47,7 +47,7 @@ const SRC = {
   sbImport: "https://ajutorpos.smartbill.ro/article/669-adaugarea-produselor-in-nomenclatorul-pos-ului-de-sine-statator",
 };
 
-type Cell = { answer: string; href: string; label?: string };
+type Cell = { answer: string; href: string; label?: string; accessed?: string };
 type DecisionRow = { criterion: string; tapselo: Cell; smartbill: Cell };
 
 const decisionRows: DecisionRow[] = [
@@ -122,6 +122,7 @@ const decisionRows: DecisionRow[] = [
       answer:
         "Preia automat facturile primite de la furnizori prin e-Factura (ANAF SPV). Nu emite facturi și nu are modul de contabilitate.",
       href: SRC.tapselo,
+      accessed: "30.12.2026",
     },
     smartbill: {
       answer: "Da, prin SmartBill Gestiune (e-Factura), Conta și magazine online",
@@ -145,6 +146,7 @@ const decisionRows: DecisionRow[] = [
       answer:
         "Din facturile primite prin e-Factura sau din poza facturii (OCR), NIR și stoc în același program",
       href: SRC.tapseloGestiune,
+      accessed: "30.12.2026",
     },
     smartbill: {
       answer: "Prin SmartBill Gestiune (modul separat de POS de bază)",
@@ -303,7 +305,7 @@ const VERIFIED_RO = "22.10.2026";
                 <td>
                   {row.tapselo.answer}
                   <span class="bestof-note">
-                    (<a href={row.tapselo.href}>{row.tapselo.label ?? "sursă"}</a>, accesat la {PRICES_ACCESSED})
+                    (<a href={row.tapselo.href}>{row.tapselo.label ?? "sursă"}</a>, accesat la {row.tapselo.accessed ?? PRICES_ACCESSED})
                   </span>
                 </td>
                 <td>
