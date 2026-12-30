@@ -29,6 +29,7 @@ const PUBLISHED = "2026-10-26";
 const UPDATED = "2026-10-26";
 const VERIFIED = "2026-10-22";
 const PRICES_ACCESSED = "22.10.2026";
+const EFACTURA_ACCESSED = "30.12.2026";
 
 const AUTHOR = AUTHORS["razvan-ciocanel"];
 const SITE_ORIGIN = new URL(PAGE_URL).origin;
@@ -122,7 +123,7 @@ const decisionRows: DecisionRow[] = [
       answer:
         "Preia automat facturile primite de la furnizori prin e-Factura (ANAF SPV). Nu emite facturi și nu are modul de contabilitate.",
       href: SRC.tapselo,
-      accessed: "30.12.2026",
+      accessed: EFACTURA_ACCESSED,
     },
     smartbill: {
       answer: "Da, prin SmartBill Gestiune (e-Factura), Conta și magazine online",
@@ -146,7 +147,7 @@ const decisionRows: DecisionRow[] = [
       answer:
         "Din facturile primite prin e-Factura sau din poza facturii (OCR), NIR și stoc în același program",
       href: SRC.tapseloGestiune,
-      accessed: "30.12.2026",
+      accessed: EFACTURA_ACCESSED,
     },
     smartbill: {
       answer: "Prin SmartBill Gestiune (modul separat de POS de bază)",
@@ -406,7 +407,10 @@ const VERIFIED_RO = "22.10.2026";
 
     <section id="surse">
       <h2 class="kb-h2">Surse</h2>
-      <p>Toate accesate la {PRICES_ACCESSED}, exceptând verificarea generală la {VERIFIED_RO}.</p>
+      <p>
+        Surse accesate la {PRICES_ACCESSED}, cu excepția informațiilor despre e-Factura și recepția mărfii în Tapselo, verificate
+        la {EFACTURA_ACCESSED}.
+      </p>
       <ul>
         <li>Tapselo: <a href={SRC.tapselo}>tapselo.com</a>; <a href={SRC.tapseloGestiune}>program gestiune magazin</a>; <a href={SRC.tapseloP7b}>casa de marcat fără internet</a></li>
         <li>

@@ -85,6 +85,16 @@ test("Tapselo price canon and SmartBill price with source", async () => {
   assert.doesNotMatch(html, /SoftwareApplication|"Offer"/);
 });
 
+test("Surse section note: e-Factura and reception verified separately", async () => {
+  const { article } = await page();
+  const t = text(article);
+  assert.ok(!t.includes("Toate accesate la"), "old sources note should be gone");
+  assert.match(
+    t,
+    /Surse accesate la 22\.10\.2026, cu excepția informațiilor despre e-Factura și recepția mărfii în Tapselo, verificate la 30\.12\.2026\./,
+  );
+});
+
 test("required internal links", async () => {
   const { article } = await page();
   for (const path of [
