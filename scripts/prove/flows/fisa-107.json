@@ -65,7 +65,8 @@
           "type": "absent",
           "selector": "body",
           "textContains": "Anexa nr. 4",
-          "label": "No Anexa nr. 4 in page text"
+          "label": "No Anexa nr. 4 in page text",
+          "before": "skip"
         },
         {
           "type": "linkPresent",
