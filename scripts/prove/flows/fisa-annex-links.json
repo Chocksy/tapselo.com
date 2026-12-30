@@ -1,0 +1,51 @@
+{
+  "doneWhen": "Pagina fișei de magazie leagă Anexa 2 și Anexa 3 la consolidările actuale (173807, 173808) pe legislatie.just.ro.",
+  "notChecked": ["PDF blank row height", "Other pages still using older Anexa IDs"],
+  "notRepresentative": [],
+  "beforeExpectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "Anexa 2 link 173807 absent on prod",
+      "Anexa 3 link 173808 absent on prod"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "Anexa 2 link 173807 absent on prod",
+      "Anexa 3 link 173808 absent on prod"
+    ]
+  },
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "Anexa 2 link 173807 present",
+      "Anexa 3 link 173808 present"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "Anexa 2 link 173807 present",
+      "Anexa 3 link 173808 present"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/unelte/fisa-de-magazie/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        {
+          "type": "linkPresent",
+          "selector": "a[href=\"https://legislatie.just.ro/Public/DetaliiDocument/173807\"]",
+          "label": "Anexa 2 link 173807 present",
+          "before": "absent",
+          "beforeLabel": "Anexa 2 link 173807 absent on prod"
+        },
+        {
+          "type": "linkPresent",
+          "selector": "a[href=\"https://legislatie.just.ro/Public/DetaliiDocument/173808\"]",
+          "label": "Anexa 3 link 173808 present",
+          "before": "absent",
+          "beforeLabel": "Anexa 3 link 173808 absent on prod"
+        }
+      ]
+    }
+  ]
+}
