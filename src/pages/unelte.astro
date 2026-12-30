@@ -12,6 +12,7 @@ import {
   FilePenLine,
   FileSignature,
   FileText,
+  FileOutput,
   HandCoins,
   NotebookPen,
   Package,
@@ -83,6 +84,14 @@ const tools = [
     icon: Building2,
     action: "Verificați RTVAI",
     description: "Verificați dacă firma aplică sistemul TVA la încasare, conform registrului public ANAF.",
+  },
+  {
+    href: internalPath("/unelte/transformare-xml-in-pdf"),
+    title: "Transformare XML în PDF (e-Factura)",
+    icon: FileOutput,
+    action: "Deschide convertorul",
+    description:
+      "Încarci XML-ul e-Factura sau arhiva ZIP din SPV și descarci PDF-ul generat de convertorul oficial ANAF. Facturi și note de credit.",
   },
   {
     href: internalPath("/unelte/registru-de-casa"),
@@ -233,7 +242,7 @@ const tools = [
 
 <GuideShell
   title="Unelte gratuite pentru comercianți | Tapselo"
-  description="Unelte gratuite Tapselo: calculator TVA, verificare și generator cod de bare, registru de casă, generator NIR, aviz de însoțire, adaos comercial și verificare A4200 — în browser, în română."
+  description="Unelte gratuite Tapselo: calculator TVA, verificare și generator cod de bare, transformare XML e-Factura în PDF, registru de casă, generator NIR, aviz de însoțire, adaos comercial și verificare A4200 — în browser, în română."
   heading="Unelte gratuite"
   lead="Instrumente care rulează în browserul tău. Nu colectăm conținutul documentelor pe care le generezi local. Pentru verificarea CUI în registrul public ANAF (TVA, e-Factura), folosește unealta Verificare CUI din listă."
   ctaTitle="Vrei mai puțină muncă manuală la casă?"

@@ -1,0 +1,100 @@
+{
+  "doneWhen": "Pagina fișei de magazie folosește registrul formal dumneavoastră, citează Anexele 2 și 3 ale OMFP 2.634/2015 și Legea 82/1991 art. 25 pentru păstrare, fără referințe la Anexa 4, iar generatorul acceptă input.",
+  "notChecked": ["PDF generation and download", "PDF download contents"],
+  "notRepresentative": [],
+  "beforeExpectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "New H1 absent on prod",
+      "Legea 82 art. 25 citation absent on prod"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "New H1 absent on prod",
+      "Legea 82 art. 25 citation absent on prod"
+    ]
+  },
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "H1 equals expected",
+      "OMFP 173682 link present",
+      "Legea 82 art. 25 citation present",
+      "No Anexa nr. 4 in page text",
+      "Proces-verbal predare-primire link in body",
+      "Tool form (#fisa-magazie-tool) visible",
+      "Company field accepts typing",
+      "No horizontal page overflow"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "H1 equals expected",
+      "OMFP 173682 link present",
+      "Legea 82 art. 25 citation present",
+      "No Anexa nr. 4 in page text",
+      "Proces-verbal predare-primire link in body",
+      "Tool form (#fisa-magazie-tool) visible",
+      "Company field accepts typing",
+      "No horizontal page overflow"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/unelte/fisa-de-magazie/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        {
+          "type": "visible",
+          "selector": "h1.pg-h1",
+          "textContains": "Fișă de magazie (cod 14-3-8): model PDF",
+          "holdMs": 800,
+          "label": "H1 equals expected",
+          "before": "absent",
+          "beforeLabel": "New H1 absent on prod"
+        },
+        {
+          "type": "visible",
+          "selector": "article.site-prose",
+          "textContains": "Registrele de contabilitate obligatorii",
+          "holdMs": 800,
+          "label": "Legea 82 art. 25 citation present",
+          "before": "absent",
+          "beforeLabel": "Legea 82 art. 25 citation absent on prod"
+        },
+        {
+          "type": "absent",
+          "selector": "body",
+          "textContains": "Anexa nr. 4",
+          "label": "No Anexa nr. 4 in page text"
+        },
+        {
+          "type": "linkPresent",
+          "selector": "a[href=\"https://legislatie.just.ro/Public/DetaliiDocument/173682\"]",
+          "label": "OMFP 173682 link present",
+          "before": "skip"
+        },
+        {
+          "type": "linkPresent",
+          "selector": "article a[href=\"/unelte/proces-verbal-predare-primire/\"]",
+          "label": "Proces-verbal predare-primire link in body",
+          "before": "skip"
+        },
+        {
+          "type": "visible",
+          "selector": "#fisa-magazie-tool",
+          "label": "Tool form (#fisa-magazie-tool) visible",
+          "before": "skip"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#fm-company",
+          "value": "SC Exemplu SRL",
+          "holdMs": 400,
+          "label": "Company field accepts typing",
+          "before": "skip"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal page overflow", "before": "skip" }
+      ]
+    }
+  ]
+}

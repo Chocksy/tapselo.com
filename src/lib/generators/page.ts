@@ -33,6 +33,7 @@ export const KIND_TITLES: Record<string, string> = {
   inventar_anual_pv: "Proces-verbal inventariere",
   fridge_temp_log: "Grafic temperatură frigider",
   fridge_cleaning_log: "Grafic curățenie și dezinfecție",
+  evidenta_deseuri: "Evidența gestiunii deșeurilor",
 };
 
 // ---------- number formatting (Romanian: 1.234,56) ----------
@@ -61,11 +62,14 @@ export function fmtQty(n: number, decimals = 3): string {
 
 // ---------- shell pieces (also used by the flyer, which keeps the offers page look) ----------
 
+/** UTM link on PDFs/HTML built locally by /unelte (not MCP or stored /g/{id} drafts). */
+export function localDocumentHref(kind: string): string {
+  return `https://tapselo.com/?utm_source=unelte&utm_medium=document&utm_campaign=g_${encodeURIComponent(kind)}`;
+}
+
 /** Documents generated in the visitor's browser (/unelte) instead of a stored /g/{id} draft. */
-function shellHref(kind: string, local: boolean): string {
-  return local
-    ? `https://tapselo.com/?utm_source=unelte&utm_medium=document&utm_campaign=g_${encodeURIComponent(kind)}`
-    : trackedUrl("/", `g_${kind}`);
+export function shellHref(kind: string, local: boolean): string {
+  return local ? localDocumentHref(kind) : trackedUrl("/", `g_${kind}`);
 }
 
 export const PUBLIC_PAGE_NOTICE =

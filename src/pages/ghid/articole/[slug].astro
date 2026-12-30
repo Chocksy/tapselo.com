@@ -4,7 +4,7 @@ import GuideShell from "../../../components/GuideShell.astro";
 import AuthorByline from "../../../components/AuthorByline.astro";
 import { AUTHORS } from "../../../data/authors.ts";
 import { getArticleBySlug, supportArticles } from "../../../lib/articles/load.ts";
-import { articlePath, buildArticleJsonLd } from "../../../lib/articles/schema.ts";
+import { articlePageTitle, articlePath, buildArticleJsonLd } from "../../../lib/articles/schema.ts";
 import { internalPath } from "../../../lib/internal-url.ts";
 import { inlineMd, markdownToHtml } from "../../../lib/markdown.ts";
 
@@ -23,11 +23,12 @@ const related = article.related
 const jsonLd = buildArticleJsonLd(article, supportArticles);
 const author = article.author ? AUTHORS[article.author] : null;
 const card = "block rounded-xl border border-border-light p-4 transition-colors hover:border-accent";
+const metaDescription = article.seoDescription ?? article.description;
 ---
 
 <GuideShell
-  title={`${article.seoTitle ?? article.title} | Ghid Tapselo`}
-  description={article.description}
+  title={articlePageTitle(article)}
+  description={metaDescription}
   heading={article.title}
   lead={article.description}
   sources={article.sources}
@@ -37,8 +38,8 @@ const card = "block rounded-xl border border-border-light p-4 transition-colors 
   publishedOn={article.published}
   campaign={article.slug}
   articleCta={article.cta}
+  showCta={article.showCta ?? true}
   jsonLd={jsonLd}
-  contentWidth="reading"
   breadcrumbs={[
     { label: "Ghid pentru magazine", href: internalPath("/ghid") },
     { label: "Articole de suport", href: internalPath("/ghid/articole") },

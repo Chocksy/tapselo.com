@@ -2,37 +2,37 @@
 import ToolShell from "../../components/ToolShell.astro";
 import FisaMagazieTool from "../../components/unelte/FisaMagazieTool.astro";
 import { internalPath } from "../../lib/internal-url.ts";
+import {
+  FISA_LEGAL,
+  FISA_NORMS_VERBATIM,
+  LEGEA_82_ART_25,
+} from "../../lib/kb/fisa-magazie-legal.ts";
 import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
 
 const path = "/unelte/fisa-de-magazie/";
 const heading = "Fișă de magazie (cod 14-3-8): model PDF";
 
-const OMFP_URL = "https://legislatie.just.ro/Public/DetaliiDocumentAfis/173682";
-const NORMS_URL = "https://legislatie.just.ro/Public/DetaliiDocument/173807";
+const [FISA_PURPOSE, FISA_KEEPING, FISA_CUSTODY, FISA_DOC_BY_DOC] = FISA_NORMS_VERBATIM;
 
-const FISA_PURPOSE =
-  "Fișa de magazie servește ca document de evidență a intrărilor, ieșirilor și stocurilor de bunuri materiale.";
-const FISA_KEEPING =
-  "Fișele de magazie se țin pe fiecare loc de depozitare a valorilor materiale, pe feluri de materiale, ordonate pe conturi, grupe, eventual subgrupe, sau în ordine alfabetică.";
-const FISA_CUSTODY =
-  "Pentru valori materiale primite spre prelucrare de la terți sau în custodie se întocmesc fișe distincte, care se țin separat de cele aferente propriilor valori materiale.";
-const FISA_DOC_BY_DOC = "Înregistrările în fișele de magazie se fac document cu document.";
+const { omfp: OMFP, anexa2: ANEXA_2, anexa3: ANEXA_3, legea82: LEGEA_82 } = FISA_LEGAL;
 
 const lead =
   "Fișa de magazie (cod 14-3-8) servește ca document de evidență a intrărilor, ieșirilor și stocurilor de bunuri materiale — completați antetul și mișcările în generator, sau descărcați modelul gol în PDF pentru completare manuală.";
 
+const retentionBody = `Legea contabilității nr. 82/1991, art. 25: „${LEGEA_82_ART_25}” (sursă: ${LEGEA_82.href}).`;
+
 const faq = [
   {
     q: "Ce este fișa de magazie (cod 14-3-8)?",
-    a: `Fișa de magazie poartă codul 14-3-8 în OMFP nr. 2.634/2015. Normele la același ordin spun: „${FISA_PURPOSE}” (sursă: ${NORMS_URL}). În generator completați antetul și mișcările; stocul se calculează automat.`,
+    a: `Fișa de magazie poartă codul 14-3-8 în nomenclatorul din Anexa nr. 2 la OMFP nr. 2.634/2015; normele specifice spun: „${FISA_PURPOSE}” (sursă: ${ANEXA_2.href}). Modelul formularului este în Anexa nr. 3 (${ANEXA_3.href}). În generator completați antetul și mișcările; stocul se calculează automat.`,
   },
   {
     q: "Unde găsesc un model de fișă de magazie?",
-    a: `Pe această pagină aveți generatorul gratuit aliniat codului 14-3-8 și butonul „Model gol (PDF)” pentru o foaie tipărită fără date. OMFP nr. 2.634/2015 listează „Fișă de magazie” cu codul 14-3-8 printre documentele financiar-contabile care se păstrează timp de 5 ani (Anexa nr. 4) (sursă: ${OMFP_URL}).`,
+    a: `Pe această pagină aveți generatorul aliniat codului 14-3-8 și butonul „Model gol (PDF)”. OMFP nr. 2.634/2015 cuprinde denumirea „Fișă de magazie”, cod 14-3-8, în Anexa nr. 2 (${ANEXA_2.href}) și modelul în Anexa nr. 3 (${ANEXA_3.href}). ${retentionBody}`,
   },
   {
     q: "Trebuie să o țin pe fiecare magazie / produs?",
-    a: `Normele OMFP nr. 2.634/2015 spun: „${FISA_KEEPING}” „${FISA_CUSTODY}” „${FISA_DOC_BY_DOC}” (sursă: ${NORMS_URL}).`,
+    a: `Normele din Anexa nr. 2 la OMFP nr. 2.634/2015 spun: „${FISA_KEEPING}” „${FISA_CUSTODY}” „${FISA_DOC_BY_DOC}” (sursă: ${ANEXA_2.href}).`,
   },
   {
     q: "Pot descărca un model gol în PDF?",
@@ -57,20 +57,20 @@ const jsonLd = toolJsonLd({
   heading,
   appName: "Fișă de magazie (cod 14-3-8): model PDF | Tapselo",
   description:
-    "Model fișă de magazie gratuit, cod 14-3-8 OMFP 2.634/2015: generator cu stoc automat sau model gol PDF, print în browser.",
+    "Model fișă de magazie cod 14-3-8 (OMFP 2.634/2015, Anexele 2 și 3): generator cu stoc automat sau model gol PDF, print în browser.",
   faq,
 });
 ---
 
 <ToolShell
   title="Fișă de magazie (cod 14-3-8) — model PDF | Tapselo"
-  description="Model fișă de magazie gratuit, cod 14-3-8 OMFP 2.634/2015: generator 14-3-8, PDF, print și model gol pentru intrări, ieșiri și stoc."
+  description="Completați fișa de magazie cod 14-3-8: stoc automat, print și PDF. Model OMFP 2.634/2015 (Anexele 2 și 3) și păstrare conform Legea 82/1991."
   heading={heading}
   path={path}
   lead={lead}
   campaign="fisa-de-magazie"
   ctaTitle="Stocuri și NIR în același program"
-  ctaBody="În Tapselo, recepția din poză de factură și vânzările actualizează stocul — ca să nu rescrieți aceleași cantități în Excel."
+  ctaBody="În Tapselo, recepția din poză de factură și vânzările actualizează stocul — ca să nu rescrieți aceleași cantități în Excel. Tapselo e gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
   related={[
     { href: "/unelte/generator-nir/", label: "Generator NIR" },
     { href: "/ghid/nir-nota-receptie/", label: "NIR: nota de recepție" },
@@ -96,13 +96,19 @@ const jsonLd = toolJsonLd({
       <p>
         Fișa de magazie este registrul în care urmăriți, pentru <strong class="text-primary">un singur produs</strong> (sau sortiment)
         și pentru <strong class="text-primary">o magazie</strong>, cum intră și cum iese marfa și ce stoc rămâne după fiecare document.
-        OMFP nr. 2.634/2015 o listează ca <strong class="text-primary">„Fișă de magazie”</strong>, cod <strong class="text-primary">14-3-8</strong>,
-        printre documentele financiar-contabile care se păstrează timp de 5 ani (Anexa nr. 4) (
-        <a href={OMFP_URL} class="font-semibold text-accent hover:underline">legislatie.just.ro — OMFP 2.634/2015</a>).
+        OMFP nr. 2.634/2015 o cuprinde în Anexa nr. 2 (norme specifice) ca <strong class="text-primary">„Fișă de magazie”</strong>,
+        cod <strong class="text-primary">14-3-8</strong>, iar modelul formularului în Anexa nr. 3 (
+        <a href={OMFP.href} class="font-semibold text-accent hover:underline">{OMFP.label}</a>;
+        <a href={ANEXA_2.href} class="font-semibold text-accent hover:underline">Anexa nr. 2</a>;
+        <a href={ANEXA_3.href} class="font-semibold text-accent hover:underline">Anexa nr. 3</a>).
       </p>
       <p>
-        Normele la același ordin prevăd: „{FISA_PURPOSE}” „{FISA_KEEPING}” „{FISA_CUSTODY}” „{FISA_DOC_BY_DOC}”
-        (sursă: <a href={NORMS_URL} class="font-semibold text-accent hover:underline">legislatie.just.ro — norme specifice OMFP 2.634/2015</a>).
+        Normele din Anexa nr. 2 prevăd: „{FISA_PURPOSE}” „{FISA_KEEPING}” „{FISA_CUSTODY}” „{FISA_DOC_BY_DOC}”
+        (sursă: <a href={ANEXA_2.href} class="font-semibold text-accent hover:underline">legislatie.just.ro — Anexa nr. 2</a>).
+      </p>
+      <p>
+        Pentru păstrare în arhivă, Legea contabilității nr. 82/1991, art. 25: „{LEGEA_82_ART_25}” (sursă:{" "}
+        <a href={LEGEA_82.href} class="font-semibold text-accent hover:underline">{LEGEA_82.label}</a>).
       </p>
       <p>
         Pentru un magazin mic, fișa de magazie este harta zilnică a raftului: știți dacă stocul din sistem (sau din registru) se leagă de
@@ -118,7 +124,7 @@ const jsonLd = toolJsonLd({
       </p>
       <p>
         Dacă folosiți deja un soft de gestiune, rapoartele din program înlocuiesc adesea fișa clasică — dar la controale sau la reconcilierea
-        cu NIR-urile, un PDF lizibil pe modelul 14-3-8 rămâne util. Generatorul de mai sus este gratuit și nu înlocuiește politica contabilă
+        cu NIR-urile, un PDF lizibil pe modelul 14-3-8 rămâne util. Generatorul de mai sus rulează în browser și nu înlocuiește politica contabilă
         a firmei dumneavoastră; îl folosiți ca șablon sau arhivă.
       </p>
     </section>
@@ -145,6 +151,10 @@ const jsonLd = toolJsonLd({
       <ul class="list-disc space-y-2 pl-5">
         <li>Țineți o fișă pentru produsele cu rotație mare sau cu risc de diferențe (lactate, carne, băuturi).</li>
         <li>Notați felul documentului clar: „NIR”, „Aviz”, „Bon consum”, „Transfer” — contabilul recunoaște rapid sursa.</li>
+        <li>
+          Când predați gestiunea altui gestionar, folosiți și{" "}
+          <a href={internalPath("/unelte/proces-verbal-predare-primire/")} class="font-semibold text-accent hover:underline">procesul-verbal de predare-primire</a>.
+        </li>
         <li>La sfârșit de lună, comparați stocul din fișă cu inventarul fizic; diferențele le discutați cu echipa și le documentați.</li>
         <li>Folosiți butonul „Model gol (PDF)” dacă doriți doar layout-ul tipărit, fără date, pentru completare manuală la depozit.</li>
       </ul>

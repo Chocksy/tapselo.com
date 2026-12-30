@@ -3,16 +3,17 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import {
+  FISA_LEGAL,
+  FISA_NORMS_VERBATIM,
+  LEGEA_82_ART_25,
+} from "../src/lib/kb/fisa-magazie-legal.ts";
 
 const dist = (p: string) => readFileSync(join(process.cwd(), "dist", p, "index.html"), "utf8");
 const PAGE = "unelte/fisa-de-magazie";
 
-const NORMS_VERBATIM = [
-  "Fișa de magazie servește ca document de evidență a intrărilor, ieșirilor și stocurilor de bunuri materiale.",
-  "Fișele de magazie se țin pe fiecare loc de depozitare a valorilor materiale, pe feluri de materiale, ordonate pe conturi, grupe, eventual subgrupe, sau în ordine alfabetică.",
-  "Pentru valori materiale primite spre prelucrare de la terți sau în custodie se întocmesc fișe distincte, care se țin separat de cele aferente propriilor valori materiale.",
-  "Înregistrările în fișele de magazie se fac document cu document.",
-];
+const META_DESC =
+  "Completați fișa de magazie cod 14-3-8: stoc automat, print și PDF. Model OMFP 2.634/2015 (Anexele 2 și 3) și păstrare conform Legea 82/1991.";
 
 const FAQ_EXPECTED = [
   "Ce este fișa de magazie (cod 14-3-8)?",
@@ -27,20 +28,36 @@ const FAQ_EXPECTED = [
 test("fișă de magazie: title, H1, meta, lead și model gol în hero", () => {
   const html = dist(PAGE);
   assert.match(html, /<title>Fișă de magazie \(cod 14-3-8\) — model PDF \| Tapselo<\/title>/);
+  const titleText = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? "";
+  assert.ok(titleText.length <= 60, `title prea lung (${titleText.length}): ${titleText}`);
   assert.match(html, /<h1[^>]*>Fișă de magazie \(cod 14-3-8\): model PDF<\/h1>/);
-  assert.match(
-    html,
-    /name="description" content="Model fișă de magazie gratuit, cod 14-3-8 OMFP 2\.634\/2015/,
-  );
+  assert.match(html, new RegExp(`name="description" content="${META_DESC.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+  assert.ok(META_DESC.length <= 155);
   assert.match(html, /de evidență a intrărilor, ieșirilor și stocurilor de bunuri materiale/);
   assert.match(html, /modelul gol în PDF/);
   assert.match(html, /id="fm-blank-hero"/);
   assert.match(html, /<link rel="canonical" href="https:\/\/tapselo\.com\/unelte\/fisa-de-magazie\/">/);
   assert.doesNotMatch(html, /Modelul oficial are/i);
   assert.doesNotMatch(html, /nomenclator/i);
-  for (const quote of NORMS_VERBATIM) {
+  assert.doesNotMatch(html, /Anexa nr\. 4/i);
+  assert.doesNotMatch(html, /anexa nr\. 4/i);
+  for (const quote of FISA_NORMS_VERBATIM) {
     assert.ok(html.includes(quote), `lipsește citatul norme: ${quote.slice(0, 40)}…`);
   }
+});
+
+test("fișă de magazie: baze legale OMFP Anexele 2–3 și Legea 82 art. 25", () => {
+  const html = dist(PAGE);
+  assert.ok(html.includes(FISA_LEGAL.omfp.href));
+  assert.ok(html.includes(FISA_LEGAL.anexa2.href));
+  assert.ok(html.includes(FISA_LEGAL.anexa3.href));
+  assert.ok(html.includes(FISA_LEGAL.legea82.href));
+  assert.ok(html.includes(LEGEA_82_ART_25));
+  assert.match(
+    html,
+    /Când predați gestiunea altui gestionar[\s\S]*?procesul-verbal de predare-primire/,
+  );
+  assert.match(html, /gratuit cât timp e în beta, apoi 79\/129 lei\/lună \+ TVA/);
 });
 
 test("llms.txt: intrare fișă de magazie (cod 14-3-8)", () => {
@@ -49,6 +66,7 @@ test("llms.txt: intrare fișă de magazie (cod 14-3-8)", () => {
     txt,
     /- \[Fișă de magazie \(cod 14-3-8\)\]\(https:\/\/tapselo\.com\/unelte\/fisa-de-magazie\/\):/,
   );
+  assert.doesNotMatch(txt, /Anexa nr\. 4/i);
 });
 
 test("fișă de magazie: FAQ vizibil și FAQPage JSON-LD aliniat", () => {
@@ -67,7 +85,9 @@ test("fișă de magazie: FAQ vizibil și FAQPage JSON-LD aliniat", () => {
   const answers = (faq.mainEntity as { acceptedAnswer: { text: string } }[]).map((e) => e.acceptedAnswer.text);
   assert.match(answers[3], /antet și rânduri goale/);
   assert.doesNotMatch(answers[2], /Adică o fișă/);
-  for (const quote of NORMS_VERBATIM) {
+  assert.doesNotMatch(answers.join("\n"), /Anexa nr\. 4/i);
+  assert.ok(answers.some((a) => a.includes(LEGEA_82_ART_25)));
+  for (const quote of FISA_NORMS_VERBATIM) {
     assert.ok(answers.some((a) => a.includes(quote)), `FAQ JSON-LD: lipsește ${quote.slice(0, 30)}…`);
   }
 });
@@ -81,7 +101,8 @@ test("fișă de magazie: JSON-LD WebApplication cu H1 și cod", () => {
   const app = blocks.find((b) => b["@type"] === "WebApplication");
   assert.equal(app?.name, "Fișă de magazie (cod 14-3-8): model PDF | Tapselo");
   assert.match(app?.description ?? "", /14-3-8/);
-  assert.match(app?.description ?? "", /model fișă de magazie/i);
+  assert.match(app?.description ?? "", /Anexele 2 și 3/i);
+  assert.doesNotMatch(app?.description ?? "", /Anexa nr\. 4/i);
 });
 
 test("fișă de magazie: generator fără imperativ tu (Completează / Șterge)", () => {
@@ -101,6 +122,6 @@ test("fișă de magazie: sitemap lastmod pinned", () => {
   const sitemap = readFileSync(join(process.cwd(), "dist/sitemap-0.xml"), "utf8");
   assert.match(
     sitemap,
-    /<loc>https:\/\/tapselo\.com\/unelte\/fisa-de-magazie\/<\/loc>\s*<lastmod>2026-12-10/,
+    /<loc>https:\/\/tapselo\.com\/unelte\/fisa-de-magazie\/<\/loc>\s*<lastmod>2026-12-30/,
   );
 });

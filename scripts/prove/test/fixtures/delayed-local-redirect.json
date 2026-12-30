@@ -1,0 +1,22 @@
+{
+  "doneWhen": "delayed local redirect during assertion must not PASS",
+  "notChecked": [],
+  "expectedChecks": {
+    "phone": ["HTTP status 200", "marker visible"],
+    "desktop": ["HTTP status 200", "marker visible"]
+  },
+  "pages": [
+    {
+      "path": "/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        {
+          "type": "visible",
+          "selector": "#marker",
+          "label": "marker visible",
+          "holdMs": 2000
+        }
+      ]
+    }
+  ]
+}

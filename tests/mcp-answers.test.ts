@@ -32,7 +32,7 @@ const entry = (over: Partial<KbEntry>): KbEntry => ({
   summary: "",
   body: "",
   keywords: [],
-  sources: [{ title: "ANAF", url: "https://www.anaf.ro/" }],
+  sources: [{ title: "ANAF", url: "https://www.anaf.ro/portal" }],
   verified_on: "2026-09-30",
   page: "/ghid/x",
   ...over,
@@ -85,7 +85,7 @@ test("search_business_rules: answer with summary, sources, date and tracked page
   const r = await tool.handler({ query: "Ce grupa TVA pun pentru paine pe casa de marcat?" }, stubFetch(() => new Response()));
   assert.match(r.text, /### Cote TVA pe casa de marcat/);
   assert.match(r.text, /11%/);
-  assert.match(r.text, /Surse:\n- \[ANAF\]\(https:\/\/www.anaf.ro\/\)/);
+  assert.match(r.text, /Surse:\n- \[ANAF\]\(https:\/\/www.anaf.ro\/portal\)/);
   assert.match(r.text, /Verificat la 30\.09\.2026/);
   assert.match(r.text, /https:\/\/tapselo.com\/ghid\/tva-casa-de-marcat\?utm_source=ai-plugin&utm_medium=mcp&utm_campaign=search_business_rules/);
   const none = await tool.handler({ query: "zzzz" }, stubFetch(() => new Response()));
@@ -229,7 +229,10 @@ test("check_company: CUI checks, parser, live-shape fixture, friendly failures",
   const down = await checkCompany("14399840", stubFetch(() => { throw new Error("timeout"); }));
   assert.equal(down.isError, true);
   assert.match(down.text, /ANAF nu raspunde/);
-  assert.match(down.text, /https:\/\/www.anaf.ro\/RegistruTVA\//);
+  assert.match(
+    down.text,
+    /https:\/\/www.anaf.ro\/portal\/servicii-online\/cele-mai-utilizate-servicii\/informatii-despre-operatorii-economici/,
+  );
   const http500 = await checkCompany("14399840", stubFetch(() => new Response("oops", { status: 500 })));
   assert.equal(http500.isError, true);
   const invalid = await checkCompany("14399841", stubFetch(() => { throw new Error("must not call"); }));

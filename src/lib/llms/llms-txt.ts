@@ -26,6 +26,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Verificare TVA la încasare",
     desc: "Verificați dacă o firmă aplică sistemul TVA la încasare, cu datele publicate de ANAF.",
   },
+  "/unelte/transformare-xml-in-pdf/": {
+    title: "Transformare XML în PDF (e-Factura)",
+    desc: "Încărcați XML-ul e-Factura sau arhiva ZIP din SPV și descărcați PDF-ul generat de convertorul oficial ANAF.",
+  },
   "/unelte/registru-de-casa/": { title: "Registru de casă", desc: "Completează și printează registrul de casă zilnic, cu soldul după fiecare înregistrare." },
   "/unelte/dispozitie-de-plata/": { title: "Dispoziție de plată", desc: "Generează dispoziția de plată sau încasare către casierie, gata de printat." },
   "/unelte/proces-verbal-anulare-bon-fiscal/": {
@@ -70,6 +74,10 @@ const ENTRIES: Record<string, Entry> = {
   "/unelte/calculator-reducere/": { title: "Calculator reducere", desc: "Prețul după reducere, suma economisită și reduceri succesive." },
   "/unelte/generator-cod-de-bare/": { title: "Generator cod de bare", desc: "Generează coduri EAN-13, EAN-8 și Code 128, ca imagine sau pe foaie A4 cu etichete." },
   "/unelte/afise-obligatorii-magazin/": { title: "Afișe obligatorii magazin", desc: "Generează afișele obligatorii pentru magazin (casă de marcat, program, ANPC, SGR), ca PDF." },
+  "/unelte/evidenta-gestiunii-deseurilor/": {
+    title: "Evidența gestiunii deșeurilor",
+    desc: "Registru lunar deșeuri pentru magazine: căutare coduri oficiale, model Anexa 1 HG 856, PDF și Excel în browser.",
+  },
   "/ghid/verificare-a4200/": { title: "Verificare A4200", desc: "Asistent în patru pași pentru declarația A4200: verificarea exportului, PDF-ul și depunerea la ANAF." },
   // Ghiduri: hub-uri
   "/ghid/": { title: "Ghid pentru magazine", desc: "Index cu regulile fiscale și pașii practici pentru magazinele mici din România, cu surse oficiale." },
@@ -100,13 +108,29 @@ const ENTRIES: Record<string, Entry> = {
     title: "Certificat de atestare fiscală (SPV)",
     desc: "Cererea gratuită de certificat de atestare fiscală la ANAF prin SPV, termenul legal și valabilitatea.",
   },
+  "/ghid/opme-ordin-de-plata-multiplu-electronic/": {
+    title: "OPME: ordin de plată multiplu electronic (F1129)",
+    desc: "Plăți din cont la Trezorerie: completare F1129, depunere e-guvernare și recipisă SPV.",
+  },
   "/ghid/declarare-punct-de-lucru-anaf/": {
     title: "Declarare punct de lucru la ANAF (2026)",
     desc: "ONRC, apoi 060 cu salariați (aceeași UAT, 30 zile); fără salariați la adresă: 061 sau D700 secțiunea G.",
   },
+  "/ghid/firma-inactiva-fara-cont-bancar/": {
+    title: "Firmă inactivă fără cont bancar",
+    desc: "Art. 92 CPF: lipsa contului de plăți, situațiile financiare și reactivarea unei persoane juridice.",
+  },
   "/ghid/casa-de-marcat-obligatorie/": {
     title: "Casă de marcat obligatorie (2026)",
     desc: "Când vi se cere AMEF (OUG 28/1999), târg de Crăciun, comerț ocazional și acceptarea cardului din 2026.",
+  },
+  "/ghid/declaratia-f4109/": {
+    title: "Declarația F4109 (AMEF neutilizat)",
+    desc: "F4109 când casa de marcat nu a generat date toată luna, termenul de 20, F4105 și depunerea prin DUKIntegrator.",
+  },
+  "/ghid/stare-declaratii-anaf-recipisa/": {
+    title: "Stare declarații ANAF și verificare recipisă",
+    desc: "Cum verificați pe stare.anaf.ro starea declarațiilor și descărcați recipisa: index de încărcare, CIF, ultimele 3 luni și 200 de declarații.",
   },
   // Ghiduri: deschiderea unui magazin
   "/ghid/deschide-macelarie/": { title: "Deschiderea unei măcelării", desc: "Codul CAEN, înregistrarea DSVSA, acordul primăriei și casa de marcat." },
@@ -123,6 +147,10 @@ const ENTRIES: Record<string, Entry> = {
   },
   "/ghid/articole/erori-dukintegrator/": { title: "Erori DUKIntegrator la A4200", desc: "Erorile frecvente la validarea A4200 și cum le rezolvați." },
   "/ghid/articole/export-p7b-anaf/": { title: "Exportul fișierului .p7b pentru ANAF", desc: "Cum exportați din casa de marcat fișierele .p7b cerute de ANAF." },
+  "/ghid/articole/export-saga/": {
+    title: "Export CSV pentru Saga din Tapselo",
+    desc: "Din Raport contabil: fișiere CSV articole și ieșiri pentru import manual în Saga, cu mapare coloane.",
+  },
   "/ghid/articole/raport-z-datecs-fp-70/": { title: "Raportul Z pe Datecs FP-70", desc: "Cum emiteți raportul Z pe casa de marcat Datecs FP-70." },
   "/ghid/articole/casa-de-marcat-fara-internet/": { title: "Casa de marcat fără internet", desc: "Bonuri offline, transmiterea către ANAF și formularul F4110." },
   "/ghid/articole/cod-qr-bon-fiscal/": {
@@ -160,6 +188,10 @@ const ENTRIES: Record<string, Entry> = {
     title: "Adminul Tapselo",
     desc: "Adminul în browser: prețuri, NIR din poza facturii, rețete cu cost, clienți, oferte și export SAGA sau Conta.",
   },
+  "/tapselo-pe-scurt/": {
+    title: "Tapselo pe scurt",
+    desc: "Rezumatul produsului Tapselo: ce este, pentru cine este, platforme, echipamente, integrări și cum porniți.",
+  },
   "/ai/": {
     title: "Tapselo în Claude și ChatGPT",
     desc: "Conectorul MCP Tapselo pentru asistenții AI: reguli fiscale, calcule și documente printabile; aplicația este publicată în ChatGPT.",
@@ -178,7 +210,20 @@ export function llmsSections(): { heading: string; links: SiteLink[] }[] {
     { heading: "Unelte gratuite", links: [abs("/unelte"), ...toolLinks] },
     { heading: "Ghiduri", links: [...hubs("/ghid"), ...datecsErrorPageLinks, ...ruleGuideLinks, ...shopGuideLinks, ...articleLinks] },
     { heading: "Comparații", links: hubs("/comparatie") },
-    { heading: "Despre Tapselo", links: ["/", "/demo", "/program-casa-de-marcat-magazin-alimentar", "/program-gestiune-magazin", "/program-casa-de-marcat-pe-calculator", "/casa-de-marcat-pe-telefon", "/admin", "/ai"].map(abs) },
+    {
+      heading: "Despre Tapselo",
+      links: [
+        "/",
+        "/demo",
+        "/tapselo-pe-scurt",
+        "/program-casa-de-marcat-magazin-alimentar",
+        "/program-gestiune-magazin",
+        "/program-casa-de-marcat-pe-calculator",
+        "/casa-de-marcat-pe-telefon",
+        "/admin",
+        "/ai",
+      ].map(abs),
+    },
   ];
 }
 

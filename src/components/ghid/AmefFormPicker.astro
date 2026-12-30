@@ -1,0 +1,160 @@
+---
+// Interactive helper: which AMEF form to file (F4109 / F4105 / A4200 / none).
+const PLACEHOLDER = "Răspundeți la cele trei întrebări.";
+
+const questions = [
+  {
+    id: "amef-q1",
+    legend: "1. Ați emis bonuri sau rapoarte Z în luna de raportare, pentru acest AMEF?",
+    options: [
+      { value: "yes", label: "Da — a existat cel puțin o zi cu bonuri sau raport Z în lună" },
+      { value: "no", label: "Nu — nicio zi cu bonuri sau raport Z în lună" },
+    ],
+  },
+  {
+    id: "amef-q2",
+    legend: "2. AMEF-ul este conectat la serverul ANAF?",
+    options: [
+      { value: "yes", label: "Da — transmisie online după raportul Z" },
+      { value: "no", label: "Nu — depun export lunar (A4200) sau încă nu e conectat" },
+    ],
+  },
+  {
+    id: "amef-q3",
+    legend:
+      "3. În ultimele 5 zile lucrătoare: ați mutat AMEF-ul în alt punct de lucru, a fost furat, pierdut, distrus sau vândut, ați închis punctul de lucru sau firma?",
+    options: [
+      {
+        value: "yes",
+        label:
+          "Da — una dintre situațiile din formularul F4105 (mutare, furt, pierdere, distrugere, vânzare, închidere sau altele)",
+      },
+      { value: "no", label: "Nu — nu s-a produs o astfel de situație recent" },
+    ],
+  },
+] as const;
+---
+
+<section class="rounded-xl border border-border-light bg-surface-muted/30 p-5 sm:p-6" aria-labelledby="amef-picker-title">
+  <h2 id="amef-picker-title" class="font-display text-2xl italic text-primary sm:text-3xl">Ce formular depuneți?</h2>
+  <p class="mt-2 text-sm leading-relaxed text-text-secondary">
+    Răspunsurile de mai jos aplică doar regulile publice ANAF citate în acest ghid. Pentru situații mixte (mai multe AMEF-uri, lună parțial folosită), confirmați cu contabilul sau AJFP.
+  </p>
+
+  <form id="amef-picker-form" class="mt-6 space-y-6" novalidate>
+    {
+      questions.map((q) => (
+        <fieldset class="amef-picker-field">
+          <legend class="sr-only">{q.legend}</legend>
+          <p class="amef-picker-q" aria-hidden="true">
+            {q.legend}
+          </p>
+          <div class="amef-picker-options">
+            {q.options.map((opt) => (
+              <label class="amef-picker-option">
+                <input type="radio" name={q.id} value={opt.value} class="mt-0.5 shrink-0" />
+                <span>{opt.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+  </form>
+
+  <div
+    id="amef-picker-result"
+    class="mt-6 rounded-lg border border-accent/30 bg-white p-4 text-sm leading-relaxed text-text-secondary"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <p id="amef-picker-result-text" class="text-text-muted">{PLACEHOLDER}</p>
+  </div>
+</section>
+
+<style>
+  .amef-picker-field {
+    margin: 0;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border-light);
+    background: #fff;
+    padding: 1rem 1rem 1.125rem;
+  }
+
+  .amef-picker-q {
+    margin: 0 0 0.75rem;
+    width: 100%;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .amef-picker-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .amef-picker-option {
+    display: flex;
+    cursor: pointer;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+</style>
+
+<script>
+  import { pickAmefForms, type AmefFormChoice } from "../../lib/ghid/amef-form-picker.ts";
+
+  const PLACEHOLDER = "Răspundeți la cele trei întrebări.";
+
+  const form = document.getElementById("amef-picker-form") as HTMLFormElement | null;
+  const resultTextEl = document.getElementById("amef-picker-result-text") as HTMLElement | null;
+
+  function readBool(name: string): boolean | null {
+    const checked = form?.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement | null;
+    if (!checked) return null;
+    return checked.value === "yes";
+  }
+
+  function labelFor(choice: AmefFormChoice): string {
+    switch (choice) {
+      case "F4109":
+        return "Depuneți declarația F4109 (AMEF neutilizat în toată luna), până pe 20 ale lunii următoare.";
+      case "A4200":
+        return "Depuneți declarația A4200 (export lunar .p7b), până pe 20 ale lunii următoare — pentru AMEF neconectate la serverul ANAF.";
+      case "F4105":
+        return "Notificați cu F4105 în maximum 5 zile lucrătoare de la data apariției situației (coduri tipS: d1 mutare loc, d2 furt, d3 pierdere, d4 distrugere, d5 vânzare, f0 altele — conform structurii XML ANAF).";
+      case "none":
+        return "Pentru luna cu activitate și AMEF conectat, calendarul ANAF nu prevede depunerea manuală a A4200; urmăriți SPV și transmisia automată. Dacă lipsesc Z-uri, reveniți la export și A4200.";
+      default: {
+        const _exhaustive: never = choice;
+        return _exhaustive;
+      }
+    }
+  }
+
+  function render() {
+    if (!form || !resultTextEl) return;
+    const choices = pickAmefForms({
+      issuedZ: readBool("amef-q1"),
+      connected: readBool("amef-q2"),
+      situationChange: readBool("amef-q3"),
+    });
+    if (choices.length === 0) {
+      resultTextEl.className = "text-text-muted";
+      resultTextEl.textContent = PLACEHOLDER;
+      return;
+    }
+    resultTextEl.className = "";
+    const lines = choices.map((c) => `• ${labelFor(c)}`);
+    resultTextEl.innerHTML = `<span class="font-semibold text-primary">Rezultat orientativ</span><span class="mt-2 block">${lines.join("</span><span class=\"mt-2 block\">")}</span><span class="mt-3 block text-xs text-text-muted">Acest rezumat nu înlocuiește verificarea la ANAF sau cu contabilul dumneavoastră.</span>`;
+  }
+
+  form?.addEventListener("change", render);
+</script>

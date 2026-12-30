@@ -9,7 +9,7 @@ const dist = join(process.cwd(), "dist");
 const TARGETS = {
   conformitate: {
     path: "/unelte/declaratie-de-conformitate-produse-alimentare/",
-    title: "Declarație de conformitate produse alimentare — model gratuit (patiserie, prăjituri, torturi) | Tapselo",
+    title: "Certificat de conformitate tort: model PDF | Tapselo",
     h1: "Declarație de conformitate pentru produse alimentare (model voluntar)",
     minSources: 3,
     sources: [

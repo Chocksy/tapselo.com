@@ -12,9 +12,9 @@ import {
 
 const articlesJson = JSON.parse(readFileSync(join(process.cwd(), "src/lib/kb/articles.json"), "utf8"));
 
-test("articles.json validates and includes seven live articles", () => {
+test("articles.json validates and includes eight live articles", () => {
   const articles = parseArticlesFile(articlesJson);
-  assert.equal(articles.length, 7);
+  assert.equal(articles.length, 8);
   const slugs = articles.map((a) => a.slug).sort();
   assert.deepEqual(slugs, [
     "casa-de-marcat-fara-internet",
@@ -23,6 +23,7 @@ test("articles.json validates and includes seven live articles", () => {
     "dukintegrator-descarcare-instalare",
     "erori-dukintegrator",
     "export-p7b-anaf",
+    "export-saga",
     "raport-z-datecs-fp-70",
   ]);
 });
@@ -93,6 +94,10 @@ test("optional seoTitle and summaryBox parse when set", () => {
   assert.ok(dep);
   assert.equal(dep.seoTitle, undefined);
   assert.equal(dep.summaryBox, undefined);
+  const rz = articles.find((a) => a.slug === "raport-z-datecs-fp-70");
+  assert.ok(rz);
+  assert.match(rz.seoDescription ?? "", /3 taste/);
+  assert.match(rz.description, /Închiderea zilei fiscale/);
 });
 
 test("articles.json rejects empty seoTitle or summaryBox", () => {
@@ -104,6 +109,11 @@ test("articles.json rejects empty seoTitle or summaryBox", () => {
   assert.throws(
     () => parseArticlesFile({ articles: [{ ...qr, summaryBox: "" }] }),
     (e: unknown) => e instanceof ArticleSchemaError && e.field.includes("summaryBox"),
+  );
+  const rz = articlesJson.articles.find((a: { slug: string }) => a.slug === "raport-z-datecs-fp-70");
+  assert.throws(
+    () => parseArticlesFile({ articles: [{ ...rz, seoDescription: "   " }] }),
+    (e: unknown) => e instanceof ArticleSchemaError && e.field.includes("seoDescription"),
   );
 });
 
@@ -137,4 +147,19 @@ test("cod-qr-bon-fiscal reflects OUG 43/2026 suspension through 31 Oct 2027", ()
   const faqText = JSON.stringify(faq);
   assert.match(faqText, /31 octombrie 2027 inclusiv/);
   assert.match(faqText, /OUG 43\/2026, art\. III/);
+});
+
+test("HowTo JSON-LD step text is plain (no markdown bold)", () => {
+  const articles = parseArticlesFile(articlesJson);
+  const saga = articles.find((a) => a.slug === "export-saga");
+  assert.ok(saga?.steps?.length);
+  const nodes = buildArticleJsonLd(saga, articles);
+  const howto = nodes.find((n) => n["@type"] === "HowTo");
+  assert.ok(howto);
+  const steps = howto.step as { text: string }[];
+  for (const s of steps) {
+    assert.doesNotMatch(s.text, /\*\*/, `HowTo step still has markdown: ${s.text}`);
+  }
+  assert.match(steps[3].text, /SKU/);
+  assert.match(steps[4].text, /importați fișierele CSV/i);
 });

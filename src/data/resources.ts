@@ -42,6 +42,7 @@ export const tools: Resource[] = [
   ["Ordin de deplasare (delegație)", "/unelte/ordin-de-deplasare/", "delegatie model pdf word"],
   ["Model împuternicire PF și PJ", "/unelte/model-imputernicire/", "imputernicire ridicare marfa documente"],
   ["Verificare A4200", "/ghid/verificare-a4200/", "declaratie a4200 export"],
+  ["Evidența gestiunii deșeurilor", "/unelte/evidenta-gestiunii-deseurilor/", "registru deseuri coduri hg 856"],
 ].map(([title, href, keys], i) => ({ title, href, keys, type: "u" as const, hot: i < 6 }));
 
 const g = (group: GuideGroup, type: ResourceType, title: string, href: string, keys = "", hot = false): Resource => ({ title, href, type, group, keys, hot });
@@ -67,7 +68,11 @@ export const guides: Resource[] = [
   g("taxe", "g", "SAF-T (D406) pentru firmele mici", "/ghid/saf-t-d406-firme-mici/", "saft"),
   g("taxe", "g", "Certificat de atestare fiscală", "/ghid/certificat-de-atestare-fiscala/", "anaf"),
   g("taxe", "g", "Declarare punct de lucru la ANAF", "/ghid/declarare-punct-de-lucru-anaf/", "sediu secundar 060 061", true),
+  g("taxe", "g", "OPME: ordin de plată multiplu electronic (F1129)", "/ghid/opme-ordin-de-plata-multiplu-electronic/", "opme trezorerie ordin plata", true),
+  g("taxe", "g", "Firmă inactivă fără cont bancar", "/ghid/firma-inactiva-fara-cont-bancar/", "inactiv art 92 cont plati"),
   g("taxe", "g", "Casă de marcat obligatorie", "/ghid/casa-de-marcat-obligatorie/", "amef targ craciun obligatorie", true),
+  g("taxe", "g", "Declarația F4109 (AMEF neutilizat)", "/ghid/declaratia-f4109/", "f4109 f4105 amef", true),
+  g("taxe", "g", "Stare declarații ANAF și recipisă", "/ghid/stare-declaratii-anaf-recipisa/", "verificare recipisa stare declaratii"),
   g("taxe", "a", "Cum depui declarația A4200", "/ghid/articole/depunere-a4200/"),
   g("taxe", "a", "DUKIntegrator: descărcare și instalare", "/ghid/articole/dukintegrator-descarcare-instalare/", "java download anaf"),
   g("taxe", "a", "Erori DUKIntegrator la A4200", "/ghid/articole/erori-dukintegrator/"),
@@ -77,6 +82,7 @@ export const guides: Resource[] = [
   g("deschidere", "g", "Magazin legume și fructe: deschidere", "/ghid/deschide-legume-fructe/", "autorizatii"),
   g("deschidere", "g", "Cum deschizi o măcelărie", "/ghid/deschide-macelarie/", "autorizatii"),
   g("deschidere", "g", "Magazin nealimentar: deschidere", "/ghid/deschide-magazin-nealimentar/", "autorizatii"),
+  g("acte", "a", "Export CSV pentru Saga din Tapselo", "/ghid/articole/export-saga/", "contabil raport saga"),
   g("acte", "g", "NIR: notă de recepție și diferențe", "/ghid/nir-nota-receptie/", "receptie"),
   g("acte", "g", "Registrul de casă", "/ghid/registrul-de-casa/", "numerar"),
   g("acte", "g", "Registrul unic de control (RUC)", "/ghid/registru-unic-de-control/", "ruc"),

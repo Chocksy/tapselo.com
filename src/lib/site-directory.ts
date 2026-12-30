@@ -15,6 +15,7 @@ export const toolLinks: SiteLink[] = [
   { href: internalPath("/unelte/verificare-vies"), label: "Verificare VIES (TVA intracomunitar)" },
   { href: internalPath("/unelte/verificare-firma-inactiva"), label: "Verificare firmă inactivă ANAF" },
   { href: internalPath("/unelte/verificare-tva-la-incasare"), label: "Verificare TVA la încasare" },
+  { href: internalPath("/unelte/transformare-xml-in-pdf"), label: "Transformare XML în PDF" },
   { href: internalPath("/unelte/registru-de-casa"), label: "Registru de casă" },
   { href: internalPath("/unelte/dispozitie-de-plata"), label: "Dispoziție de plată" },
   { href: internalPath("/unelte/proces-verbal-anulare-bon-fiscal"), label: "Proces verbal anulare bon fiscal" },
@@ -32,6 +33,7 @@ export const toolLinks: SiteLink[] = [
   { href: internalPath("/unelte/calculator-reducere"), label: "Calculator reducere" },
   { href: internalPath("/unelte/generator-cod-de-bare"), label: "Generator cod de bare" },
   { href: internalPath("/unelte/afise-obligatorii-magazin"), label: "Afișe obligatorii magazin" },
+  { href: internalPath("/unelte/evidenta-gestiunii-deseurilor"), label: "Evidența gestiunii deșeurilor" },
   { href: internalPath(A4200_CHECKER_PATH), label: "Verificare A4200" },
 ];
 
@@ -54,7 +56,14 @@ export const ruleGuideLinks: SiteLink[] = [
   { href: internalPath("/ghid/registru-unic-de-control"), label: "Registrul unic de control (RUC)" },
   { href: internalPath("/ghid/certificat-de-atestare-fiscala"), label: "Certificat de atestare fiscală (SPV)" },
   { href: internalPath("/ghid/declarare-punct-de-lucru-anaf"), label: "Declarare punct de lucru la ANAF (2026)" },
+  { href: internalPath("/ghid/opme-ordin-de-plata-multiplu-electronic"), label: "OPME: ordin de plată multiplu electronic (F1129)" },
+  { href: internalPath("/ghid/firma-inactiva-fara-cont-bancar"), label: "Firmă inactivă fără cont bancar (art. 92 CPF)" },
   { href: internalPath("/ghid/casa-de-marcat-obligatorie"), label: "Casă de marcat obligatorie (2026)" },
+  { href: internalPath("/ghid/declaratia-f4109"), label: "Declarația F4109 (AMEF neutilizat)" },
+  {
+    href: internalPath("/ghid/stare-declaratii-anaf-recipisa"),
+    label: "Stare declarații ANAF și verificare recipisă",
+  },
 ];
 
 export const shopGuideLinks: SiteLink[] = checklists.map((c) => ({
@@ -89,7 +98,11 @@ export function allGhidUneltePaths(): string[] {
   paths.add(internalPath("/ghid/registru-unic-de-control"));
   paths.add(internalPath("/ghid/certificat-de-atestare-fiscala"));
   paths.add(internalPath("/ghid/declarare-punct-de-lucru-anaf"));
+  paths.add(internalPath("/ghid/opme-ordin-de-plata-multiplu-electronic"));
+  paths.add(internalPath("/ghid/firma-inactiva-fara-cont-bancar"));
   paths.add(internalPath("/ghid/casa-de-marcat-obligatorie"));
+  paths.add(internalPath("/ghid/declaratia-f4109"));
+  paths.add(internalPath("/ghid/stare-declaratii-anaf-recipisa"));
   paths.add(internalPath("/ghid/articole"));
   return [...paths].sort();
 }

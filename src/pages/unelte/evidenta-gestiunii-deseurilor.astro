@@ -1,0 +1,117 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import EvidentaGestiuniiDeseurilorTool from "../../components/unelte/EvidentaGestiuniiDeseurilorTool.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+import {
+  EGD_FAQ_CLAIMS,
+  LEGAL_DISCLAIMER,
+  LEGAL_SOURCES,
+  SOURCES_VERIFIED,
+} from "../../lib/kb/evidenta-deseuri-quotes.ts";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+
+const path = "/unelte/evidenta-gestiunii-deseurilor/";
+const heading = "Evidența gestiunii deșeurilor în magazin";
+const verifiedOnRo = "14.12.2026";
+
+const faq = [
+  {
+    q: "Cine trebuie să țină evidența gestiunii deșeurilor?",
+    a: `${EGD_FAQ_CLAIMS.hg856Obligatie} Pe lângă acest registru, ${EGD_FAQ_CLAIMS.oug92Art48Scope}`,
+  },
+  {
+    q: "Cât de des se completează registrul?",
+    a: `${EGD_FAQ_CLAIMS.modelAnexa1} Generatorul completează rândul lunii selectate; la final de an puteți centraliza cele 12 luni în dosarul firmei.`,
+  },
+  {
+    q: "Cât timp se păstrează evidența?",
+    a: EGD_FAQ_CLAIMS.oug92Pastrare,
+  },
+  {
+    q: "Unde se raportează datele anual?",
+    a: `${EGD_FAQ_CLAIMS.oug92Evidenta} ${EGD_FAQ_CLAIMS.oug92RaportareProcedura} ${EGD_FAQ_CLAIMS.oug92Registru} ${EGD_FAQ_CLAIMS.hg856Transmitere} Pașii de încărcare în sistemul APM din județ îi comunică agenția județeană pentru protecția mediului.`,
+  },
+  {
+    q: "Ce cod folosesc pentru ambalaje sau resturi alimentare?",
+    a: `${EGD_FAQ_CLAIMS.oug92Coduri} Exemple frecvente în magazine: 15 01 01 (ambalaje hârtie/carton), 15 01 02 (ambalaje plastic), 20 03 01 (deșeuri municipale amestecate), 20 01 08 (deșeuri biodegradabile de la bucătării și cantine). Căutați codul exact în lista din instrument.`,
+  },
+  {
+    q: "Datele mele sunt trimise la server?",
+    a: "Nu. PDF-ul și Excelul se generează în browserul dumneavoastră; Tapselo nu primește cantitățile sau denumirile firmei.",
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Evidența gestiunii deșeurilor Tapselo",
+  description:
+    "Evidența gestiunii deșeurilor pentru magazin: coduri oficiale, registru lunar model Anexa 1 HG 856/2002, export PDF și Excel.",
+  faq,
+});
+
+const link = "font-semibold text-accent hover:underline";
+const S = LEGAL_SOURCES;
+---
+
+<ToolShell
+  title="Evidența gestiunii deșeurilor — PDF Anexa 1 | Tapselo"
+  description="Evidența gestiunii deșeurilor pentru magazin: coduri oficiale, registru lunar model Anexa 1 HG 856/2002, export PDF și Excel, fără cont."
+  heading={heading}
+  path={path}
+  lead="Dacă generați deșeuri în activitate, țineți evidența lunară pentru fiecare tip de deșeu, pe modelul Anexa 1 din HG nr. 856/2002. Completați luna, codurile și cantitățile mai jos, apoi exportați registrul ca PDF sau Excel — direct din browser, fără cont."
+  campaign="evidenta-gestiunii-deseurilor"
+  ctaTitle="Mai puțină birocrație la recepție"
+  ctaBody="Tapselo vă ajută cu NIR, stocuri și vânzările — gratuit cât timp e în beta, apoi 79/129 lei/lună + TVA."
+  ctaHref={internalPath("/program-gestiune-magazin/")}
+  related={[
+    { href: "/unelte/grafic-temperatura-frigider/", label: "Grafic temperatură frigider" },
+    { href: "/unelte/generator-nir/", label: "Generator NIR" },
+    { href: "/unelte/afise-obligatorii-magazin/", label: "Afișe obligatorii magazin" },
+    { href: "/ghid/deschide-minimarket-alimentara/", label: "Deschiderea unui minimarket" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <EvidentaGestiuniiDeseurilorTool />
+
+  <article class="site-prose prose-tapselo space-y-8 text-text-secondary leading-relaxed">
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Pe scurt</h2>
+      <p>
+        {EGD_FAQ_CLAIMS.hg856Obligatie} Codurile de șase cifre provin din nomenclatorul european aplicabil în România         ({EGD_FAQ_CLAIMS.oug92Coduri}).
+        Instrumentul de mai sus reproduce tabelele din anexa nr. 1 (generare, valorificare, eliminare pe luni) și permite mai multe tipuri de deșeuri într-un singur PDF.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Coduri de deșeuri pentru magazine</h2>
+      <p>
+        Alegeți codul de șase cifre care descrie cel mai bine deșeul generat în activitatea dumneavoastră. Pentru ambalaje folosiți
+        capitolul 15, pentru deșeuri asemănătoare celor menajere capitolul 20, iar pentru resturi din alimente la punctele cu bucătărie
+        codul <strong class="text-primary">20 01 08</strong> (nu confundați cu codurile din capitolul 02, care privesc deșeuri din agricultură, horticultură, acvacultură, piscicultură, silvicultură, vânătoare și pescuit, inclusiv din prelucrarea alimentelor).
+        Codurile marcate cu asterisc (*) sunt periculoase în lista oficială.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Raportare și păstrare</h2>
+      <p>
+        {EGD_FAQ_CLAIMS.oug92Art48Scope} {EGD_FAQ_CLAIMS.oug92Pastrare} {EGD_FAQ_CLAIMS.oug92Registru} {EGD_FAQ_CLAIMS.hg856Transmitere}
+        {EGD_FAQ_CLAIMS.oug92RaportareProcedura}
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl italic text-primary">Surse</h2>
+      <p>Verificat la {verifiedOnRo}. {LEGAL_DISCLAIMER}</p>
+      <ul class="list-disc space-y-2 pl-5">
+        <li><a class={link} href={S.hg856.href} rel="noopener noreferrer">{S.hg856.label}</a></li>
+        <li><a class={link} href={S.oug92.href} rel="noopener noreferrer">{S.oug92.label}</a></li>
+        <li><a class={link} href={S.oug92Art48.href} rel="noopener noreferrer">{S.oug92Art48.label}</a></li>
+        <li><a class={link} href={S.dec532.href} rel="noopener noreferrer">{S.dec532.label}</a> (lista de coduri din instrument)</li>
+        <li><a class={link} href={S.lege26_2026.href} rel="noopener noreferrer">{S.lege26_2026.label}</a></li>
+      </ul>
+    </section>
+  </article>
+</ToolShell>

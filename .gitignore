@@ -27,3 +27,6 @@ pnpm-debug.log*
 .idea/
 .wrangler/
 *.zip
+
+# local PR video proofs (npm run prove)
+proof/
