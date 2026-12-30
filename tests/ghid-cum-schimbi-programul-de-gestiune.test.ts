@@ -40,6 +40,15 @@ function page() {
   return { html, blocks, main, content };
 }
 
+/** Guide body without price section and CTA, for „gratuit” checks. */
+function guideBodyWithoutPriceCanon(html: string) {
+  const main = /<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? "";
+  const stripped = main
+    .replace(/<section id="pret-tapselo"[\s\S]*?<\/section>/i, "")
+    .replace(/class="[^"]*cta[^"]*"[\s\S]*?<\/div>\s*<\/div>/i, "");
+  return text(stripped);
+}
+
 test("title, canonical, meta, H1, indexability", () => {
   const { html } = page();
   const title = decode(/<title>([^<]*)<\/title>/.exec(html)![1]);
@@ -72,9 +81,8 @@ test("price canon and no bare gratuit", () => {
   const t = text(content);
   const canonPhrase = `Tapselo este ${TAPS_PRICE_CANON}`;
   assert.match(t, new RegExp(canonPhrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  if (/\bgratuit\b/i.test(t)) {
-    assert.ok(t.includes(TAPS_PRICE_CANON), "gratuit must use price canon");
-  }
+  const bodyNoPrice = guideBodyWithoutPriceCanon(html);
+  assert.doesNotMatch(bodyNoPrice, /\bgratuit\b/i);
   assert.doesNotMatch(html, />\s*gratuit\s*</i);
 });
 
@@ -88,6 +96,27 @@ test("Pagini utile: only /admin/ and export-saga; no tapselo-pe-scurt", () => {
   assert.doesNotMatch(content, /tapselo-vs-smartbill/);
 });
 
+test("import copy: r3 existing products, mapping, stock, errors, re-import", () => {
+  const { main } = page();
+  const t = text(main);
+  assert.match(t, /denumirea se înlocuiește mereu cu cea din fișier/);
+  assert.match(t, /Cotă TVA: se aplică doar împreună cu un preț de vânzare mai mare decât 0/);
+  assert.match(t, /Cod \/ SKU față de Cod de bare și Cotă TVA față de Preț vânzare cu TVA/);
+  assert.match(t, /Tapselo propune potrivirea coloanelor după nume/);
+  assert.match(
+    t,
+    /Stoc materii prime.*coloana Stoc|coloana Stoc.*Stoc materii prime/s,
+  );
+  assert.match(t, /separator de mii \(scrie 1234,50, nu 1\.234,50\)/);
+  assert.match(t, /fără separator de mii și fără «lei»/);
+  assert.match(t, /primele 15 rânduri/);
+  assert.match(t, /se ia în calcul primul rând/);
+  assert.match(t, /exportate din programe precum SmartBill/);
+  assert.match(t, /Dacă noul fișier are alte coloane, alege-le din nou/);
+  assert.match(t, /Cota TVA se importă doar împreună cu un preț de vânzare mai mare decât 0/);
+  assert.match(t, /denumirile produselor se salvează cu majuscule/i);
+});
+
 test("error table and re-import copy (amendments 3–4)", () => {
   const { main } = page();
   const rows = main.match(/<section id="erori-import"[\s\S]*?<table class="kb-table"[\s\S]*?<\/table>/)?.[0] ?? "";
@@ -98,7 +127,8 @@ test("error table and re-import copy (amendments 3–4)", () => {
     /Produsele fără cod de bare și fără Cod\/SKU nu pot fi recunoscute și vor fi create din nou/,
   );
   assert.match(t, /stocul produselor recunoscute devine valoarea din coloana de stoc inițial/);
-  assert.match(t, /alege „— nu importă —” la câmpul Stoc inițial/);
+  assert.match(t, /ștergi din fișier rândurile deja importate/);
+  assert.match(t, /Alternativa „— nu importă —” la câmpul Stoc inițial se aplică întregului fișier/);
   assert.doesNotMatch(t, /deja importate, care au cod de bare/);
 });
 
@@ -115,6 +145,8 @@ test("FAQ visible = FAQPage JSON-LD (6 items)", () => {
   }
   const q4 = entities.find((e) => e.name.includes("de două ori"));
   assert.ok(q4?.acceptedAnswer.text.includes("fără cod de bare și fără Cod/SKU"));
+  const q5 = entities.find((e) => e.name.includes("clienții"));
+  assert.ok(q5?.acceptedAnswer.text.includes("documentele"));
 });
 
 test("Article dates and sitemap", () => {
@@ -134,4 +166,6 @@ test("no Surse section and UI labels", () => {
   assert.doesNotMatch(main, /<h2[^>]*>\s*Surse\s*<\/h2>/i);
   assert.match(main, /Importa fisier/);
   assert.match(text(main), /Adauga sau actualizeaza produse dintr-un fisier CSV sau Excel/);
+  assert.match(text(main), /Setari → Import produse/);
+  assert.doesNotMatch(text(main), /Setări → Import/);
 });

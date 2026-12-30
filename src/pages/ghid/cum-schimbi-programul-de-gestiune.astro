@@ -19,18 +19,21 @@ const publishedOn = "2027-01-11";
 const updatedOn = "2027-01-11";
 const priceLine = `Tapselo este ${TAPS_PRICE_CANON}.`;
 
+const VENDOR_IMPORT_LINE =
+  "Tapselo acceptă fișiere CSV sau Excel (.xlsx) exportate din programe precum SmartBill, Saga, Oblio, Facturis, MicroERP sau șablonul Tapselo.";
+
 const faq: FaqItem[] = [
   {
     q: "Pot importa produsele din programul vechi în Tapselo?",
-    a: "Da. Exporți lista de produse din programul vechi ca fișier CSV sau Excel (.xlsx) și o încarci în Tapselo din Setări → Import produse. Tapselo acceptă exporturi din SmartBill, Saga, Oblio, Facturis, MicroERP sau șablonul Tapselo.",
+    a: `Da. Exporți lista de produse din programul vechi ca fișier CSV sau Excel (.xlsx) și o încarci în Tapselo din Setari → Import produse. ${VENDOR_IMPORT_LINE}`,
   },
   {
     q: "Ce coloane trebuie să aibă fișierul?",
-    a: "Obligatorie este doar denumirea produsului. Poți importa și Cod/SKU, cod de bare, UM, categorie, cotă TVA, preț de vânzare cu TVA, preț de achiziție și stoc inițial. Coloanele se potrivesc automat după nume și le poți corecta înainte de import.",
+    a: "Obligatorie este doar denumirea produsului. Poți importa și Cod/SKU, cod de bare, UM, categorie, cotă TVA, preț de vânzare cu TVA, preț de achiziție și stoc inițial. Tapselo propune potrivirea coloanelor după nume; verifică mai ales Cod / SKU față de Cod de bare și Cotă TVA față de Preț vânzare cu TVA și corectează înainte de import. Cota TVA se importă doar împreună cu un preț de vânzare mai mare decât 0.",
   },
   {
     q: "Se importă și stocul?",
-    a: "Da, din coloana de stoc inițial, dacă valoarea este mai mare decât 0. Pentru un produs existent, stocul devine cantitatea din fișier.",
+    a: "Da, din coloana de stoc inițial, dacă valoarea este mai mare decât 0. Pentru un produs existent, stocul devine cantitatea din fișier (nu se adună la stocul actual). În lista de produse, coloana Stoc apare doar când modulul „Stoc materii prime” este activ în magazin; importul salvează cantitatea indiferent de afișare.",
   },
   {
     q: "Ce se întâmplă dacă import fișierul de două ori?",
@@ -38,7 +41,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Se mută și clienții, furnizorii sau istoricul vânzărilor?",
-    a: "Nu. Importul preia doar lista de produse. Păstrează exporturile și rapoartele din programul vechi pentru evidența ta.",
+    a: "Nu. Importul preia doar lista de produse. Clienții, furnizorii, documentele și istoricul vânzărilor din programul vechi nu se preiau din fișier. Păstrează exporturile și rapoartele din programul vechi pentru evidența ta.",
   },
   {
     q: "Cât costă Tapselo?",
@@ -102,7 +105,7 @@ const jsonLd = [
     <p>
       <strong>Pe scurt:</strong> Ca să schimbi programul de gestiune, exporți lista de produse din programul vechi ca fișier{" "}
       <strong>CSV</strong> sau <strong>Excel (.xlsx)</strong>, apoi o imporți în Tapselo din{" "}
-      <strong>Setări → Import produse → „Importa fisier”</strong>. Tapselo propune automat potrivirea coloanelor (denumire,
+      <strong>Setari → Import produse → „Importa fisier”</strong>. Tapselo propune automat potrivirea coloanelor (denumire,
       cod de bare, Cod/SKU, UM, categorie, cotă TVA, preț de vânzare cu TVA, preț de achiziție, stoc inițial), îți arată o{" "}
       <strong>previzualizare</strong> cu produsele de creat, de actualizat și sărite, iar după import poți descărca un{" "}
       <strong>raport de erori</strong>. Se importă doar produsele: clienții, furnizorii și istoricul vânzărilor nu se preiau
@@ -114,7 +117,8 @@ const jsonLd = [
     <h2 class="font-display text-3xl italic text-primary">Ce se mută și ce nu se mută când schimbi programul</h2>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Importul din Tapselo preia <strong>lista de produse</strong>: denumire, cod de bare, cod intern (Cod/SKU), unitate de
-      măsură, categorie, cotă TVA, preț de vânzare cu TVA, preț de achiziție și stoc inițial.
+      măsură, categorie, cotă TVA, preț de vânzare cu TVA, preț de achiziție și stoc inițial. Cota TVA se importă doar
+      împreună cu un preț de vânzare mai mare decât 0.
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Nu se importă din fișier: clienții, furnizorii, documentele și istoricul vânzărilor din programul vechi. Păstrează o
@@ -147,7 +151,7 @@ const jsonLd = [
   <section>
     <h2 class="font-display text-3xl italic text-primary">Pasul 2: deschide importul în Tapselo</h2>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      În administrarea Tapselo, intră în <strong>Setări</strong>. În secțiunea <strong>„Import produse”</strong> („Adauga
+      În administrarea Tapselo, intră în <strong>Setari</strong>. În secțiunea <strong>„Import produse”</strong> („Adauga
       sau actualizeaza produse dintr-un fisier CSV sau Excel.”) apasă <strong>„Importa fisier”</strong>. Secțiunea este
       disponibilă pentru proprietar și manager.
     </p>
@@ -156,8 +160,7 @@ const jsonLd = [
       <strong>„Am un fișier CSV/Excel”</strong> („Lista de produse din alt program”).
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      Se deschide fereastra <strong>„Import produse din CSV/Excel”</strong>: „Încarcă un export din SmartBill, Saga, Oblio,
-      Facturis, MicroERP sau șablonul Tapselo.” Apasă <strong>„Alege fișier”</strong>.
+      Se deschide fereastra <strong>„Import produse din CSV/Excel”</strong>. {VENDOR_IMPORT_LINE} Apasă <strong>„Alege fișier”</strong>.
     </p>
   </section>
 
@@ -168,11 +171,14 @@ const jsonLd = [
       <strong>Denumire</strong>, <strong>Cod de bare</strong>, <strong>UM</strong>, <strong>Categorie</strong>,{" "}
       <strong>Cotă TVA</strong>, <strong>Preț vânzare cu TVA</strong>, <strong>Preț achiziție</strong>,{" "}
       <strong>Stoc inițial</strong>. Verifică fiecare câmp și corectează unde e nevoie; o coloană pe care nu vrei să o
-      imporți se lasă pe <strong>„— nu importă —”</strong>. Singurul câmp obligatoriu este <strong>Denumire</strong>. Apoi
-      apasă <strong>„Previzualizare”</strong>.
+      imporți se lasă pe <strong>„— nu importă —”</strong>. Singurul câmp obligatoriu este <strong>Denumire</strong>. Verifică
+      mai ales <strong>Cod / SKU</strong> față de <strong>Cod de bare</strong> și <strong>Cotă TVA</strong> față de{" "}
+      <strong>Preț vânzare cu TVA</strong>: potrivirea automată poate confunda coloane asemănătoare. Apoi apasă{" "}
+      <strong>„Previzualizare”</strong>.
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      La un import ulterior, Tapselo refolosește potrivirea de coloane salvată la importul anterior.
+      La un import ulterior, Tapselo refolosește potrivirea de coloane salvată la importul anterior. Dacă noul fișier are alte
+      coloane, alege-le din nou.
     </p>
   </section>
 
@@ -180,30 +186,44 @@ const jsonLd = [
     <h2 class="font-display text-3xl italic text-primary">Pasul 4: verifică previzualizarea și importă</h2>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Previzualizarea arată câte produse sunt <strong>de creat</strong>, <strong>de actualizat</strong> și{" "}
-      <strong>sărite</strong>, plus primele 15 rânduri cu acțiunea și eventualele erori. Potrivirea cu produsele existente se
+      <strong>sărite</strong>, plus primele 15 rânduri cu acțiunea și eventualele erori (lista completă de erori este în
+      raportul de erori după import). Potrivirea cu produsele existente se
       face <strong>întâi după codul de bare, apoi după Cod/SKU</strong>: un rând care corespunde unui produs existent îl
       actualizează, iar unul nou creează un produs.
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Apasă <strong>„Importă N produse”</strong>. La final apare <strong>„Importul s-a încheiat.”</strong> și, dacă au existat
-      rânduri cu probleme, <strong>„Descarcă raportul de erori (CSV)”</strong>.
+      rânduri cu probleme, <strong>„Descarcă raportul de erori (CSV)”</strong>. Denumirile produselor se salvează cu majuscule
+      în Tapselo. În lista de produse din administrare, coloana <strong>Stoc</strong> apare doar când modulul{" "}
+      <strong>„Stoc materii prime”</strong> este activ în magazin; importul salvează cantitatea de stoc indiferent de afișare.
     </p>
   </section>
 
-  <section>
+  <section id="produse-existente">
     <h2 class="font-display text-3xl italic text-primary">Ce se întâmplă cu produsele care există deja și cu dublurile</h2>
     <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
       <li>
-        <strong>Produs existent</strong> (același cod de bare sau același Cod/SKU): se actualizează denumirea, unitatea de
-        măsură și, dacă sunt în fișier, codul de bare, categoria, Cod/SKU, prețul de achiziție și prețul de vânzare cu TVA.
+        <strong>Produs existent</strong> (același cod de bare sau același Cod/SKU): denumirea se înlocuiește mereu cu cea din
+        fișier. Codul de bare, Cod/SKU, categoria, unitatea de măsură, prețul de achiziție și prețul de vânzare cu TVA se
+        schimbă doar dacă au o valoare în fișier. Dacă o coloană lipsește sau celula este goală, rămâne valoarea salvată în
+        Tapselo.
       </li>
       <li>
-        <strong>Stoc inițial:</strong> se aplică doar dacă valoarea este mai mare decât 0. Pentru un produs existent, stocul
-        devine cantitatea din fișier (nu se adună la stocul actual). O valoare 0 sau goală nu modifică stocul.
+        <strong>Preț de vânzare și preț de achiziție:</strong> se aplică doar dacă sunt mai mari decât 0. Dacă prețul din fișier
+        este 0, produsul își păstrează prețul actual, iar restul datelor din rând se importă. Un produs nou cu prețul de
+        vânzare 0 sau gol se creează fără preț.
       </li>
       <li>
-        <strong>Dubluri în fișier:</strong> dacă același cod de bare sau același Cod/SKU apare de două ori în fișier, al
-        doilea rând este sărit și apare în raportul de erori.
+        <strong>Cotă TVA:</strong> se aplică doar împreună cu un preț de vânzare mai mare decât 0. Dacă fișierul are preț, dar nu
+        are cotă TVA, un produs existent își păstrează cota actuală.
+      </li>
+      <li>
+        <strong>Stoc inițial:</strong> se aplică doar dacă este mai mare decât 0. La un produs existent, stocul devine cantitatea
+        din fișier (nu se adună la stocul actual). O celulă goală sau 0 nu modifică stocul.
+      </li>
+      <li>
+        <strong>Dubluri în fișier:</strong> dacă același cod de bare sau același Cod/SKU apare de mai multe ori, se ia în calcul
+        primul rând. Celelalte sunt sărite și apar în raportul de erori.
       </li>
       <li>
         <strong>Categorii:</strong> o categorie din fișier care nu există încă în Tapselo este creată automat.
@@ -214,7 +234,8 @@ const jsonLd = [
   <section id="erori-import">
     <h2 class="font-display text-3xl italic text-primary">Erori frecvente la import și cum le corectezi</h2>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      Rândurile cu erori sunt sărite, iar motivul apare în previzualizare și în raportul de erori:
+      Rândurile cu erori sunt sărite. În previzualizare vezi erorile doar pentru primele 15 rânduri; motivul apare și în
+      raportul de erori după import:
     </p>
     <div class="mt-4 overflow-x-auto">
       <table class="kb-table">
@@ -239,7 +260,7 @@ const jsonLd = [
           </tr>
           <tr>
             <td>„Preț vânzare invalid.” / „Preț achiziție invalid.”</td>
-            <td>Prețul nu este un număr.</td>
+            <td>Prețul nu este un număr, este negativ sau are separator de mii (scrie 1234,50, nu 1.234,50).</td>
           </tr>
           <tr>
             <td>„Stoc inițial invalid.”</td>
@@ -259,11 +280,16 @@ const jsonLd = [
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
       Dacă imporți din nou același fișier, stocul produselor recunoscute devine valoarea din coloana de stoc inițial (când
-      este mai mare decât 0). Șterge din fișier rândurile deja importate sau alege „— nu importă —” la câmpul Stoc inițial.
+      este mai mare decât 0). Cel mai sigur este să ștergi din fișier rândurile deja importate, ca să nu rescrii stocul din
+      greșeală. Alternativa „— nu importă —” la câmpul Stoc inițial se aplică întregului fișier și rămâne salvată pentru
+      următorul import, deci rândurile noi din același fișier pot rămâne fără stoc.
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      De știut: la <strong>UM</strong>, doar „kg”, „kilogram” sau „kilograme” sunt preluate ca kg; orice altă unitate (sau o
-      celulă goală) devine <strong>buc</strong>. Prețurile pot fi scrise cu virgulă sau cu punct (12,50 sau 12.50).
+      De știut: la <strong>UM</strong>, Tapselo folosește <strong>buc</strong> și <strong>kg</strong>. Sunt recunoscute ca
+      buc: „buc”, „bucată”, „bucăți”, „pcs”, „st” și codurile „H87” și „C62”. Sunt recunoscute ca kg: „kg”, „kilogram”,
+      „kilograme” și codul „KGM”. La un produs nou, orice altă unitate sau o celulă goală devine buc. La un produs existent,
+      rămâne unitatea salvată. Prețurile pot fi scrise cu virgulă sau cu punct (12,50 sau 12.50), fără separator de mii și
+      fără «lei».
     </p>
   </section>
 

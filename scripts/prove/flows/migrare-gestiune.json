@@ -13,7 +13,8 @@
       "Pe scurt box visible",
       "Import error table has 6 data rows",
       "Price line uses beta canon",
-      "FAQ answer about program vechi visible",
+      "FAQ Q1 answer mentions CSV or Excel exports",
+      "Existing-product update rules visible",
       "Pagini utile link to /admin/",
       "Pagini utile link to export-saga",
       "No /tapselo-pe-scurt/ link on guide",
@@ -29,7 +30,8 @@
       "Pe scurt box visible",
       "Import error table has 6 data rows",
       "Price line uses beta canon",
-      "FAQ answer about program vechi visible",
+      "FAQ Q1 answer mentions CSV or Excel exports",
+      "Existing-product update rules visible",
       "Pagini utile link to /admin/",
       "Pagini utile link to export-saga",
       "No /tapselo-pe-scurt/ link on guide",
@@ -57,21 +59,21 @@
           "type": "visible",
           "selector": "h1.pg-h1",
           "textContains": "Cum schimbi programul de gestiune al magazinului",
-          "holdMs": 1200,
+          "holdMs": 800,
           "label": "H1 matches brief"
         },
         {
           "type": "visible",
           "selector": "#pe-scurt",
           "textContains": "Tapselo propune automat potrivirea coloanelor",
-          "holdMs": 1200,
+          "holdMs": 800,
           "label": "Pe scurt box visible"
         },
         {
           "type": "tableBodyRows",
           "selector": "#erori-import table.kb-table",
           "expected": 6,
-          "holdMs": 1200,
+          "holdMs": 800,
           "label": "Import error table has 6 data rows"
         },
         {
@@ -81,8 +83,13 @@
         },
         {
           "type": "bodyContains",
-          "expected": "Pot importa produsele din programul vechi în Tapselo?",
-          "label": "FAQ answer about program vechi visible"
+          "expected": "exportate din programe precum SmartBill",
+          "label": "FAQ Q1 answer mentions CSV or Excel exports"
+        },
+        {
+          "type": "bodyContains",
+          "expected": "denumirea se înlocuiește mereu cu cea din fișier",
+          "label": "Existing-product update rules visible"
         },
         {
           "type": "linkPresent",
