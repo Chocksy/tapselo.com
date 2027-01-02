@@ -17,7 +17,6 @@ import { MOCK_DRAFTS } from "../src/lib/generators/mock.ts";
 import { renderDraft } from "../src/lib/generators/render.ts";
 import {
   HINT_UNIT_QTY,
-  MSG_ROW_COPIES_MAX,
   MSG_TOO_MANY_LABELS,
   WARN_PRIOR_PRICE,
   buildShelfLabelsSheetFromRows,
@@ -586,6 +585,18 @@ test(
         assert.match((await warn.textContent()) ?? "", /21 de etichete per rând/);
         assert.equal(await copies.inputValue(), "21");
         assert.equal(await copies.getAttribute("aria-invalid"), "true");
+
+        await copies.fill("5");
+        await copies.blur();
+        await page.waitForTimeout(500);
+        assert.ok(await warn.isHidden());
+        assert.equal((await warn.textContent()) ?? "", "");
+        assert.notEqual(await copies.getAttribute("aria-invalid"), "true");
+        const describedText = await copies.evaluate((el) => {
+          const ids = el.getAttribute("aria-describedby")?.split(/\s+/) ?? [];
+          return ids.map((id) => document.getElementById(id)?.textContent ?? "").join(" ");
+        });
+        assert.doesNotMatch(describedText, /21 de etichete per rând/);
       } finally {
         await browser.close();
       }

@@ -225,7 +225,6 @@
     (el.querySelector(".sl-lbl-prior") as HTMLLabelElement).htmlFor = prior.id;
     const copiesWarn = el.querySelector(".sl-copies-warn") as HTMLElement;
     copiesWarn.id = `sl-copies-warn-${index}`;
-    copies.setAttribute("aria-describedby", copiesWarn.id);
     (el.querySelector(".sl-lbl-copies") as HTMLLabelElement).htmlFor = copies.id;
     (el.querySelector(".sl-lbl-bulk") as HTMLLabelElement).htmlFor = bulk.id;
     (el.querySelector(".sl-lbl-unit") as HTMLLabelElement).htmlFor = saleUnit.id;
@@ -269,15 +268,27 @@
     rowsRoot.querySelectorAll(".sl-row").forEach((el, i) => wireRow(el as HTMLElement, i));
   }
 
+  function setCopiesWarnDescribedby(copies: HTMLInputElement, warnId: string, includeWarn: boolean) {
+    const parts = (copies.getAttribute("aria-describedby") ?? "")
+      .split(/\s+/)
+      .filter((id) => id && id !== warnId);
+    if (includeWarn) parts.push(warnId);
+    const next = parts.join(" ").trim();
+    if (next) copies.setAttribute("aria-describedby", next);
+    else copies.removeAttribute("aria-describedby");
+  }
+
   /** Inline warning after clamping >21 copies; cleared only when the user edits that copies field again. */
   function syncCopiesWarning(el: HTMLElement, copies: HTMLInputElement, userEditing: boolean) {
     const warn = el.querySelector(".sl-copies-warn") as HTMLElement;
+    const warnId = warn.id;
     if (userEditing) delete el.dataset.copiesClampWarn;
 
     if (!userEditing && el.dataset.copiesClampWarn === "1") {
       warn.textContent = MSG_ROW_COPIES_MAX;
       warn.classList.remove("hidden");
       copies.setAttribute("aria-invalid", "true");
+      setCopiesWarnDescribedby(copies, warnId, true);
       return;
     }
 
@@ -289,11 +300,14 @@
       warn.textContent = MSG_ROW_COPIES_MAX;
       warn.classList.remove("hidden");
       copies.setAttribute("aria-invalid", "true");
+      setCopiesWarnDescribedby(copies, warnId, true);
       return;
     }
 
+    warn.textContent = "";
     warn.classList.add("hidden");
     copies.removeAttribute("aria-invalid");
+    setCopiesWarnDescribedby(copies, warnId, false);
   }
 
   function updateRowWarnings(el: HTMLElement, row: ShelfLabelRowInput) {
