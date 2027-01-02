@@ -125,13 +125,34 @@ test("local labels omit empty unit price line; MCP keeps dotted placeholder", ()
   assert.match(mcp, /Preț unitar: ............ lei \/ kg/);
 });
 
-test("local 21-up CSS clamps long product names to two lines", () => {
+const LONG_DISCOUNTED_NAME = "Ciocolată neagră cu migdale prăjite și alune";
+
+test("local 21-up CSS clamps crowded labels to one title line", () => {
   const html = renderLocalShelfLabelsHtml([
-    { name: "Ciocolată neagră cu migdale prăjite și alune", price: 8, unit: "buc", unit_quantity: 100, unit_label: "g" },
+    { name: LONG_DISCOUNTED_NAME, price: 8, unit: "buc", unit_quantity: 100, unit_label: "g", previous_price: 12 },
   ]);
   assert.match(html, /-webkit-line-clamp:2/);
   assert.match(html, /\.lbl:has\(\.up\):has\(\.prior\) h2\{-webkit-line-clamp:1\}/);
   assert.match(html, new RegExp(`min-width:${LABEL_BARCODE_MIN_WIDTH_MM}mm`));
+});
+
+test("local 8-up CSS does not single-line clamp discounted labels", () => {
+  const html = renderLocalShelfLabelsHtml(
+    [
+      {
+        name: LONG_DISCOUNTED_NAME,
+        price: 12.5,
+        unit: "buc",
+        unit_quantity: 250,
+        unit_label: "g",
+        ean: "5901234123457",
+        previous_price: 15,
+      },
+    ],
+    "8",
+  );
+  assert.doesNotMatch(html, /\.lbl:has\(\.up\):has\(\.prior\) h2\{-webkit-line-clamp:1\}/);
+  assert.match(html, /-webkit-line-clamp:3/);
 });
 
 test("print HTML reflects latest row data (not a stale snapshot)", () => {
@@ -338,7 +359,7 @@ test(
               await page.waitForTimeout(500);
             }
             const result = await page.evaluate(
-              ({ layout21, minWmm, minHmm }) => {
+              ({ layout21, layout8, longName, minWmm, minHmm }) => {
                 const pxPerMm = 96 / 25.4;
                 const iframe = document.getElementById("sl-preview-frame") as HTMLIFrameElement | null;
                 const vp = document.getElementById("sl-preview-viewport");
@@ -370,11 +391,27 @@ test(
                   issues.push(`page overflow ${document.documentElement.scrollWidth} > ${window.innerWidth}`);
                 }
 
-                if (layout21) {
-                  const crowded = [...doc.querySelectorAll(".lbl")].find((lbl) =>
-                    lbl.querySelector("h2")?.textContent?.includes("Ciocolată"),
-                  ) as HTMLElement | undefined;
+                const crowded = [...doc.querySelectorAll(".lbl")].find((lbl) =>
+                  lbl.querySelector("h2")?.textContent?.includes("Ciocolată"),
+                ) as HTMLElement | undefined;
+
+                if (layout8) {
                   if (!crowded) issues.push("missing crowded Ciocolată label");
+                  else {
+                    const h2 = crowded.querySelector("h2") as HTMLElement;
+                    if (h2.scrollHeight > h2.clientHeight + 2) {
+                      issues.push(
+                        `8-up h2 truncated scroll ${h2.scrollHeight} > client ${h2.clientHeight}`,
+                      );
+                    }
+                    if (!h2.textContent?.includes(longName)) {
+                      issues.push("8-up h2 text missing full long discounted name");
+                    }
+                  }
+                }
+
+                if (layout21) {
+                  if (!crowded) issues.push("missing crowded Ciocolată label (21-up)");
                   else {
                     const prior = crowded.querySelector(".prior") as HTMLElement | null;
                     const bc = crowded.querySelector(".bc") as HTMLElement | null;
@@ -405,6 +442,8 @@ test(
               },
               {
                 layout21: layout === "21",
+                layout8: layout === "8",
+                longName: LONG_DISCOUNTED_NAME,
                 minWmm: LABEL_BARCODE_MIN_WIDTH_MM,
                 minHmm: LABEL_BARCODE_MIN_HEIGHT_MM,
               },

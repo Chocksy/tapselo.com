@@ -165,8 +165,7 @@ const CSS_21_LOCAL_EXTRA = `
 `;
 
 const CSS_8_LOCAL_EXTRA = `
-.lbl h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:break-word;max-height:none;line-height:1.15}
-.lbl:has(.up):has(.prior) h2{-webkit-line-clamp:1}
+.lbl h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-overflow:ellipsis;word-break:break-word;max-height:none;line-height:1.15}
 .lbl .up,.lbl .prior{font-size:8pt;line-height:1.15}
 .lbl:has(.prior) .prior{margin-bottom:1mm}
 .lbl .price{flex-wrap:wrap;row-gap:.5mm}
