@@ -134,30 +134,54 @@ body[data-kind="labels"] .sheet{width:210mm;max-width:210mm;min-width:210mm;marg
 }
 `;
 
+/** Minimum EAN-13 barcode size for reliable scanning (browser /unelte print). */
+export const LABEL_BARCODE_MIN_WIDTH_MM = 18;
+export const LABEL_BARCODE_MIN_HEIGHT_MM = 10;
+
 /** Browser /unelte only: 21-up title + barcode tradeoffs without changing stored MCP drafts. */
 const CSS_21_LOCAL_EXTRA = `
 .lbl h2{
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
   overflow:hidden;text-overflow:ellipsis;word-break:break-word;
-  max-height:none!important;min-height:calc(2*1.2*9.5pt);line-height:1.2;
-  flex:0 0 auto;flex-shrink:0;
+  max-height:none!important;line-height:1.15;min-height:0;
+  flex:0 1 auto;
 }
+.lbl:has(.up):has(.prior) h2{-webkit-line-clamp:1}
+.lbl .price{margin:.5mm 0 0}
+.lbl .up{margin:.35mm 0 0;font-size:7pt;line-height:1.15}
+.lbl:has(.prior) .prior{margin:.35mm 0 1mm;font-size:7pt;line-height:1.15}
 .lbl .price,.lbl .up,.lbl .prior{flex-shrink:0}
-.lbl:has(.prior) .prior{margin:1mm 0}
-.lbl .bc{margin-top:auto;height:11mm;max-height:11mm;min-height:6mm;flex-shrink:1}
-.lbl .bc svg{display:block;height:100%;width:auto;max-width:100%;max-height:100%}
-.lbl:has(.prior) .bc{height:10mm;max-height:10mm;min-height:6mm}
+.lbl .bc{
+  margin-top:auto;flex-shrink:0;
+  height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;min-height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;max-height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;
+  display:flex;align-items:flex-end;justify-content:flex-start;width:100%;
+}
+.lbl .bc svg{
+  display:block;flex-shrink:0;
+  height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;min-height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;
+  width:auto;min-width:${LABEL_BARCODE_MIN_WIDTH_MM}mm;
+}
 .lbl .price span{max-width:13mm;line-height:1.05;flex-shrink:0}
 `;
 
 const CSS_8_LOCAL_EXTRA = `
-.lbl h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:break-word;max-height:none}
+.lbl h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:break-word;max-height:none;line-height:1.15}
+.lbl:has(.up):has(.prior) h2{-webkit-line-clamp:1}
+.lbl .up,.lbl .prior{font-size:8pt;line-height:1.15}
+.lbl:has(.prior) .prior{margin-bottom:1mm}
 .lbl .price{flex-wrap:wrap;row-gap:.5mm}
 .lbl .price b{max-width:100%;font-size:28pt}
 .lbl .price span{align-self:flex-end;margin-left:0;max-width:none;white-space:nowrap}
-.lbl .bc{min-height:12mm;flex-shrink:0}
-.lbl .bc svg{max-width:100%}
-.lbl:has(.prior) .bc{height:13mm;min-height:12mm}
+.lbl .bc{
+  margin-top:auto;flex-shrink:0;
+  height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;min-height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;max-height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;
+  display:flex;align-items:flex-end;
+}
+.lbl .bc svg{
+  display:block;flex-shrink:0;
+  height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;min-height:${LABEL_BARCODE_MIN_HEIGHT_MM}mm;
+  width:auto;min-width:${LABEL_BARCODE_MIN_WIDTH_MM}mm;
+}
 `;
 
 const CSS_8 = `

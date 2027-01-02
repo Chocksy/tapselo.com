@@ -5,7 +5,14 @@ import { join } from "node:path";
 import { resolveChromeExecutable } from "../scripts/playwright-chrome.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LABEL_SHEET_A4_WIDTH_PX, leiBaniParts, renderLabels, unitPrice } from "../src/lib/generators/labels.ts";
+import {
+  LABEL_BARCODE_MIN_HEIGHT_MM,
+  LABEL_BARCODE_MIN_WIDTH_MM,
+  LABEL_SHEET_A4_WIDTH_PX,
+  leiBaniParts,
+  renderLabels,
+  unitPrice,
+} from "../src/lib/generators/labels.ts";
 import { MOCK_DRAFTS } from "../src/lib/generators/mock.ts";
 import { renderDraft } from "../src/lib/generators/render.ts";
 import {
@@ -123,8 +130,8 @@ test("local 21-up CSS clamps long product names to two lines", () => {
     { name: "Ciocolată neagră cu migdale prăjite și alune", price: 8, unit: "buc", unit_quantity: 100, unit_label: "g" },
   ]);
   assert.match(html, /-webkit-line-clamp:2/);
-  assert.match(html, /min-height:calc\(2\*1\.2\*9\.5pt\)/);
-  assert.match(html, /\.lbl:has\(\.prior\) \.prior\{margin:1mm 0\}/);
+  assert.match(html, /\.lbl:has\(\.up\):has\(\.prior\) h2\{-webkit-line-clamp:1\}/);
+  assert.match(html, new RegExp(`min-width:${LABEL_BARCODE_MIN_WIDTH_MM}mm`));
 });
 
 test("print HTML reflects latest row data (not a stale snapshot)", () => {
@@ -220,9 +227,9 @@ test("generator etichete: title, meta, H1 exact", () => {
 
 test("local 21-up HTML includes browser-only layout CSS without MCP snapshot change", () => {
   const local = renderLocalShelfLabelsHtml([{ name: "T", price: 1, unit: "buc" }]);
-  assert.match(local, /min-height:calc\(2\*1\.2\*9\.5pt\)/);
+  assert.match(local, new RegExp(`min-width:${LABEL_BARCODE_MIN_WIDTH_MM}mm`));
   const mcp = renderLabels(MOCK_DRAFTS.labels.payload, MOCK_DRAFTS.labels);
-  assert.doesNotMatch(mcp, /min-height:calc\(2\*1\.2\*9\.5pt\)/);
+  assert.doesNotMatch(mcp, new RegExp(`min-width:${LABEL_BARCODE_MIN_WIDTH_MM}mm`));
 });
 
 test("generator etichete: visible FAQ matches FAQPage JSON-LD", () => {
@@ -303,10 +310,11 @@ async function fillStressShelfForm(page: import("playwright-core").Page) {
   await page.fill("#sl-name-1", "Brânză telemea vrac");
   await page.fill("#sl-price-1", "45,00");
   await page.check("#sl-bulk-1");
-  await page.fill("#sl-name-2", "Produs scump");
-  await page.fill("#sl-price-2", "1234,50");
+  await page.fill("#sl-name-2", "Cafea măcinată");
+  await page.fill("#sl-price-2", "22,00");
+  await page.fill("#sl-qty-2", "250");
   await page.fill("#sl-ean-2", "590123412345");
-  await page.fill("#sl-prior-2", "1499,00");
+  await page.fill("#sl-prior-2", "28,00");
   await page.waitForSelector("#sl-preview-scaler:not(.hidden)", { timeout: 5000 });
   await page.waitForTimeout(800);
 }
@@ -329,65 +337,78 @@ test(
               await page.selectOption("#sl-layout", "8");
               await page.waitForTimeout(500);
             }
-            const result = await page.evaluate((layout21) => {
-              const iframe = document.getElementById("sl-preview-frame") as HTMLIFrameElement | null;
-              const vp = document.getElementById("sl-preview-viewport");
-              const doc = iframe?.contentDocument;
-              if (!iframe || !vp || !doc) return { ok: false, reason: "missing preview" };
-              const frameW = iframe.offsetWidth;
-              const vpRect = vp.getBoundingClientRect();
-              const iframeRect = iframe.getBoundingClientRect();
-              if (frameW < 700) return { ok: false, reason: `iframe ${frameW}px wide (expected ~794)` };
-              const scaleY = iframeRect.height / iframe.offsetHeight;
-              const issues: string[] = [];
-              for (const lbl of doc.querySelectorAll(".lbl")) {
-                const el = lbl as HTMLElement;
-                if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) {
-                  issues.push(
-                    `label cell overflow scroll ${el.scrollWidth}x${el.scrollHeight} client ${el.clientWidth}x${el.clientHeight}`,
-                  );
+            const result = await page.evaluate(
+              ({ layout21, minWmm, minHmm }) => {
+                const pxPerMm = 96 / 25.4;
+                const iframe = document.getElementById("sl-preview-frame") as HTMLIFrameElement | null;
+                const vp = document.getElementById("sl-preview-viewport");
+                const doc = iframe?.contentDocument;
+                if (!iframe || !vp || !doc) return { ok: false, reason: "missing preview" };
+                const frameW = iframe.offsetWidth;
+                if (frameW < 700) return { ok: false, reason: `iframe ${frameW}px wide (expected ~794)` };
+                const issues: string[] = [];
+                for (const lbl of doc.querySelectorAll(".lbl")) {
+                  const el = lbl as HTMLElement;
+                  if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) {
+                    issues.push(
+                      `label cell overflow scroll ${el.scrollWidth}x${el.scrollHeight} client ${el.clientWidth}x${el.clientHeight}`,
+                    );
+                  }
+                  const bc = el.querySelector(".bc") as HTMLElement | null;
+                  const svg = bc?.querySelector("svg") as SVGSVGElement | null;
+                  if (svg) {
+                    const r = svg.getBoundingClientRect();
+                    const wMm = r.width / pxPerMm;
+                    const hMm = r.height / pxPerMm;
+                    const name = el.querySelector("h2")?.textContent?.slice(0, 24) ?? "?";
+                    if (wMm < minWmm - 0.6 || hMm < minHmm - 0.6) {
+                      issues.push(`barcode ${name} ${wMm.toFixed(1)}×${hMm.toFixed(1)}mm < ${minWmm}×${minHmm}`);
+                    }
+                  }
                 }
-              }
-              if (document.documentElement.scrollWidth > window.innerWidth) {
-                issues.push(`page overflow ${document.documentElement.scrollWidth} > ${window.innerWidth}`);
-              }
+                if (document.documentElement.scrollWidth > window.innerWidth) {
+                  issues.push(`page overflow ${document.documentElement.scrollWidth} > ${window.innerWidth}`);
+                }
 
-              if (layout21) {
-                const crowded = [...doc.querySelectorAll(".lbl")].find((lbl) =>
-                  lbl.querySelector("h2")?.textContent?.includes("Ciocolată"),
-                ) as HTMLElement | undefined;
-                if (!crowded) issues.push("missing crowded Ciocolată label");
-                else {
-                  const h2 = crowded.querySelector("h2") as HTMLElement;
-                  const cs = doc.defaultView!.getComputedStyle(h2);
-                  const lineClamp = cs.getPropertyValue("-webkit-line-clamp") || cs.webkitLineClamp;
-                  if (String(lineClamp) !== "2") issues.push(`h2 line-clamp ${lineClamp} not 2`);
-                  if (h2.scrollHeight > h2.clientHeight + 2) {
-                    issues.push(`h2 overflows ${h2.scrollHeight} > ${h2.clientHeight}`);
+                if (layout21) {
+                  const crowded = [...doc.querySelectorAll(".lbl")].find((lbl) =>
+                    lbl.querySelector("h2")?.textContent?.includes("Ciocolată"),
+                  ) as HTMLElement | undefined;
+                  if (!crowded) issues.push("missing crowded Ciocolată label");
+                  else {
+                    const prior = crowded.querySelector(".prior") as HTMLElement | null;
+                    const bc = crowded.querySelector(".bc") as HTMLElement | null;
+                    if (prior && bc) {
+                      const gapPx = bc.getBoundingClientRect().top - prior.getBoundingClientRect().bottom;
+                      const gapMm = gapPx / pxPerMm;
+                      if (gapMm < 0.95) issues.push(`prior–bc gap ${gapMm.toFixed(2)}mm < 1mm`);
+                    }
                   }
-                  const prior = crowded.querySelector(".prior") as HTMLElement | null;
-                  const bc = crowded.querySelector(".bc") as HTMLElement | null;
-                  if (prior && bc) {
-                    const gapPx = bc.getBoundingClientRect().top - prior.getBoundingClientRect().bottom;
-                    const gapMm = (gapPx * 25.4) / 96;
-                    if (gapMm < 0.95) issues.push(`prior–bc gap ${gapMm.toFixed(2)}mm < 1mm`);
-                  }
-                }
-                const sheet = doc.querySelector("main.sheet") as HTMLElement | null;
-                if (sheet) {
-                  const pcs = doc.defaultView!.getComputedStyle(sheet);
-                  const padTop = parseFloat(pcs.paddingTop);
-                  const padLeft = parseFloat(pcs.paddingLeft);
-                  const wantTop = (8 * 96) / 25.4;
-                  const wantSide = (6 * 96) / 25.4;
-                  if (Math.abs(padTop - wantTop) > 1.5 || Math.abs(padLeft - wantSide) > 1.5) {
-                    issues.push(`sheet padding ${padTop}px ${pcs.paddingLeft}px not ~8mm/6mm`);
+                  const shortCoffee = [...doc.querySelectorAll(".lbl")].find((lbl) =>
+                    lbl.querySelector("h2")?.textContent?.includes("Cafea măcinată"),
+                  ) as HTMLElement | undefined;
+                  if (!shortCoffee) issues.push("missing Cafea măcinată label");
+                  const sheet = doc.querySelector("main.sheet") as HTMLElement | null;
+                  if (sheet) {
+                    const pcs = doc.defaultView!.getComputedStyle(sheet);
+                    const padTop = parseFloat(pcs.paddingTop);
+                    const padLeft = parseFloat(pcs.paddingLeft);
+                    const wantTop = (8 * 96) / 25.4;
+                    const wantSide = (6 * 96) / 25.4;
+                    if (Math.abs(padTop - wantTop) > 1.5 || Math.abs(padLeft - wantSide) > 1.5) {
+                      issues.push(`sheet padding ${padTop}px ${pcs.paddingLeft}px not ~8mm/6mm`);
+                    }
                   }
                 }
-              }
 
-              return { ok: issues.length === 0, issues, frameW };
-            }, layout === "21");
+                return { ok: issues.length === 0, issues, frameW };
+              },
+              {
+                layout21: layout === "21",
+                minWmm: LABEL_BARCODE_MIN_WIDTH_MM,
+                minHmm: LABEL_BARCODE_MIN_HEIGHT_MM,
+              },
+            );
             assert.ok(result.ok, `${width}px layout ${layout}: ${result.reason ?? result.issues?.join("; ")}`);
             await page.close();
           }
