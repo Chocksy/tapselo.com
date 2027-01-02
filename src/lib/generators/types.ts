@@ -38,6 +38,10 @@ export interface LabelProduct {
   unit_label?: string;
   /** Digits only, 8 or 13 long. Shown as a barcode only when the check digit is right. */
   ean?: string;
+  /** Browser / local tool only: struck-through previous price when higher than `price`. */
+  previous_price?: number;
+  /** Browser / local tool only: bulk — show only unit price (HG 947/2000, art. 6). */
+  sold_bulk?: boolean;
 }
 
 export interface LabelsPayload {

@@ -3,9 +3,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
-import { tmpdir } from "node:os";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+
+/** Sibling of the repo — same filesystem as the checkout; avoids EXDEV renames and stays out of git. */
+function metaScopeBuildOutDir(): string {
+  const base = resolve(process.cwd(), "..", ".tapselo-test-tmp");
+  mkdirSync(base, { recursive: true });
+  return mkdtempSync(join(base, "meta-scope-"));
+}
 
 // tapselo_marketing_consent is not listed: „Retrage acordul” (footer, every page) must write it as denied.
 const META = /fbevents|connect\.facebook\.net|meta-capi|data-meta-consent|\bfbq\b/;
@@ -42,10 +48,21 @@ test("default build (no PUBLIC_META_PIXEL_ID): no Meta code on any page", () => 
 });
 
 test("build with PUBLIC_META_PIXEL_ID: Meta code only on demo/index.html", { timeout: 240_000 }, () => {
-  const out = mkdtempSync(join(tmpdir(), "meta-scope-"));
-  execFileSync(process.execPath, ["node_modules/astro/bin/astro.mjs", "build", "--outDir", out], {
-    env: { ...process.env, PUBLIC_META_PIXEL_ID: "1234567890" },
-    stdio: "pipe",
-  });
-  assert.deepEqual(metaPages(out), ["demo/index.html"]);
+  const tmpBase = resolve(process.cwd(), "..", ".tapselo-test-tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const out = metaScopeBuildOutDir();
+  try {
+    execFileSync(process.execPath, ["node_modules/astro/bin/astro.mjs", "build", "--outDir", out], {
+      env: { ...process.env, PUBLIC_META_PIXEL_ID: "1234567890", TMPDIR: tmpBase },
+      stdio: "pipe",
+    });
+    assert.deepEqual(metaPages(out), ["demo/index.html"]);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+    try {
+      if (readdirSync(tmpBase).length === 0) rmSync(tmpBase, { recursive: true, force: true });
+    } catch {
+      /* tmpBase may already be gone */
+    }
+  }
 });

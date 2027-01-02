@@ -1,0 +1,87 @@
+---
+import { internalPath } from "../../lib/internal-url.ts";
+---
+
+<article class="site-prose space-y-10 text-text-secondary">
+  <section aria-labelledby="sl-how-title">
+    <h2 id="sl-how-title" class="font-display text-2xl italic text-primary">Cum faci etichete de preț pentru raft</h2>
+    <ol class="mt-4 list-decimal space-y-2 pl-5">
+      <li>Adaugă produsele: denumirea, prețul de vânzare și unitatea.</li>
+      <li>Pentru produsele preambalate, treci cantitatea din ambalaj (de exemplu 250 g sau 1 l), ca să se calculeze prețul unitar.</li>
+      <li>Pentru produsele vândute în vrac, bifează «Vândut în vrac»: eticheta arată doar prețul pe kg sau pe litru.</li>
+      <li>Opțional, adaugă codul de bare EAN-13 și, la reduceri, prețul anterior.</li>
+      <li>Apasă «Printează» sau «Salvează PDF», apoi taie etichetele pe liniile punctate.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="sl-prices-title">
+    <h2 id="sl-prices-title" class="font-display text-2xl italic text-primary">Ce prețuri se afișează la raft</h2>
+    <ul class="mt-4 list-disc space-y-3 pl-5">
+      <li>Prețurile se indică într-o formă clară, lizibilă și ușor de identificat, astfel încât clientul aflat în magazin să le poată vedea fără să întrebe vânzătorul (HG 947/2000, art. 4).</li>
+      <li>Prețul de vânzare și prețul pe unitatea de măsură se exprimă în lei (HG 947/2000, art. 3).</li>
+      <li>
+        La produsele preambalate se indică prețul pe unitatea de măsură și prețul de vânzare pentru cantitatea din ambalaj. Dacă cele două prețuri sunt identice, se indică
+        numai prețul de vânzare (HG 947/2000, art. 5).
+      </li>
+      <li>La produsele vândute în vrac, prin cântărire sau măsurare, este obligatorie indicarea numai a prețului pe unitatea de măsură (HG 947/2000, art. 6).</li>
+      <li>Prețurile și tarifele trebuie indicate în mod vizibil și într-o formă neechivocă, ușor de citit (OG 21/1992, art. 25).</li>
+      <li>Unele produse sunt exceptate de la prețul pe unitatea de măsură, de exemplu produsele preambalate sub 50 g sau 50 ml și cele peste 10 kg sau 10 l (HG 947/2000, art. 9).</li>
+    </ul>
+    <p class="mt-4">
+      Explicații și exemple: <a href={internalPath("/ghid/pret-unitar-kg-litru/")} class="font-semibold text-accent underline-offset-2 hover:underline">Prețul unitar pe kg sau litru la raft</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="sl-sale-title">
+    <h2 id="sl-sale-title" class="font-display text-2xl italic text-primary">Etichete pentru produse la reducere</h2>
+    <ul class="mt-4 list-disc space-y-3 pl-5">
+      <li>Orice anunț de reducere a prețului indică prețul anterior aplicat de vânzător (HG 947/2000, art. 4^1).</li>
+      <li>
+        Prețul anterior este cel mai scăzut preț practicat în același magazin în ultimele 30 de zile înainte de reducere; pentru produsele care se deteriorează sau se perimează rapid,
+        perioada este de 10 zile (art. 4^1 alin. (2) și (3)).
+      </li>
+      <li>Generatorul nu cunoaște istoricul prețurilor: treci tu prețul anterior corect.</li>
+    </ul>
+    <p class="mt-4">
+      Detalii: <a href={internalPath("/ghid/pret-redus-30-zile/")} class="font-semibold text-accent underline-offset-2 hover:underline">Reduceri: prețul anterior, 30 zile</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="sl-barcode-title">
+    <h2 id="sl-barcode-title" class="font-display text-2xl italic text-primary">Etichete de raft cu cod de bare</h2>
+    <p class="mt-4">
+      Codul de bare de pe eticheta de raft ajută la scanarea produsului. Pentru coduri EAN-8, Code 128 sau foi doar cu coduri de bare, folosește <a
+        href={internalPath("/unelte/generator-cod-de-bare/")}
+        class="font-semibold text-accent underline-offset-2 hover:underline">generatorul de coduri de bare</a
+      >.
+    </p>
+  </section>
+
+  <section aria-labelledby="sl-sources-title">
+    <h2 id="sl-sources-title" class="font-display text-2xl italic text-primary">Surse</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 break-words [overflow-wrap:anywhere]">
+      <li>
+        HG 947/2000 privind modalitatea de indicare a prețurilor produselor oferite consumatorilor spre vânzare, forma consolidată: <a
+          href="https://legislatie.just.ro/Public/DetaliiDocument/24730"
+          class="font-semibold text-accent underline-offset-2 hover:underline"
+          rel="noopener noreferrer">legislatie.just.ro/Public/DetaliiDocument/24730</a
+        >
+      </li>
+      <li>
+        HG 686/2022 pentru modificarea și completarea HG 947/2000: <a
+          href="https://legislatie.just.ro/Public/DetaliiDocument/255732"
+          class="font-semibold text-accent underline-offset-2 hover:underline"
+          rel="noopener noreferrer">legislatie.just.ro/Public/DetaliiDocument/255732</a
+        >
+      </li>
+      <li>
+        OG 21/1992 privind protecția consumatorilor, forma consolidată: <a
+          href="https://legislatie.just.ro/Public/DetaliiDocument/2175"
+          class="font-semibold text-accent underline-offset-2 hover:underline"
+          rel="noopener noreferrer">legislatie.just.ro/Public/DetaliiDocument/2175</a
+        >
+      </li>
+    </ul>
+    <p class="mt-4 text-sm text-text-secondary">Verificat la 02.01.2027.</p>
+  </section>
+</article>

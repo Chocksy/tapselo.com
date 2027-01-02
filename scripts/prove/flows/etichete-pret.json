@@ -1,0 +1,153 @@
+{
+  "doneWhen": "Generatorul de etichete de preț: trei rânduri (preambalat, vrac, EAN + preț anterior), previzualizare live și pagină fără overflow la 390px.",
+  "notChecked": ["Print dialog", "PDF save contents", "21 labels visible inside print preview"],
+  "notRepresentative": [],
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "title equals expected",
+      "meta description equals expected",
+      "H1 equals expected",
+      "Tool (#shelf-labels-tool) visible",
+      "Row 1 denumire filled",
+      "Row 1 preț filled",
+      "Row 1 cantitate filled",
+      "Row 2 denumire filled",
+      "Row 2 preț filled",
+      "Row 2 vrac bulk checked",
+      "Row 3 denumire filled",
+      "Row 3 preț filled",
+      "Row 3 EAN filled",
+      "Row 3 preț anterior filled",
+      "Preview scaler visible",
+      "No horizontal page overflow"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "title equals expected",
+      "H1 equals expected",
+      "Tool (#shelf-labels-tool) visible",
+      "Row 1 denumire filled",
+      "Row 1 preț filled",
+      "Row 1 cantitate filled",
+      "Row 2 denumire filled",
+      "Row 2 preț filled",
+      "Row 2 vrac bulk checked",
+      "Row 3 denumire filled",
+      "Row 3 preț filled",
+      "Row 3 EAN filled",
+      "Row 3 preț anterior filled",
+      "Preview scaler visible",
+      "No horizontal page overflow"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/unelte/generator-etichete-pret/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        {
+          "type": "titleEquals",
+          "expected": "Generator etichete de preț pentru raft, de printat | Tapselo",
+          "label": "title equals expected"
+        },
+        {
+          "type": "metaDescriptionEquals",
+          "expected": "Generator etichete de raft gratuit: completezi denumirea, prețul și gramajul, iar prețul pe kg sau litru se calculează singur. Printezi pe A4, fără cont.",
+          "label": "meta description equals expected",
+          "onlyProfile": "phone"
+        },
+        {
+          "type": "visible",
+          "selector": "h1.pg-h1",
+          "textContains": "Generator etichete de preț pentru raft",
+          "holdMs": 600,
+          "label": "H1 equals expected"
+        },
+        {
+          "type": "visible",
+          "selector": "#shelf-labels-tool",
+          "label": "Tool (#shelf-labels-tool) visible"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#sl-name-0",
+          "value": "Iaurt natur 250g",
+          "holdMs": 200,
+          "label": "Row 1 denumire filled"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#sl-price-0",
+          "value": "12,50",
+          "holdMs": 200,
+          "label": "Row 1 preț filled"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#sl-qty-0",
+          "value": "250",
+          "holdMs": 200,
+          "label": "Row 1 cantitate filled"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#sl-name-1",
+          "value": "Brânză telemea vrac",
+          "holdMs": 200,
+          "label": "Row 2 denumire filled"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#sl-price-1",
+          "value": "45,00",
+          "holdMs": 200,
+          "label": "Row 2 preț filled"
+        },
+        { "type": "click", "selector": "#sl-bulk-1" },
+        {
+          "type": "visible",
+          "selector": "#sl-bulk-1:checked",
+          "holdMs": 400,
+          "label": "Row 2 vrac bulk checked"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#sl-name-2",
+          "value": "Cafea reducere",
+          "holdMs": 200,
+          "label": "Row 3 denumire filled"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#sl-price-2",
+          "value": "22,00",
+          "holdMs": 200,
+          "label": "Row 3 preț filled"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#sl-ean-2",
+          "value": "590123412345",
+          "holdMs": 200,
+          "label": "Row 3 EAN filled"
+        },
+        {
+          "type": "fieldAcceptsInput",
+          "selector": "#sl-prior-2",
+          "value": "28,00",
+          "holdMs": 200,
+          "label": "Row 3 preț anterior filled"
+        },
+        { "type": "wait", "ms": 1200 },
+        {
+          "type": "visible",
+          "selector": "#sl-preview-scaler:not(.hidden)",
+          "holdMs": 800,
+          "label": "Preview scaler visible"
+        },
+        { "type": "noHorizontalOverflow", "label": "No horizontal page overflow" }
+      ]
+    }
+  ]
+}

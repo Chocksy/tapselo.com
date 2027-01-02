@@ -16,6 +16,7 @@ test("parseRoNumber: Romanian format with comma decimals and dot thousands", () 
 test("parseRoNumber: a single dot that is not a thousands group is a decimal mark", () => {
   assert.deepEqual(parseRoNumber("4.50"), ok(4.5));
   assert.deepEqual(parseRoNumber(".5"), ok(0.5));
+  assert.deepEqual(parseRoNumber("0.250", 3), ok(0.25));
   assert.deepEqual(parseRoNumber("12"), ok(12));
   assert.deepEqual(parseRoNumber("0"), ok(0));
 });

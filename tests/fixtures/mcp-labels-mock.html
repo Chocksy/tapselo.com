@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Etichete de raft - Tapselo</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<style>@page{size:A4;margin:8mm 6mm}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e2e8f0;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.35}
+.sheet{background:#fff;margin:1.5rem auto;padding:12mm;max-width:210mm;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.sheet.landscape{max-width:297mm}
+h1.doc-title{margin:0 0 3mm;font-size:15pt;text-align:center;text-transform:uppercase;letter-spacing:.02em}
+.doc-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2mm 8mm;margin:0 0 4mm;font-size:9.5pt}
+.doc-meta b{font-weight:700}
+table.doc{width:100%;border-collapse:collapse;font-size:8.5pt}
+table.doc th,table.doc td{border:1px solid #000;padding:1mm 1.5mm;vertical-align:middle}
+table.doc th{background:#f1f5f9;font-weight:700;text-align:center}
+table.doc tfoot td{font-weight:700;background:#f8fafc}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctr{text-align:center}
+.muted{color:#475569}
+.note{margin:3mm 0 0;font-size:9pt}
+.warn{margin:3mm 0 0;padding:2mm 3mm;border:1px solid #b91c1c;border-left-width:3mm;color:#7f1d1d;background:#fef2f2;font-size:9.5pt}
+.signs{display:flex;justify-content:space-between;gap:10mm;margin-top:10mm;font-size:9.5pt}
+.signs div{flex:1}
+.signs span{display:block;margin-top:9mm;border-top:1px solid #000;padding-top:1mm;font-size:8pt;color:#475569}
+thead{display:table-header-group}
+tr{break-inside:avoid}
+@media (max-width:820px){.sheet{margin:0;padding:5mm;box-shadow:none;overflow-x:auto}}
+@media print{body{background:#fff}.sheet{margin:0;padding:0;max-width:none;box-shadow:none}}
+
+.g-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:.625rem 1rem;background:#0f172a;color:#e2e8f0;font:500 .9375rem/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+.g-banner p{margin:0}
+.g-public{flex:1 1 100%;max-width:42rem;font-size:.875rem;color:#cbd5e1}
+.g-banner a{color:#facc15;font-weight:700}
+.g-print{font:inherit;font-weight:800;padding:.5rem 1rem;border:0;border-radius:.5rem;background:#facc15;color:#0f172a;cursor:pointer}
+.g-print:hover{background:#fde047}
+.g-footer{margin:1.5rem 0 0;text-align:center;font:400 .8125rem/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#64748b}
+.g-footer p{margin:.25rem 0}
+.g-made a{color:#0f172a;font-weight:700;text-decoration:none}
+.g-abuse a{color:inherit}
+@media print{.no-print{display:none !important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.g-footer{margin-top:4mm}}
+
+.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px dashed #94a3b8;border-left:1px dashed #94a3b8}
+.lbl{display:flex;flex-direction:column;height:38mm;padding:2mm 3mm;border-right:1px dashed #94a3b8;border-bottom:1px dashed #94a3b8;overflow:hidden;break-inside:avoid}
+.lbl h2{margin:0;font-size:9.5pt;line-height:1.2;font-weight:700;max-height:2.4em;overflow:hidden;overflow-wrap:anywhere}
+.lbl h2 small{font-weight:400;color:#334155}
+.price{display:flex;align-items:flex-start;gap:.5mm;margin:1mm 0 0;line-height:1}
+.price b{font-size:24pt;font-weight:900;letter-spacing:-.02em}
+.price sup{font-size:12pt;font-weight:800;margin-top:1mm}
+.price span{align-self:flex-end;margin-left:1.5mm;font-size:8pt;font-weight:700}
+.up{margin:1mm 0 0;font-size:7.5pt}
+.prior{margin:1mm 0 0;font-size:7.5pt;color:#475569}
+.prior s{text-decoration:line-through}
+.bc{margin-top:auto;height:11mm}
+.bc svg{display:block;height:100%;width:auto}
+.ean{margin:auto 0 0;font-size:7pt;font-family:ui-monospace,Menlo,Consolas,monospace}
+.lbl-note{margin:0 0 3mm;font-size:9pt}
+@media print{.labels{border-color:#cbd5e1}.lbl{border-color:#cbd5e1}.lbl-note{display:none}}
+</style>
+</head>
+<body data-kind="labels">
+<div class="g-banner no-print" role="note">
+<p class="g-public"><strong>Public:</strong> Această pagină este publică pentru oricine are linkul. Nu indexăm documentele în motoarele de căutare.</p>
+<p>Document creat gratuit cu Tapselo, casa de marcat pentru magazine mici. <a href="https://tapselo.com/?utm_source=ai-plugin&amp;utm_medium=mcp&amp;utm_campaign=g_labels">Află mai mult</a></p>
+<button type="button" id="print-btn" class="g-print">Printează / Salvează PDF</button>
+</div>
+<main class="sheet">
+<p class="lbl-note no-print muted">Taie etichetele pe liniile punctate. 5 etichete, 21 pe pagină A4.</p>
+<section class="labels">
+<article class="lbl">
+<h2>Ulei Floriol 1L <small>1 l</small></h2>
+<p class="price"><b>11</b><sup>,99</sup><span>lei / buc</span></p>
+<p class="up">Preț unitar: <b>11,99 lei / l</b></p>
+
+<p class="ean">EAN 5941234567890</p>
+</article>
+<article class="lbl">
+<h2>Cafea Jacobs Kronung <small>250 g</small></h2>
+<p class="price"><b>22</b><sup>,00</sup><span>lei / buc</span></p>
+<p class="up">Preț unitar: <b>88,00 lei / kg</b></p>
+
+<div class="bc"><svg class="ean" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 113 61" role="img" aria-label="Cod de bare 5901234123457" shape-rendering="crispEdges"><rect width="113" height="61" fill="#fff"/><path d="M11 0h1v56h-1zM13 0h1v56h-1zM17 0h1v50h-1zM19 0h2v50h-2zM22 0h1v50h-1zM25 0h3v50h-3zM29 0h2v50h-2zM33 0h2v50h-2zM37 0h1v50h-1zM40 0h2v50h-2zM43 0h4v50h-4zM48 0h1v50h-1zM51 0h3v50h-3zM55 0h1v50h-1zM57 0h1v56h-1zM59 0h1v56h-1zM61 0h2v50h-2zM65 0h2v50h-2zM68 0h2v50h-2zM71 0h2v50h-2zM75 0h1v50h-1zM80 0h1v50h-1zM82 0h1v50h-1zM84 0h3v50h-3zM89 0h1v50h-1zM92 0h3v50h-3zM96 0h1v50h-1zM100 0h1v50h-1zM103 0h1v56h-1zM105 0h1v56h-1z" fill="#000"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9" text-anchor="middle" fill="#000"><text x="5" y="59">5</text><text x="17.5" y="59">9</text><text x="24.5" y="59">0</text><text x="31.5" y="59">1</text><text x="38.5" y="59">2</text><text x="45.5" y="59">3</text><text x="52.5" y="59">4</text><text x="64.5" y="59">1</text><text x="71.5" y="59">2</text><text x="78.5" y="59">3</text><text x="85.5" y="59">4</text><text x="92.5" y="59">5</text><text x="99.5" y="59">7</text></g></svg></div>
+</article>
+<article class="lbl">
+<h2>Telemea de vaca</h2>
+<p class="price"><b>32</b><sup>,00</sup><span>lei / kg</span></p>
+<p class="up">Preț unitar: <b>32,00 lei / kg</b></p>
+
+
+</article>
+<article class="lbl">
+<h2>Oua M (10 buc) <small>10 buc</small></h2>
+<p class="price"><b>9</b><sup>,50</sup><span>lei / buc</span></p>
+<p class="up">Preț unitar: <b>0,95 lei / buc</b></p>
+
+<p class="ean">EAN 96385074</p>
+</article>
+<article class="lbl">
+<h2>Biscuiti cu unt</h2>
+<p class="price"><b>4</b><sup>,20</sup><span>lei / buc</span></p>
+<p class="up">Preț unitar: ............ lei / kg</p>
+
+
+</article>
+</section>
+<div class="g-footer">
+<p class="g-made">Generat cu <a href="https://tapselo.com/?utm_source=ai-plugin&amp;utm_medium=mcp&amp;utm_campaign=g_labels">tapselo.com</a></p>
+<p class="g-abuse no-print">Pagină creată de un utilizator. Expiră pe 31.10.2026. Creatorul poate șterge documentul cu secretul primit la creare (cerere HTTP DELETE pe aceeași adresă). Raportează abuz: <!--email_off--><a href="mailto:contact@tapselo.com">contact@tapselo.com</a><!--/email_off--></p>
+</div>
+</main>
+<script>document.getElementById("print-btn").addEventListener("click",function(){window.print()});</script>
+</body>
+</html>
