@@ -56,6 +56,8 @@ test("title, meta, H1, canonical, launch dates", () => {
   const article = blocks.find((b) => b["@type"] === "Article");
   assert.equal(article?.datePublished, GESTIUNE_METODE_GUIDE_LAUNCH_ISO);
   assert.equal(article?.dateModified, GESTIUNE_METODE_GUIDE_LAUNCH_ISO);
+  assert.equal(article?.author?.legalName, undefined);
+  assert.equal(article?.publisher?.legalName, undefined);
   const sitemap = readFileSync(join(process.cwd(), "dist/sitemap-0.xml"), "utf8");
   assert.match(
     sitemap,
@@ -77,7 +79,7 @@ test("closing CTA uses tu-form (înregistrezi, not înregistrați)", () => {
   const { main } = page();
   assert.match(
     main,
-    /La Tapselo, în admin înregistrezi recepția mărfii, stocul pe cantități și sesiunile de inventar\./,
+    /La Tapselo, în admin înregistrezi recepția mărfii și sesiunile de inventar, iar cu modulul de stoc pornit vezi și cantitățile produselor urmărite\./,
   );
   assert.doesNotMatch(main, /înregistrați recepția mărfii/);
 });

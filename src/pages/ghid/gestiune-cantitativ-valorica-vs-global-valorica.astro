@@ -1,6 +1,5 @@
 ---
 import GuideShell from "../../components/GuideShell.astro";
-import { OPERATOR_LEGAL_NAME } from "../../data/site.ts";
 import { GESTIUNE_METODE_GUIDE_LAUNCH_ISO } from "../../lib/ghid/gestiune-metode-launch.ts";
 import { internalPath } from "../../lib/internal-url.ts";
 import {
@@ -54,7 +53,7 @@ const comparisonRows: [string, string, string][] = [
   ],
   [
     "Când este NIR obligatoriu în legătură cu prețul de evidență?",
-    "pentru „mărfurilor intrate în gestiunile la care evidența se ține la preț de vânzare”",
+    "în cazul „mărfurilor intrate în gestiunile la care evidența se ține la preț de vânzare”",
     "OMFP nr. 2.634/2015, Anexa nr. 2, cod 14-3-1A",
   ],
 ];
@@ -74,7 +73,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Când este obligatoriu NIR-ul în funcție de prețul la care se ține evidența?",
-    a: "Normele OMFP nr. 2.634/2015 prevăd NIR-ul ca document de recepție obligatoriu, între alte cazuri, pentru „mărfurilor intrate în gestiunile la care evidența se ține la preț de vânzare”.",
+    a: "Normele OMFP nr. 2.634/2015 prevăd NIR-ul ca document de recepție obligatoriu, între altele, în cazul „mărfurilor intrate în gestiunile la care evidența se ține la preț de vânzare”.",
   },
   {
     q: "Cum trec de la gestiunea cantitativ-valorică la cea global-valorică?",
@@ -111,6 +110,10 @@ const sources = [
     title: "OMFP nr. 2.634/2015, Anexa nr. 2, Norme specifice de utilizare a documentelor financiar-contabile",
     url: "https://legislatie.just.ro/Public/DetaliiDocument/173807",
   },
+  {
+    title: "OMFP nr. 2.634/2015, Anexa nr. 4, lista documentelor financiar-contabile",
+    url: "https://legislatie.just.ro/Public/DetaliiDocumentAfis/173682",
+  },
 ];
 
 const jsonLd = [
@@ -127,13 +130,11 @@ const jsonLd = [
     author: {
       "@type": "Organization",
       name: "Tapselo",
-      legalName: OPERATOR_LEGAL_NAME,
       url: "https://tapselo.com",
     },
     publisher: {
       "@type": "Organization",
       name: "Tapselo",
-      legalName: OPERATOR_LEGAL_NAME,
       url: "https://tapselo.com",
     },
   },
@@ -163,7 +164,7 @@ const usefulPages: { href: string; label: string }[] = [
   campaign="gestiune-cantitativ-valorica-vs-global-valorica"
   breadcrumbs={breadcrumbLinks(crumbs)}
   ctaTitle="Recepție, inventar și export pentru contabil"
-  ctaBody="La Tapselo, în admin înregistrezi recepția mărfii, stocul pe cantități și sesiunile de inventar. Metoda contabilă rămâne decizia firmei, împreună cu contabilul."
+  ctaBody="La Tapselo, în admin înregistrezi recepția mărfii și sesiunile de inventar, iar cu modulul de stoc pornit vezi și cantitățile produselor urmărite. Metoda contabilă rămâne decizia firmei, împreună cu contabilul."
   adviceNote={false}
   jsonLd={jsonLd}
 >
@@ -255,8 +256,9 @@ const usefulPages: { href: string; label: string }[] = [
       marjei brute.”
     </p>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-      Pentru contul 371 „Mărfuri”, aceleași reglementări prevăd înregistrarea „valoarea adaosului comercial și taxa pe
-      valoarea adăugată neexigibilă, în situația în care evidența mărfurilor se ține la preț cu amănuntul (378, 4428)”.
+      Pentru contul 371 „Mărfuri”, aceleași reglementări prevăd că în debit se înregistrează „valoarea adaosului comercial
+      și taxa pe valoarea adăugată neexigibilă, în situația în care evidența mărfurilor se ține la preț cu amănuntul
+      (378, 4428)”.
     </p>
   </section>
 
@@ -317,8 +319,9 @@ const usefulPages: { href: string; label: string }[] = [
         arată coloana „Stoc” pentru produsele urmărite, iar cantitatea se corectează cu „Ajusteaza stocul” („Stoc real”).
       </li>
       <li>
-        <strong class="text-primary">Inventar:</strong> la „Sesiuni de inventar” numeri produsele; lista arată produsul,
-        codul de bare, cantitatea, prețul și totalul, plus defalcarea pe cote TVA.
+        <strong class="text-primary">Inventar:</strong> la „Sesiuni de inventar” deschizi o sesiune, iar produsele le
+        numeri scanându-le în aplicația mobilă; lista arată produsul, codul de bare, cantitatea, prețul și totalul, iar la
+        tipărire apare și defalcarea pe cote TVA.
       </li>
       <li>
         <strong class="text-primary">Pentru contabil:</strong> la „Raport contabil” descarci fișiere CSV cu articolele și
@@ -403,7 +406,7 @@ const usefulPages: { href: string; label: string }[] = [
     .opme-compare-table th[scope="row"] {
       font-weight: 600;
       color: var(--color-primary);
-      padding-bottom: 0.35rem;
+      padding: 0 0 0.35rem;
       border-bottom: none;
     }
     .opme-compare-table td {
