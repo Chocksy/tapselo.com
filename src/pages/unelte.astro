@@ -19,6 +19,7 @@ import {
   Percent,
   ScanBarcode,
   ScrollText,
+  Tag,
   Thermometer,
   Truck,
   MapPinned,
@@ -220,6 +221,14 @@ const tools = [
     action: "Deschide generatorul",
     description:
       "EAN-13 cu cifră de control, EAN-8 și Code 128. Descarcă PNG/SVG sau printează o foaie A4 cu etichete pentru produse și cântar.",
+  },
+  {
+    href: internalPath("/unelte/generator-etichete-pret"),
+    title: "Generator etichete de preț pentru raft",
+    icon: Tag,
+    action: "Deschide generatorul",
+    description:
+      "Preț de vânzare, preț pe kg sau litru, cod EAN-13 și preț anterior pe foi A4 — 21 etichete pe pagină, print sau PDF în browser.",
   },
   {
     href: internalPath("/unelte/afise-obligatorii-magazin"),

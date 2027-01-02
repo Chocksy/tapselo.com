@@ -35,6 +35,7 @@ export const tools: Resource[] = [
   ["Borderou de achiziție", "/unelte/generator-borderou-de-achizitie/", "achizitie persoane fizice"],
   ["Calculator adaos comercial", "/unelte/calculator-adaos-comercial/", "tva marja pret raft"],
   ["Generator cod de bare", "/unelte/generator-cod-de-bare/", "ean etichete"],
+  ["Generator etichete de preț pentru raft", "/unelte/generator-etichete-pret/", "etichete pret raft print"],
   ["Declarație de conformitate", "/unelte/declaratie-de-conformitate-produse-alimentare/", "alimente"],
   ["Proces-verbal anulare bon", "/unelte/proces-verbal-anulare-bon-fiscal/", "bon fiscal anulat"],
   ["Proces-verbal predare-primire", "/unelte/proces-verbal-predare-primire/", "predare primire magazin"],

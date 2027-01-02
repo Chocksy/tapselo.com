@@ -1,0 +1,318 @@
+---
+---
+
+<section class="ut-card min-w-0 max-w-full overflow-x-hidden" aria-labelledby="sl-title" id="shelf-labels-tool">
+  <h2 id="sl-title" class="font-display text-2xl italic text-primary">Etichete de raft</h2>
+  <p class="mt-2 text-sm text-text-secondary">
+    Totul rulează în browser: datele produselor nu se trimit pe server.
+  </p>
+
+  <div class="mt-4 flex flex-wrap items-end gap-4">
+    <div>
+      <label class="ut-label" for="sl-layout">Etichete pe pagină</label>
+      <select class="ut-input" id="sl-layout">
+        <option value="21" selected>21 (3×7, standard)</option>
+        <option value="8">8 (2×4, mai mari)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-6 space-y-4" id="sl-rows" role="list"></div>
+
+  <div class="mt-4 flex flex-wrap gap-3">
+    <button type="button" class="ut-btn ut-btn-secondary" id="sl-add-row">Adaugă produs</button>
+    <button type="button" class="ut-btn ut-btn-primary" id="sl-preview-btn">Actualizează previzualizarea</button>
+  </div>
+  <p class="ut-err hidden mt-2" id="sl-global-err" role="alert"></p>
+
+  <div class="mt-6 overflow-hidden rounded-lg border border-border-light bg-white" id="sl-preview-wrap">
+    <p class="p-4 text-sm text-text-secondary" id="sl-preview-placeholder">Completează cel puțin un produs cu denumire și preț, apoi actualizează previzualizarea.</p>
+    <iframe
+      id="sl-preview-frame"
+      class="hidden w-full border-0 bg-white"
+      style="height: 420px"
+      title="Previzualizare etichete de raft"
+      sandbox="allow-same-origin"></iframe>
+  </div>
+
+  <div class="mt-4 flex flex-wrap gap-3">
+    <button type="button" class="ut-btn ut-btn-primary" id="sl-print" disabled>Printează</button>
+    <button type="button" class="ut-btn ut-btn-secondary" id="sl-pdf" disabled>Salvează PDF</button>
+  </div>
+</section>
+
+<template id="sl-row-template">
+  <div class="sl-row rounded-xl border border-border-light bg-surface p-4" role="listitem">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="font-semibold text-primary sl-row-title">Produs</p>
+      <button type="button" class="text-sm font-semibold text-accent sl-remove">Șterge rândul</button>
+    </div>
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <label class="ut-label sl-lbl-name">Denumire produs</label>
+        <input class="ut-input sl-name" type="text" autocomplete="off" maxlength="120" required />
+      </div>
+      <div>
+        <label class="ut-label sl-lbl-price">Preț de vânzare (lei)</label>
+        <input class="ut-input sl-price" type="text" inputmode="decimal" autocomplete="off" placeholder="12,50" required />
+      </div>
+      <div>
+        <label class="ut-label sl-lbl-unit">Unitate de vânzare</label>
+        <select class="ut-input sl-sale-unit">
+          <option value="buc" selected>buc</option>
+          <option value="kg">kg</option>
+          <option value="l">l</option>
+        </select>
+      </div>
+      <div>
+        <label class="ut-label sl-lbl-qty">Cantitate în ambalaj</label>
+        <input class="ut-input sl-qty" type="text" inputmode="decimal" autocomplete="off" placeholder="250" />
+      </div>
+      <div>
+        <label class="ut-label sl-lbl-pack">Unitate ambalaj</label>
+        <select class="ut-input sl-pack-unit">
+          <option value="">—</option>
+          <option value="g" selected>g</option>
+          <option value="kg">kg</option>
+          <option value="ml">ml</option>
+          <option value="cl">cl</option>
+          <option value="l">l</option>
+          <option value="buc">buc</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2 sm:col-span-2">
+        <input class="size-4 rounded border-border-light sl-bulk" type="checkbox" id="" />
+        <label class="text-sm text-text-secondary sl-lbl-bulk">Vândut în vrac</label>
+      </div>
+      <div>
+        <label class="ut-label sl-lbl-ean">Cod de bare EAN-13</label>
+        <input class="ut-input sl-ean" type="text" inputmode="numeric" autocomplete="off" placeholder="590123412345" />
+        <p class="ut-err hidden sl-ean-warn" role="status"></p>
+      </div>
+      <div>
+        <label class="ut-label sl-lbl-prior">Preț anterior (lei)</label>
+        <input class="ut-input sl-prior" type="text" inputmode="decimal" autocomplete="off" placeholder="15,00" />
+        <p class="ut-err hidden sl-prior-warn" role="status"></p>
+      </div>
+      <div>
+        <label class="ut-label sl-lbl-copies">Număr de etichete</label>
+        <input class="ut-input sl-copies" type="number" min="1" max="21" value="1" inputmode="numeric" />
+      </div>
+    </div>
+    <p class="ut-hint hidden sl-unit-hint">Completează cantitatea din ambalaj pentru prețul pe kg sau litru.</p>
+  </div>
+</template>
+
+<script>
+  import { trackToolUsed } from "../../lib/analytics-client.ts";
+  import { openPrintHtml } from "../../lib/unelte/document-export.ts";
+  import {
+    MAX_LABELS_WITH_COPIES,
+    MAX_PRODUCT_ROWS,
+    MSG_TOO_MANY_LABELS,
+    HINT_UNIT_QTY,
+    type ShelfLabelRowInput,
+    expandRowCopies,
+    labelsPayloadFromRows,
+    renderLocalShelfLabelsHtml,
+    totalLabelCount,
+    validateShelfLabelRow,
+  } from "../../lib/unelte/shelf-labels.ts";
+  import { parseRoNumber } from "../../lib/unelte/parse.ts";
+
+  const STORAGE_KEY = "tapselo_shelf_labels_v1";
+  const rowsRoot = document.getElementById("sl-rows")!;
+  const tpl = document.getElementById("sl-row-template") as HTMLTemplateElement;
+  const previewFrame = document.getElementById("sl-preview-frame") as HTMLIFrameElement;
+  const previewPh = document.getElementById("sl-preview-placeholder")!;
+  const globalErr = document.getElementById("sl-global-err")!;
+  const btnPrint = document.getElementById("sl-print") as HTMLButtonElement;
+  const btnPdf = document.getElementById("sl-pdf") as HTMLButtonElement;
+  const layoutSel = document.getElementById("sl-layout") as HTMLSelectElement;
+
+  let lastHtml = "";
+
+  function readRow(el: HTMLElement, index: number): ShelfLabelRowInput {
+    const bulk = el.querySelector(".sl-bulk") as HTMLInputElement;
+    return {
+      name: (el.querySelector(".sl-name") as HTMLInputElement).value,
+      priceRaw: (el.querySelector(".sl-price") as HTMLInputElement).value,
+      saleUnit: (el.querySelector(".sl-sale-unit") as HTMLSelectElement).value as ShelfLabelRowInput["saleUnit"],
+      packQtyRaw: (el.querySelector(".sl-qty") as HTMLInputElement).value,
+      packUnit: (el.querySelector(".sl-pack-unit") as HTMLSelectElement).value as ShelfLabelRowInput["packUnit"],
+      soldBulk: bulk.checked,
+      eanRaw: (el.querySelector(".sl-ean") as HTMLInputElement).value,
+      previousPriceRaw: (el.querySelector(".sl-prior") as HTMLInputElement).value,
+      copiesRaw: (el.querySelector(".sl-copies") as HTMLInputElement).value,
+    };
+  }
+
+  function wireRow(el: HTMLElement, index: number) {
+    const title = el.querySelector(".sl-row-title")!;
+    title.textContent = `Produs ${index + 1}`;
+    const name = el.querySelector(".sl-name") as HTMLInputElement;
+    name.id = `sl-name-${index}`;
+    const price = el.querySelector(".sl-price") as HTMLInputElement;
+    price.id = `sl-price-${index}`;
+    const qty = el.querySelector(".sl-qty") as HTMLInputElement;
+    qty.id = `sl-qty-${index}`;
+    const ean = el.querySelector(".sl-ean") as HTMLInputElement;
+    ean.id = `sl-ean-${index}`;
+    const prior = el.querySelector(".sl-prior") as HTMLInputElement;
+    prior.id = `sl-prior-${index}`;
+    const bulk = el.querySelector(".sl-bulk") as HTMLInputElement;
+    bulk.id = `sl-bulk-${index}`;
+    (el.querySelector(".sl-lbl-bulk") as HTMLLabelElement).htmlFor = bulk.id;
+    const saleUnit = el.querySelector(".sl-sale-unit") as HTMLSelectElement;
+    saleUnit.id = `sl-sale-unit-${index}`;
+    const packUnit = el.querySelector(".sl-pack-unit") as HTMLSelectElement;
+    packUnit.id = `sl-pack-unit-${index}`;
+
+    const refresh = () => updateRowWarnings(el, readRow(el, index));
+    el.querySelectorAll("input, select").forEach((n) => n.addEventListener("input", refresh));
+    el.querySelectorAll("select").forEach((n) => n.addEventListener("change", refresh));
+    el.querySelector(".sl-remove")?.addEventListener("click", () => {
+      if (rowsRoot.querySelectorAll(".sl-row").length <= 1) return;
+      el.remove();
+      reindexRows();
+      saveLocal();
+    });
+    refresh();
+  }
+
+  function reindexRows() {
+    rowsRoot.querySelectorAll(".sl-row").forEach((el, i) => wireRow(el as HTMLElement, i));
+  }
+
+  function updateRowWarnings(el: HTMLElement, row: ShelfLabelRowInput) {
+    const price = parseRoNumber(row.priceRaw, 2);
+    const v = validateShelfLabelRow(row, price.kind === "ok" ? price.value : null);
+    const eanW = el.querySelector(".sl-ean-warn") as HTMLElement;
+    const priorW = el.querySelector(".sl-prior-warn") as HTMLElement;
+    const hint = el.querySelector(".sl-unit-hint") as HTMLElement;
+    if (v.eanWarning) {
+      eanW.textContent = v.eanWarning;
+      eanW.classList.remove("hidden");
+    } else {
+      eanW.classList.add("hidden");
+    }
+    if (v.previousPriceWarning) {
+      priorW.textContent = v.previousPriceWarning;
+      priorW.classList.remove("hidden");
+    } else {
+      priorW.classList.add("hidden");
+    }
+    if (v.unitHint) {
+      hint.textContent = HINT_UNIT_QTY;
+      hint.classList.remove("hidden");
+    } else {
+      hint.classList.add("hidden");
+    }
+  }
+
+  function addRow(seed?: Partial<ShelfLabelRowInput>) {
+    if (rowsRoot.querySelectorAll(".sl-row").length >= MAX_PRODUCT_ROWS) return;
+    const node = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    rowsRoot.appendChild(node);
+    const index = rowsRoot.querySelectorAll(".sl-row").length - 1;
+    if (seed) {
+      (node.querySelector(".sl-name") as HTMLInputElement).value = seed.name ?? "";
+      (node.querySelector(".sl-price") as HTMLInputElement).value = seed.priceRaw ?? "";
+      (node.querySelector(".sl-sale-unit") as HTMLSelectElement).value = seed.saleUnit ?? "buc";
+      (node.querySelector(".sl-qty") as HTMLInputElement).value = seed.packQtyRaw ?? "";
+      (node.querySelector(".sl-pack-unit") as HTMLSelectElement).value = seed.packUnit ?? "";
+      (node.querySelector(".sl-bulk") as HTMLInputElement).checked = !!seed.soldBulk;
+      (node.querySelector(".sl-ean") as HTMLInputElement).value = seed.eanRaw ?? "";
+      (node.querySelector(".sl-prior") as HTMLInputElement).value = seed.previousPriceRaw ?? "";
+      (node.querySelector(".sl-copies") as HTMLInputElement).value = seed.copiesRaw ?? "1";
+    }
+    wireRow(node, index);
+    saveLocal();
+  }
+
+  function allRows(): ShelfLabelRowInput[] {
+    return [...rowsRoot.querySelectorAll(".sl-row")].map((el, i) => readRow(el as HTMLElement, i));
+  }
+
+  function buildSheetHtml(): string | null {
+    globalErr.classList.add("hidden");
+    const rows = allRows();
+    const parsed = labelsPayloadFromRows(rows);
+    if (!parsed) {
+      globalErr.textContent = "Completează denumirea și prețul pentru fiecare rând folosit.";
+      globalErr.classList.remove("hidden");
+      return null;
+    }
+    if (parsed.payload.products.length > MAX_PRODUCT_ROWS) return null;
+    const total = totalLabelCount(parsed.copies);
+    if (total > MAX_LABELS_WITH_COPIES) {
+      globalErr.textContent = MSG_TOO_MANY_LABELS;
+      globalErr.classList.remove("hidden");
+      return null;
+    }
+    const expanded = expandRowCopies(parsed.payload.products, parsed.copies);
+    const layout = layoutSel.value === "8" ? "8" : "21";
+    return renderLocalShelfLabelsHtml(expanded, layout);
+  }
+
+  function showPreview(html: string) {
+    previewPh.classList.add("hidden");
+    previewFrame.classList.remove("hidden");
+    previewFrame.srcdoc = html;
+    btnPrint.disabled = false;
+    btnPdf.disabled = false;
+    lastHtml = html;
+  }
+
+  function saveLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allRows()));
+    } catch {
+      /* ignore quota */
+    }
+  }
+
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const rows = JSON.parse(raw) as ShelfLabelRowInput[];
+      if (!Array.isArray(rows) || !rows.length) return false;
+      rowsRoot.innerHTML = "";
+      for (const r of rows) addRow(r);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  document.getElementById("sl-add-row")!.addEventListener("click", () => addRow());
+  document.getElementById("sl-preview-btn")!.addEventListener("click", () => {
+    const html = buildSheetHtml();
+    if (!html) return;
+    showPreview(html);
+    trackToolUsed("generator_etichete_pret", "preview");
+    saveLocal();
+  });
+
+  const openPrint = (action: "print" | "pdf") => {
+    const html = lastHtml || buildSheetHtml();
+    if (!html) return;
+    openPrintHtml(html);
+    trackToolUsed("generator_etichete_pret", action);
+  };
+  btnPrint.addEventListener("click", () => openPrint("print"));
+  btnPdf.addEventListener("click", () => openPrint("pdf"));
+
+  if (!loadLocal()) {
+    addRow();
+    addRow({ saleUnit: "kg" });
+    addRow();
+  }
+  layoutSel.addEventListener("change", () => {
+    if (lastHtml) {
+      const html = buildSheetHtml();
+      if (html) showPreview(html);
+    }
+  });
+</script>

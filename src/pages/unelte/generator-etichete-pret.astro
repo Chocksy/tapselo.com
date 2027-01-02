@@ -1,0 +1,71 @@
+---
+import ToolShell from "../../components/ToolShell.astro";
+import ShelfLabelsTool from "../../components/unelte/ShelfLabelsTool.astro";
+import ShelfLabelsContent from "../../components/unelte/ShelfLabelsContent.astro";
+import { toolJsonLd } from "../../lib/unelte/jsonld.ts";
+import { internalPath } from "../../lib/internal-url.ts";
+
+const path = "/unelte/generator-etichete-pret/";
+const heading = "Generator etichete de preț pentru raft";
+
+const faq = [
+  {
+    q: "Cum fac etichete de preț pentru raft?",
+    a: "Adaugi denumirea, prețul și cantitatea din ambalaj, iar generatorul calculează prețul pe kg sau pe litru și așază etichetele pe o foaie A4, 21 pe pagină. Printezi sau salvezi PDF din browser, fără cont.",
+  },
+  {
+    q: "Trebuie să scriu prețul pe kg sau pe litru pe eticheta de raft?",
+    a: "La produsele preambalate se indică prețul pe unitatea de măsură și prețul de vânzare, iar dacă sunt identice, numai prețul de vânzare (HG 947/2000, art. 5). La produsele vândute în vrac este obligatorie indicarea numai a prețului pe unitatea de măsură (art. 6). Există excepții, de exemplu produsele preambalate sub 50 g sau 50 ml (art. 9).",
+  },
+  {
+    q: "Ce preț anterior trec pe eticheta unui produs la reducere?",
+    a: "Cel mai scăzut preț practicat în același magazin în ultimele 30 de zile înainte de reducere, sau în ultimele 10 zile pentru produsele care se deteriorează ori se perimează rapid (HG 947/2000, art. 4^1). Generatorul nu verifică istoricul prețurilor.",
+  },
+  {
+    q: "Câte etichete încap pe o foaie A4?",
+    a: "21 de etichete pe pagină A4, pe 3 coloane și 7 rânduri, cu linii punctate pentru tăiere.",
+  },
+  {
+    q: "Generatorul de etichete este gratuit?",
+    a: "Da, unealta este gratuită și nu cere cont. Datele produselor rămân în browser.",
+  },
+  {
+    q: "Pot face etichete de raft și cu asistentul AI Tapselo?",
+    a: "Da. Asistentul Tapselo din Claude și ChatGPT poate face etichete de raft A4, 21 pe pagină, cu preț, preț pe kg sau litru și cod de bare. Detalii pe pagina /ai/.",
+    aHtml:
+      'Da. Asistentul Tapselo din Claude și ChatGPT poate face etichete de raft A4, 21 pe pagină, cu preț, preț pe kg sau litru și cod de bare. Detalii pe <a href="/ai/" class="font-semibold text-accent underline-offset-2 hover:underline">pagina asistentului AI</a>.',
+  },
+];
+
+const jsonLd = toolJsonLd({
+  path,
+  heading,
+  appName: "Generator etichete de preț Tapselo",
+  description:
+    "Generator gratuit de etichete de preț pentru raft: preț, preț pe kg sau litru, cod de bare și preț anterior, pe foi A4 de printat.",
+  faq,
+});
+---
+
+<ToolShell
+  title="Generator etichete de preț pentru raft, de printat | Tapselo"
+  description="Generator etichete de raft gratuit: completezi denumirea, prețul și gramajul, iar prețul pe kg sau litru se calculează singur. Printezi pe A4, fără cont."
+  heading={heading}
+  path={path}
+  lead="Pe scurt: Completezi denumirea produsului, prețul și cantitatea din ambalaj, iar generatorul calculează prețul pe kg sau pe litru și așază etichetele pe o foaie A4, 21 pe pagină. Poți adăuga codul de bare și, la reduceri, prețul anterior. Printezi sau salvezi PDF direct din browser, fără cont. Unealta este gratuită."
+  campaign="generator-etichete-pret"
+  ctaTitle="Prețuri clare la casă și la raft"
+  ctaBody="În Tapselo setezi prețul de vânzare o dată; casa de marcat și etichetele folosesc aceeași valoare."
+  related={[
+    { href: "/ghid/pret-unitar-kg-litru/", label: "Prețul unitar pe kg sau litru la raft" },
+    { href: "/ghid/pret-redus-30-zile/", label: "Reduceri: prețul anterior, 30 zile" },
+    { href: "/unelte/generator-cod-de-bare/", label: "Generator cod de bare — EAN-13, EAN-8, Code 128" },
+    { href: "/unelte/calculator-adaos-comercial/", label: "Calculator adaos comercial" },
+    { href: internalPath("/ai/"), label: "Asistent AI Tapselo — etichete de raft" },
+  ]}
+  jsonLd={jsonLd}
+  faq={faq}
+>
+  <ShelfLabelsTool />
+  <ShelfLabelsContent />
+</ToolShell>
