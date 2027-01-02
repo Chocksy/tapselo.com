@@ -655,6 +655,45 @@ test(
 );
 
 test(
+  "generator etichete: preview omits print button; print tab keeps working Printează",
+  { skip: CHROME ? false : "no Chrome", timeout: 30_000 },
+  async () => {
+    await withDistServer(async (port) => {
+      const { chromium } = await import("playwright-core");
+      const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+      try {
+        const page = await browser.newPage();
+        await page.goto(`http://127.0.0.1:${port}/${PAGE}/`, { waitUntil: "load" });
+        await page.evaluate(() => localStorage.removeItem("tapselo_shelf_labels_v1"));
+        await page.reload({ waitUntil: "load" });
+        await page.locator(".sl-row").first().locator(".sl-name").fill("Test");
+        await page.locator(".sl-row").first().locator(".sl-price").fill("10");
+        await page.waitForSelector("#sl-preview-scaler:not(.hidden)", { timeout: 5000 });
+        await page.waitForTimeout(500);
+        assert.equal(await page.frameLocator("#sl-preview-frame").locator("#print-btn").count(), 0);
+
+        const [popup] = await Promise.all([page.waitForEvent("popup"), page.locator("#sl-print").click()]);
+        await popup.waitForLoadState();
+        const printBtn = popup.locator("#print-btn");
+        await printBtn.waitFor({ state: "visible" });
+        await popup.evaluate(() => {
+          window.print = () => {
+            (window as Window & { __printed?: boolean }).__printed = true;
+          };
+        });
+        await printBtn.click();
+        assert.equal(
+          await popup.evaluate(() => (window as Window & { __printed?: boolean }).__printed === true),
+          true,
+        );
+      } finally {
+        await browser.close();
+      }
+    });
+  },
+);
+
+test(
   "generator etichete: copies warning ids stable after deleting another row",
   { skip: CHROME ? false : "no Chrome", timeout: 30_000 },
   async () => {
