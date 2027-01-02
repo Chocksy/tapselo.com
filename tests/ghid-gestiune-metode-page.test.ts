@@ -67,8 +67,30 @@ test("Pe scurt box and comparison table present", () => {
   const { main } = page();
   assert.match(main, /Pe scurt:/);
   assert.match(main, />Ce spun textele oficiale</);
-  assert.match(main, /<table\b/);
+  assert.match(main, /opme-compare-table/);
+  assert.match(main, /data-label="Ce spune textul oficial"/);
+  assert.match(main, /data-label="Sursa"/);
   assert.match(main, />Întrebare</);
+});
+
+test("closing CTA uses tu-form (înregistrezi, not înregistrați)", () => {
+  const { main } = page();
+  assert.match(
+    main,
+    /La Tapselo, în admin înregistrezi recepția mărfii, stocul pe cantități și sesiunile de inventar\./,
+  );
+  assert.doesNotMatch(main, /înregistrați recepția mărfii/);
+});
+
+test("no accounting software vendor names outside URLs", () => {
+  const { main } = page();
+  const withoutUrls = main.replace(/\shref="[^"]*"/gi, "");
+  const t = text(withoutUrls);
+  assert.doesNotMatch(t, /\bSAGA\b/);
+  assert.doesNotMatch(t, /\bSaga\b/);
+  assert.doesNotMatch(t, /\bConta\b/);
+  assert.match(main, /href="[^"]*\/ghid\/articole\/export-saga\/"/);
+  assert.match(withoutUrls, /export CSV pentru contabil/);
 });
 
 test("legal quotes verbatim and forbidden claims absent", () => {

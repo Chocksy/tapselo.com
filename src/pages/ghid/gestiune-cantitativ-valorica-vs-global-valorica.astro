@@ -146,7 +146,7 @@ const usefulPages: { href: string; label: string }[] = [
   { href: internalPath("/ghid/nir-nota-receptie/"), label: "NIR, nota de recepție și constatare de diferențe" },
   { href: internalPath("/unelte/generator-nir/"), label: "Generator NIR" },
   { href: internalPath("/unelte/inventar-anual/"), label: "documente de inventar anual" },
-  { href: internalPath("/ghid/articole/export-saga/"), label: "export CSV pentru Saga" },
+  { href: internalPath("/ghid/articole/export-saga/"), label: "export CSV pentru contabil" },
   { href: internalPath("/program-gestiune-magazin/"), label: "program de gestiune pentru magazin" },
 ];
 ---
@@ -163,7 +163,7 @@ const usefulPages: { href: string; label: string }[] = [
   campaign="gestiune-cantitativ-valorica-vs-global-valorica"
   breadcrumbs={breadcrumbLinks(crumbs)}
   ctaTitle="Recepție, inventar și export pentru contabil"
-  ctaBody="În Tapselo admin înregistrați recepția mărfii, stocul pe cantități și sesiunile de inventar; metoda contabilă rămâne decizia firmei împreună cu contabilul."
+  ctaBody="La Tapselo, în admin înregistrezi recepția mărfii, stocul pe cantități și sesiunile de inventar. Metoda contabilă rămâne decizia firmei, împreună cu contabilul."
   adviceNote={false}
   jsonLd={jsonLd}
 >
@@ -174,21 +174,25 @@ const usefulPages: { href: string; label: string }[] = [
   <section>
     <h2 class="font-display text-3xl italic text-primary">Ce spun textele oficiale</h2>
     <div class="mt-6 table-scroll">
-      <table class="w-full min-w-[36rem] border-collapse text-sm">
+      <table class="w-full border-collapse text-sm opme-compare-table gestiune-metode-compare-table">
         <thead>
           <tr class="border-b border-border-light bg-surface-white">
-            <th class="p-3 text-left font-semibold text-primary">Întrebare</th>
-            <th class="p-3 text-left font-semibold text-primary">Ce spune textul oficial</th>
-            <th class="p-3 text-left font-semibold text-primary">Sursa</th>
+            <th scope="col" class="p-3 text-left font-semibold text-primary">Întrebare</th>
+            <th scope="col" class="p-3 text-left font-semibold text-primary">Ce spune textul oficial</th>
+            <th scope="col" class="p-3 text-left font-semibold text-primary">Sursa</th>
           </tr>
         </thead>
         <tbody>
           {
             comparisonRows.map(([q, quote, src]) => (
               <tr class="border-b border-border-light align-top">
-                <td class="p-3 text-text-secondary">{q}</td>
-                <td class="p-3 text-text-secondary">{quote}</td>
-                <td class="p-3 text-text-secondary">{src}</td>
+                <th scope="row" class="p-3 text-left font-semibold text-primary">{q}</th>
+                <td data-label="Ce spune textul oficial" class="p-3 text-text-secondary">
+                  {quote}
+                </td>
+                <td data-label="Sursa" class="p-3 text-text-secondary">
+                  {src}
+                </td>
               </tr>
             ))
           }
@@ -318,7 +322,7 @@ const usefulPages: { href: string; label: string }[] = [
       </li>
       <li>
         <strong class="text-primary">Pentru contabil:</strong> la „Raport contabil” descarci fișiere CSV cu articolele și
-        liniile de vânzare, pentru import manual în SAGA sau Conta.
+        liniile de vânzare, pentru import manual în programul de contabilitate.
       </li>
     </ul>
     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
@@ -364,5 +368,52 @@ const usefulPages: { href: string; label: string }[] = [
     border: 1px solid var(--color-border-light);
     border-radius: 0.75rem;
     background: var(--color-surface-white);
+  }
+  @media (min-width: 640px) {
+    .gestiune-metode-compare-table {
+      min-width: 36rem;
+    }
+  }
+  @media (max-width: 639px) {
+    .table-scroll {
+      overflow-x: visible;
+    }
+    .opme-compare-table {
+      display: block;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .opme-compare-table thead {
+      display: none;
+    }
+    .opme-compare-table tbody,
+    .opme-compare-table tr,
+    .opme-compare-table th,
+    .opme-compare-table td {
+      display: block;
+      width: 100%;
+    }
+    .opme-compare-table tr {
+      border-bottom: 1px solid var(--color-border-light);
+      padding: 0.75rem 0.6rem;
+    }
+    .opme-compare-table tr:last-child {
+      border-bottom: none;
+    }
+    .opme-compare-table th[scope="row"] {
+      font-weight: 600;
+      color: var(--color-primary);
+      padding-bottom: 0.35rem;
+      border-bottom: none;
+    }
+    .opme-compare-table td {
+      border-bottom: none;
+      padding: 0.35rem 0 0.35rem 0;
+    }
+    .opme-compare-table td[data-label]::before {
+      content: attr(data-label) ": ";
+      font-weight: 600;
+      color: var(--color-ink);
+    }
   }
 </style>
