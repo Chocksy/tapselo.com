@@ -125,7 +125,7 @@ export function renderLabels(p: LabelsPayload, draft: DraftRecord, opts?: Render
   const layout = opts?.layout === "8" && local ? "8" : "21";
   const note = local
     ? layout === "8"
-      ? `<p class="lbl-note no-print muted">Taie etichetele pe liniile punctate. 8 de etichete pe pagină A4.</p>`
+      ? `<p class="lbl-note no-print muted">Taie etichetele pe liniile punctate. 8 etichete pe pagină A4.</p>`
       : `<p class="lbl-note no-print muted">Taie etichetele pe liniile punctate. 21 de etichete pe pagină A4.</p>`
     : `<p class="lbl-note no-print muted">Taie etichetele pe liniile punctate. ${p.products.length} etichete, 21 pe pagină A4.</p>`;
   const body = `${note}
