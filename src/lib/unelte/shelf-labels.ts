@@ -68,7 +68,15 @@ export function validateShelfLabelRow(
   return { eanWarning, previousPriceWarning, unitHint };
 }
 
+/** When bulk is on, sale unit must be kg or l (never buc). */
+export function normalizeShelfLabelRow(row: ShelfLabelRowInput): ShelfLabelRowInput {
+  if (!row.soldBulk) return row;
+  if (row.saleUnit === "buc") return { ...row, saleUnit: "kg" };
+  return row;
+}
+
 export function rowToLabelProduct(row: ShelfLabelRowInput): LabelProduct | null {
+  row = normalizeShelfLabelRow(row);
   const price = parseRoNumber(row.priceRaw, 2);
   if (price.kind !== "ok" || price.value <= 0) return null;
   const name = row.name.trim();
@@ -143,4 +151,15 @@ export function labelsPayloadFromRows(rows: ShelfLabelRowInput[]): { payload: La
     copies.push(c.kind === "ok" ? c.value : ROW_COPIES_MIN);
   }
   return { payload: { products }, copies };
+}
+
+/** Full print HTML from form rows (expanded copies); null when required fields missing. */
+export function buildShelfLabelsSheetFromRows(
+  rows: ShelfLabelRowInput[],
+  layout: "21" | "8" = "21",
+): string | null {
+  const parsed = labelsPayloadFromRows(rows);
+  if (!parsed) return null;
+  const expanded = expandRowCopies(parsed.payload.products, parsed.copies);
+  return renderLocalShelfLabelsHtml(expanded, layout);
 }

@@ -21,18 +21,20 @@
 
   <div class="mt-4 flex flex-wrap gap-3">
     <button type="button" class="ut-btn ut-btn-secondary" id="sl-add-row">Adaugă produs</button>
-    <button type="button" class="ut-btn ut-btn-primary" id="sl-preview-btn">Actualizează previzualizarea</button>
   </div>
   <p class="ut-err hidden mt-2" id="sl-global-err" role="alert"></p>
 
-  <div class="mt-6 overflow-hidden rounded-lg border border-border-light bg-white" id="sl-preview-wrap">
-    <p class="p-4 text-sm text-text-secondary" id="sl-preview-placeholder">Completează cel puțin un produs cu denumire și preț, apoi actualizează previzualizarea.</p>
-    <iframe
-      id="sl-preview-frame"
-      class="hidden w-full border-0 bg-white"
-      style="height: 420px"
-      title="Previzualizare etichete de raft"
-      sandbox="allow-same-origin"></iframe>
+  <div class="mt-6 w-full max-w-full overflow-hidden rounded-lg border border-border-light bg-white" id="sl-preview-viewport">
+    <p class="p-4 text-sm text-text-secondary" id="sl-preview-placeholder">
+      Completează cel puțin un produs cu denumire și preț; previzualizarea se actualizează automat.
+    </p>
+    <div id="sl-preview-scaler" class="hidden origin-top-left">
+      <iframe
+        id="sl-preview-frame"
+        class="block border-0 bg-white"
+        title="Previzualizare etichete de raft"
+        sandbox="allow-same-origin"></iframe>
+    </div>
   </div>
 
   <div class="mt-4 flex flex-wrap gap-3">
@@ -114,6 +116,7 @@
     type ShelfLabelRowInput,
     expandRowCopies,
     labelsPayloadFromRows,
+    normalizeShelfLabelRow,
     renderLocalShelfLabelsHtml,
     totalLabelCount,
     validateShelfLabelRow,
@@ -121,8 +124,11 @@
   import { parseRoNumber } from "../../lib/unelte/parse.ts";
 
   const STORAGE_KEY = "tapselo_shelf_labels_v1";
+  const PREVIEW_DEBOUNCE_MS = 350;
   const rowsRoot = document.getElementById("sl-rows")!;
   const tpl = document.getElementById("sl-row-template") as HTMLTemplateElement;
+  const previewViewport = document.getElementById("sl-preview-viewport")!;
+  const previewScaler = document.getElementById("sl-preview-scaler")!;
   const previewFrame = document.getElementById("sl-preview-frame") as HTMLIFrameElement;
   const previewPh = document.getElementById("sl-preview-placeholder")!;
   const globalErr = document.getElementById("sl-global-err")!;
@@ -130,9 +136,17 @@
   const btnPdf = document.getElementById("sl-pdf") as HTMLButtonElement;
   const layoutSel = document.getElementById("sl-layout") as HTMLSelectElement;
 
-  let lastHtml = "";
+  let previewTracked = false;
 
-  function readRow(el: HTMLElement, index: number): ShelfLabelRowInput {
+  function debounce(fn: () => void, ms: number) {
+    let t: ReturnType<typeof setTimeout> | undefined;
+    return () => {
+      if (t) clearTimeout(t);
+      t = setTimeout(fn, ms);
+    };
+  }
+
+  function readRow(el: HTMLElement): ShelfLabelRowInput {
     const bulk = el.querySelector(".sl-bulk") as HTMLInputElement;
     return {
       name: (el.querySelector(".sl-name") as HTMLInputElement).value,
@@ -147,37 +161,89 @@
     };
   }
 
+  function syncBulkSaleUnit(el: HTMLElement, bulkOn: boolean) {
+    const saleUnit = el.querySelector(".sl-sale-unit") as HTMLSelectElement;
+    const bucOpt = saleUnit.querySelector('option[value="buc"]') as HTMLOptionElement;
+    if (bulkOn) {
+      if (saleUnit.value === "buc") saleUnit.value = "kg";
+      bucOpt.disabled = true;
+    } else {
+      bucOpt.disabled = false;
+    }
+  }
+
   function wireRow(el: HTMLElement, index: number) {
+    const rowNum = index + 1;
     const title = el.querySelector(".sl-row-title")!;
-    title.textContent = `Produs ${index + 1}`;
+    title.textContent = `Produs ${rowNum}`;
+
     const name = el.querySelector(".sl-name") as HTMLInputElement;
     name.id = `sl-name-${index}`;
+    name.setAttribute("aria-label", `Denumire produs, rândul ${rowNum}`);
+
     const price = el.querySelector(".sl-price") as HTMLInputElement;
     price.id = `sl-price-${index}`;
+    price.setAttribute("aria-label", `Preț de vânzare în lei, rândul ${rowNum}`);
+
     const qty = el.querySelector(".sl-qty") as HTMLInputElement;
     qty.id = `sl-qty-${index}`;
+    qty.setAttribute("aria-label", `Cantitate în ambalaj, rândul ${rowNum}`);
+
     const ean = el.querySelector(".sl-ean") as HTMLInputElement;
     ean.id = `sl-ean-${index}`;
+    ean.setAttribute("aria-label", `Cod de bare EAN-13, rândul ${rowNum}`);
+
     const prior = el.querySelector(".sl-prior") as HTMLInputElement;
     prior.id = `sl-prior-${index}`;
+    prior.setAttribute("aria-label", `Preț anterior în lei, rândul ${rowNum}`);
+
+    const copies = el.querySelector(".sl-copies") as HTMLInputElement;
+    copies.id = `sl-copies-${index}`;
+    copies.setAttribute("aria-label", `Număr de etichete, rândul ${rowNum}`);
+
     const bulk = el.querySelector(".sl-bulk") as HTMLInputElement;
     bulk.id = `sl-bulk-${index}`;
-    (el.querySelector(".sl-lbl-bulk") as HTMLLabelElement).htmlFor = bulk.id;
+    bulk.setAttribute("aria-label", `Vândut în vrac, rândul ${rowNum}`);
+
     const saleUnit = el.querySelector(".sl-sale-unit") as HTMLSelectElement;
     saleUnit.id = `sl-sale-unit-${index}`;
+    saleUnit.setAttribute("aria-label", `Unitate de vânzare, rândul ${rowNum}`);
+
     const packUnit = el.querySelector(".sl-pack-unit") as HTMLSelectElement;
     packUnit.id = `sl-pack-unit-${index}`;
+    packUnit.setAttribute("aria-label", `Unitate ambalaj, rândul ${rowNum}`);
 
-    const refresh = () => updateRowWarnings(el, readRow(el, index));
-    el.querySelectorAll("input, select").forEach((n) => n.addEventListener("input", refresh));
-    el.querySelectorAll("select").forEach((n) => n.addEventListener("change", refresh));
+    (el.querySelector(".sl-lbl-name") as HTMLLabelElement).htmlFor = name.id;
+    (el.querySelector(".sl-lbl-price") as HTMLLabelElement).htmlFor = price.id;
+    (el.querySelector(".sl-lbl-qty") as HTMLLabelElement).htmlFor = qty.id;
+    (el.querySelector(".sl-lbl-ean") as HTMLLabelElement).htmlFor = ean.id;
+    (el.querySelector(".sl-lbl-prior") as HTMLLabelElement).htmlFor = prior.id;
+    (el.querySelector(".sl-lbl-copies") as HTMLLabelElement).htmlFor = copies.id;
+    (el.querySelector(".sl-lbl-bulk") as HTMLLabelElement).htmlFor = bulk.id;
+    (el.querySelector(".sl-lbl-unit") as HTMLLabelElement).htmlFor = saleUnit.id;
+    (el.querySelector(".sl-lbl-pack") as HTMLLabelElement).htmlFor = packUnit.id;
+
+    syncBulkSaleUnit(el, bulk.checked);
+
+    const onField = () => {
+      syncBulkSaleUnit(el, bulk.checked);
+      updateRowWarnings(el, normalizeShelfLabelRow(readRow(el)));
+      schedulePreview();
+      saveLocal();
+    };
+
+    el.querySelectorAll("input, select").forEach((n) => n.addEventListener("input", onField));
+    el.querySelectorAll("select").forEach((n) => n.addEventListener("change", onField));
+    bulk.addEventListener("change", onField);
+
     el.querySelector(".sl-remove")?.addEventListener("click", () => {
       if (rowsRoot.querySelectorAll(".sl-row").length <= 1) return;
       el.remove();
       reindexRows();
       saveLocal();
+      schedulePreview();
     });
-    refresh();
+    updateRowWarnings(el, normalizeShelfLabelRow(readRow(el)));
   }
 
   function reindexRows() {
@@ -231,7 +297,7 @@
   }
 
   function allRows(): ShelfLabelRowInput[] {
-    return [...rowsRoot.querySelectorAll(".sl-row")].map((el, i) => readRow(el as HTMLElement, i));
+    return [...rowsRoot.querySelectorAll(".sl-row")].map((el) => normalizeShelfLabelRow(readRow(el as HTMLElement)));
   }
 
   function buildSheetHtml(): string | null {
@@ -255,14 +321,55 @@
     return renderLocalShelfLabelsHtml(expanded, layout);
   }
 
+  function fitPreviewFrame() {
+    const doc = previewFrame.contentDocument;
+    if (!doc) return;
+    const sheet = doc.querySelector("main.sheet") as HTMLElement | null;
+    if (!sheet) return;
+    const naturalW = Math.max(sheet.scrollWidth, sheet.offsetWidth);
+    const naturalH = Math.max(sheet.scrollHeight, sheet.offsetHeight);
+    previewFrame.style.width = `${naturalW}px`;
+    previewFrame.style.height = `${naturalH}px`;
+    const vpW = previewViewport.clientWidth || naturalW;
+    const scale = Math.min(1, vpW / naturalW);
+    previewScaler.style.transform = `scale(${scale})`;
+    previewScaler.style.width = `${naturalW}px`;
+    previewScaler.style.height = `${naturalH}px`;
+    previewViewport.style.height = `${Math.ceil(naturalH * scale) + 2}px`;
+  }
+
   function showPreview(html: string) {
     previewPh.classList.add("hidden");
-    previewFrame.classList.remove("hidden");
+    previewScaler.classList.remove("hidden");
+    previewFrame.onload = () => {
+      fitPreviewFrame();
+    };
     previewFrame.srcdoc = html;
     btnPrint.disabled = false;
     btnPdf.disabled = false;
-    lastHtml = html;
+    if (!previewTracked) {
+      trackToolUsed("generator_etichete_pret", "preview");
+      previewTracked = true;
+    }
   }
+
+  function clearPreview() {
+    previewPh.classList.remove("hidden");
+    previewScaler.classList.add("hidden");
+    previewFrame.srcdoc = "";
+    previewViewport.style.height = "";
+    btnPrint.disabled = true;
+    btnPdf.disabled = true;
+  }
+
+  const schedulePreview = debounce(() => {
+    const html = buildSheetHtml();
+    if (!html) {
+      clearPreview();
+      return;
+    }
+    showPreview(html);
+  }, PREVIEW_DEBOUNCE_MS);
 
   function saveLocal() {
     try {
@@ -286,17 +393,13 @@
     }
   }
 
-  document.getElementById("sl-add-row")!.addEventListener("click", () => addRow());
-  document.getElementById("sl-preview-btn")!.addEventListener("click", () => {
-    const html = buildSheetHtml();
-    if (!html) return;
-    showPreview(html);
-    trackToolUsed("generator_etichete_pret", "preview");
-    saveLocal();
+  document.getElementById("sl-add-row")!.addEventListener("click", () => {
+    addRow();
+    schedulePreview();
   });
 
   const openPrint = (action: "print" | "pdf") => {
-    const html = lastHtml || buildSheetHtml();
+    const html = buildSheetHtml();
     if (!html) return;
     openPrintHtml(html);
     trackToolUsed("generator_etichete_pret", action);
@@ -309,10 +412,13 @@
     addRow({ saleUnit: "kg" });
     addRow();
   }
-  layoutSel.addEventListener("change", () => {
-    if (lastHtml) {
-      const html = buildSheetHtml();
-      if (html) showPreview(html);
-    }
-  });
+  layoutSel.addEventListener("change", () => schedulePreview());
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => {
+      if (!previewScaler.classList.contains("hidden")) fitPreviewFrame();
+    }).observe(previewViewport);
+  }
+
+  schedulePreview();
 </script>

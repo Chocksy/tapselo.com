@@ -10,11 +10,14 @@ import {
   HINT_UNIT_QTY,
   MSG_TOO_MANY_LABELS,
   WARN_PRIOR_PRICE,
+  buildShelfLabelsSheetFromRows,
   expandRowCopies,
+  normalizeShelfLabelRow,
   renderLocalShelfLabelsHtml,
   rowToLabelProduct,
   totalLabelCount,
   validateShelfLabelRow,
+  type ShelfLabelRowInput,
 } from "../src/lib/unelte/shelf-labels.ts";
 import { resolveEan13Input } from "../src/lib/unelte/barcode-generator.ts";
 
@@ -25,6 +28,16 @@ const TITLE = "Generator etichete de preț pentru raft, de printat | Tapselo";
 const META =
   "Generator etichete de raft gratuit: completezi denumirea, prețul și gramajul, iar prețul pe kg sau litru se calculează singur. Printezi pe A4, fără cont.";
 const H1 = "Generator etichete de preț pentru raft";
+const CTA_BODY =
+  "În Tapselo setezi prețul de vânzare o dată, iar casa de marcat folosește aceeași valoare.";
+
+/** Must not imply Tapselo shelf labels are printed from the POS catalog/nomenclator. */
+const CATALOG_LABEL_CLAIMS = [
+  /tipărește etichetele din nomenclator/i,
+  /etichete(?:le)?\s+din\s+(?:catalog|nomenclator)/i,
+  /din\s+(?:catalog|nomenclator).{0,40}etichete/i,
+  /nomenclator.{0,40}etichete(?:le)?\s+de\s+raft/i,
+];
 
 const FAQ_QS = [
   "Cum fac etichete de preț pentru raft?",
@@ -66,6 +79,44 @@ test("bulk row shows only unit price in label HTML", () => {
   ]);
   assert.match(html, /lei \/ kg/);
   assert.doesNotMatch(html, /Preț unitar:/);
+  assert.doesNotMatch(html, /lei \/ buc/);
+});
+
+test("bulk with buc sale unit normalizes to kg and never renders lei / buc", () => {
+  const row: ShelfLabelRowInput = {
+    name: "Vrac",
+    priceRaw: "10",
+    saleUnit: "buc",
+    packQtyRaw: "",
+    packUnit: "",
+    soldBulk: true,
+    eanRaw: "",
+    previousPriceRaw: "",
+    copiesRaw: "1",
+  };
+  assert.equal(normalizeShelfLabelRow(row).saleUnit, "kg");
+  const html = buildShelfLabelsSheetFromRows([row])!;
+  assert.match(html, /lei \/ kg/);
+  assert.doesNotMatch(html, /lei \/ buc/);
+  assert.doesNotMatch(html, /Preț unitar:/);
+});
+
+test("print HTML reflects latest row data (not a stale snapshot)", () => {
+  const base: ShelfLabelRowInput = {
+    name: "Produs",
+    priceRaw: "5",
+    saleUnit: "buc",
+    packQtyRaw: "250",
+    packUnit: "g",
+    soldBulk: false,
+    eanRaw: "",
+    previousPriceRaw: "",
+    copiesRaw: "1",
+  };
+  const first = buildShelfLabelsSheetFromRows([base])!;
+  const updated = buildShelfLabelsSheetFromRows([{ ...base, priceRaw: "7,50" }])!;
+  assert.notEqual(first, updated);
+  assert.match(updated, /<b>7<\/b><sup>,50<\/sup>/);
 });
 
 test("invalid EAN: warning message and no barcode SVG", () => {
@@ -135,8 +186,17 @@ test("generator etichete: title, meta, H1 exact", () => {
   assert.match(html, new RegExp(`name="description" content="${META.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
   assert.match(html, new RegExp(`<h1[^>]*>${H1}</h1>`));
   assert.ok(html.includes(HINT_UNIT_QTY));
+  assert.doesNotMatch(html, /sl-preview-btn/);
+  assert.match(html, /sl-preview-scaler/);
   assert.match(html, /<link rel="canonical" href="https:\/\/tapselo\.com\/unelte\/generator-etichete-pret\/">/);
   assert.doesNotMatch(html, /noindex/i);
+});
+
+test("local 21-up HTML includes enlarged barcode CSS without MCP snapshot change", () => {
+  const local = renderLocalShelfLabelsHtml([{ name: "T", price: 1, unit: "buc" }]);
+  assert.match(local, /\.lbl \.bc\{height:13mm/);
+  const mcp = renderLabels(MOCK_DRAFTS.labels.payload, MOCK_DRAFTS.labels);
+  assert.doesNotMatch(mcp, /\.lbl \.bc\{height:13mm/);
 });
 
 test("generator etichete: visible FAQ matches FAQPage JSON-LD", () => {
@@ -166,6 +226,14 @@ test("generator etichete: forbidden phrases absent in tool and guide body", () =
   const slice = html.slice(start, end);
   for (const phrase of FORBIDDEN) {
     assert.ok(!slice.includes(phrase), `forbidden phrase found: ${phrase}`);
+  }
+});
+
+test("generator etichete: CTA body and no catalog-origin label claims", () => {
+  const html = dist(PAGE);
+  assert.ok(html.includes(CTA_BODY), "missing ToolShell ctaBody");
+  for (const pattern of CATALOG_LABEL_CLAIMS) {
+    assert.doesNotMatch(html, pattern, `catalog label claim matched: ${pattern}`);
   }
 });
 

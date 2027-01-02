@@ -62,11 +62,15 @@ function renderLabel(p: LabelProduct): string {
       ? `<p class="prior">Preț anterior: <s>${escapeHtml(fmtMoney(p.previous_price))} lei</s></p>`
       : "";
 
-  if (p.sold_bulk && up) {
-    const [lei, bani] = fmtMoney(up.value).split(",");
-    return `<article class="lbl">
+  if (p.sold_bulk) {
+    const bulkUp = up ?? {
+      value: roundMoney(p.price),
+      per: p.unit === "l" ? ("l" as const) : ("kg" as const),
+    };
+    const [lei, bani] = fmtMoney(bulkUp.value).split(",");
+    return `<article class="lbl lbl-bulk">
 <h2>${escapeHtml(p.name)}${content ? ` <small>${escapeHtml(content)}</small>` : ""}</h2>
-<p class="price"><b>${escapeHtml(lei)}</b><sup>,${escapeHtml(bani)}</sup><span>lei / ${escapeHtml(up.per)}</span></p>
+<p class="price"><b>${escapeHtml(lei)}</b><sup>,${escapeHtml(bani)}</sup><span>lei / ${escapeHtml(bulkUp.per)}</span></p>
 ${prior}
 ${svg ? `<div class="bc">${svg}</div>` : eanText ? `<p class="ean">EAN ${escapeHtml(eanText)}</p>` : ""}
 </article>`;
@@ -99,6 +103,15 @@ const CSS_21 = `
 .ean{margin:auto 0 0;font-size:7pt;font-family:ui-monospace,Menlo,Consolas,monospace}
 .lbl-note{margin:0 0 3mm;font-size:9pt}
 @media print{.labels{border-color:#cbd5e1}.lbl{border-color:#cbd5e1}.lbl-note{display:none}}
+`;
+
+/** Browser /unelte only: larger barcode on 21-up grid without changing stored MCP drafts. */
+const CSS_21_LOCAL_EXTRA = `
+.lbl .bc{height:13mm;min-height:11mm;flex-shrink:0}
+.lbl .bc svg{max-width:100%}
+.lbl .prior{flex-shrink:0}
+.lbl:has(.prior) .bc{height:10mm;min-height:9mm}
+.lbl .price span{max-width:13mm;line-height:1.05}
 `;
 
 const CSS_8 = `
@@ -137,7 +150,7 @@ ${p.products.map(renderLabel).join("\n")}
     title: "Etichete de raft",
     expiresAt: draft.expires_at,
     body,
-    css: layout === "8" ? CSS_8 : CSS_21,
+    css: layout === "8" ? CSS_8 : CSS_21 + (local ? CSS_21_LOCAL_EXTRA : ""),
     margin: "8mm 6mm",
     local,
   });
