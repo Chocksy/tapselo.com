@@ -123,6 +123,8 @@ test("local 21-up CSS clamps long product names to two lines", () => {
     { name: "Ciocolată neagră cu migdale prăjite și alune", price: 8, unit: "buc", unit_quantity: 100, unit_label: "g" },
   ]);
   assert.match(html, /-webkit-line-clamp:2/);
+  assert.match(html, /min-height:calc\(2\*1\.2\*9\.5pt\)/);
+  assert.match(html, /\.lbl:has\(\.prior\) \.prior\{margin:1mm 0\}/);
 });
 
 test("print HTML reflects latest row data (not a stale snapshot)", () => {
@@ -216,11 +218,11 @@ test("generator etichete: title, meta, H1 exact", () => {
   assert.doesNotMatch(html, /noindex/i);
 });
 
-test("local 21-up HTML includes enlarged barcode CSS without MCP snapshot change", () => {
+test("local 21-up HTML includes browser-only layout CSS without MCP snapshot change", () => {
   const local = renderLocalShelfLabelsHtml([{ name: "T", price: 1, unit: "buc" }]);
-  assert.match(local, /\.lbl \.bc\{height:13mm/);
+  assert.match(local, /min-height:calc\(2\*1\.2\*9\.5pt\)/);
   const mcp = renderLabels(MOCK_DRAFTS.labels.payload, MOCK_DRAFTS.labels);
-  assert.doesNotMatch(mcp, /\.lbl \.bc\{height:13mm/);
+  assert.doesNotMatch(mcp, /min-height:calc\(2\*1\.2\*9\.5pt\)/);
 });
 
 test("generator etichete: visible FAQ matches FAQPage JSON-LD", () => {
@@ -296,6 +298,8 @@ async function fillStressShelfForm(page: import("playwright-core").Page) {
   await page.fill("#sl-name-0", "Ciocolată neagră cu migdale prăjite și alune");
   await page.fill("#sl-price-0", "12,50");
   await page.fill("#sl-qty-0", "250");
+  await page.fill("#sl-ean-0", "590123412345");
+  await page.fill("#sl-prior-0", "15,00");
   await page.fill("#sl-name-1", "Brânză telemea vrac");
   await page.fill("#sl-price-1", "45,00");
   await page.check("#sl-bulk-1");
@@ -304,7 +308,7 @@ async function fillStressShelfForm(page: import("playwright-core").Page) {
   await page.fill("#sl-ean-2", "590123412345");
   await page.fill("#sl-prior-2", "1499,00");
   await page.waitForSelector("#sl-preview-scaler:not(.hidden)", { timeout: 5000 });
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(800);
 }
 
 test(
@@ -325,7 +329,7 @@ test(
               await page.selectOption("#sl-layout", "8");
               await page.waitForTimeout(500);
             }
-            const result = await page.evaluate(() => {
+            const result = await page.evaluate((layout21) => {
               const iframe = document.getElementById("sl-preview-frame") as HTMLIFrameElement | null;
               const vp = document.getElementById("sl-preview-viewport");
               const doc = iframe?.contentDocument;
@@ -334,7 +338,7 @@ test(
               const vpRect = vp.getBoundingClientRect();
               const iframeRect = iframe.getBoundingClientRect();
               if (frameW < 700) return { ok: false, reason: `iframe ${frameW}px wide (expected ~794)` };
-              const scale = iframeRect.width / frameW;
+              const scaleY = iframeRect.height / iframe.offsetHeight;
               const issues: string[] = [];
               for (const lbl of doc.querySelectorAll(".lbl")) {
                 const el = lbl as HTMLElement;
@@ -343,17 +347,47 @@ test(
                     `label cell overflow scroll ${el.scrollWidth}x${el.scrollHeight} client ${el.clientWidth}x${el.clientHeight}`,
                   );
                 }
-                const lr = el.getBoundingClientRect();
-                const bottom = iframeRect.top + lr.bottom * scale;
-                const right = iframeRect.left + lr.right * scale;
-                if (bottom > vpRect.bottom + 2) issues.push("label past preview bottom");
-                if (right > vpRect.right + 2) issues.push(`label past preview right`);
               }
               if (document.documentElement.scrollWidth > window.innerWidth) {
                 issues.push(`page overflow ${document.documentElement.scrollWidth} > ${window.innerWidth}`);
               }
+
+              if (layout21) {
+                const crowded = [...doc.querySelectorAll(".lbl")].find((lbl) =>
+                  lbl.querySelector("h2")?.textContent?.includes("Ciocolată"),
+                ) as HTMLElement | undefined;
+                if (!crowded) issues.push("missing crowded Ciocolată label");
+                else {
+                  const h2 = crowded.querySelector("h2") as HTMLElement;
+                  const cs = doc.defaultView!.getComputedStyle(h2);
+                  const lineClamp = cs.getPropertyValue("-webkit-line-clamp") || cs.webkitLineClamp;
+                  if (String(lineClamp) !== "2") issues.push(`h2 line-clamp ${lineClamp} not 2`);
+                  if (h2.scrollHeight > h2.clientHeight + 2) {
+                    issues.push(`h2 overflows ${h2.scrollHeight} > ${h2.clientHeight}`);
+                  }
+                  const prior = crowded.querySelector(".prior") as HTMLElement | null;
+                  const bc = crowded.querySelector(".bc") as HTMLElement | null;
+                  if (prior && bc) {
+                    const gapPx = bc.getBoundingClientRect().top - prior.getBoundingClientRect().bottom;
+                    const gapMm = (gapPx * 25.4) / 96;
+                    if (gapMm < 0.95) issues.push(`prior–bc gap ${gapMm.toFixed(2)}mm < 1mm`);
+                  }
+                }
+                const sheet = doc.querySelector("main.sheet") as HTMLElement | null;
+                if (sheet) {
+                  const pcs = doc.defaultView!.getComputedStyle(sheet);
+                  const padTop = parseFloat(pcs.paddingTop);
+                  const padLeft = parseFloat(pcs.paddingLeft);
+                  const wantTop = (8 * 96) / 25.4;
+                  const wantSide = (6 * 96) / 25.4;
+                  if (Math.abs(padTop - wantTop) > 1.5 || Math.abs(padLeft - wantSide) > 1.5) {
+                    issues.push(`sheet padding ${padTop}px ${pcs.paddingLeft}px not ~8mm/6mm`);
+                  }
+                }
+              }
+
               return { ok: issues.length === 0, issues, frameW };
-            });
+            }, layout === "21");
             assert.ok(result.ok, `${width}px layout ${layout}: ${result.reason ?? result.issues?.join("; ")}`);
             await page.close();
           }

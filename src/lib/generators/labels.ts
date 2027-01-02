@@ -130,17 +130,23 @@ export const LABEL_SHEET_A4_WIDTH_PX = Math.round((210 / 25.4) * 96);
 const CSS_LOCAL_SCREEN = `
 @media screen{
 body[data-kind="labels"]{background:#fff}
-body[data-kind="labels"] .sheet{width:210mm;max-width:210mm;min-width:210mm;margin:0;padding:12mm;box-shadow:none}
+body[data-kind="labels"] .sheet{width:210mm;max-width:210mm;min-width:210mm;margin:0;padding:8mm 6mm;box-shadow:none}
 }
 `;
 
-/** Browser /unelte only: larger barcode on 21-up grid without changing stored MCP drafts. */
+/** Browser /unelte only: 21-up title + barcode tradeoffs without changing stored MCP drafts. */
 const CSS_21_LOCAL_EXTRA = `
-.lbl h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:break-word;max-height:none}
-.lbl .bc{height:13mm;min-height:11mm;flex-shrink:0}
-.lbl .bc svg{max-width:100%}
-.lbl .prior{flex-shrink:0}
-.lbl:has(.prior) .bc{height:11mm;min-height:10mm}
+.lbl h2{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;text-overflow:ellipsis;word-break:break-word;
+  max-height:none!important;min-height:calc(2*1.2*9.5pt);line-height:1.2;
+  flex:0 0 auto;flex-shrink:0;
+}
+.lbl .price,.lbl .up,.lbl .prior{flex-shrink:0}
+.lbl:has(.prior) .prior{margin:1mm 0}
+.lbl .bc{margin-top:auto;height:11mm;max-height:11mm;min-height:6mm;flex-shrink:1}
+.lbl .bc svg{display:block;height:100%;width:auto;max-width:100%;max-height:100%}
+.lbl:has(.prior) .bc{height:10mm;max-height:10mm;min-height:6mm}
 .lbl .price span{max-width:13mm;line-height:1.05;flex-shrink:0}
 `;
 
