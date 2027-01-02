@@ -12,6 +12,7 @@ export const MAX_LABELS_WITH_COPIES = 210;
 export const HINT_UNIT_QTY = "Completează cantitatea din ambalaj pentru prețul pe kg sau litru.";
 export const WARN_PRIOR_PRICE = "Prețul anterior trebuie să fie mai mare decât prețul de vânzare.";
 export const MSG_TOO_MANY_LABELS = "Maximum 210 de etichete (număr de rânduri × copii). Reduce numărul de etichete per rând sau șterge rânduri.";
+export const MSG_ROW_COPIES_MAX = "Poți imprima cel mult 21 de etichete per rând; am setat numărul la 21.";
 
 export type SaleUnit = "buc" | "kg" | "l";
 export type PackUnit = "g" | "kg" | "ml" | "cl" | "l" | "buc";
@@ -57,7 +58,8 @@ export function validateShelfLabelRow(
     }
   }
   const packQty = parseRoNumber(row.packQtyRaw, 3);
-  const hasPack = packQty.kind === "ok" && packQty.value > 0 && row.packUnit;
+  const hasPack =
+    !row.soldBulk && row.saleUnit === "buc" && packQty.kind === "ok" && packQty.value > 0 && row.packUnit;
   const probe: Pick<LabelProduct, "price" | "unit" | "unit_quantity" | "unit_label"> = {
     price: parsedPrice ?? 0,
     unit: row.saleUnit,
@@ -83,7 +85,8 @@ export function rowToLabelProduct(row: ShelfLabelRowInput): LabelProduct | null 
   if (!name) return null;
 
   const packQty = parseRoNumber(row.packQtyRaw, 3);
-  const hasPack = packQty.kind === "ok" && packQty.value > 0 && row.packUnit;
+  const hasPack =
+    !row.soldBulk && row.saleUnit === "buc" && packQty.kind === "ok" && packQty.value > 0 && row.packUnit;
 
   let ean: string | undefined;
   const eanRaw = row.eanRaw.trim();
@@ -144,12 +147,14 @@ export function labelsPayloadFromRows(rows: ShelfLabelRowInput[]): { payload: La
   const products: LabelProduct[] = [];
   const copies: number[] = [];
   for (const row of rows) {
+    if (!row.name.trim() && !row.priceRaw.trim()) continue;
     const p = rowToLabelProduct(row);
     if (!p) return null;
     products.push(p);
     const c = parseRoNumber(row.copiesRaw, 0);
     copies.push(c.kind === "ok" ? c.value : ROW_COPIES_MIN);
   }
+  if (!products.length) return null;
   return { payload: { products }, copies };
 }
 

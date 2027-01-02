@@ -21,6 +21,7 @@ import {
   WARN_PRIOR_PRICE,
   buildShelfLabelsSheetFromRows,
   expandRowCopies,
+  labelsPayloadFromRows,
   normalizeShelfLabelRow,
   renderLocalShelfLabelsHtml,
   rowToLabelProduct,
@@ -68,10 +69,112 @@ const FORBIDDEN = [
   "gratuit cât timp e în beta",
 ];
 
-test("MCP labels HTML unchanged without local / extra fields (snapshot)", () => {
+test("renderDraft and renderLabels give the same MCP labels HTML", () => {
   const a = renderDraft(MOCK_DRAFTS.labels, "Ab3dEf7hJk").html;
   const b = renderLabels(MOCK_DRAFTS.labels.payload, MOCK_DRAFTS.labels);
   assert.equal(a, b);
+});
+
+test("MCP labels HTML matches committed fixture", () => {
+  const fixture = readFileSync(join(process.cwd(), "tests/fixtures/mcp-labels-mock.html"), "utf8");
+  const html = renderLabels(MOCK_DRAFTS.labels.payload, MOCK_DRAFTS.labels);
+  assert.equal(html, fixture);
+});
+
+const blankRow = (): ShelfLabelRowInput => ({
+  name: "",
+  priceRaw: "",
+  saleUnit: "buc",
+  packQtyRaw: "",
+  packUnit: "",
+  soldBulk: false,
+  eanRaw: "",
+  previousPriceRaw: "",
+  copiesRaw: "1",
+});
+
+test("labelsPayloadFromRows skips blank rows", () => {
+  const full: ShelfLabelRowInput = {
+    ...blankRow(),
+    name: "Simplu",
+    priceRaw: "5",
+  };
+  const parsed = labelsPayloadFromRows([full, blankRow(), blankRow()]);
+  assert.ok(parsed);
+  assert.equal(parsed!.payload.products.length, 1);
+  assert.equal(parsed!.copies.length, 1);
+  const sheet = buildShelfLabelsSheetFromRows([full, blankRow(), blankRow()]);
+  assert.ok(sheet);
+  assert.equal((sheet!.match(/<article class="lbl">/g) ?? []).length, 1);
+});
+
+test("labelsPayloadFromRows rejects partially filled row", () => {
+  assert.equal(labelsPayloadFromRows([{ ...blankRow(), name: "Doar nume" }]), null);
+});
+
+test("wrong unit price regressions (bulk and decimal qty)", () => {
+  const bulkLeftoverQty: ShelfLabelRowInput = {
+    ...blankRow(),
+    name: "Vrac",
+    priceRaw: "45",
+    saleUnit: "buc",
+    packQtyRaw: "250",
+    packUnit: "g",
+    soldBulk: true,
+  };
+  const bulkP = rowToLabelProduct(bulkLeftoverQty)!;
+  assert.equal(bulkP.price, 45);
+  const bulkHtml = renderLocalShelfLabelsHtml([bulkP]);
+  assert.match(bulkHtml, /<b>45<\/b>/);
+  assert.doesNotMatch(bulkHtml, /180/);
+
+  const bulkBucLeft: ShelfLabelRowInput = {
+    ...blankRow(),
+    name: "Vrac 2",
+    priceRaw: "6",
+    saleUnit: "kg",
+    packQtyRaw: "2",
+    packUnit: "buc",
+    soldBulk: true,
+  };
+  const bulk2 = rowToLabelProduct(bulkBucLeft)!;
+  const html2 = renderLocalShelfLabelsHtml([bulk2]);
+  assert.doesNotMatch(html2, /lei \/ buc/);
+  assert.match(html2, /lei \/ kg/);
+
+  const saleKgPackG: ShelfLabelRowInput = {
+    ...blankRow(),
+    name: "Făină",
+    priceRaw: "50",
+    saleUnit: "kg",
+    packQtyRaw: "250",
+    packUnit: "g",
+  };
+  const kgP = rowToLabelProduct(saleKgPackG)!;
+  const html3 = renderLocalShelfLabelsHtml([kgP]);
+  assert.doesNotMatch(html3, /200,00/);
+
+  const dotQtyKg: ShelfLabelRowInput = {
+    ...blankRow(),
+    name: "Ulei",
+    priceRaw: "12,50",
+    saleUnit: "buc",
+    packQtyRaw: "0.250",
+    packUnit: "kg",
+  };
+  const dotP = rowToLabelProduct(dotQtyKg)!;
+  assert.equal(dotP.unit_quantity, 0.25);
+  const html4 = renderLocalShelfLabelsHtml([dotP]);
+  assert.match(html4, /50,00 lei \/ kg/);
+});
+
+test("local labels omit unit line when unit price equals sale price", () => {
+  const html = renderLocalShelfLabelsHtml([
+    { name: "Apă 1 l", price: 8, unit: "buc", unit_quantity: 1, unit_label: "l" },
+  ]);
+  assert.doesNotMatch(html, /Preț unitar:/);
+  assert.match(html, /<span>lei \/ buc<\/span>/);
+  assert.match(html, /<b>8<\/b><sup>,00<\/sup>/);
 });
 
 test("unit price examples from brief", () => {
@@ -452,6 +555,43 @@ test(
             await page.close();
           }
         }
+      } finally {
+        await browser.close();
+      }
+    });
+  },
+);
+
+test(
+  "generator etichete: deleting many rows stays fast and does not re-wire listeners",
+  { skip: CHROME ? false : "no Chrome", timeout: 60_000 },
+  async () => {
+    await withDistServer(async (port) => {
+      const { chromium } = await import("playwright-core");
+      const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+      try {
+        const page = await browser.newPage();
+        await page.goto(`http://127.0.0.1:${port}/${PAGE}/`, { waitUntil: "load" });
+        await page.evaluate(() => localStorage.removeItem("tapselo_shelf_labels_v1"));
+        await page.reload({ waitUntil: "load" });
+        for (let i = 0; i < 17; i++) await page.click("#sl-add-row");
+        assert.equal(await page.locator(".sl-row").count(), 20);
+        const deleteMs: number[] = [];
+        for (let i = 0; i < 15; i++) {
+          const t0 = Date.now();
+          await page.locator(".sl-remove").first().click();
+          deleteMs.push(Date.now() - t0);
+        }
+        assert.ok(deleteMs.every((ms) => ms < 400), deleteMs.join(", "));
+        const wired = await page.evaluate(() => {
+          const rows = [...document.querySelectorAll(".sl-row")] as HTMLElement[];
+          return { rows: rows.length, wired: rows.filter((el) => el.dataset.wired === "1").length };
+        });
+        assert.equal(wired.wired, wired.rows);
+        const typeStart = Date.now();
+        await page.locator(".sl-name").first().fill("Test rapid");
+        await page.waitForTimeout(550);
+        assert.ok(Date.now() - typeStart < 3000);
       } finally {
         await browser.close();
       }

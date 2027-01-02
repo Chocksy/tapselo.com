@@ -111,7 +111,10 @@
   import {
     MAX_LABELS_WITH_COPIES,
     MAX_PRODUCT_ROWS,
+    MSG_ROW_COPIES_MAX,
     MSG_TOO_MANY_LABELS,
+    ROW_COPIES_MAX,
+    clampRowCopies,
     HINT_UNIT_QTY,
     type ShelfLabelRowInput,
     expandRowCopies,
@@ -225,6 +228,8 @@
     (el.querySelector(".sl-lbl-pack") as HTMLLabelElement).htmlFor = packUnit.id;
 
     syncBulkSaleUnit(el, bulk.checked);
+    if (el.dataset.wired) return;
+    el.dataset.wired = "1";
 
     const onField = () => {
       syncBulkSaleUnit(el, bulk.checked);
@@ -236,6 +241,16 @@
     el.querySelectorAll("input, select").forEach((n) => n.addEventListener("input", onField));
     el.querySelectorAll("select").forEach((n) => n.addEventListener("change", onField));
     bulk.addEventListener("change", onField);
+    copies.addEventListener("change", () => {
+      const raw = copies.value.trim();
+      const n = Number(raw);
+      if (raw && Number.isFinite(n) && Math.round(n) > ROW_COPIES_MAX) {
+        globalErr.textContent = MSG_ROW_COPIES_MAX;
+        globalErr.classList.remove("hidden");
+      }
+      copies.value = String(clampRowCopies(n));
+      onField();
+    });
 
     el.querySelector(".sl-remove")?.addEventListener("click", () => {
       if (rowsRoot.querySelectorAll(".sl-row").length <= 1) return;
@@ -306,6 +321,10 @@
     const rows = allRows();
     const parsed = labelsPayloadFromRows(rows);
     if (!parsed) {
+      if (rows.every((r) => !r.name.trim() && !r.priceRaw.trim())) {
+        globalErr.classList.add("hidden");
+        return null;
+      }
       globalErr.textContent = "Completează denumirea și prețul pentru fiecare rând folosit.";
       globalErr.classList.remove("hidden");
       return null;

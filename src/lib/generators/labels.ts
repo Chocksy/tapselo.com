@@ -90,11 +90,12 @@ ${svg ? `<div class="bc">${svg}</div>` : eanText ? `<p class="ean">EAN ${escapeH
   }
 
   const [lei, bani] = leiBaniParts(p.price);
-  const upLine = up
-    ? `<p class="up">Preț unitar: <b>${escapeHtml(fmtMoney(up.value))} lei / ${escapeHtml(up.per)}</b></p>`
-    : opts?.omitEmptyUnitLine
-      ? ""
-      : `<p class="up">Preț unitar: ............ lei / kg</p>`;
+  const upLine =
+    up && !(opts?.omitEmptyUnitLine && up.value === roundMoney(p.price))
+      ? `<p class="up">Preț unitar: <b>${escapeHtml(fmtMoney(up.value))} lei / ${escapeHtml(up.per)}</b></p>`
+      : opts?.omitEmptyUnitLine
+        ? ""
+        : `<p class="up">Preț unitar: ............ lei / kg</p>`;
   return `<article class="lbl">
 <h2>${escapeHtml(p.name)}${content ? ` <small>${escapeHtml(content)}</small>` : ""}</h2>
 <p class="price"><b>${escapeHtml(lei)}</b><sup>,${escapeHtml(bani)}</sup><span>lei / ${escapeHtml(p.unit)}</span></p>
@@ -134,7 +135,7 @@ body[data-kind="labels"] .sheet{width:210mm;max-width:210mm;min-width:210mm;marg
 }
 `;
 
-/** Minimum EAN-13 barcode size for reliable scanning (browser /unelte print). */
+/** EAN-13 barcode size on browser print sheets. Checked by decoding the PDF; no handheld scanner test yet. */
 export const LABEL_BARCODE_MIN_WIDTH_MM = 18;
 export const LABEL_BARCODE_MIN_HEIGHT_MM = 10;
 

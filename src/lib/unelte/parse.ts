@@ -2,7 +2,7 @@
 
 export type ParsedNumber = { kind: "empty" } | { kind: "invalid" } | { kind: "ok"; value: number };
 
-const THOUSANDS_ONLY = /^\d{1,3}(\.\d{3})+$/;
+const THOUSANDS_ONLY = /^[1-9]\d{0,2}(\.\d{3})+$/;
 
 /**
  * With a comma, the comma is the decimal mark and dots group thousands ("1.234,50").

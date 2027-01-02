@@ -1,0 +1,14 @@
+import{r as u}from"./page.Dffz9k5d.js";import{e as s,i as d,a as m}from"./ean13.B4RN-fHp.js";import{e as o}from"./offers-render.cbyykx6F.js";const i=80,n=1,f=48;function l(r){return r.replace(/[\s-]/g,"")}function p(r){const e=l(r);if(/^\d{12}$/.test(e)){const t=s(e);return t===null?{ok:!1,message:"Codul trebuie să conțină 12 sau 13 cifre."}:{ok:!0,value:`${e}${t}`,checkDigitAdded:!0}}return/^\d{13}$/.test(e)?d(e)?{ok:!0,value:e}:{ok:!1,message:"Cifra de control nu este corectă. Verifică cele 13 cifre sau introdu doar primele 12."}:e.length?{ok:!1,message:"Codul EAN-13 are 12 cifre (fără control) sau 13 cifre (cu control)."}:{ok:!1,message:"Introdu codul EAN-13 (12 sau 13 cifre)."}}function g(r){const e=l(r);if(/^\d{7}$/.test(e)){const t=s(e);return t===null?{ok:!1,message:"Codul trebuie să conțină 7 sau 8 cifre."}:{ok:!0,value:`${e}${t}`,checkDigitAdded:!0}}return/^\d{8}$/.test(e)?m(e)?{ok:!0,value:e}:{ok:!1,message:"Cifra de control nu este corectă. Verifică cele 8 cifre sau introdu doar primele 7."}:e.length?{ok:!1,message:"Codul EAN-8 are 7 cifre (fără control) sau 8 cifre (cu control)."}:{ok:!1,message:"Introdu codul EAN-8 (7 sau 8 cifre)."}}function b(r){const e=r.trim();if(!e.length)return{ok:!1,message:"Introdu textul pentru codul Code 128."};if(e.length>i)return{ok:!1,message:`Textul poate avea maximum ${i} caractere.`};for(const t of e){const a=t.charCodeAt(0);if(a<32||a>126)return{ok:!1,message:"Folosește doar caractere ASCII imprimabile (litere, cifre, spațiu, simboluri)."}}return{ok:!0,value:e}}function $(r,e){switch(r){case"ean13":return p(e);case"ean8":return g(e);case"code128":return b(e);default:{const t=r;throw new Error(`unexpected format ${String(t)}`)}}}function h(r){return Number.isFinite(r)?Math.min(f,Math.max(n,Math.round(r))):n}function A(r){const e=h(r.copies),t=r.productName.trim(),c=`<h1 class="doc-title">Etichete cod de bare</h1>
+<div class="label-grid" role="list">${Array.from({length:e},()=>`<div class="label">${t?`<p class="label-name">${o(t)}</p>`:""}<div class="label-barcode">${r.barcodeSvg}</div><p class="label-code">${o(r.barcodeValue)}</p></div>`).join(`
+`)}</div>
+<p class="note muted">Etichete generate local în browser. Verifică scanarea înainte de lipire pe raft.</p>`;return u({kind:"barcode_labels",title:t?`Etichete — ${t}`:"Etichete cod de bare",expiresAt:null,body:c,margin:"10mm",local:!0,css:`
+.label-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm;}
+.label{border:1px dashed #94a3b8;padding:3mm;text-align:center;break-inside:avoid;page-break-inside:avoid;}
+.label-name{font-size:9pt;font-weight:600;margin:0 0 2mm;line-height:1.2;}
+.label-barcode svg{display:block;width:100%;max-width:58mm;height:auto;margin:0 auto;}
+.label-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8pt;margin:1.5mm 0 0;}
+@media print{
+  .label-grid{gap:3mm;}
+  .label{border-color:#cbd5e1;}
+}
+`})}export{$ as a,A as b,h as c,p as r};

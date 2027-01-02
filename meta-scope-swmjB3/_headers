@@ -1,0 +1,35 @@
+/.well-known/openai-apps-challenge
+  Content-Type: text/plain; charset=utf-8
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/43d41a3b6602489aa300d4379db93c45.txt
+  Content-Type: text/plain; charset=utf-8
+
+/unelte/formulare/dispozitie-de-plata-incasare-14-4-4-a4.pdf
+  Link: <https://tapselo.com/unelte/dispozitie-de-plata/>; rel="canonical"
+
+/unelte/formulare/dispozitie-de-plata-incasare-14-4-4-a5.pdf
+  Link: <https://tapselo.com/unelte/dispozitie-de-plata/>; rel="canonical"
+
+/unelte/formulare/borderou-de-achizitie-14-4-13-a4.pdf
+  Link: <https://tapselo.com/unelte/generator-borderou-de-achizitie/>; rel="canonical"
+
+/unelte/formulare/borderou-de-achizitie-14-4-13-a5.pdf
+  Link: <https://tapselo.com/unelte/generator-borderou-de-achizitie/>; rel="canonical"
+
+/unelte/formulare/aviz-de-insotire-a-marfii-14-3-6a-a4.pdf
+  Link: <https://tapselo.com/unelte/generator-aviz-de-insotire/>; rel="canonical"
+
+/unelte/formulare/aviz-de-insotire-a-marfii-14-3-6a-a5.pdf
+  Link: <https://tapselo.com/unelte/generator-aviz-de-insotire/>; rel="canonical"
+
+/unelte/formulare/proces-verbal-predare-primire-a4.pdf
+  Link: <https://tapselo.com/unelte/proces-verbal-predare-primire/>; rel="canonical"
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
