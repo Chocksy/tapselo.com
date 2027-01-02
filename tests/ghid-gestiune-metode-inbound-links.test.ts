@@ -24,4 +24,6 @@ test("admin: anchor diferența dintre gestiunea cantitativ-valorică și global-
   const titleBefore = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "";
   assert.match(titleBefore, /Adminul Tapselo/);
   assertContextLink(html, TARGET, "diferența dintre gestiunea cantitativ-valorică și global-valorică");
+  assert.match(html, /Ce spun normele despre evidența stocurilor afli din ghidul despre/);
+  assert.doesNotMatch(html, /rețineți că/);
 });
