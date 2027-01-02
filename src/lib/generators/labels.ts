@@ -51,7 +51,20 @@ function contentLabel(p: LabelProduct): string {
   return `${String(p.unit_quantity).replace(".", ",")} ${p.unit_label}`;
 }
 
-function renderLabel(p: LabelProduct): string {
+/** Split fmtMoney output at the decimal comma (handles thousands dots). */
+export function leiBaniParts(price: number): [lei: string, bani: string] {
+  const formatted = fmtMoney(price);
+  const comma = formatted.lastIndexOf(",");
+  if (comma === -1) return [formatted, "00"];
+  return [formatted.slice(0, comma), formatted.slice(comma + 1)];
+}
+
+interface LabelRenderOpts {
+  /** Browser /unelte: omit the dotted hand-fill unit line when unitPrice is null. */
+  omitEmptyUnitLine?: boolean;
+}
+
+function renderLabel(p: LabelProduct, opts?: LabelRenderOpts): string {
   const up = unitPrice(p);
   const svg = p.ean && p.ean.length === 13 ? ean13Svg(p.ean) : null;
   // EAN-8 and invalid codes: digits only, no barcode.
@@ -67,7 +80,7 @@ function renderLabel(p: LabelProduct): string {
       value: roundMoney(p.price),
       per: p.unit === "l" ? ("l" as const) : ("kg" as const),
     };
-    const [lei, bani] = fmtMoney(bulkUp.value).split(",");
+    const [lei, bani] = leiBaniParts(bulkUp.value);
     return `<article class="lbl lbl-bulk">
 <h2>${escapeHtml(p.name)}${content ? ` <small>${escapeHtml(content)}</small>` : ""}</h2>
 <p class="price"><b>${escapeHtml(lei)}</b><sup>,${escapeHtml(bani)}</sup><span>lei / ${escapeHtml(bulkUp.per)}</span></p>
@@ -76,11 +89,16 @@ ${svg ? `<div class="bc">${svg}</div>` : eanText ? `<p class="ean">EAN ${escapeH
 </article>`;
   }
 
-  const [lei, bani] = fmtMoney(p.price).split(",");
+  const [lei, bani] = leiBaniParts(p.price);
+  const upLine = up
+    ? `<p class="up">Preț unitar: <b>${escapeHtml(fmtMoney(up.value))} lei / ${escapeHtml(up.per)}</b></p>`
+    : opts?.omitEmptyUnitLine
+      ? ""
+      : `<p class="up">Preț unitar: ............ lei / kg</p>`;
   return `<article class="lbl">
 <h2>${escapeHtml(p.name)}${content ? ` <small>${escapeHtml(content)}</small>` : ""}</h2>
 <p class="price"><b>${escapeHtml(lei)}</b><sup>,${escapeHtml(bani)}</sup><span>lei / ${escapeHtml(p.unit)}</span></p>
-<p class="up">${up ? `Preț unitar: <b>${escapeHtml(fmtMoney(up.value))} lei / ${escapeHtml(up.per)}</b>` : "Preț unitar: ............ lei / kg"}</p>
+${upLine}
 ${prior}
 ${svg ? `<div class="bc">${svg}</div>` : eanText ? `<p class="ean">EAN ${escapeHtml(eanText)}</p>` : ""}
 </article>`;
@@ -105,13 +123,35 @@ const CSS_21 = `
 @media print{.labels{border-color:#cbd5e1}.lbl{border-color:#cbd5e1}.lbl-note{display:none}}
 `;
 
+/** CSS pixels at 96dpi for a 210mm-wide A4 sheet (preview iframe natural width). */
+export const LABEL_SHEET_A4_WIDTH_PX = Math.round((210 / 25.4) * 96);
+
+/** Screen preview + print polish for browser-built sheets only (not MCP /g drafts). */
+const CSS_LOCAL_SCREEN = `
+@media screen{
+body[data-kind="labels"]{background:#fff}
+body[data-kind="labels"] .sheet{width:210mm;max-width:210mm;min-width:210mm;margin:0;padding:12mm;box-shadow:none}
+}
+`;
+
 /** Browser /unelte only: larger barcode on 21-up grid without changing stored MCP drafts. */
 const CSS_21_LOCAL_EXTRA = `
+.lbl h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:break-word;max-height:none}
 .lbl .bc{height:13mm;min-height:11mm;flex-shrink:0}
 .lbl .bc svg{max-width:100%}
 .lbl .prior{flex-shrink:0}
-.lbl:has(.prior) .bc{height:10mm;min-height:9mm}
-.lbl .price span{max-width:13mm;line-height:1.05}
+.lbl:has(.prior) .bc{height:11mm;min-height:10mm}
+.lbl .price span{max-width:13mm;line-height:1.05;flex-shrink:0}
+`;
+
+const CSS_8_LOCAL_EXTRA = `
+.lbl h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:break-word;max-height:none}
+.lbl .price{flex-wrap:wrap;row-gap:.5mm}
+.lbl .price b{max-width:100%;font-size:28pt}
+.lbl .price span{align-self:flex-end;margin-left:0;max-width:none;white-space:nowrap}
+.lbl .bc{min-height:12mm;flex-shrink:0}
+.lbl .bc svg{max-width:100%}
+.lbl:has(.prior) .bc{height:13mm;min-height:12mm}
 `;
 
 const CSS_8 = `
@@ -143,14 +183,15 @@ export function renderLabels(p: LabelsPayload, draft: DraftRecord, opts?: Render
     : `<p class="lbl-note no-print muted">Taie etichetele pe liniile punctate. ${p.products.length} etichete, 21 pe pagină A4.</p>`;
   const body = `${note}
 <section class="labels">
-${p.products.map(renderLabel).join("\n")}
+${p.products.map((prod) => renderLabel(prod, local ? { omitEmptyUnitLine: true } : undefined)).join("\n")}
 </section>`;
+  const localExtra = local ? CSS_LOCAL_SCREEN + (layout === "8" ? CSS_8_LOCAL_EXTRA : CSS_21_LOCAL_EXTRA) : "";
   return renderShell({
     kind: "labels",
     title: "Etichete de raft",
     expiresAt: draft.expires_at,
     body,
-    css: layout === "8" ? CSS_8 : CSS_21 + (local ? CSS_21_LOCAL_EXTRA : ""),
+    css: (layout === "8" ? CSS_8 : CSS_21) + localExtra,
     margin: "8mm 6mm",
     local,
   });

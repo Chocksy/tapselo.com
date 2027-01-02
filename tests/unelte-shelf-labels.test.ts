@@ -1,9 +1,11 @@
 // Run after `npm run build` for page HTML checks (TAP-ETICHETE-PRET).
-import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { resolveChromeExecutable } from "../scripts/playwright-chrome.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderLabels, unitPrice } from "../src/lib/generators/labels.ts";
+import { LABEL_SHEET_A4_WIDTH_PX, leiBaniParts, renderLabels, unitPrice } from "../src/lib/generators/labels.ts";
 import { MOCK_DRAFTS } from "../src/lib/generators/mock.ts";
 import { renderDraft } from "../src/lib/generators/render.ts";
 import {
@@ -99,6 +101,28 @@ test("bulk with buc sale unit normalizes to kg and never renders lei / buc", () 
   assert.match(html, /lei \/ kg/);
   assert.doesNotMatch(html, /lei \/ buc/);
   assert.doesNotMatch(html, /Preț unitar:/);
+});
+
+test("leiBaniParts keeps decimals for thousands-grouped prices", () => {
+  assert.deepEqual(leiBaniParts(1234.5), ["1.234", "50"]);
+  const html = renderLocalShelfLabelsHtml([{ name: "Scump", price: 1234.5, unit: "buc" }]);
+  assert.match(html, /<b>1\.234<\/b><sup>,50<\/sup>/);
+  assert.match(html, /lei \/ buc/);
+});
+
+test("local labels omit empty unit price line; MCP keeps dotted placeholder", () => {
+  const p = { name: "Simplu", price: 5, unit: "buc" as const };
+  const local = renderLocalShelfLabelsHtml([p]);
+  assert.doesNotMatch(local, /Preț unitar:/);
+  const mcp = renderLabels({ products: [p] }, MOCK_DRAFTS.labels);
+  assert.match(mcp, /Preț unitar: ............ lei \/ kg/);
+});
+
+test("local 21-up CSS clamps long product names to two lines", () => {
+  const html = renderLocalShelfLabelsHtml([
+    { name: "Ciocolată neagră cu migdale prăjite și alune", price: 8, unit: "buc", unit_quantity: 100, unit_label: "g" },
+  ]);
+  assert.match(html, /-webkit-line-clamp:2/);
 });
 
 test("print HTML reflects latest row data (not a stale snapshot)", () => {
@@ -244,3 +268,99 @@ test("llms.txt lists generator etichete pret", () => {
     /- \[Generator etichete de preț pentru raft\]\(https:\/\/tapselo\.com\/unelte\/generator-etichete-pret\/\):/,
   );
 });
+
+const DIST = join(process.cwd(), "dist");
+const CHROME = resolveChromeExecutable();
+
+async function withDistServer(run: (port: number) => Promise<void>) {
+  const types: Record<string, string> = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript" };
+  const server = createServer((req, res) => {
+    let p = join(DIST, decodeURIComponent((req.url ?? "/").split("?")[0]));
+    if (existsSync(p) && statSync(p).isDirectory()) p = join(p, "index.html");
+    if (!existsSync(p)) return void res.writeHead(404).end();
+    res.writeHead(200, { "content-type": types[p.slice(p.lastIndexOf("."))] ?? "application/octet-stream" }).end(
+      readFileSync(p),
+    );
+  }).listen(0);
+  const port = (server.address() as { port: number }).port;
+  try {
+    await run(port);
+  } finally {
+    server.close();
+  }
+}
+
+async function fillStressShelfForm(page: import("playwright-core").Page) {
+  await page.evaluate(() => localStorage.removeItem("tapselo_shelf_labels_v1"));
+  await page.reload({ waitUntil: "load" });
+  await page.fill("#sl-name-0", "Ciocolată neagră cu migdale prăjite și alune");
+  await page.fill("#sl-price-0", "12,50");
+  await page.fill("#sl-qty-0", "250");
+  await page.fill("#sl-name-1", "Brânză telemea vrac");
+  await page.fill("#sl-price-1", "45,00");
+  await page.check("#sl-bulk-1");
+  await page.fill("#sl-name-2", "Produs scump");
+  await page.fill("#sl-price-2", "1234,50");
+  await page.fill("#sl-ean-2", "590123412345");
+  await page.fill("#sl-prior-2", "1499,00");
+  await page.waitForSelector("#sl-preview-scaler:not(.hidden)", { timeout: 5000 });
+  await page.waitForTimeout(500);
+}
+
+test(
+  "generator etichete: preview shows full A4 sheet scaled at 390 and 1280 (21 and 8 per page)",
+  { skip: CHROME ? false : "no Chrome", timeout: 60_000 },
+  async () => {
+    const { chromium } = await import("playwright-core");
+    assert.equal(LABEL_SHEET_A4_WIDTH_PX, 794);
+    await withDistServer(async (port) => {
+      const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+      try {
+        for (const width of [390, 1280]) {
+          for (const layout of ["21", "8"] as const) {
+            const page = await browser.newPage({ viewport: { width, height: 900 } });
+            await page.goto(`http://127.0.0.1:${port}/${PAGE}/`, { waitUntil: "load" });
+            await fillStressShelfForm(page);
+            if (layout === "8") {
+              await page.selectOption("#sl-layout", "8");
+              await page.waitForTimeout(500);
+            }
+            const result = await page.evaluate(() => {
+              const iframe = document.getElementById("sl-preview-frame") as HTMLIFrameElement | null;
+              const vp = document.getElementById("sl-preview-viewport");
+              const doc = iframe?.contentDocument;
+              if (!iframe || !vp || !doc) return { ok: false, reason: "missing preview" };
+              const frameW = iframe.offsetWidth;
+              const vpRect = vp.getBoundingClientRect();
+              const iframeRect = iframe.getBoundingClientRect();
+              if (frameW < 700) return { ok: false, reason: `iframe ${frameW}px wide (expected ~794)` };
+              const scale = iframeRect.width / frameW;
+              const issues: string[] = [];
+              for (const lbl of doc.querySelectorAll(".lbl")) {
+                const el = lbl as HTMLElement;
+                if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) {
+                  issues.push(
+                    `label cell overflow scroll ${el.scrollWidth}x${el.scrollHeight} client ${el.clientWidth}x${el.clientHeight}`,
+                  );
+                }
+                const lr = el.getBoundingClientRect();
+                const bottom = iframeRect.top + lr.bottom * scale;
+                const right = iframeRect.left + lr.right * scale;
+                if (bottom > vpRect.bottom + 2) issues.push("label past preview bottom");
+                if (right > vpRect.right + 2) issues.push(`label past preview right`);
+              }
+              if (document.documentElement.scrollWidth > window.innerWidth) {
+                issues.push(`page overflow ${document.documentElement.scrollWidth} > ${window.innerWidth}`);
+              }
+              return { ok: issues.length === 0, issues, frameW };
+            });
+            assert.ok(result.ok, `${width}px layout ${layout}: ${result.reason ?? result.issues?.join("; ")}`);
+            await page.close();
+          }
+        }
+      } finally {
+        await browser.close();
+      }
+    });
+  },
+);

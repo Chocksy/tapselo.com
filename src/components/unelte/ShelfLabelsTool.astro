@@ -121,6 +121,7 @@
     totalLabelCount,
     validateShelfLabelRow,
   } from "../../lib/unelte/shelf-labels.ts";
+  import { LABEL_SHEET_A4_WIDTH_PX } from "../../lib/generators/labels.ts";
   import { parseRoNumber } from "../../lib/unelte/parse.ts";
 
   const STORAGE_KEY = "tapselo_shelf_labels_v1";
@@ -326,13 +327,18 @@
     if (!doc) return;
     const sheet = doc.querySelector("main.sheet") as HTMLElement | null;
     if (!sheet) return;
-    const naturalW = Math.max(sheet.scrollWidth, sheet.offsetWidth);
+    previewFrame.style.display = "block";
+    previewFrame.style.width = `${LABEL_SHEET_A4_WIDTH_PX}px`;
+    previewFrame.style.height = "2000px";
+    void sheet.offsetHeight;
+    const naturalW = Math.max(sheet.offsetWidth, sheet.scrollWidth, LABEL_SHEET_A4_WIDTH_PX);
     const naturalH = Math.max(sheet.scrollHeight, sheet.offsetHeight);
     previewFrame.style.width = `${naturalW}px`;
     previewFrame.style.height = `${naturalH}px`;
     const vpW = previewViewport.clientWidth || naturalW;
     const scale = Math.min(1, vpW / naturalW);
     previewScaler.style.transform = `scale(${scale})`;
+    previewScaler.style.transformOrigin = "top left";
     previewScaler.style.width = `${naturalW}px`;
     previewScaler.style.height = `${naturalH}px`;
     previewViewport.style.height = `${Math.ceil(naturalH * scale) + 2}px`;
@@ -341,8 +347,12 @@
   function showPreview(html: string) {
     previewPh.classList.add("hidden");
     previewScaler.classList.remove("hidden");
+    previewFrame.style.width = `${LABEL_SHEET_A4_WIDTH_PX}px`;
+    previewFrame.style.height = "2000px";
     previewFrame.onload = () => {
-      fitPreviewFrame();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => fitPreviewFrame());
+      });
     };
     previewFrame.srcdoc = html;
     btnPrint.disabled = false;
