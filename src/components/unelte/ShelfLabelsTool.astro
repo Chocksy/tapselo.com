@@ -179,10 +179,15 @@
     const saleUnit = el.querySelector(".sl-sale-unit") as HTMLSelectElement;
     const bucOpt = saleUnit.querySelector('option[value="buc"]') as HTMLOptionElement;
     if (bulkOn) {
-      if (saleUnit.value === "buc") saleUnit.value = "kg";
+      if (saleUnit.value === "buc") {
+        saleUnit.value = "kg";
+        el.dataset.wasBuc = "1";
+      }
       bucOpt.disabled = true;
     } else {
       bucOpt.disabled = false;
+      if (el.dataset.wasBuc) saleUnit.value = "buc";
+      delete el.dataset.wasBuc;
     }
   }
 

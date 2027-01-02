@@ -613,6 +613,40 @@ async function ariaDescribedText(copies: import("playwright-core").Locator): Pro
 }
 
 test(
+  "generator etichete: unticking vrac restores buc and label without unit line",
+  { skip: CHROME ? false : "no Chrome", timeout: 30_000 },
+  async () => {
+    await withDistServer(async (port) => {
+      const { chromium } = await import("playwright-core");
+      const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+      try {
+        const page = await browser.newPage();
+        await page.goto(`http://127.0.0.1:${port}/${PAGE}/`, { waitUntil: "load" });
+        await page.evaluate(() => localStorage.removeItem("tapselo_shelf_labels_v1"));
+        await page.reload({ waitUntil: "load" });
+        const row = page.locator(".sl-row").first();
+        await row.locator(".sl-name").fill("Simplu");
+        await row.locator(".sl-price").fill("12,50");
+        await row.locator(".sl-bulk").check();
+        await page.waitForTimeout(400);
+        await row.locator(".sl-bulk").uncheck();
+        await page.waitForTimeout(800);
+        assert.equal(await row.locator(".sl-sale-unit").inputValue(), "buc");
+        const html = await page.evaluate(() => {
+          const doc = (document.getElementById("sl-preview-frame") as HTMLIFrameElement | null)?.contentDocument;
+          return doc?.querySelector("main.sheet")?.innerHTML ?? "";
+        });
+        assert.match(html, /lei \/ buc/);
+        assert.doesNotMatch(html, /lei \/ kg/);
+        assert.doesNotMatch(html, /Preț unitar:/);
+      } finally {
+        await browser.close();
+      }
+    });
+  },
+);
+
+test(
   "generator etichete: copies warning ids stable after deleting another row",
   { skip: CHROME ? false : "no Chrome", timeout: 30_000 },
   async () => {
