@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { articleLastmodByPath, parseArticlesFile } from './src/lib/articles/schema.ts';
+import { GESTIUNE_METODE_GUIDE_LAUNCH_ISO } from './src/lib/ghid/gestiune-metode-launch.ts';
 import { anafCuiDevProxyPlugin } from './src/lib/cui-anaf/vite-dev-proxy.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -37,6 +38,7 @@ articleLastmod.set('/ghid/declaratia-f4109', '2026-12-14');
 articleLastmod.set('/ghid/stare-declaratii-anaf-recipisa', '2026-12-24');
 articleLastmod.set('/comparatie/cel-mai-bun-program-casa-de-marcat', '2026-12-09');
 articleLastmod.set('/tapselo-pe-scurt', '2026-12-29');
+articleLastmod.set('/ghid/gestiune-cantitativ-valorica-vs-global-valorica', GESTIUNE_METODE_GUIDE_LAUNCH_ISO);
 
 // https://astro.build/config
 export default defineConfig({

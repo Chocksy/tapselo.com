@@ -2,6 +2,9 @@
 // F1 modules: the real module switches from Setări (FEATURE_META, REQUIRES and toggleWizardFeature in apps/admin)
 // next to the admin home tiles. A switch turns the matching tiles on or off, like in the app.
 import IconChip from "./IconChip.astro";
+import { internalPath } from "../../lib/internal-url.ts";
+
+const GESTIUNE_METODE_GUIDE = internalPath("/ghid/gestiune-cantitativ-valorica-vs-global-valorica/");
 
 // [key, icon, tone, name, description]
 const MODULES: [string, string, string, string, string][] = [
@@ -66,6 +69,10 @@ const onCount = TILES.filter(([m]) => !m || ON.includes(m)).length;
           </div>
         </div>
         <p class="am-hint">Apasă un comutator: prima pagină se schimbă ca în admin.</p>
+        <p class="am-hint am-stock-link">
+          Ce spun normele despre evidența stocurilor afli din ghidul despre
+          <a class="pp-link" href={GESTIUNE_METODE_GUIDE}>diferența dintre gestiunea cantitativ-valorică și global-valorică</a>.
+        </p>
       </div>
 
       <div class="am-hw" aria-label="Prima pagină din admin" role="img">
