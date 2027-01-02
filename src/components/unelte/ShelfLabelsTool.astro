@@ -407,6 +407,7 @@
     if (!doc) return;
     const sheet = doc.querySelector("main.sheet") as HTMLElement | null;
     if (!sheet) return;
+    doc.getElementById("print-btn")?.remove();
     previewFrame.style.display = "block";
     previewFrame.style.width = `${LABEL_SHEET_A4_WIDTH_PX}px`;
     previewFrame.style.height = "2000px";

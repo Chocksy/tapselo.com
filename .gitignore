@@ -31,5 +31,5 @@ pnpm-debug.log*
 # local PR video proofs (npm run prove)
 proof/
 
-# meta-pixel-scope.test.ts out-of-tree builds when TMPDIR points at the repo
+# meta-pixel-scope.test.ts builds under ../.tapselo-test-tmp/ (meta-scope-* if cleanup is skipped)
 meta-scope-*/

@@ -613,7 +613,7 @@ async function ariaDescribedText(copies: import("playwright-core").Locator): Pro
 }
 
 test(
-  "generator etichete: unticking vrac restores buc and label without unit line",
+  "generator etichete: unticking vrac restores buc and unit price for packaged product",
   { skip: CHROME ? false : "no Chrome", timeout: 30_000 },
   async () => {
     await withDistServer(async (port) => {
@@ -627,18 +627,26 @@ test(
         const row = page.locator(".sl-row").first();
         await row.locator(".sl-name").fill("Simplu");
         await row.locator(".sl-price").fill("12,50");
+        await row.locator(".sl-qty").fill("250");
+        await page.waitForTimeout(600);
+        const previewHtml = async () =>
+          page.evaluate(() => {
+            const doc = (document.getElementById("sl-preview-frame") as HTMLIFrameElement | null)?.contentDocument;
+            return doc?.querySelector("main.sheet")?.innerHTML ?? "";
+          });
+        assert.match(await previewHtml(), /lei \/ buc/);
+        assert.match(await previewHtml(), /50,00 lei \/ kg/);
         await row.locator(".sl-bulk").check();
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(600);
         await row.locator(".sl-bulk").uncheck();
         await page.waitForTimeout(800);
         assert.equal(await row.locator(".sl-sale-unit").inputValue(), "buc");
-        const html = await page.evaluate(() => {
-          const doc = (document.getElementById("sl-preview-frame") as HTMLIFrameElement | null)?.contentDocument;
-          return doc?.querySelector("main.sheet")?.innerHTML ?? "";
-        });
+        const html = await previewHtml();
         assert.match(html, /lei \/ buc/);
-        assert.doesNotMatch(html, /lei \/ kg/);
-        assert.doesNotMatch(html, /Preț unitar:/);
+        assert.doesNotMatch(html, /lei \/ kg<\/span>/);
+        assert.match(html, /Preț unitar:.*50,00 lei \/ kg/);
+        const frame = page.frameLocator("#sl-preview-frame");
+        assert.equal(await frame.locator("#print-btn").count(), 0);
       } finally {
         await browser.close();
       }

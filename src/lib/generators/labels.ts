@@ -132,6 +132,7 @@ const CSS_LOCAL_SCREEN = `
 @media screen{
 body[data-kind="labels"]{background:#fff}
 body[data-kind="labels"] .sheet{width:210mm;max-width:210mm;min-width:210mm;margin:0;padding:8mm 6mm;box-shadow:none}
+body[data-kind="labels"] .g-banner .g-print{display:none !important}
 }
 `;
 
