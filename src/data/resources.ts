@@ -84,6 +84,13 @@ export const guides: Resource[] = [
   g("deschidere", "g", "Magazin nealimentar: deschidere", "/ghid/deschide-magazin-nealimentar/", "autorizatii"),
   g("acte", "a", "Export CSV pentru Saga din Tapselo", "/ghid/articole/export-saga/", "contabil raport saga"),
   g("acte", "g", "NIR: notă de recepție și diferențe", "/ghid/nir-nota-receptie/", "receptie"),
+  g(
+    "acte",
+    "g",
+    "Gestiune cantitativ-valorică vs global-valorică",
+    "/ghid/gestiune-cantitativ-valorica-vs-global-valorica/",
+    "inventar global valorica stocuri",
+  ),
   g("acte", "g", "Registrul de casă", "/ghid/registrul-de-casa/", "numerar"),
   g("acte", "g", "Registrul unic de control (RUC)", "/ghid/registru-unic-de-control/", "ruc"),
   g("preturi", "g", "Reduceri: prețul anterior, 30 zile", "/ghid/pret-redus-30-zile/", "reducere promotie"),

@@ -1,0 +1,368 @@
+---
+import GuideShell from "../../components/GuideShell.astro";
+import { OPERATOR_LEGAL_NAME } from "../../data/site.ts";
+import { GESTIUNE_METODE_GUIDE_LAUNCH_ISO } from "../../lib/ghid/gestiune-metode-launch.ts";
+import { internalPath } from "../../lib/internal-url.ts";
+import {
+  breadcrumbJsonLd,
+  breadcrumbLinks,
+  canonicalUrl,
+  faqPageJsonLd,
+  type FaqItem,
+} from "../../lib/unelte/jsonld.ts";
+
+const path = "/ghid/gestiune-cantitativ-valorica-vs-global-valorica";
+const title = "Cantitativ-valorică vs global-valorică: gestiunea | Tapselo";
+const heading = "Gestiune cantitativ-valorică vs global-valorică: ce spune legislația";
+const description =
+  "Ce spun normele despre evidența stocurilor cantitativ și valoric sau numai valoric, metoda global-valorică, inventar permanent și intermitent.";
+const launchOn = GESTIUNE_METODE_GUIDE_LAUNCH_ISO;
+
+const peScurt =
+  "Legea contabilității prevede că „Contabilitatea stocurilor se ține cantitativ și valoric sau numai valoric, în condițiile stabilite de reglementările legale.” Reglementările contabile aprobate prin OMFP nr. 1.802/2014 adaugă că această evidență se ține „prin folosirea inventarului permanent sau a inventarului intermitent”. Tot ele numesc „metoda global-valorică” în comerțul cu amănuntul, iar formularistica oficială prevede o „Listă de inventariere (pentru gestiuni global-valorice)”, cod 14-3-12/a. Pagina explică doar ce spun aceste texte. Pentru metoda potrivită magazinului tău și pentru trecerea de la o metodă la alta, confirmă cu contabilul.";
+
+const comparisonRows: [string, string, string][] = [
+  [
+    "Cum se ține contabilitatea stocurilor?",
+    "„cantitativ și valoric sau numai valoric, în condițiile stabilite de reglementările legale”",
+    "Legea nr. 82/1991, art. 12 alin. (2)",
+  ],
+  [
+    "Prin ce metode?",
+    "„prin folosirea inventarului permanent sau a inventarului intermitent”",
+    "OMFP nr. 1.802/2014, pct. 289",
+  ],
+  [
+    "Ce oferă inventarul permanent?",
+    "„permite stabilirea și cunoașterea în orice moment a stocurilor, atât cantitativ, cât și valoric”",
+    "OMFP nr. 1.802/2014, pct. 290",
+  ],
+  [
+    "Cum se stabilesc ieșirile la inventarul intermitent?",
+    "„ca diferență între valoarea stocurilor inițiale, la care se adaugă valoarea intrărilor, și valoarea stocurilor la sfârșitul perioadei stabilite pe baza inventarului”",
+    "OMFP nr. 1.802/2014, pct. 291 alin. (4)",
+  ],
+  [
+    "Unde apare metoda global-valorică?",
+    "„Inventarul intermitent nu se utilizează în comerțul cu amănuntul în situația în care se aplică metoda global-valorică.”",
+    "OMFP nr. 1.802/2014, pct. 291 alin. (5)",
+  ],
+  [
+    "Ce document există pentru gestiunile global-valorice?",
+    "„Listă de inventariere (pentru gestiuni global-valorice)”, cod 14-3-12/a",
+    "OMFP nr. 2.634/2015, Anexa nr. 2 și Anexa nr. 4",
+  ],
+  [
+    "Când este NIR obligatoriu în legătură cu prețul de evidență?",
+    "pentru „mărfurilor intrate în gestiunile la care evidența se ține la preț de vânzare”",
+    "OMFP nr. 2.634/2015, Anexa nr. 2, cod 14-3-1A",
+  ],
+];
+
+const faq: FaqItem[] = [
+  {
+    q: "Care este diferența dintre gestiunea cantitativ-valorică și cea global-valorică?",
+    a: 'Legea contabilității prevede că evidența stocurilor se ține „cantitativ și valoric sau numai valoric, în condițiile stabilite de reglementările legale”. Reglementările contabile numesc metoda global-valorică în comerțul cu amănuntul, iar formularistica prevede o listă de inventariere separată pentru gestiunile global-valorice (cod 14-3-12/a).',
+  },
+  {
+    q: "Ce este inventarul permanent?",
+    a: "Potrivit OMFP nr. 1.802/2014, pct. 290, la inventarul permanent „în contabilitate se înregistrează toate operațiunile de intrare și ieșire, ceea ce permite stabilirea și cunoașterea în orice moment a stocurilor, atât cantitativ, cât și valoric”.",
+  },
+  {
+    q: "Se poate folosi inventarul intermitent în comerțul cu amănuntul?",
+    a: "OMFP nr. 1.802/2014, pct. 291 alin. (5), prevede: „Inventarul intermitent nu se utilizează în comerțul cu amănuntul în situația în care se aplică metoda global-valorică.”",
+  },
+  {
+    q: "Când este obligatoriu NIR-ul în funcție de prețul la care se ține evidența?",
+    a: "Normele OMFP nr. 2.634/2015 prevăd NIR-ul ca document de recepție obligatoriu, între alte cazuri, pentru „mărfurilor intrate în gestiunile la care evidența se ține la preț de vânzare”.",
+  },
+  {
+    q: "Cum trec de la gestiunea cantitativ-valorică la cea global-valorică?",
+    a: "Textele oficiale citate aici nu descriu pașii acestei treceri. Stabilește împreună cu contabilul metoda și modul în care se tratează soldul existent al mărfurilor.",
+  },
+  {
+    q: "Ce pot folosi în Tapselo pentru gestiune?",
+    a: "Recepția mărfii cu nota de recepție, stocul pe cantități pentru produsele urmărite, sesiunile de inventar și exportul CSV pentru contabil din „Raport contabil”. Metoda de evidență contabilă se stabilește împreună cu contabilul.",
+  },
+];
+
+const crumbs = [
+  { name: "Acasă", path: "/" },
+  { name: "Ghiduri", path: "/ghid/" },
+  { name: heading, path },
+];
+
+const sources = [
+  {
+    title:
+      "Legea contabilității nr. 82/1991, republicată, art. 7 alin. (1) și art. 12 alin. (2)",
+    url: "https://legislatie.just.ro/Public/DetaliiDocumentAfis/173931",
+  },
+  {
+    title:
+      "OMFP nr. 1.802/2014, Reglementările contabile privind situațiile financiare anuale individuale și situațiile financiare anuale consolidate, pct. 286, 289–291 și contul 371",
+    url: "https://legislatie.just.ro/Public/DetaliiDocument/314289",
+  },
+  {
+    title: "OMFP nr. 2.861/2009, Normele privind organizarea și efectuarea inventarierii, pct. 1 și pct. 35",
+    url: "https://legislatie.just.ro/Public/DetaliiDocumentAfis/112431",
+  },
+  {
+    title: "OMFP nr. 2.634/2015, Anexa nr. 2, Norme specifice de utilizare a documentelor financiar-contabile",
+    url: "https://legislatie.just.ro/Public/DetaliiDocument/173807",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: heading,
+    description,
+    datePublished: launchOn,
+    dateModified: launchOn,
+    inLanguage: "ro-RO",
+    url: canonicalUrl(path),
+    mainEntityOfPage: canonicalUrl(path),
+    author: {
+      "@type": "Organization",
+      name: "Tapselo",
+      legalName: OPERATOR_LEGAL_NAME,
+      url: "https://tapselo.com",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Tapselo",
+      legalName: OPERATOR_LEGAL_NAME,
+      url: "https://tapselo.com",
+    },
+  },
+  faqPageJsonLd(faq),
+  breadcrumbJsonLd(crumbs),
+];
+
+const usefulPages: { href: string; label: string }[] = [
+  { href: internalPath("/unelte/fisa-de-magazie/"), label: "Fișă de magazie (cod 14-3-8), model PDF" },
+  { href: internalPath("/ghid/nir-nota-receptie/"), label: "NIR, nota de recepție și constatare de diferențe" },
+  { href: internalPath("/unelte/generator-nir/"), label: "Generator NIR" },
+  { href: internalPath("/unelte/inventar-anual/"), label: "documente de inventar anual" },
+  { href: internalPath("/ghid/articole/export-saga/"), label: "export CSV pentru Saga" },
+  { href: internalPath("/program-gestiune-magazin/"), label: "program de gestiune pentru magazin" },
+];
+---
+
+<GuideShell
+  {title}
+  {description}
+  {heading}
+  lead="Normele despre evidența stocurilor cantitativ și valoric sau numai valoric, inventarul permanent și intermitent și metoda global-valorică în comerțul cu amănuntul — citate din textele oficiale, fără recomandări contabile."
+  {sources}
+  sourcesVerifiedNote="Pagina are scop informativ și nu este consultanță contabilă sau fiscală. Pentru situația firmei tale, confirmă cu contabilul."
+  publishedOn={launchOn}
+  updatedOn={launchOn}
+  campaign="gestiune-cantitativ-valorica-vs-global-valorica"
+  breadcrumbs={breadcrumbLinks(crumbs)}
+  ctaTitle="Recepție, inventar și export pentru contabil"
+  ctaBody="În Tapselo admin înregistrați recepția mărfii, stocul pe cantități și sesiunile de inventar; metoda contabilă rămâne decizia firmei împreună cu contabilul."
+  adviceNote={false}
+  jsonLd={jsonLd}
+>
+  <div class="rounded-xl border border-ticket bg-ticket-light p-5 text-sm leading-relaxed text-primary">
+    <p><strong>Pe scurt:</strong> {peScurt}</p>
+  </div>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Ce spun textele oficiale</h2>
+    <div class="mt-6 table-scroll">
+      <table class="w-full min-w-[36rem] border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-border-light bg-surface-white">
+            <th class="p-3 text-left font-semibold text-primary">Întrebare</th>
+            <th class="p-3 text-left font-semibold text-primary">Ce spune textul oficial</th>
+            <th class="p-3 text-left font-semibold text-primary">Sursa</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            comparisonRows.map(([q, quote, src]) => (
+              <tr class="border-b border-border-light align-top">
+                <td class="p-3 text-text-secondary">{q}</td>
+                <td class="p-3 text-text-secondary">{quote}</td>
+                <td class="p-3 text-text-secondary">{src}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Cum se ține evidența stocurilor, potrivit legii</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Legea contabilității nr. 82/1991 prevede, la art. 12 alin. (2): „Contabilitatea stocurilor se ține cantitativ și
+      valoric sau numai valoric, în condițiile stabilite de reglementările legale.”
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Reglementările contabile aprobate prin OMFP nr. 1.802/2014 reiau regula la pct. 289: „Contabilitatea stocurilor se
+      ține cantitativ și valoric sau numai valoric prin folosirea inventarului permanent sau a inventarului
+      intermitent.”
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      În practică, pentru magazine, se folosesc denumirile „gestiune cantitativ-valorică” și „gestiune global-valorică”.
+      Normele privind inventarierea folosesc formulări apropiate: inventarierea constată existența elementelor
+      „cantitativ-valoric sau numai valoric, după caz”.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Inventarul permanent și inventarul intermitent</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      <strong class="text-primary">Inventarul permanent.</strong> OMFP nr. 1.802/2014, pct. 290: „În condițiile folosirii
+      inventarului permanent, în contabilitate se înregistrează toate operațiunile de intrare și ieșire, ceea ce permite
+      stabilirea și cunoașterea în orice moment a stocurilor, atât cantitativ, cât și valoric.”
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      <strong class="text-primary">Inventarul intermitent.</strong> Pct. 291 alin. (1): „Inventarul intermitent constă în
+      stabilirea ieșirilor și înregistrarea lor în contabilitate pe baza inventarierii stocurilor la sfârșitul perioadei.”
+      Alin. (2): entitățile care îl folosesc „efectuează inventarierea faptică a stocurilor conform politicilor contabile,
+      dar nu mai târziu de finele perioadei de raportare pentru care au de determinat obligații fiscale”. Alin. (4):
+      „Ieșirile de stocuri se determină ca diferență între valoarea stocurilor inițiale, la care se adaugă valoarea
+      intrărilor, și valoarea stocurilor la sfârșitul perioadei stabilite pe baza inventarului.”
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Legătura cu metoda global-valorică, pct. 291 alin. (5): „Inventarul intermitent nu se utilizează în comerțul cu
+      amănuntul în situația în care se aplică metoda global-valorică.”
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Evidența mărfurilor la preț cu amănuntul</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      OMFP nr. 1.802/2014, pct. 286 alin. (1): „În funcție de specificul activității, pentru determinarea costului pot fi
+      folosite, de asemenea, metoda costului standard, în activitatea de producție sau metoda prețului cu amănuntul, în
+      comerțul cu amănuntul.”
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Pct. 286 alin. (8): „În comerțul cu amănuntul poate fi utilizată metoda prețului cu amănuntul, pentru a determina
+      costul stocurilor de articole numeroase și cu mișcare rapidă, care au marje similare și pentru care nu este practic
+      să se folosească altă metodă.” În această situație, „costul bunurilor vândute se calculează prin deducerea valorii
+      marjei brute din prețul de vânzare al stocurilor. Orice modificare a prețului de vânzare presupune recalcularea
+      marjei brute.”
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Pentru contul 371 „Mărfuri”, aceleași reglementări prevăd înregistrarea „valoarea adaosului comercial și taxa pe
+      valoarea adăugată neexigibilă, în situația în care evidența mărfurilor se ține la preț cu amănuntul (378, 4428)”.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Documentele care apar în norme</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      <strong class="text-primary">Fișa de magazie (cod 14-3-8).</strong> Normele OMFP nr. 2.634/2015: „Fișa de magazie
+      servește ca document de evidență a intrărilor, ieșirilor și stocurilor de bunuri materiale.” și „Înregistrările în
+      fișele de magazie se fac document cu document.”
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      <strong class="text-primary">Nota de recepție și constatare de diferențe (cod 14-3-1A).</strong> Se folosește „ca
+      document de recepție obligatoriu numai în cazul” mai multor situații, printre care „mărfurilor intrate în gestiunile
+      la care evidența se ține la preț de vânzare”.
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      <strong class="text-primary">Lista de inventariere.</strong> Formularistica prevede „LISTA DE INVENTARIERE (Cod
+      14-3-12)” și, separat, „LISTA DE INVENTARIERE (pentru gestiuni global-valorice - Cod 14-3-12/a)”.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Inventarierea, indiferent de metodă</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Legea nr. 82/1991, art. 7 alin. (1): persoanele prevăzute de lege „au obligația să efectueze inventarierea generală
+      a elementelor de natura activelor, datoriilor și capitalurilor proprii deținute la începutul activității, cel puțin
+      o dată în cursul exercițiului financiar, precum și în cazul fuziunii, divizării sau lichidării și în alte situații
+      prevăzute de lege.”
+    </p>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Normele privind inventarierea (OMFP nr. 2.861/2009), pct. 1 alin. (1): inventarierea „reprezintă ansamblul
+      operațiunilor prin care se constată existența tuturor elementelor respective, cantitativ-valoric sau numai valoric,
+      după caz, la data la care aceasta se efectuează.” Pct. 35 alin. (1): „Rezultatele inventarierii se stabilesc prin
+      compararea datelor constatate faptic și înscrise în listele de inventariere cu cele din evidența tehnico-operativă
+      (fișele de magazie) și din contabilitate.”
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Trecerea de la o metodă la alta</h2>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Textele citate pe această pagină nu descriu pașii contabili pentru trecerea de la evidența cantitativ și valoric la
+      metoda global-valorică sau invers, și nici ce se întâmplă cu soldul existent al mărfurilor. Aceste operațiuni țin de
+      contabilitatea firmei. Stabilește-le împreună cu contabilul, înainte de a schimba modul de evidență.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Ce urmărește Tapselo în gestiunea magazinului</h2>
+    <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
+      <li>
+        <strong class="text-primary">Recepție și NIR:</strong> în administrarea Tapselo, la „Receptie marfa”, înregistrezi
+        produsele primite, cu cantitate, preț de achiziție și preț de vânzare. Documentul se poate tipări cu „Printeaza
+        nota de receptie”.
+      </li>
+      <li>
+        <strong class="text-primary">Stoc pe cantități:</strong> în magazinele care folosesc stocul, pagina „Produse”
+        arată coloana „Stoc” pentru produsele urmărite, iar cantitatea se corectează cu „Ajusteaza stocul” („Stoc real”).
+      </li>
+      <li>
+        <strong class="text-primary">Inventar:</strong> la „Sesiuni de inventar” numeri produsele; lista arată produsul,
+        codul de bare, cantitatea, prețul și totalul, plus defalcarea pe cote TVA.
+      </li>
+      <li>
+        <strong class="text-primary">Pentru contabil:</strong> la „Raport contabil” descarci fișiere CSV cu articolele și
+        liniile de vânzare, pentru import manual în SAGA sau Conta.
+      </li>
+    </ul>
+    <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+      Tapselo nu stabilește metoda de evidență contabilă a firmei. Aceasta se stabilește împreună cu contabilul.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Pagini utile</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-text-secondary">
+      {
+        usefulPages.map((p) => (
+          <li>
+            <a href={p.href} class="font-semibold text-accent underline underline-offset-2 hover:text-accent-hover">
+              {p.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="font-display text-3xl italic text-primary">Întrebări frecvente</h2>
+    <div class="mt-6 space-y-6">
+      {
+        faq.map((item) => (
+          <div class="rounded-xl border border-border-light p-5">
+            <h3 class="text-lg font-semibold text-primary">{item.q}</h3>
+            <p class="mt-2 leading-relaxed text-text-secondary">{item.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</GuideShell>
+
+<style>
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    border: 1px solid var(--color-border-light);
+    border-radius: 0.75rem;
+    background: var(--color-surface-white);
+  }
+</style>

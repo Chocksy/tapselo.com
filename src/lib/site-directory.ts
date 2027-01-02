@@ -64,6 +64,10 @@ export const ruleGuideLinks: SiteLink[] = [
     href: internalPath("/ghid/stare-declaratii-anaf-recipisa"),
     label: "Stare declarații ANAF și verificare recipisă",
   },
+  {
+    href: internalPath("/ghid/gestiune-cantitativ-valorica-vs-global-valorica"),
+    label: "Gestiune cantitativ-valorică vs global-valorică",
+  },
 ];
 
 export const shopGuideLinks: SiteLink[] = checklists.map((c) => ({
@@ -103,6 +107,7 @@ export function allGhidUneltePaths(): string[] {
   paths.add(internalPath("/ghid/casa-de-marcat-obligatorie"));
   paths.add(internalPath("/ghid/declaratia-f4109"));
   paths.add(internalPath("/ghid/stare-declaratii-anaf-recipisa"));
+  paths.add(internalPath("/ghid/gestiune-cantitativ-valorica-vs-global-valorica"));
   paths.add(internalPath("/ghid/articole"));
   return [...paths].sort();
 }

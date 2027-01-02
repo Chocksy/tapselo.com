@@ -100,6 +100,10 @@ const ENTRIES: Record<string, Entry> = {
   "/ghid/pret-unitar-kg-litru/": { title: "Prețul unitar pe kg sau litru", desc: "Afișarea prețului pe unitatea de măsură la raft, inclusiv la vrac." },
   "/ghid/pret-redus-30-zile/": { title: "Reduceri: prețul anterior din ultimele 30 de zile", desc: "Ce preț tăiat puteți afișa la o reducere." },
   "/ghid/nir-nota-receptie/": { title: "NIR: nota de recepție", desc: "Când este obligatoriu NIR-ul și cum se tratează diferențele la recepție." },
+  "/ghid/gestiune-cantitativ-valorica-vs-global-valorica/": {
+    title: "Gestiune cantitativ-valorică vs global-valorică",
+    desc: "Ce spun normele despre evidența stocurilor, inventarul permanent și intermitent și metoda global-valorică.",
+  },
   "/ghid/registrul-de-casa/": { title: "Registrul de casă", desc: "Cum se completează zilnic registrul de casă (14-4-7A)." },
   "/ghid/alergeni-1169-2011/": { title: "Alergeni la produse nepreambalate", desc: "Cum afișați informația despre cei 14 alergeni la produsele vândute nepreambalate." },
   "/ghid/e-transport/": { title: "RO e-Transport", desc: "Ce transporturi de bunuri cu risc fiscal ridicat se declară și cum se obține codul UIT." },

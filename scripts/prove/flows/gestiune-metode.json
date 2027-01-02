@@ -1,0 +1,91 @@
+{
+  "doneWhen": "Gestiune metode guide live: Pe scurt, table, legal quote, FAQ; inbound links on NIR guide and admin.",
+  "notChecked": ["Screenshot release assets", "Inbound pages title regression beyond anchor presence"],
+  "notRepresentative": [],
+  "expectedChecks": {
+    "phone": [
+      "HTTP status 200",
+      "H1 equals expected",
+      "Pe scurt box present",
+      "Comparison table present",
+      "Legea 82 quote present",
+      "FAQ section present",
+      "No horizontal page overflow",
+      "NIR inbound link present",
+      "Admin inbound link present"
+    ],
+    "desktop": [
+      "HTTP status 200",
+      "H1 equals expected",
+      "Pe scurt box present",
+      "Comparison table present",
+      "Legea 82 quote present",
+      "FAQ section present",
+      "NIR inbound link present",
+      "Admin inbound link present"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/ghid/gestiune-cantitativ-valorica-vs-global-valorica/",
+      "steps": [
+        { "type": "status", "expected": 200, "label": "HTTP status 200" },
+        {
+          "type": "visible",
+          "selector": "h1.pg-h1",
+          "textContains": "Gestiune cantitativ-valorică vs global-valorică: ce spune legislația",
+          "holdMs": 600,
+          "label": "H1 equals expected"
+        },
+        {
+          "type": "visible",
+          "selector": ".guide-page-content",
+          "textContains": "Pe scurt:",
+          "holdMs": 400,
+          "label": "Pe scurt box present"
+        },
+        {
+          "type": "visible",
+          "selector": ".guide-page-content table",
+          "holdMs": 400,
+          "label": "Comparison table present"
+        },
+        {
+          "type": "visible",
+          "selector": ".guide-page-content",
+          "textContains": "Contabilitatea stocurilor se ține cantitativ și valoric",
+          "holdMs": 400,
+          "label": "Legea 82 quote present"
+        },
+        {
+          "type": "visible",
+          "selector": ".guide-page-content",
+          "textContains": "Întrebări frecvente",
+          "holdMs": 400,
+          "label": "FAQ section present"
+        },
+        { "type": "noHorizontalOverflow", "onlyProfile": "phone", "label": "No horizontal page overflow" }
+      ]
+    },
+    {
+      "path": "/ghid/nir-nota-receptie/",
+      "steps": [
+        {
+          "type": "linkPresent",
+          "selector": "a[href=\"/ghid/gestiune-cantitativ-valorica-vs-global-valorica/\"]",
+          "label": "NIR inbound link present"
+        }
+      ]
+    },
+    {
+      "path": "/admin/",
+      "steps": [
+        {
+          "type": "linkPresent",
+          "selector": "a[href=\"/ghid/gestiune-cantitativ-valorica-vs-global-valorica/\"]",
+          "label": "Admin inbound link present"
+        }
+      ]
+    }
+  ]
+}
