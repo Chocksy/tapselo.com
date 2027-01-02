@@ -143,6 +143,15 @@
 
   let previewTracked = false;
 
+  function ensureRowId(el: HTMLElement): string {
+    let id = el.dataset.rowId;
+    if (!id) {
+      id = crypto.randomUUID();
+      el.dataset.rowId = id;
+    }
+    return id;
+  }
+
   function debounce(fn: () => void, ms: number) {
     let t: ReturnType<typeof setTimeout> | undefined;
     return () => {
@@ -178,6 +187,7 @@
   }
 
   function wireRow(el: HTMLElement, index: number) {
+    const rowId = ensureRowId(el);
     const rowNum = index + 1;
     const title = el.querySelector(".sl-row-title")!;
     title.textContent = `Produs ${rowNum}`;
@@ -203,7 +213,7 @@
     prior.setAttribute("aria-label", `Preț anterior în lei, rândul ${rowNum}`);
 
     const copies = el.querySelector(".sl-copies") as HTMLInputElement;
-    copies.id = `sl-copies-${index}`;
+    copies.id = `sl-copies-${rowId}`;
     copies.setAttribute("aria-label", `Număr de etichete, rândul ${rowNum}`);
 
     const bulk = el.querySelector(".sl-bulk") as HTMLInputElement;
@@ -224,14 +234,14 @@
     (el.querySelector(".sl-lbl-ean") as HTMLLabelElement).htmlFor = ean.id;
     (el.querySelector(".sl-lbl-prior") as HTMLLabelElement).htmlFor = prior.id;
     const copiesWarn = el.querySelector(".sl-copies-warn") as HTMLElement;
-    copiesWarn.id = `sl-copies-warn-${index}`;
+    copiesWarn.id = `sl-copies-warn-${rowId}`;
     (el.querySelector(".sl-lbl-copies") as HTMLLabelElement).htmlFor = copies.id;
     (el.querySelector(".sl-lbl-bulk") as HTMLLabelElement).htmlFor = bulk.id;
     (el.querySelector(".sl-lbl-unit") as HTMLLabelElement).htmlFor = saleUnit.id;
     (el.querySelector(".sl-lbl-pack") as HTMLLabelElement).htmlFor = packUnit.id;
 
     syncBulkSaleUnit(el, bulk.checked);
-    syncCopiesWarning(el, copies, false);
+    syncCopiesWarning(el, false);
     if (el.dataset.wired) return;
     el.dataset.wired = "1";
 
@@ -246,11 +256,11 @@
     el.querySelectorAll("select").forEach((n) => n.addEventListener("change", onField));
     bulk.addEventListener("change", onField);
     copies.addEventListener("input", () => {
-      syncCopiesWarning(el, copies, true);
+      syncCopiesWarning(el, true);
       onField();
     });
     copies.addEventListener("change", () => {
-      syncCopiesWarning(el, copies, false);
+      syncCopiesWarning(el, false);
       onField();
     });
 
@@ -279,7 +289,8 @@
   }
 
   /** Inline warning after clamping >21 copies; cleared only when the user edits that copies field again. */
-  function syncCopiesWarning(el: HTMLElement, copies: HTMLInputElement, userEditing: boolean) {
+  function syncCopiesWarning(el: HTMLElement, userEditing: boolean) {
+    const copies = el.querySelector(".sl-copies") as HTMLInputElement;
     const warn = el.querySelector(".sl-copies-warn") as HTMLElement;
     const warnId = warn.id;
     if (userEditing) delete el.dataset.copiesClampWarn;
@@ -339,6 +350,7 @@
   function addRow(seed?: Partial<ShelfLabelRowInput>) {
     if (rowsRoot.querySelectorAll(".sl-row").length >= MAX_PRODUCT_ROWS) return;
     const node = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    node.dataset.rowId = crypto.randomUUID();
     rowsRoot.appendChild(node);
     const index = rowsRoot.querySelectorAll(".sl-row").length - 1;
     if (seed) {

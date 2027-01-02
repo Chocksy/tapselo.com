@@ -574,12 +574,13 @@ test(
         await page.goto(`http://127.0.0.1:${port}/${PAGE}/`, { waitUntil: "load" });
         await page.evaluate(() => localStorage.removeItem("tapselo_shelf_labels_v1"));
         await page.reload({ waitUntil: "load" });
-        await page.fill("#sl-name-0", "Test");
-        await page.fill("#sl-price-0", "10");
-        const copies = page.locator("#sl-copies-0");
+        const row0 = page.locator(".sl-row").first();
+        await row0.locator(".sl-name").fill("Test");
+        await row0.locator(".sl-price").fill("10");
+        const copies = row0.locator(".sl-copies");
         await copies.fill("30");
         await copies.blur();
-        const warn = page.locator("#sl-copies-warn-0");
+        const warn = row0.locator(".sl-copies-warn");
         await page.waitForTimeout(2000);
         assert.ok(await warn.isVisible());
         assert.match((await warn.textContent()) ?? "", /21 de etichete per rând/);
@@ -597,6 +598,77 @@ test(
           return ids.map((id) => document.getElementById(id)?.textContent ?? "").join(" ");
         });
         assert.doesNotMatch(describedText, /21 de etichete per rând/);
+      } finally {
+        await browser.close();
+      }
+    });
+  },
+);
+
+async function ariaDescribedText(copies: import("playwright-core").Locator): Promise<string> {
+  return copies.evaluate((el) => {
+    const ids = el.getAttribute("aria-describedby")?.split(/\s+/) ?? [];
+    return ids.map((id) => document.getElementById(id)?.textContent ?? "").join(" ");
+  });
+}
+
+test(
+  "generator etichete: copies warning ids stable after deleting another row",
+  { skip: CHROME ? false : "no Chrome", timeout: 30_000 },
+  async () => {
+    await withDistServer(async (port) => {
+      const { chromium } = await import("playwright-core");
+      const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+      try {
+        const page = await browser.newPage();
+        await page.goto(`http://127.0.0.1:${port}/${PAGE}/`, { waitUntil: "load" });
+        await page.evaluate(() => localStorage.removeItem("tapselo_shelf_labels_v1"));
+        await page.reload({ waitUntil: "load" });
+        assert.equal(await page.locator(".sl-row").count(), 3);
+
+        const row3 = page.locator(".sl-row").nth(2);
+        await row3.locator(".sl-name").fill("Al treilea");
+        await row3.locator(".sl-price").fill("9");
+        await row3.locator(".sl-copies").fill("30");
+        await row3.locator(".sl-copies").blur();
+        await page.waitForTimeout(400);
+
+        const warnedRowId = await row3.getAttribute("data-row-id");
+        await page.locator(".sl-row").first().locator(".sl-remove").click();
+        assert.equal(await page.locator(".sl-row").count(), 2);
+
+        const warnedRow = page.locator(`.sl-row[data-row-id="${warnedRowId}"]`);
+        const warnedCopies = warnedRow.locator(".sl-copies");
+        assert.equal(await warnedCopies.inputValue(), "21");
+        await warnedCopies.fill("5");
+        await warnedCopies.blur();
+        await page.waitForTimeout(400);
+
+        assert.doesNotMatch(await ariaDescribedText(warnedCopies), /21 de etichete per rând/);
+        assert.notEqual(await warnedCopies.getAttribute("aria-invalid"), "true");
+
+        const dupIds = await page.evaluate(() => {
+          const seen = new Set<string>();
+          const dups: string[] = [];
+          for (const el of document.querySelectorAll("[id]")) {
+            const id = el.id;
+            if (!id) continue;
+            if (seen.has(id)) dups.push(id);
+            seen.add(id);
+          }
+          return dups;
+        });
+        assert.deepEqual(dupIds, []);
+
+        const otherRow = page.locator(".sl-row").first();
+        await otherRow.locator(".sl-name").fill("Altul");
+        await otherRow.locator(".sl-price").fill("7");
+        await otherRow.locator(".sl-copies").fill("30");
+        await otherRow.locator(".sl-copies").blur();
+        await page.waitForTimeout(400);
+
+        assert.match(await ariaDescribedText(otherRow.locator(".sl-copies")), /21 de etichete per rând/);
+        assert.doesNotMatch(await ariaDescribedText(warnedCopies), /21 de etichete per rând/);
       } finally {
         await browser.close();
       }
