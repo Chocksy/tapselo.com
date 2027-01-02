@@ -3,9 +3,21 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { tmpdir } from "node:os";
+
+/** Never use the repo root as TMPDIR — meta-scope-* builds would get committed by mistake. */
+function metaScopeBuildOutDir(): string {
+  const repoRoot = process.cwd();
+  const envTmp = process.env.TMPDIR?.trim();
+  const base =
+    envTmp && envTmp !== repoRoot && !envTmp.startsWith(`${repoRoot}/`)
+      ? envTmp
+      : join(tmpdir(), "tapselo-meta-scope");
+  mkdirSync(base, { recursive: true });
+  return mkdtempSync(join(base, "meta-scope-"));
+}
 
 // tapselo_marketing_consent is not listed: „Retrage acordul” (footer, every page) must write it as denied.
 const META = /fbevents|connect\.facebook\.net|meta-capi|data-meta-consent|\bfbq\b/;

@@ -30,3 +30,6 @@ pnpm-debug.log*
 
 # local PR video proofs (npm run prove)
 proof/
+
+# meta-pixel-scope.test.ts out-of-tree builds when TMPDIR points at the repo
+meta-scope-*/

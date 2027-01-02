@@ -1,1 +1,0 @@
-function r(t){return String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}function a(t){const e=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(t??""));return e?`${e[3]}.${e[2]}.${e[1]}`:null}export{r as e,a as f};
