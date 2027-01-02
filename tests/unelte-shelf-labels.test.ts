@@ -17,6 +17,7 @@ import { MOCK_DRAFTS } from "../src/lib/generators/mock.ts";
 import { renderDraft } from "../src/lib/generators/render.ts";
 import {
   HINT_UNIT_QTY,
+  MSG_ROW_COPIES_MAX,
   MSG_TOO_MANY_LABELS,
   WARN_PRIOR_PRICE,
   buildShelfLabelsSheetFromRows,
@@ -555,6 +556,36 @@ test(
             await page.close();
           }
         }
+      } finally {
+        await browser.close();
+      }
+    });
+  },
+);
+
+test(
+  "generator etichete: copies over 21 keeps inline warning visible after debounce",
+  { skip: CHROME ? false : "no Chrome", timeout: 30_000 },
+  async () => {
+    await withDistServer(async (port) => {
+      const { chromium } = await import("playwright-core");
+      const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+      try {
+        const page = await browser.newPage();
+        await page.goto(`http://127.0.0.1:${port}/${PAGE}/`, { waitUntil: "load" });
+        await page.evaluate(() => localStorage.removeItem("tapselo_shelf_labels_v1"));
+        await page.reload({ waitUntil: "load" });
+        await page.fill("#sl-name-0", "Test");
+        await page.fill("#sl-price-0", "10");
+        const copies = page.locator("#sl-copies-0");
+        await copies.fill("30");
+        await copies.blur();
+        const warn = page.locator("#sl-copies-warn-0");
+        await page.waitForTimeout(2000);
+        assert.ok(await warn.isVisible());
+        assert.match((await warn.textContent()) ?? "", /21 de etichete per rând/);
+        assert.equal(await copies.inputValue(), "21");
+        assert.equal(await copies.getAttribute("aria-invalid"), "true");
       } finally {
         await browser.close();
       }

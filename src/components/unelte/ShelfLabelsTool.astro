@@ -99,6 +99,7 @@
       <div>
         <label class="ut-label sl-lbl-copies">Număr de etichete</label>
         <input class="ut-input sl-copies" type="number" min="1" max="21" value="1" inputmode="numeric" />
+        <p class="ut-err hidden sl-copies-warn" role="status"></p>
       </div>
     </div>
     <p class="ut-hint hidden sl-unit-hint">Completează cantitatea din ambalaj pentru prețul pe kg sau litru.</p>
@@ -222,12 +223,16 @@
     (el.querySelector(".sl-lbl-qty") as HTMLLabelElement).htmlFor = qty.id;
     (el.querySelector(".sl-lbl-ean") as HTMLLabelElement).htmlFor = ean.id;
     (el.querySelector(".sl-lbl-prior") as HTMLLabelElement).htmlFor = prior.id;
+    const copiesWarn = el.querySelector(".sl-copies-warn") as HTMLElement;
+    copiesWarn.id = `sl-copies-warn-${index}`;
+    copies.setAttribute("aria-describedby", copiesWarn.id);
     (el.querySelector(".sl-lbl-copies") as HTMLLabelElement).htmlFor = copies.id;
     (el.querySelector(".sl-lbl-bulk") as HTMLLabelElement).htmlFor = bulk.id;
     (el.querySelector(".sl-lbl-unit") as HTMLLabelElement).htmlFor = saleUnit.id;
     (el.querySelector(".sl-lbl-pack") as HTMLLabelElement).htmlFor = packUnit.id;
 
     syncBulkSaleUnit(el, bulk.checked);
+    syncCopiesWarning(el, copies, false);
     if (el.dataset.wired) return;
     el.dataset.wired = "1";
 
@@ -238,17 +243,15 @@
       saveLocal();
     };
 
-    el.querySelectorAll("input, select").forEach((n) => n.addEventListener("input", onField));
+    el.querySelectorAll("input:not(.sl-copies), select").forEach((n) => n.addEventListener("input", onField));
     el.querySelectorAll("select").forEach((n) => n.addEventListener("change", onField));
     bulk.addEventListener("change", onField);
+    copies.addEventListener("input", () => {
+      syncCopiesWarning(el, copies, true);
+      onField();
+    });
     copies.addEventListener("change", () => {
-      const raw = copies.value.trim();
-      const n = Number(raw);
-      if (raw && Number.isFinite(n) && Math.round(n) > ROW_COPIES_MAX) {
-        globalErr.textContent = MSG_ROW_COPIES_MAX;
-        globalErr.classList.remove("hidden");
-      }
-      copies.value = String(clampRowCopies(n));
+      syncCopiesWarning(el, copies, false);
       onField();
     });
 
@@ -264,6 +267,33 @@
 
   function reindexRows() {
     rowsRoot.querySelectorAll(".sl-row").forEach((el, i) => wireRow(el as HTMLElement, i));
+  }
+
+  /** Inline warning after clamping >21 copies; cleared only when the user edits that copies field again. */
+  function syncCopiesWarning(el: HTMLElement, copies: HTMLInputElement, userEditing: boolean) {
+    const warn = el.querySelector(".sl-copies-warn") as HTMLElement;
+    if (userEditing) delete el.dataset.copiesClampWarn;
+
+    if (!userEditing && el.dataset.copiesClampWarn === "1") {
+      warn.textContent = MSG_ROW_COPIES_MAX;
+      warn.classList.remove("hidden");
+      copies.setAttribute("aria-invalid", "true");
+      return;
+    }
+
+    const raw = copies.value.trim();
+    const n = Number(raw);
+    if (raw && Number.isFinite(n) && Math.round(n) > ROW_COPIES_MAX) {
+      el.dataset.copiesClampWarn = "1";
+      copies.value = String(clampRowCopies(n));
+      warn.textContent = MSG_ROW_COPIES_MAX;
+      warn.classList.remove("hidden");
+      copies.setAttribute("aria-invalid", "true");
+      return;
+    }
+
+    warn.classList.add("hidden");
+    copies.removeAttribute("aria-invalid");
   }
 
   function updateRowWarnings(el: HTMLElement, row: ShelfLabelRowInput) {

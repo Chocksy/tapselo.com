@@ -4,17 +4,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
-import { tmpdir } from "node:os";
+import { join, relative, resolve } from "node:path";
 
-/** Never use the repo root as TMPDIR — meta-scope-* builds would get committed by mistake. */
+/** Sibling of the repo — same filesystem as the checkout; avoids EXDEV renames and stays out of git. */
 function metaScopeBuildOutDir(): string {
-  const repoRoot = process.cwd();
-  const envTmp = process.env.TMPDIR?.trim();
-  const base =
-    envTmp && envTmp !== repoRoot && !envTmp.startsWith(`${repoRoot}/`)
-      ? envTmp
-      : join(tmpdir(), "tapselo-meta-scope");
+  const base = resolve(process.cwd(), "..", ".tapselo-test-tmp");
   mkdirSync(base, { recursive: true });
   return mkdtempSync(join(base, "meta-scope-"));
 }
@@ -54,9 +48,11 @@ test("default build (no PUBLIC_META_PIXEL_ID): no Meta code on any page", () => 
 });
 
 test("build with PUBLIC_META_PIXEL_ID: Meta code only on demo/index.html", { timeout: 240_000 }, () => {
-  const out = mkdtempSync(join(tmpdir(), "meta-scope-"));
+  const tmpBase = resolve(process.cwd(), "..", ".tapselo-test-tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const out = metaScopeBuildOutDir();
   execFileSync(process.execPath, ["node_modules/astro/bin/astro.mjs", "build", "--outDir", out], {
-    env: { ...process.env, PUBLIC_META_PIXEL_ID: "1234567890" },
+    env: { ...process.env, PUBLIC_META_PIXEL_ID: "1234567890", TMPDIR: tmpBase },
     stdio: "pipe",
   });
   assert.deepEqual(metaPages(out), ["demo/index.html"]);
